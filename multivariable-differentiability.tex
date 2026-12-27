@@ -815,7 +815,9 @@ therefore do not lie in one plane, and there is no tangent plane at the origin.
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1.75cm, y=2.6cm]
-    \draw[axis] (-0.1,0) -- (6.75,0) node[right] {$\theta$};
+    % no black axis under the red dashed line
+    \draw[thick] (-0.1,0) -- (0,0);
+    \draw[axis] (6.2832,0) -- (6.75,0) node[right] {$\theta$};
     \draw[axis] (0,-0.47) -- (0,0.52) node[above] {slope};
     \draw[very thick, blue!70!black] plot[domain=0:6.2832, samples=160,
         smooth] (\x,{cos(\x r)*cos(\x r)*sin(\x r)});
@@ -1431,11 +1433,11 @@ $\bm{r}(t_k) = \pt{a} + t_k\bm{u} + (\bm{h}_k - t_k\bm{u})
 % The curve is r(t) = a + t u + w(t) of the proof, for the angles and the
 % distances t_k given in the list; \x is the parameter lambda.
 \begin{tikzpicture}[scale=1.75]
-    \draw[thick, gray] (188:0.9) -- (8:5.6);
+    \draw[thick, gray] (188:0.9) -- (8:5.3);
     \draw[very thick, blue!70!black] (188:0.9) -- (0,0);
     \draw[vect, gray] (0,0) -- (8:5.5) node[below=3pt, lab, black] {$\bm{u}$};
     \foreach \ta/\pa/\tb/\pb in {5/30/2.5/-9, 2.5/-9/1.25/17,
-        1.25/17/0.625/4, 0.625/4/0.3125/10, 0.3125/10/0.15625/8}
+        1.25/17/0.625/0, 0.625/0/0.3125/10, 0.3125/10/0.15625/8}
         \draw[very thick, blue!70!black] plot[domain=0:1, samples=40]
             ({(\tb+\x*(\ta-\tb))*cos(8) + \tb*(cos(\pb)-cos(8))
               + \x*\x*(3-2*\x)*(\ta*(cos(\pa)-cos(8))
@@ -1444,7 +1446,7 @@ $\bm{r}(t_k) = \pt{a} + t_k\bm{u} + (\bm{h}_k - t_k\bm{u})
               + \x*\x*(3-2*\x)*(\ta*(sin(\pa)-sin(8))
               - \tb*(sin(\pb)-sin(8)))});
     \draw[very thick, blue!70!black] (0,0) -- (8:0.15625);
-    \foreach \rad/\ang in {5/30, 2.5/-9, 1.25/17, 0.625/4}{
+    \foreach \rad/\ang in {5/30, 2.5/-9, 1.25/17, 0.625/0}{
         \fill[red!75!black] (\ang:\rad) circle (1.3pt);
         \filldraw[draw=gray, fill=white, thick] (8:\rad) circle (1.1pt);
     }
@@ -1454,7 +1456,7 @@ $\bm{r}(t_k) = \pt{a} + t_k\bm{u} + (\bm{h}_k - t_k\bm{u})
         {$\pt{a} + \bm{h}_{k+1}$};
     \node[lab, red!75!black, anchor=south] at (17:1.28)
         {$\pt{a} + \bm{h}_{k+2}$};
-    \node[lab, blue!70!black, anchor=south east] at (3.75,1.1) {$\bm{r}$};
+    \node[lab, blue!70!black, anchor=west] at (3.68,1.2) {$\bm{r}$};
     \fill (0,0) circle (1.3pt) node[below=3pt, lab] {$\pt{a}$};
 \end{tikzpicture}
 \caption{The curve $\bm{r}$ of Proposition~\ref{prop:hadamard} (blue). At the
@@ -1658,7 +1660,7 @@ $\begin{pmatrix} 4 & 1 \end{pmatrix}
     \foreach \q/\p in {0/0.5, 1/2, 2/3.5}
         \fill[orange!90!black] (\q,\p) circle (2.6pt);
     \node[lab, anchor=west] at (1.1,1.92) {$\pt{a}$};
-    \node[slab, anchor=south] at (-0.24,1.62) {$-3.5$};
+    \node[slab, anchor=north] at (0.24,-0.32) {$-3.5$};
     \node[slab, anchor=west] at (1.5,0.35) {$2$};
     \node[slab, anchor=west] at (2.36,2.45) {$7.5$};
     \node[lab, blue!70!black, anchor=west] at (2.66,3.86) {$\bm{r}$};
@@ -1666,10 +1668,10 @@ $\begin{pmatrix} 4 & 1 \end{pmatrix}
         {$\mathcal{A}_1\bm{r}$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[x=3.3cm, y=0.27cm]
-    \draw[axis] (0.2,0) -- (1.85,0) node[right] {$t$};
-    \draw[axis] (0.3,-4.6) -- (0.3,14) node[above] {$z$};
-    \draw[very thick, blue!70!black] plot[domain=0.36:1.42, samples=80,
+\begin{tikzpicture}[x=3.1cm, y=0.27cm]
+    \draw[axis] (-0.08,0) -- (1.85,0) node[right] {$t$};
+    \draw[axis] (0,-4.6) -- (0,14) node[above] {$z$};
+    \draw[very thick, blue!70!black] plot[domain=0:1.42, samples=80,
         smooth] (\x,{3*\x^5-\x^4});
     \draw[thick, red!75!black] (0.44,-4.16) -- (1.64,9.04);
     \foreach \q/\p in {0.5/-3.5, 1/2, 1.5/7.5}{
@@ -1838,9 +1840,11 @@ derivatives is needed by the staircase proof, not by the chain rule itself.
         samples=60, smooth] (\x,{\x*\x});
     \draw[dashed, thick, orange!90!black] plot[domain=-0.34:0.34,
         samples=60, smooth] (\x,{-\x*\x});
-    \draw[blue!70!black, thick] plot[domain=2.95:60, samples=900]
+    \draw[blue!70!black, thick, line join=round]
+        plot[domain=2.95:60, samples=900]
         ({1/\x},{sin(\x r)/(\x*\x)});
-    \draw[blue!70!black, thick] plot[domain=2.95:60, samples=900]
+    \draw[blue!70!black, thick, line join=round]
+        plot[domain=2.95:60, samples=900]
         ({-1/\x},{sin(\x r)/(\x*\x)});
     \node[slab, orange!80!black, anchor=east] at (0.31,0.108) {$x^2$};
     \node[slab, orange!80!black, anchor=east] at (0.31,-0.108) {$-x^2$};
@@ -1850,7 +1854,8 @@ derivatives is needed by the staircase proof, not by the chain rule itself.
     \draw[axis] (-0.015,0) -- (0.37,0) node[below=1pt] {$x$};
     \draw[axis] (0,-1.55) -- (0,1.75) node[above]
         {$\pd{\fE}{x}(x,0)$};
-    \draw[blue!70!black, thick] plot[domain=2.95:110, samples=1500]
+    \draw[blue!70!black, thick, line join=round]
+        plot[domain=2.95:110, samples=1500]
         ({1/\x},{2*sin(\x r)/\x - cos(\x r)});
     \draw[dashed, gray] (0,1) -- (0.35,1);
     \draw[dashed, gray] (0,-1) -- (0.35,-1);
@@ -1866,7 +1871,7 @@ derivatives is needed by the staircase proof, not by the chain rule itself.
 $0$). Left: $\fE(x,0)$ (blue) oscillates between $x^2$ and $-x^2$ (orange,
 dashed), so its derivative at $0$ is $0$. Right: the partial derivative
 $\pd{\fE}{x}(x,0)$ for $x > 0$ keeps returning to $-1$ (orange dots,
-$x = \frac{1}{2k\pi}$) and to $+1$ (green dots, $x = \frac{1}{(2k+1)\pi}$),
+$x = 1/(2k\pi)$) and to $+1$ (green dots, $x = 1/((2k+1)\pi)$),
 while its value at $x = 0$ is $0$ (red dot).}
 \label{fig:fE}
 \end{figure}
@@ -3067,7 +3072,7 @@ Figure~\ref{fig:circle} shows a possible choice of $V$ and $W$.
     \draw[ultra thick, teal!75!black] plot[domain=2:4, samples=40, smooth]
         (\x,{sqrt(25-\x*\x)});
     \fill (3,4) circle (3.2pt);
-    \node[slab, anchor=north] at (2.95,3.75) {$(3,4)$};
+    \node[slab, anchor=north] at (2.78,3.65) {$(3,4)$};
     \node[slab, teal!60!black, anchor=west] at (4.1,4.4) {$V \times W$};
     \draw[very thick, teal!75!black] (2,0) -- (4,0);
     \node[slab, below, teal!60!black] at (3,0) {$V$};
@@ -3142,12 +3147,12 @@ $\phi_2'(1) = \frac12(-1 + 3) = 1$, as found above
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=2.3cm, y=1.05cm]
-    \draw[axis] (0.35,0) -- (3.75,0) node[right] {$x$};
-    \draw[axis] (0.5,-0.25) -- (0.5,3.9)
+    \draw[axis] (-0.12,0) -- (3.75,0) node[right] {$x$};
+    \draw[axis] (0,-0.25) -- (0,3.9)
         node[left] {$y_1, y_2$};
     \foreach \q in {1,2,3}{
         \draw (\q,0.06) -- (\q,-0.06) node[below, slab] {$\q$};
-        \draw (0.53,\q) -- (0.47,\q) node[left, slab] {$\q$};
+        \draw (0.03,\q) -- (-0.03,\q) node[left, slab] {$\q$};
     }
     % x = 2 + (2/sqrt 3) cos s ; sqrt(-3x^2+12x-8) = 2 sin s
     \draw[very thick, red!75!black] plot[domain=0:180, samples=90, smooth]
@@ -3295,7 +3300,7 @@ only candidates; therefore the maximum is $5$ and the minimum is $-5$
     \draw[vect, red!75!black] (1,2) -- (1.5,3);
     \fill (1,2) circle (2.4pt);
     \fill (-1,-2) circle (2.4pt);
-    \node[slab, anchor=north] at (0.75,1.80) {$(1,2)$};
+    \node[slab, anchor=north] at (0.82,1.85) {$(1,2)$};
     \node[slab, anchor=north east] at (-1.0,-2.05) {$(-1,-2)$};
     \node[slab, red!75!black, anchor=east] at (1.25,2.95) {$\grad f$};
     \node[slab, blue!70!black, anchor=west] at (1.98,3.75) {$\grad F$};
@@ -3443,7 +3448,7 @@ give $y = 2x$, so $x^2 + 4x^2 = b$, and the maximum is at
 At $b = 5$ this gives $\nu'(5) = \frac{5}{2\cdot 5} = \frac12 = \lambda$. For
 the level $b = 5.1$, the multiplier predicts
 $\nu(5.1) \approx 5 + \frac12\cdot 0.1 = 5.05$; the exact value is
-$\sqrt{25.5} = 5.0498\ldots$ (Figure~\ref{fig:sensitivity}, left).
+$\sqrt{25.5} \approx 5.0498$ (Figure~\ref{fig:sensitivity}, left).
 \end{example}
 
 \begin{figure}[H]
@@ -3465,7 +3470,9 @@ $\sqrt{25.5} = 5.0498\ldots$ (Figure~\ref{fig:sensitivity}, left).
 \hfill
 \begin{tikzpicture}[x=1.9cm, y=1.55cm]
     \draw[axis] (-1.35,0) -- (1.5,0) node[right] {$b$};
-    \draw[axis] (0,-1.35) -- (0,1.45) node[above] {$\nu(b)$};
+    % no black axis under the red dashed line
+    \draw[thick] (0,-1.35) -- (0,-0.75);
+    \draw[axis] (0,0.75) -- (0,1.45) node[above] {$\nu(b)$};
     \draw[very thick, blue!70!black] plot[domain=-1.08:1.08, samples=120,
         smooth] ({\x*\x*\x},{-\x});
     \draw[thick, dashed, red!75!black] (0,-0.75) -- (0,0.75);
@@ -3681,8 +3688,8 @@ $\grad f(1,1) = \bm{0}$ as for a minimum without constraint
     \draw[axis] (0,-2.7) -- (0,5.0) node[above] {$y$};
     \begin{scope}
         \clip (-2.6,-2.6) rectangle (4.2,4.9);
-        \draw[gray] (2,4) circle (0.8);
-        \draw[gray] (2,4) circle (1.5);
+        \draw[gray] (2,4) circle (1);
+        \draw[gray] (2,4) circle (1.41421);
         \draw[orange!90!black, thick] (2,4) circle (2.23607);
     \end{scope}
     \draw[very thick, blue!70!black] (0,0) circle (2.23607);
@@ -3693,7 +3700,7 @@ $\grad f(1,1) = \bm{0}$ as for a minimum without constraint
     \node[slab, anchor=south] at (2,4.02) {$(2,4)$};
     \draw[thin, gray] (1.08,1.95) -- (2.35,1.35);
     \node[slab, anchor=west] at (2.3,1.3) {$(1,2)$};
-    \node[slab, blue!70!black, anchor=east] at (1.25,2.95) {$\grad G$};
+    \node[slab, blue!70!black, anchor=west] at (1.27,2.3) {$\grad G$};
     \node[slab, red!75!black, anchor=west] at (0.6,0.95) {$\grad f$};
     \node[slab, blue!70!black] at (-1.0,-1.0) {$G \le 0$};
 \end{tikzpicture}
