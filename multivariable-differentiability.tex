@@ -672,19 +672,20 @@ z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
 \]
 This plane passes through $P_0$ and has the same slopes as $f$ at the point
 $(x_0, y_0)$: $\pd{f}{x}(x_0, y_0)$ in the direction of $x$ and
-$\pd{f}{y}(x_0, y_0)$ in the direction of $y$. A displacement $(\Delta x,
-\Delta y)$ makes this plane rise by
+$\pd{f}{y}(x_0, y_0)$ in the direction of $y$. The displacement
+$\bm{h} = (\Delta x, \Delta y)$ makes this plane rise by
 \[
-df = \Delta z_1 + \Delta z_2, \qquad
+Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
 \Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
 \Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
 \]
 that is, by two climbs, one for each leg of the staircase
-(Figure~\ref{fig:tangent3d}). A plane has the same slopes at all its points, so
-the slope of the second climb, which starts above $Q$, is still the slope of $f$
-at $P = (x_0, y_0)$. The graph is in general not a plane: its slope above $Q$ in
-the direction of $y$ is $\pd{f}{y}(Q)$. The graph rises by
-$\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
+(Figure~\ref{fig:tangent3d}). This rise is exactly the difference of height
+between $P_0$ and the point of the tangent plane above $R$. A plane has the same
+slopes at all its points, so the slope of the second climb, which starts above
+$Q$, is still the slope of $f$ at $P = (x_0, y_0)$. The graph is in general not
+a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
+graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
 
 \begin{figure}[H]
 \centering
@@ -728,40 +729,42 @@ $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
         {graph of $f$};
     \draw[vect, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
     \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
-        {remainder $\Delta f - df$};
+        {remainder $\Delta f - Df(P)\,\bm{h}$};
     \fill (1,1,2.5) circle (2pt) node[above=2pt, lab] {$P_0$};
     \fill (3.6,1,3.28) circle (2pt);
     \fill (3.6,3,4.18) circle (2pt);
     \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
 \end{tikzpicture}
-\caption{The staircase lifted to the tangent plane at $P_0$. Above the leg
-$PQ$ the plane climbs by $\Delta z_1$ (red), above the leg $QR$ by $\Delta z_2$
-(green), so that $df = \Delta z_1 + \Delta z_2$ above $R$. The purple curve is
-the part of the graph of $f$ above the segment $PR$; the orange arrow is the
-remainder $\Delta f - df$.}
+\caption{The staircase lifted to the tangent plane at $P_0$. Above the leg $PQ$
+the plane climbs by $\Delta z_1$ (red), above the leg $QR$ by $\Delta z_2$
+(green), so that $Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ above $R$. The purple
+curve is the part of the graph of $f$ above the segment $PR$; the orange arrow
+is the remainder $\Delta f - Df(P)\,\bm{h}$.}
 \label{fig:tangent3d}
 \end{figure}
 
-Let $\Delta x$ and $\Delta y$ be again the increments of the curve $\bm{r}$
-between $t$ and $t + \Delta t$, with $(x_0, y_0) = \bigl(x(t), y(t)\bigr)$. Then
-$\frac{df}{\Delta t} = \pd{f}{x}(P)\frac{\Delta x}{\Delta t}
-+ \pd{f}{y}(P)\frac{\Delta y}{\Delta t}$ tends to
-$\pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t)$ as $\Delta t \to 0$.
+Let $\bm{h} = (\Delta x, \Delta y)$ be again the displacement along the curve
+$\bm{r}$ between $t$ and $t + \Delta t$, with
+$(x_0, y_0) = \bigl(x(t), y(t)\bigr)$. Then
+\[
+\frac{Df(P)\,\bm{h}}{\Delta t} = \pd{f}{x}(P)\frac{\Delta x}{\Delta t}
++ \pd{f}{y}(P)\frac{\Delta y}{\Delta t}
+\xrightarrow[\Delta t \to 0]{} \pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t).
+\]
 By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
-hence $\frac{\Delta f - df}{\Delta t} \to 0$. This is written
-$\Delta f - df = o(\Delta t)$: the remainder shrinks \emph{faster} than
-$\Delta t$. Table~\ref{tab:remainder} shows it for
+hence $\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t} \to 0$. This is written
+$\Delta f - Df(P)\,\bm{h} = o(\Delta t)$: the remainder shrinks \emph{faster}
+than $\Delta t$. Table~\ref{tab:remainder} shows it for
 Example~\ref{ex:chain_numbers}, where $f(x,y) = x^2y$, the point is
-$(x_0, y_0) = (1,2)$ at $t = 1$, and
-$df = 4\,\Delta x + 1\,\Delta y$ with $\Delta x = (1+\Delta t)^2 - 1$ and
-$\Delta y = 3\,\Delta t$.
+$(x_0, y_0) = (1,2)$ at $t = 1$, and $Df(P)\,\bm{h} = 4\,\Delta x + 1\,\Delta y$
+with $\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$.
 
 \begin{table}[H]
 \centering
 \begin{tabular}{@{}ccccc@{}}
 \toprule
-$\Delta t$ & $\Delta f$ & $df$ & $\Delta f - df$ &
-$(\Delta f - df)/\Delta t$ \\
+$\Delta t$ & $\Delta f$ & $Df(P)\,\bm{h}$ & $\Delta f - Df(P)\,\bm{h}$ &
+$(\Delta f - Df(P)\,\bm{h})/\Delta t$ \\
 \midrule
 $0.1$   & $1.367430$ & $1.140000$ & $0.227430$ & $2.2743$ \\
 $0.01$  & $0.112426$ & $0.110400$ & $0.002026$ & $0.2026$ \\
@@ -1278,10 +1281,10 @@ Rule}\label{sec:total}
 
 Counterexample~\ref{ex:parabolic_ridge} shows that checking straight lines one
 direction at a time is not sufficient. In Section~\ref{sec:tangent} the
-remainder $\Delta f - df$, the gap between the graph and the tangent plane, was
-small compared with $\Delta t$, along one curve. We now require that this gap be
-small compared with the length of the displacement, for all small displacements
-at once: \textbf{uniformly} over all directions.
+remainder $\Delta f - Df(P)\,\bm{h}$, the gap between the graph and the tangent
+plane, was small compared with $\Delta t$, along one curve. We now require that
+this gap be small compared with the length of the displacement, for all small
+displacements at once: \textbf{uniformly} over all directions.
 
 \subsection{The \texorpdfstring{$\varepsilon$--$\delta$}{epsilon-delta} and
 Little-\texorpdfstring{$o$}{o} Definitions}
@@ -5254,7 +5257,8 @@ $\pt{x} \in \R^n$ and $\pt{y} \in \R^m$. The \textbf{graph} of $\bm{f}$ is
 This set can be described in two ways.
 \begin{itemize}
 \item \emph{By an equation.} A point $(\pt{x}, \pt{y})$ of $U \times \R^m$
-belongs to $\Gamma$ if and only if $\pt{y} = \bm{f}(\pt{x})$, that is, if and only if
+belongs to $\Gamma$ if and only if $\pt{y} = \bm{f}(\pt{x})$, that is, if and
+only if
 $\bm{F}(\pt{x}, \pt{y}) = \bm{0}$ for the map
 \[
 \bm{F}\colon U \times \R^m \to \R^m, \qquad
