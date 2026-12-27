@@ -27,6 +27,7 @@
     colorlinks=true,
     linkcolor=blue!60!black,
     urlcolor=blue!60!black,
+    citecolor=blue!60!black,
     pdftitle={Multivariable Differentiability, the Chain Rule, and Local
       Inversion},
     pdfauthor={Course Notes}
@@ -257,7 +258,7 @@ algebra (matrices, determinants, rank, linear independence), the Cauchy--Schwarz
 inequality, and convergence, continuity and compactness in $\R^n$. The optional
 Section~\ref{sec:banach} needs more: it defines Banach spaces, but it uses
 the Hahn--Banach theorem and a few other facts of functional analysis without
-proof.
+proof, and says where the proofs can be found.
 
 % ============================================================================
 % SECTION 1: GEOMETRIC INTUITION OF THE CHAIN RULE
@@ -4299,8 +4300,9 @@ function $G\colon \R^n \to \R$ \textbf{convex} if its graph lies on or above all
 its tangent planes:
 $G(\pt{p}) \ge G(\pt{c}) + \grad G(\pt{c})\cdot(\pt{p} - \pt{c})$ for all
 $\pt{p}, \pt{c} \in \R^n$. (For $C^1$ functions this is equivalent to the
-definition with chords; we do not use this fact.) An affine function is convex,
-with equality. So is the squared distance $f(\pt{p}) = \norm{\pt{p} - \pt{z}}^2$
+definition with chords, see \cite[Section~3.1.3]{boyd}; we do not use this
+fact.) An affine function is convex, with equality. So is the squared
+distance $f(\pt{p}) = \norm{\pt{p} - \pt{z}}^2$
 to a fixed point $\pt{z}$: writing
 $\pt{p} - \pt{z} = (\pt{c} - \pt{z}) + (\pt{p} - \pt{c})$ and expanding the
 square, we get
@@ -4465,7 +4467,9 @@ its values are. Two examples of Banach spaces suffice for us:
 \norm{\bm{x}} = \Bigl(\sum_{k=1}^\infty x_k^2\Bigr)^{1/2}.
 \]
 We use without proof that both spaces are complete, that is, that their Cauchy
-sequences converge.
+sequences converge. This is a special case of \cite[7.24]{axler}: the spaces
+$\ell^1$ and $\ell^2$ are the spaces $L^1(\mu)$ and $L^2(\mu)$ for the counting
+measure $\mu$ on $\{1, 2, \dots\}$.
 The sequence whose $k$-th entry is $1$ and whose other entries are $0$ is again
 written $\bm{e}_k$.
 
@@ -4494,8 +4498,8 @@ $L(\bm{e}_k) = k$ for every $k$; therefore $L$ is unbounded.
 \end{example}
 
 Unbounded linear maps exist on every infinite-dimensional Banach space too, but
-the proof uses the axiom of choice and gives no formula. The definitions must
-therefore require boundedness.
+the proof \cite[6.62]{axler} uses the axiom of choice and gives no formula. The
+definitions must therefore require boundedness.
 
 \begin{definition}[Gateaux and Fr\'echet Derivatives]\label{def:frechet}
 Let $U \subseteq X$ be open, $f\colon U \to Y$ and $\pt{a} \in U$.
@@ -4736,7 +4740,9 @@ predicts a decrease by $2a_2 = \frac12$.}
 Say that $f$ \textbf{obeys the chain rule along curves} at $\pt{a}$ if there is
 a bounded linear map $L$ with $(f \circ \bm{r})'(0) = L(\bm{r}'(0))$ for every
 curve $\bm{r}$ that is differentiable at $0$ with $\bm{r}(0) = \pt{a}$. This
-property is also called \emph{Hadamard differentiability}. The curves
+property is also called \emph{Hadamard differentiability}
+(\cite[Lemma~2.3]{zajicek}, with curves that start at $\pt{a}$; such a curve can
+be extended to $t < 0$ by its tangent line). The curves
 $\bm{r}(t) = \pt{a} + t\bm{h}$ show that it implies Gateaux differentiability.
 Between the two derivatives of Definition~\ref{def:frechet} there is thus a
 third property (Figure~\ref{fig:banach}).
@@ -4775,7 +4781,9 @@ The sufficient condition of Theorem~\ref{thm:c1_implies_diff} has a counterpart.
 Its proof cannot use partial derivatives. It uses the
 \textbf{Hahn--Banach theorem} in this form: for every $\bm{y} \in Y$ there is a
 bounded linear map $y^*\colon Y \to \R$ with $\norm{y^*}_{\op} \leq 1$ and
-$y^*(\bm{y}) = \norm{\bm{y}}$. We quote this theorem without proof. In $\R^m$
+$y^*(\bm{y}) = \norm{\bm{y}}$. We quote this theorem without proof; see
+\cite[6.72]{axler} or \cite[Theorem~5.9-3]{ciarlet} for $\bm{y} \neq \bm{0}$;
+for $\bm{y} = \bm{0}$ take $y^* = 0$. In $\R^m$
 the map $y^*(\bm{v}) = \frac{\bm{y}}{\norm{\bm{y}}}\cdot\bm{v}$ has these
 properties for $\bm{y} \neq \bm{0}$, by the Cauchy--Schwarz inequality. Thus
 $y^*$ replaces the dot product with $\bm{w}$ in the proof of
@@ -4994,9 +5002,30 @@ $g^{-1}$ is $C^1$.
 
 \begin{remark}[The hypothesis on the inverse]
 When $X$ and $Y$ are Banach spaces, a bijective bounded linear map always has a
-bounded inverse (the bounded inverse theorem of functional analysis). The
-hypothesis on $A^{-1}$ in Theorem~\ref{thm:inverse_banach} is therefore
+bounded inverse. This is the bounded inverse theorem of functional analysis
+(\cite[6.83]{axler}, \cite[Theorem~5.6-2]{ciarlet}). The hypothesis
+on $A^{-1}$ in Theorem~\ref{thm:inverse_banach} is therefore
 satisfied as soon as $A$ is bijective.
 \end{remark}
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{axler} S.~Axler, \emph{Measure, Integration \& Real Analysis}, Graduate
+Texts in Mathematics 282, Springer, 2020 (open access). The numbers are those of
+the results in the book.
+
+\bibitem{boyd} S.~Boyd and L.~Vandenberghe, \emph{Convex Optimization},
+Cambridge University Press, 2004.
+
+\bibitem{ciarlet} P.~G.~Ciarlet, \emph{Linear and Nonlinear Functional Analysis
+with Applications}, SIAM, 2013.
+
+\bibitem{zajicek} L.~Zaj\'i\v{c}ek, G\^ateaux and Hadamard differentiability via
+directional differentiability, \emph{Journal of Convex Analysis} 21 (2014),
+703--713. The number of the lemma is that of the version
+\href{https://arxiv.org/abs/1211.2604}{arXiv:1211.2604}.
+
+\end{thebibliography}
 
 \end{document}
