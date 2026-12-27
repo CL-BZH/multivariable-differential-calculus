@@ -41,3 +41,7 @@ optional last section uses some functional analysis.
 ```
 latexmk -pdf multivariable-differentiability.tex
 ```
+
+## License
+
+MIT; see [`LICENSE`](LICENSE).
