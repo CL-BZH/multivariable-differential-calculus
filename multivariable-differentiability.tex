@@ -151,11 +151,11 @@ shows what changes in Banach spaces.
 }
 
 \subsection*{Conventions}
-The elements of $\R^n$ play two roles. \textbf{Points} are set in sans-serif:
-$\pt{a}, \pt{b}, \pt{p}, \pt{x}$. \textbf{Vectors}, or displacements, are set in
-bold: $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In plane figures, points are also called
-$P, Q, R$. A map is neither a point nor a vector; maps into $\R^m$ and curves
-are
+The elements of $\R^n$ ($n \ge 1$) play two roles. \textbf{Points} are set in
+sans-serif: $\pt{a}, \pt{b}, \pt{p}, \pt{x}$. \textbf{Vectors}, or
+displacements, are set in bold: $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In
+plane figures, points are also called $P, Q, R$. A map is neither a
+point nor a vector; maps into $\R^m$ and curves are
 written in bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). The nature of an expression
 follows from its parts:
 \begin{center}
@@ -384,9 +384,11 @@ second at the corner $Q$.}
 \label{fig:staircase}
 \end{figure}
 
-The set $U$ is open, so it contains an open disk centered at $P$. The curve is
-continuous; therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and both
-legs lie in this disk. Adding and subtracting $f(Q)$ gives
+The set $U$ is open, so it contains an open disk centered at $P$. Every point of
+the two legs is at a distance of at most $\sqrt{\Delta x^2 + \Delta y^2}$ from
+$P$, and this number tends to $0$ as $\Delta t \to 0$, because the curve is
+continuous at $t$. Therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and
+both legs lie in this disk. Adding and subtracting $f(Q)$ gives
 \[
 z(t+\Delta t) - z(t) = f(R) - f(P)
 = \bigl[f(Q) - f(P)\bigr] + \bigl[f(R) - f(Q)\bigr].
@@ -403,8 +405,11 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
 
-\paragraph{The proof.} The Mean Value Theorem of one-variable calculus replaces
-``about'' by equalities. The price is that the slopes are taken at two
+\paragraph{The proof.} On each leg one coordinate is fixed, so $f$ is there a
+function of one variable. Its derivative is a partial derivative of $f$, which
+exists at every point of the leg because $f$ is $C^1$. The Mean Value Theorem of
+one-variable calculus therefore applies to each leg and replaces ``about'' by
+equalities. The price is that the slopes are taken at two
 intermediate points:
 \begin{enumerate}
     \item \textbf{Horizontal leg} ($P \to Q$, second coordinate fixed at
@@ -441,14 +446,17 @@ $\pd{f}{y}(P)$. Finally $\frac{\Delta x}{\Delta t} \to x'(t)$ and
 $\frac{\Delta y}{\Delta t} \to y'(t)$, which proves~\eqref{eq:chain2d}.
 
 \begin{remark}[One continuous partial derivative is enough]\label{rem:one}
-The first leg starts at $P$ itself, so it does not need any continuity. Indeed,
-the function $\tau \mapsto f\bigl(x(\tau), y(t)\bigr)$ is a composite of two
-functions of one variable. By the one-variable chain rule, its derivative at
+The proof used less than announced: the partial derivatives exist near $P$ and
+are continuous at $P$, and the curve is differentiable at $t$. Even less is
+enough. The first leg starts at $P$ itself, so it does not need any continuity.
+Indeed, the function $\tau \mapsto f\bigl(x(\tau), y(t)\bigr)$ is a composite of
+two functions of one variable. By the one-variable chain rule, its derivative at
 $\tau = t$ is $\pd{f}{x}(P)\,x'(t)$; since $\frac{f(Q) - f(P)}{\Delta t}$ is its
 difference quotient, this quotient tends to $\pd{f}{x}(P)\,x'(t)$. Only the
-existence of $\pd{f}{x}$ at $P$ was used. For the second leg we used the
-continuity of $\pd{f}{y}$ at $P$. If we go through the other corner
-$\bigl(x(t), y(t+\Delta t)\bigr)$, the roles of $x$ and $y$ are exchanged.
+existence of $\pd{f}{x}$ at $P$ was used. For the second leg we used that
+$\pd{f}{y}$ exists near $P$ and is continuous at $P$. If we go through the other
+corner $\bigl(x(t), y(t+\Delta t)\bigr)$, the roles of $x$ and $y$ are
+exchanged.
 
 Hence the chain rule holds at $P$ as soon as both partial derivatives exist near
 $P$ and \emph{one} of them is continuous at $P$. Consequently, if both exist
@@ -477,8 +485,8 @@ df = \Delta z_1 + \Delta z_2, \qquad
 that is, by two climbs, one for each leg of the staircase
 (Figure~\ref{fig:tangent3d}). A plane has the same slopes at all its points, so
 the slope of the second climb, which starts above $Q$, is still the slope of $f$
-at $P = (x_0, y_0)$. The graph is not a plane: its slope above $Q$ is
-$\pd{f}{y}(Q)$. The graph rises by
+at $P = (x_0, y_0)$. The graph is in general not a plane: its slope above $Q$ in
+the direction of $y$ is $\pd{f}{y}(Q)$. The graph rises by
 $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
 
 \begin{figure}[H]
@@ -537,9 +545,15 @@ remainder $\Delta f - df$.}
 \label{fig:tangent3d}
 \end{figure}
 
-The notation $\Delta f - df = o(\Delta t)$ means that
-$\frac{\Delta f - df}{\Delta t} \to 0$ as $\Delta t \to 0$: the remainder
-shrinks \emph{faster} than $\Delta t$. Table~\ref{tab:remainder} shows it for
+Let $\Delta x$ and $\Delta y$ be again the increments of the curve $\bm{r}$
+between $t$ and $t + \Delta t$, with $(x_0, y_0) = \bigl(x(t), y(t)\bigr)$. Then
+$\frac{df}{\Delta t} = \pd{f}{x}(P)\frac{\Delta x}{\Delta t}
++ \pd{f}{y}(P)\frac{\Delta y}{\Delta t}$ tends to
+$\pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t)$ as $\Delta t \to 0$.
+By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
+hence $\frac{\Delta f - df}{\Delta t} \to 0$. This is written
+$\Delta f - df = o(\Delta t)$: the remainder shrinks \emph{faster} than
+$\Delta t$. Table~\ref{tab:remainder} shows it for
 Example~\ref{ex:chain_numbers}, where $f(x,y) = x^2y$, the point is
 $(x_0, y_0) = (1,2)$ at $t = 1$, and
 $df = 4\,\Delta x + 1\,\Delta y$ with $\Delta x = (1+\Delta t)^2 - 1$ and
@@ -835,8 +849,12 @@ contradict each other: the curve $(t,t)$ has speed $\norm{(1,1)} = \sqrt2$,
 and $\sqrt2 \cdot \frac{\sqrt2}{4} = \frac12$.
 \end{remark}
 
-What if the slices of the graph above \emph{all} straight lines through a
-point have a tangent there?
+The slice of the graph of $\fB$ above each straight line through the origin is
+itself a straight line. All these slices have a tangent at the origin; it is
+their slopes that do not fit into one plane. Is a function at least continuous
+if the slices above \emph{all} straight lines through a point have a tangent
+there? Is it differentiable if, in addition, the slopes fit into one plane? The
+next definition gives a name to these slopes.
 
 \begin{definition}[Directional Derivative]\label{def:directional}
 Let $U \subseteq \R^n$ be open, $f\colon U \to \R$, $\pt{a} \in U$, and let
@@ -850,9 +868,11 @@ whenever this limit exists in $\R$. For $\bm{u} = \bm{e}_j$ it is the partial
 derivative $\pd{f}{x_j}(\pt{a})$.
 \end{definition}
 
-Even the existence of all directional derivatives guarantees neither
-continuity nor differentiability, because straight lines do not detect curved
-ridges.
+The answer is no to both questions, because straight lines do not detect curved
+ridges. The function $\fC$ below has all directional derivatives at the origin
+but is not continuous there. The function $\fD$ is continuous and all its
+directional derivatives at the origin are $0$, the slopes of the plane $z = 0$;
+yet the chain rule fails.
 
 \begin{counterexample}[All Directional Derivatives Exist at $(0,0)$, Yet
 Discontinuous]\label{ex:parabolic_ridge}
@@ -1150,6 +1170,15 @@ $L(\bm{h}) = \grad f(\pt{a}) \cdot \bm{h}$ and
 $D_{\bm{u}}f(\pt{a}) = \grad f(\pt{a}) \cdot \bm{u}$. To test
 differentiability there is therefore only one map $L$ to try.
 
+For $n = 1$ the definition gives nothing new: $f$ is differentiable at $\pt{a}$
+in the sense of Definition~\ref{def:diff_scalar} if and only if the derivative
+$f'(\pt{a})$ of one-variable calculus exists, and then $L(h) = f'(\pt{a})\,h$.
+Indeed, the only partial derivative is $f'(\pt{a})$; it exists if $f$ is
+differentiable, by Proposition~\ref{prop:consequences}(b). Conversely, if
+$f'(\pt{a})$ exists and $L(h) := f'(\pt{a})\,h$, then
+$\frac{\abs{\rho(h)}}{\abs{h}}
+= \abs{\frac{f(\pt{a} + h) - f(\pt{a})}{h} - f'(\pt{a})} \to 0$ as $h \to 0$.
+
 The transpose of the gradient is the $1 \times n$ matrix
 \[
 Df(\pt{a}) := \grad f(\pt{a})^{\T}
@@ -1322,22 +1351,22 @@ differentiability at $\pt{a}$ controls all directions from $\pt{a}$ at once, and
 makes the comparison unnecessary.
 
 Counterexample~\ref{ex:parabolic_ridge} found a \emph{curve} that detects the
-failure of $\fD$ to be differentiable. This always works: a function that obeys
-the chain rule along every curve is differentiable.
+failure of $\fD$ to be differentiable. This always works, and $C^1$ curves are
+enough: a function that obeys the chain rule along every $C^1$ curve through
+$\pt{a}$ is differentiable at $\pt{a}$.
 
 \begin{proposition}[The Chain Rule Characterizes Differentiability]
 \label{prop:hadamard}
 Let $U \subseteq \R^n$ be open, $f\colon U \to \R$ and $\pt{a} \in U$. Suppose
-that all partial derivatives of $f$ exist at $\pt{a}$ and that, for every curve
-$\bm{r}\colon I \to U$ on an open interval $I$ containing $0$ that is
-differentiable at $0$ with $\bm{r}(0) = \pt{a}$, the function
-$z = f \circ \bm{r}$ is differentiable at $0$ with
-$z'(0) = \grad f(\pt{a}) \cdot \bm{r}'(0)$. Then $f$ is differentiable at
+that all partial derivatives of $f$ exist at $\pt{a}$ and that, for every $C^1$
+curve $\bm{r}\colon I \to U$ on an open interval $I$ containing $0$ with
+$\bm{r}(0) = \pt{a}$, the function $z = f \circ \bm{r}$ is differentiable at $0$
+with $z'(0) = \grad f(\pt{a}) \cdot \bm{r}'(0)$. Then $f$ is differentiable at
 $\pt{a}$.
 \end{proposition}
 
 \begin{proof}
-We assume that $f$ is not differentiable at $\pt{a}$ and construct a curve
+We assume that $f$ is not differentiable at $\pt{a}$ and construct a $C^1$ curve
 along which the chain rule fails, going through points where the remainder is
 large (Figure~\ref{fig:hadamard}).
 
@@ -1346,72 +1375,139 @@ $\rho(\bm{h}) = f(\pt{a} + \bm{h}) - f(\pt{a}) - \grad f(\pt{a})\cdot\bm{h}$.
 Since $f$ is not differentiable at $\pt{a}$, condition
 \eqref{eq:eps_delta_scalar} fails for $L(\bm{h}) = \grad f(\pt{a})\cdot\bm{h}$:
 there is an $\varepsilon > 0$ such that every ball around $\bm{0}$ contains a
-vector $\bm{h} \neq \bm{0}$ with
+vector $\bm{h} \neq \bm{0}$ with $\pt{a} + \bm{h} \in U$ and
 $\abs{\rho(\bm{h})} \ge \varepsilon\norm{\bm{h}}$. We can therefore choose
 $\bm{h}_1, \bm{h}_2, \dots$ one after the other, all different from $\bm{0}$,
 with
 \[
 \abs{\rho(\bm{h}_k)} \ge \varepsilon\norm{\bm{h}_k}, \qquad
-\norm{\bm{h}_k} < \tfrac{1}{k}, \qquad
-\norm{\bm{h}_{k+1}} < \norm{\bm{h}_k}.
+\norm{\bm{h}_{k+1}} \le \tfrac{1}{2}\norm{\bm{h}_k}.
 \]
 The unit vectors $\bm{h}_k/\norm{\bm{h}_k}$ lie on the unit sphere, which is
 compact. By the Bolzano--Weierstrass theorem a subsequence converges to a unit
-vector $\bm{u}$. We keep only this subsequence and still call it $(\bm{h}_k)$.
-Set $t_k := \norm{\bm{h}_k}$; the numbers $t_k$ are positive, strictly
-decreasing, and tend to $0$.
+vector $\bm{u}$. We keep only this subsequence, for which both inequalities
+remain true, and still call it $(\bm{h}_k)$. Set
+\[
+t_k := \norm{\bm{h}_k}, \qquad
+\beta_k := \norm{\frac{\bm{h}_k}{t_k} - \bm{u}}.
+\]
+Then $0 < t_{k+1} \le \frac{1}{2}t_k$, so $t_k \to 0$, and $\beta_k \to 0$.
 
-\emph{Step 2: a curve through the bad points.} Choose $s > 0$ with
-$\ball{\pt{a}}{s} \subseteq U$, and define for $\abs{t} < s$
+\emph{Step 2: a curve through the bad points.} The curve will be
+$\bm{r}(t) = \pt{a} + t\bm{u} + \bm{w}(t)$: it follows the line
+$\pt{a} + t\bm{u}$ with a deviation $\bm{w}(t)$. To be at the bad point
+$\pt{a} + \bm{h}_k$ at the time $t_k$, it needs the deviation
 \[
-\bm{r}(t) := \begin{cases}
-\pt{a} + \bm{h}_k & \text{if } t = t_k \text{ for some } k, \\
-\pt{a} + t\bm{u} & \text{otherwise.}
+\bm{w}_k := \bm{h}_k - t_k\bm{u}, \qquad
+\norm{\bm{w}_k} = t_k\norm{\frac{\bm{h}_k}{t_k} - \bm{u}} = t_k\beta_k.
+\]
+Between $t_{k+1}$ and $t_k$ we pass from $\bm{w}_{k+1}$ to $\bm{w}_k$ by means
+of the function
+\[
+\varphi(\lambda) := 3\lambda^2 - 2\lambda^3, \qquad
+\varphi'(\lambda) = 6\lambda(1 - \lambda) \qquad (0 \le \lambda \le 1).
+\]
+We have $\varphi(0) = 0$, $\varphi(1) = 1$ and
+$\varphi'(0) = \varphi'(1) = 0$. Moreover
+$0 \le \varphi'(\lambda) \le \varphi'\bigl(\frac{1}{2}\bigr) = \frac{3}{2}$;
+integrating from $0$ to $\lambda$ gives
+$0 \le \varphi(\lambda) \le \frac{3}{2}\lambda$. For $\abs{t} < t_1$
+let
+\[
+\bm{w}(t) := \begin{cases}
+\bm{0} & \text{if } t \le 0, \\
+\bm{w}_{k+1} + \varphi(\lambda)\,(\bm{w}_k - \bm{w}_{k+1})
+\quad\text{with } \lambda = \dfrac{t - t_{k+1}}{t_k - t_{k+1}}
+& \text{if } t_{k+1} \le t < t_k.
 \end{cases}
 \]
-In both cases $\norm{\bm{r}(t) - \pt{a}} = \abs{t} < s$, so $\bm{r}(t) \in U$,
-and $\bm{r}(0) = \pt{a}$. For $t \neq 0$,
-\[
-\norm{\frac{\bm{r}(t) - \bm{r}(0)}{t} - \bm{u}} =
-\begin{cases}
-\norm{\dfrac{\bm{h}_k}{\norm{\bm{h}_k}} - \bm{u}} & \text{if } t = t_k,\\[2ex]
-0 & \text{otherwise.}
-\end{cases}
-\]
-As $t \to 0$ along the values $t_k$, the index $k$ tends to $\infty$, so this
-quantity tends to $0$. Hence $\bm{r}$ is differentiable at $0$ and
-$\bm{r}'(0) = \bm{u}$.
+Each $t \in (0, t_1)$ lies in exactly one of the intervals $[t_{k+1}, t_k)$. At
+$t = t_k$ with $k \ge 2$ we have $\bm{w}(t_k) = \bm{w}_k$, so
+$\bm{r}(t_k) = \pt{a} + t_k\bm{u} + (\bm{h}_k - t_k\bm{u})
+= \pt{a} + \bm{h}_k$. Also $\bm{r}(0) = \pt{a}$.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=1.0]
-    \draw[thick, blue!70!black] (188:1.6) -- (8:6.4);
-    \draw[vect, blue!70!black] (0,0) -- (8:5.6)
-        node[below=3pt, lab] {$\bm{u}$};
-    \foreach \rad/\ang/\k in {5.2/40/1, 3.4/28/2, 2.1/20/3}{
-        \draw[-{Stealth[length=2mm]}, gray, thick] (0,0) -- (\ang:\rad-0.07);
-        \fill[red!75!black] (\ang:\rad) circle (2.4pt);
-        \node[lab, red!75!black, anchor=west] at ($(\ang:\rad)+(0.06,0.02)$)
-            {$\pt{a} + \bm{h}_{\k}$};
-        \filldraw[draw=blue!70!black, fill=white, thick]
-            (8:\rad) circle (2.2pt);
+% The curve is r(t) = a + t u + w(t) of the proof, for the angles and the
+% distances t_k given in the list; \x is the parameter lambda.
+\begin{tikzpicture}[scale=1.75]
+    \draw[thick, gray] (188:0.9) -- (8:5.6);
+    \draw[very thick, blue!70!black] (188:0.9) -- (0,0);
+    \draw[vect, gray] (0,0) -- (8:5.5) node[below=3pt, lab, black] {$\bm{u}$};
+    \foreach \ta/\pa/\tb/\pb in {5/30/2.5/-9, 2.5/-9/1.25/17,
+        1.25/17/0.625/4, 0.625/4/0.3125/10, 0.3125/10/0.15625/8}
+        \draw[very thick, blue!70!black] plot[domain=0:1, samples=40]
+            ({(\tb+\x*(\ta-\tb))*cos(8) + \tb*(cos(\pb)-cos(8))
+              + \x*\x*(3-2*\x)*(\ta*(cos(\pa)-cos(8))
+              - \tb*(cos(\pb)-cos(8)))},
+             {(\tb+\x*(\ta-\tb))*sin(8) + \tb*(sin(\pb)-sin(8))
+              + \x*\x*(3-2*\x)*(\ta*(sin(\pa)-sin(8))
+              - \tb*(sin(\pb)-sin(8)))});
+    \draw[very thick, blue!70!black] (0,0) -- (8:0.15625);
+    \foreach \rad/\ang in {5/30, 2.5/-9, 1.25/17, 0.625/4}{
+        \fill[red!75!black] (\ang:\rad) circle (1.3pt);
+        \filldraw[draw=gray, fill=white, thick] (8:\rad) circle (1.1pt);
     }
-    \foreach \rad/\ang in {1.2/15, 0.7/12}{
-        \fill[red!75!black] (\ang:\rad) circle (2pt);
-        \filldraw[draw=blue!70!black, fill=white, thick]
-            (8:\rad) circle (1.6pt);
-    }
-    \fill (0,0) circle (2.2pt) node[below=3pt, lab] {$\pt{a}$};
+    \node[lab, red!75!black, anchor=south east] at (30:5)
+        {$\pt{a} + \bm{h}_k$};
+    \node[lab, red!75!black, anchor=north] at (-9:2.55)
+        {$\pt{a} + \bm{h}_{k+1}$};
+    \node[lab, red!75!black, anchor=south] at (17:1.28)
+        {$\pt{a} + \bm{h}_{k+2}$};
+    \node[lab, blue!70!black, anchor=south east] at (3.75,1.1) {$\bm{r}$};
+    \fill (0,0) circle (1.3pt) node[below=3pt, lab] {$\pt{a}$};
 \end{tikzpicture}
-\caption{The curve of Proposition~\ref{prop:hadamard}. It follows the line
-$\pt{a} + t\bm{u}$ (blue), except at the times $t_k = \norm{\bm{h}_k}$, when it
-is at the bad point $\pt{a} + \bm{h}_k$ (red) instead of the point of the line
-at the same distance from $\pt{a}$ (white dots). The directions of the
-$\bm{h}_k$ (gray arrows) tend to $\bm{u}$, so $\bm{r}'(0) = \bm{u}$.}
+\caption{The curve $\bm{r}$ of Proposition~\ref{prop:hadamard} (blue). At the
+times $t_k = \norm{\bm{h}_k}$ it is at the bad points $\pt{a} + \bm{h}_k$ (red),
+and not at the points $\pt{a} + t_k\bm{u}$ of the line (white dots). The
+directions of the $\bm{h}_k$ tend to $\bm{u}$, so the curve approaches the line
+(gray) when $t \to 0$, and $\bm{r}'(0) = \bm{u}$.}
 \label{fig:hadamard}
 \end{figure}
 
-\emph{Step 3: the chain rule fails.} For $z = f \circ \bm{r}$ and $t = t_k < s$,
+\emph{Step 3: the curve is $C^1$, and $\bm{r}'(0) = \bm{u}$.} It is enough to
+show that $\bm{w}$ is $C^1$ with $\bm{w}'(0) = \bm{0}$. For
+$t_{k+1} \le t < t_k$ the chain rule of one-variable calculus gives
+\[
+\bm{w}'(t) = \varphi'(\lambda)\,
+\frac{\bm{w}_k - \bm{w}_{k+1}}{t_k - t_{k+1}}
+\]
+(at $t = t_{k+1}$, the derivative from the right). At each $t_k$ with $k \ge 2$
+two such formulas meet. Both give the value $\bm{w}_k$ and the one-sided
+derivative $\bm{0}$, since $\varphi'(1) = \varphi'(0) = 0$. Hence $\bm{w}$ is
+$C^1$ on $(0, t_1)$. To see what happens at $0$ we need two bounds. From
+$t_k - t_{k+1} \ge \frac{1}{2}t_k$ and
+$\norm{\bm{w}_{k+1}} = t_{k+1}\beta_{k+1} \le t_k\beta_{k+1}$ we get
+\[
+\frac{\norm{\bm{w}_k - \bm{w}_{k+1}}}{t_k - t_{k+1}}
+\le \frac{t_k\beta_k + t_k\beta_{k+1}}{\frac{1}{2}t_k}
+= 2(\beta_k + \beta_{k+1}).
+\]
+Therefore, for $t_{k+1} \le t < t_k$, the bounds
+$\varphi'(\lambda) \le \frac{3}{2}$ and
+$\varphi(\lambda) \le \frac{3}{2}\lambda
+= \frac{3}{2}\cdot\frac{t - t_{k+1}}{t_k - t_{k+1}}$ give
+\begin{align*}
+\norm{\bm{w}'(t)} &\le \tfrac{3}{2}\cdot 2(\beta_k + \beta_{k+1})
+= 3(\beta_k + \beta_{k+1}), \\
+\norm{\bm{w}(t)} &\le \norm{\bm{w}_{k+1}}
++ \tfrac{3}{2}(t - t_{k+1})\cdot 2(\beta_k + \beta_{k+1})
+\le t\beta_{k+1} + 3t(\beta_k + \beta_{k+1})
+\le 4t(\beta_k + \beta_{k+1}),
+\end{align*}
+where we used $\norm{\bm{w}_{k+1}} = t_{k+1}\beta_{k+1} \le t\beta_{k+1}$. As
+$t \to 0^+$, the index $k$ tends to $\infty$, so $\beta_k + \beta_{k+1} \to 0$.
+The second bound gives $\bm{w}(t)/t \to \bm{0}$; since $\bm{w}(t) = \bm{0}$ for
+$t \le 0$, it follows that $\bm{w}'(0) = \bm{0}$. The first bound gives
+$\bm{w}'(t) \to \bm{0} = \bm{w}'(0)$, so $\bm{w}'$ is continuous at $0$.
+Therefore $\bm{w}$ is $C^1$ on $(-t_1, t_1)$, and so is $\bm{r}$, with
+$\bm{r}'(0) = \bm{u} + \bm{w}'(0) = \bm{u}$. Finally, $U$ is open and $\bm{r}$
+is continuous with $\bm{r}(0) = \pt{a} \in U$; hence there is an open interval
+$I$ containing $0$ with $\bm{r}(t) \in U$ for all $t \in I$. We restrict
+$\bm{r}$ to $I$.
+
+\emph{Step 4: the chain rule fails.} For $z = f \circ \bm{r}$ and all $k \ge 2$
+with $t_k \in I$,
 \[
 \frac{z(t_k) - z(0)}{t_k}
 = \grad f(\pt{a}) \cdot \frac{\bm{h}_k}{t_k} + \frac{\rho(\bm{h}_k)}{t_k},
@@ -1432,8 +1528,8 @@ linear map $L$ of Definition~\ref{def:diff_scalar} acts on the displacement
 only;
 what approximates $f$ near $\pt{a}$ is the map
 $\pt{a} + \bm{h} \mapsto f(\pt{a}) + L(\bm{h})$, which acts on points. Such a
-map
-is not linear, but affine. A map $S\colon \R^n \to \R^m$ is \textbf{affine} if
+map is in general not linear, because it need not send the origin to $0$; it is
+affine. A map $S\colon \R^n \to \R^m$ is \textbf{affine} if
 there is a linear map $L\colon \R^n \to \R^m$, its \textbf{linear part}, with
 \[
 S(\pt{p} + \bm{h}) = S(\pt{p}) + L(\bm{h})
@@ -1461,8 +1557,24 @@ $\mathcal{A}_{t_0}\bm{r}\colon \R \to \R^n$ given by
 \]
 \end{definition}
 
-The graph of $\mathcal{A}_{\pt{a}}f$ is the tangent plane (for $n = 2$), and
-$\mathcal{A}_{t_0}\bm{r}$ runs along the tangent line of the curve. In this
+Both maps are affine. For $\pt{p} = \pt{a} + \bm{k}$ the linearity of
+$Df(\pt{a})$ gives
+\[
+\mathcal{A}_{\pt{a}}f(\pt{p} + \bm{h})
+= f(\pt{a}) + Df(\pt{a})(\bm{k} + \bm{h})
+= \mathcal{A}_{\pt{a}}f(\pt{p}) + Df(\pt{a})\,\bm{h},
+\]
+so the linear part of $\mathcal{A}_{\pt{a}}f$ is
+$\bm{h} \mapsto Df(\pt{a})\,\bm{h}$. For a number $\sigma$,
+$\mathcal{A}_{t_0}\bm{r}(t_0 + \sigma + \tau)
+= \bm{r}(t_0) + (\sigma + \tau)\,\bm{r}'(t_0)
+= \mathcal{A}_{t_0}\bm{r}(t_0 + \sigma) + \tau\,\bm{r}'(t_0)$, so the linear
+part of $\mathcal{A}_{t_0}\bm{r}$ is $\tau \mapsto \tau\,\bm{r}'(t_0)$.
+
+The graph of $\mathcal{A}_{\pt{a}}f$ is the tangent plane (for $n = 2$). If
+$\bm{r}'(t_0) \neq \bm{0}$, then $\mathcal{A}_{t_0}\bm{r}$ runs along the
+tangent line of the curve; if $\bm{r}'(t_0) = \bm{0}$, it stays at the point
+$\bm{r}(t_0)$. In this
 language the chain rule says: \emph{the affine approximation of a composite is
 the composite of the affine approximations}.
 
@@ -1767,12 +1879,24 @@ while its value at $x = 0$ is $0$ (red dot).}
 
 Figure~\ref{fig:hierarchy} and Table~\ref{tab:hierarchy} collect the
 implications proved so far between the regularity properties of a function $f$
-at a point $\pt{a}$. Here ``the chain rule holds at $\pt{a}$'' means that all
-partial derivatives exist at $\pt{a}$ and that $z'(t_0) =
-\grad f(\pt{a})\cdot\bm{r}'(t_0)$ for \emph{every} curve $\bm{r}$ that is
-differentiable at $t_0$ with $\bm{r}(t_0) = \pt{a}$. By
-Remark~\ref{rem:nminusone}, the first property can be weakened: one of the $n$
-partial derivatives need only exist at $\pt{a}$.
+at a point $\pt{a}$ of $\R^n$ with $n \ge 2$. (The case $n = 1$ is
+simpler: differentiability, the existence of the directional derivatives and
+that of the partial derivative all mean that $f'(\pt{a})$ exists, and this
+implies continuity.)
+
+Here ``the chain rule holds at $\pt{a}$'' means that all partial derivatives
+exist at $\pt{a}$ and that, for \emph{every} curve $\bm{r}$ in the domain of $f$
+that is differentiable at $t_0$ with $\bm{r}(t_0) = \pt{a}$, the function
+$z = f \circ \bm{r}$ is differentiable at $t_0$ with
+$z'(t_0) = \grad f(\pt{a})\cdot\bm{r}'(t_0)$. Asking this of the $C^1$ curves
+only gives the same property: by Proposition~\ref{prop:hadamard} it already
+implies that $f$ is differentiable at $\pt{a}$, and then, by
+Theorem~\ref{thm:chain_scalar}, the chain rule holds along all curves that are
+differentiable at $t_0$. Asking it of the straight lines only would be weaker:
+$\fD$ satisfies it along every line through $(0,0)$, but not along the parabola.
+
+By Remark~\ref{rem:nminusone}, the first property can be weakened: one of the
+$n$ partial derivatives need only exist at $\pt{a}$.
 
 \begin{figure}[H]
 \centering
@@ -1808,10 +1932,11 @@ partial derivatives need only exist at $\pt{a}$.
     \draw[noimp] (cont) -- node[pos=0.5, below left=-1pt, slab,
         text=red!75!black] {independent} (part);
 \end{tikzpicture}
-\caption{Implications at a point $\pt{a}$. A green arrow is an implication; the
-green double arrow is an equivalence. None of the single arrows can be
-reversed, and the properties joined by a dashed red line are independent:
-neither implies the other. Table~\ref{tab:hierarchy} gives the counterexamples.}
+\caption{Implications at a point $\pt{a}$ of $\R^n$, $n \ge 2$. A green
+arrow is an implication; the green double arrow is an equivalence. None of the
+single arrows can be reversed, and the properties joined by a dashed red
+line are independent: neither implies the other.
+Table~\ref{tab:hierarchy} gives the counterexamples.}
 \label{fig:hierarchy}
 \end{figure}
 
@@ -1868,6 +1993,23 @@ for
 $t > 0$ and $-1$ for $t < 0$. It has no limit as $t \to 0$; hence no
 directional derivative, and in particular no partial derivative, exists at
 $(0,0)$.
+
+The counterexamples are functions on $\R^2$. For $n > 2$, replace such a
+function $f$ by $g(x_1, \dots, x_n) := f(x_1, x_2)$, at the origin of $\R^n$.
+Each property of Figure~\ref{fig:hierarchy} holds for $g$ if and only if it
+holds for $f$:
+\begin{itemize}
+\item The first two partial derivatives of $g$ are those of $f$ at $(x_1, x_2)$,
+and the others are $0$.
+\item If $\bm{u}$ is a unit vector of $\R^n$ and $(u_1, u_2) = c\bm{v}$ with
+$c > 0$ and a unit vector $\bm{v}$ of $\R^2$, then
+$\frac{g(\ptzero + t\bm{u}) - g(\ptzero)}{t}
+= c\,\frac{f(\ptzero + ct\bm{v}) - f(\ptzero)}{ct}$; if $u_1 = u_2 = 0$, this
+quotient is $0$.
+\item We have $\norm{(h_1, h_2)} \le \norm{\bm{h}}$, so $g$ is continuous or
+differentiable at the origin if $f$ is. Conversely, $f$ is the restriction of
+$g$ to the plane $x_3 = \dots = x_n = 0$.
+\end{itemize}
 
 % ============================================================================
 % SECTION 5: VECTOR-VALUED MAPS AND THE JACOBIAN MATRIX
