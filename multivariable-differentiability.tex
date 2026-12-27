@@ -607,9 +607,11 @@ intermediate points:
     = \pd{f}{y}\bigl(x(t+\Delta t), c_2\bigr)\,\Delta y.
     \]
 \end{enumerate}
-If $\Delta x = 0$, both sides of the first equality are $0$ and we take
-$c_1 = x(t)$; if $\Delta y = 0$, we take $c_2 = y(t)$. Dividing the sum by
-$\Delta t$ yields
+The Mean Value Theorem needs two different end points, but $\Delta x$ can be $0$
+although $\Delta t \neq 0$, for example if $x$ is constant. In this case
+$Q = P$, both sides of the first equality are $0$ for any $c_1$, and we take
+$c_1 = x(t)$. In the same way, if $\Delta y = 0$, we take $c_2 = y(t)$. Dividing
+the sum by $\Delta t$ yields
 \[
 \frac{z(t+\Delta t) - z(t)}{\Delta t}
 = \pd{f}{x}\bigl(c_1, y(t)\bigr)\frac{\Delta x}{\Delta t}
