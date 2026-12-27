@@ -431,6 +431,160 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
 
+Figure~\ref{fig:slopes} shows the two legs for $f(x,y) = x^2y^2$ and the curve
+$\bm{r}(t) = (t,t)$ at $t = 1$. Here $\Delta x = \Delta y = \Delta t$,
+$P = (1,1)$, $Q = (1 + \Delta t, 1)$ and $R = (1 + \Delta t, 1 + \Delta t)$. The
+slope $\pd{f}{y}(x,y) = 2x^2y$ is $2$ at $P$. On the second leg this slope
+increases from $2(1 + \Delta t)^2$ at $Q$ to $2(1 + \Delta t)^3$ at $R$: from
+$4.5$ to $6.75$ for $\Delta t = 0.5$, but only from $2.42$ to $2.662$ for
+$\Delta t = 0.1$. The
+figure compares the vectors
+\[
+\bm{v}_1 = \bigl(\Delta x,\ 0,\ \pd{f}{x}(P)\,\Delta x\bigr), \qquad
+\bm{v}_2 = \bigl(0,\ \Delta y,\ \pd{f}{y}(Q)\,\Delta y\bigr), \qquad
+\bm{w} = \bigl(0,\ \Delta y,\ \pd{f}{y}(P)\,\Delta y\bigr).
+\]
+The rises of $\bm{v}_1$ and $\bm{v}_2$, that is, their third components, are the
+approximate values of the two brackets. The chain rule replaces the rise of
+$\bm{v}_2$ by the rise of $\bm{w}$.
+
+\begin{figure}[H]
+\noindent
+% f = x^2 y^2 at P = (1,1), D = Delta t; coordinates X = (x-1)/D, Y = (y-1)/D,
+% Z = (f - f(P))/D = ((1+DX)^2 (1+DY)^2 - 1)/D
+\begin{tikzpicture}[x={(2.6cm,-0.42cm)}, y={(2.0cm,0.72cm)}, z={(0cm,0.38cm)},
+    mesh/.style={thin, purple!35},
+    rise/.style={-{Stealth[length=1.6mm]}, thick}]
+    \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-3.9) 
+        -- (1.14,-0.12,-3.9) -- (1.14,1.14,-3.9) -- (-0.12,1.14,-3.9) -- cycle;
+    \draw[vect, red!75!black] (0,0,-3.9) -- (1,0,-3.9);
+    \draw[vect, teal!75!black] (1,0,-3.9) -- (1,1,-3.9);
+    \node[slab, red!75!black, anchor=north] at (0.5,-0.1,-3.9) {$\Delta x$};
+    \node[slab, teal!75!black, anchor=north west] at (1.12,0.5,-3.9)
+        {$\Delta y$};
+    \draw[dotted, thick, gray] (0,0,-3.9) -- (0,0,0) (1,0,-3.9) -- (1,0,2.5)
+        (1,1,-3.9) -- (1,1,8.125);
+    \foreach \q/\w/\n/\pos in {0/0/P/north, 1/0/Q/north, 1/1/R/west}{
+        \fill (\q,\w,-3.9) circle (1.6pt);
+        \node[slab, anchor=\pos, outer sep=2pt] at (\q,\w,-3.9) {$\n$};
+    }
+    \fill[purple!12, fill opacity=0.8]
+        plot[domain=0:1, samples=20] (\x,0,{((1+0.5*\x)^2-1)/0.5})
+        -- plot[domain=0:1, samples=20] (1,\x,{(2.25*(1+0.5*\x)^2-1)/0.5})
+        -- plot[domain=1:0, samples=20] (\x,1,{((1+0.5*\x)^2*2.25-1)/0.5})
+        -- plot[domain=1:0, samples=20] (0,\x,{((1+0.5*\x)^2-1)/0.5}) -- cycle;
+    \foreach \q in {0,0.25,0.5,0.75}
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\q,\x,{((1+0.5*\q)^2*(1+0.5*\x)^2-1)/0.5});
+    \foreach \q in {0.25,0.5,0.75,1}
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\x,\q,{((1+0.5*\x)^2*(1+0.5*\q)^2-1)/0.5});
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=30]
+        (\x,0,{((1+0.5*\x)^2-1)/0.5})
+        plot[domain=0:1, samples=30] (1,\x,{(2.25*(1+0.5*\x)^2-1)/0.5});
+    \draw[vect, red!75!black] (0,0,0) -- (1,0,2);
+    \draw[vect, orange!90!black] (0,0,0) -- (0,1,2);
+    \draw[vect, dashed, orange!90!black] (1,0,2.5) -- (1,1,4.5);
+    \draw[vect, teal!75!black] (1,0,2.5) -- (1,1,7);
+    % the rises, measured from the starting point of each vector
+    \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.5) -- (1,1,2.5);
+    \draw[thin, gray] (1,0,0) -- ([xshift=6pt]1,0,0)
+        (1,0,2) -- ([xshift=6pt]1,0,2) (1,1,2.5) -- ([xshift=17pt]1,1,2.5)
+        (1,1,4.5) -- ([xshift=8pt]1,1,4.5) (1,1,7) -- ([xshift=17pt]1,1,7);
+    \draw[rise, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,2);
+    \draw[rise, orange!90!black] ([xshift=7pt]1,1,2.5)
+        -- ([xshift=7pt]1,1,4.5);
+    \draw[rise, teal!75!black] ([xshift=16pt]1,1,2.5)
+        -- ([xshift=16pt]1,1,7);
+    \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,0.9)
+        {$\pd{f}{x}(P)\,\Delta x$};
+    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,6.1)
+        {$\pd{f}{y}(Q)\,\Delta y$};
+    \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,3.5)
+        {$\pd{f}{y}(P)\,\Delta y$};
+    \node[slab, red!75!black, anchor=north] at (0.5,0,0.05) {$\bm{v}_1$};
+    \node[slab, orange!80!black, anchor=south east] at (0,0.6,1.5) {$\bm{w}$};
+    \node[slab, teal!75!black, anchor=south east] at (1,0.55,4.975)
+        {$\bm{v}_2$};
+    \node[slab, orange!80!black] at (1,0.8,3.25) {$\bm{w}$};
+    \fill (0,0,0) circle (1.6pt) (1,0,2.5) circle (1.6pt);
+    \node[slab, purple!75!black, anchor=south east] at (0.45,1,5.0)
+        {graph of $f$};
+    \node[slab, anchor=west] at (-0.12,0,9.5) {$\Delta t = 0.5$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x={(2.6cm,-0.42cm)}, y={(2.0cm,0.72cm)}, z={(0cm,0.38cm)},
+    mesh/.style={thin, purple!35},
+    rise/.style={-{Stealth[length=1.6mm]}, thick}]
+    \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-3.9) 
+        -- (1.14,-0.12,-3.9) -- (1.14,1.14,-3.9) -- (-0.12,1.14,-3.9) -- cycle;
+    \draw[vect, red!75!black] (0,0,-3.9) -- (1,0,-3.9);
+    \draw[vect, teal!75!black] (1,0,-3.9) -- (1,1,-3.9);
+    \node[slab, red!75!black, anchor=north] at (0.5,-0.1,-3.9) {$\Delta x$};
+    \node[slab, teal!75!black, anchor=north west] at (1.12,0.5,-3.9)
+        {$\Delta y$};
+    \draw[dotted, thick, gray] (0,0,-3.9) -- (0,0,0) (1,0,-3.9) -- (1,0,2.1)
+        (1,1,-3.9) -- (1,1,4.641);
+    \foreach \q/\w/\n/\pos in {0/0/P/north, 1/0/Q/north, 1/1/R/west}{
+        \fill (\q,\w,-3.9) circle (1.6pt);
+        \node[slab, anchor=\pos, outer sep=2pt] at (\q,\w,-3.9) {$\n$};
+    }
+    \fill[purple!12, fill opacity=0.8]
+        plot[domain=0:1, samples=20] (\x,0,{((1+0.1*\x)^2-1)/0.1})
+        -- plot[domain=0:1, samples=20] (1,\x,{(1.21*(1+0.1*\x)^2-1)/0.1})
+        -- plot[domain=1:0, samples=20] (\x,1,{((1+0.1*\x)^2*1.21-1)/0.1})
+        -- plot[domain=1:0, samples=20] (0,\x,{((1+0.1*\x)^2-1)/0.1}) -- cycle;
+    \foreach \q in {0,0.25,0.5,0.75}
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\q,\x,{((1+0.1*\q)^2*(1+0.1*\x)^2-1)/0.1});
+    \foreach \q in {0.25,0.5,0.75,1}
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\x,\q,{((1+0.1*\x)^2*(1+0.1*\q)^2-1)/0.1});
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=30]
+        (\x,0,{((1+0.1*\x)^2-1)/0.1})
+        plot[domain=0:1, samples=30] (1,\x,{(1.21*(1+0.1*\x)^2-1)/0.1});
+    \draw[vect, red!75!black] (0,0,0) -- (1,0,2);
+    \draw[vect, orange!90!black] (0,0,0) -- (0,1,2);
+    \draw[vect, dashed, orange!90!black] (1,0,2.1) -- (1,1,4.1);
+    \draw[vect, teal!75!black] (1,0,2.1) -- (1,1,4.52);
+    % the rises, measured from the starting point of each vector
+    \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.1) -- (1,1,2.1);
+    \draw[thin, gray] (1,0,0) -- ([xshift=6pt]1,0,0)
+        (1,0,2) -- ([xshift=6pt]1,0,2) (1,1,2.1) -- ([xshift=17pt]1,1,2.1)
+        (1,1,4.1) -- ([xshift=8pt]1,1,4.1)
+        (1,1,4.52) -- ([xshift=17pt]1,1,4.52);
+    \draw[rise, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,2);
+    \draw[rise, orange!90!black] ([xshift=7pt]1,1,2.1)
+        -- ([xshift=7pt]1,1,4.1);
+    \draw[rise, teal!75!black] ([xshift=16pt]1,1,2.1)
+        -- ([xshift=16pt]1,1,4.52);
+    \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,0.9)
+        {$\pd{f}{x}(P)\,\Delta x$};
+    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,4.85)
+        {$\pd{f}{y}(Q)\,\Delta y$};
+    \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,2.9)
+        {$\pd{f}{y}(P)\,\Delta y$};
+    \node[slab, red!75!black, anchor=north] at (0.5,0,0.05) {$\bm{v}_1$};
+    \node[slab, orange!80!black, anchor=south east] at (0,0.6,1.5) {$\bm{w}$};
+    \node[slab, teal!75!black, anchor=south east] at (1,0.55,3.431)
+        {$\bm{v}_2$};
+    \node[slab, orange!80!black] at (1,0.8,2.85) {$\bm{w}$};
+    \fill (0,0,0) circle (1.6pt) (1,0,2.1) circle (1.6pt);
+    \node[slab, anchor=west] at (-0.12,0,9.5) {$\Delta t = 0.1$};
+\end{tikzpicture}
+\caption{The graph of $f(x,y) = x^2y^2$ above the staircase from $P$ to $R$,
+which lies in the $xy$-plane (gray). The purple curves are the parts of the
+graph above the two legs. The horizontal part of each vector is the displacement
+along a leg; the thin vertical arrows show the rise of each vector, a slope
+times $\Delta x$ or $\Delta y$. Above the second leg, $\bm{v}_2$ (green) follows
+the graph, whereas the chain rule uses $\bm{w}$ (orange, dashed), the vector
+that starts above $P$, moved to $Q$. Left: for $\Delta t = 0.5$ the rises of
+$\bm{v}_2$ and $\bm{w}$ are $4.5\,\Delta y$ and $2\,\Delta y$. Right, enlarged
+five times: for $\Delta t = 0.1$ the rises are $2.42\,\Delta y$ and
+$2\,\Delta y$, and the two vectors are close to each other.}
+\label{fig:slopes}
+\end{figure}
+
 \paragraph{The proof.} On each leg one coordinate is fixed, so $f$ is there a
 function of one variable. Its derivative is a partial derivative of $f$, which
 exists at every point of the leg because $f$ is $C^1$. The Mean Value Theorem of
@@ -1449,8 +1603,57 @@ $0 < x \le 1$ are bad: the gradient is $\bm{0}$, so the remainder is
 $\fD(x, x^2) = \frac{x}{2}$, and $\norm{(x, x^2)} = x\sqrt{1 + x^2}
 \le \sqrt2\,x$; their quotient is therefore at least $\frac{1}{2\sqrt2}$. The
 directions of these points tend to $\bm{e}_1$ as $x \to 0$, and the parabola is
-a curve that passes through them. In general no such curve is given, and we must
-construct it.
+a curve that passes through them (Figure~\ref{fig:badpoints}). In general no
+such curve is given, and we must construct it.
+
+\begin{figure}[H]
+\noindent
+% h_k = (x, x^2) for x = 1, 1/2, 1/4, 1/8; right: h_k/|h_k|, angle atan(x)
+\begin{tikzpicture}[scale=4.4]
+    \draw[axis] (-0.12,0) -- (1.27,0) node[right] {$x$};
+    \draw[axis] (0,-0.12) -- (0,1.12) node[above] {$y$};
+    \draw[very thick, blue!70!black] plot[domain=-0.1:1.05, samples=60, smooth]
+        (\x,{\x*\x});
+    \foreach \q in {1,0.5,0.25,0.125}{
+        \draw[vect, red!75!black] (0,0) -- (\q,{\q*\q});
+        \fill[red!75!black] (\q,{\q*\q}) circle (0.45pt);
+    }
+    \fill (0,0) circle (0.45pt);
+    \node[slab, anchor=north east] at (-0.01,-0.01) {$\ptzero$};
+    \node[slab, red!75!black, anchor=south east] at (0.66,0.67) {$\bm{h}_1$};
+    \node[slab, red!75!black, anchor=south east] at (0.49,0.25) {$\bm{h}_2$};
+    \foreach \q/\k in {0.25/3, 0.125/4}{
+        \draw[thin, gray] (\q,{\q*\q-0.012}) -- (\q,-0.035);
+        \node[slab, red!75!black, anchor=north] at (\q,-0.03)
+            {$\bm{h}_{\k}$};
+    }
+    \node[slab, blue!70!black, anchor=west] at (0.84,0.66) {$y = x^2$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=4.4]
+    \draw[axis] (-0.12,0) -- (1.27,0) node[right] {$x$};
+    \draw[axis] (0,-0.12) -- (0,1.12) node[above] {$y$};
+    \draw[gray, thick, dashed] (1,0) arc (0:90:1);
+    \foreach \q/\k in {45/1, 26.565/2, 14.036/3, 7.125/4}{
+        \draw[vect, red!75!black] (0,0) -- (\q:1);
+        \node[slab, red!75!black, anchor=west] at (\q:1.02)
+            {$\bm{h}_{\k}/\norm{\bm{h}_{\k}}$};
+    }
+    \draw[vect] (0,0) -- (1,0);
+    \node[slab, anchor=north] at (0.95,-0.015) {$\bm{u} = \bm{e}_1$};
+    \fill (0,0) circle (0.45pt);
+    \node[slab, anchor=north east] at (-0.01,-0.01) {$\ptzero$};
+\end{tikzpicture}
+\caption{The idea for $\fD$ at the origin, where $\pt{a} = \ptzero$. Left: the
+bad points $\ptzero + \bm{h}_k$ (red dots) with $\bm{h}_k = (x, x^2)$ for
+$x = 1, \frac12, \frac14, \frac18$, and the parabola (blue) that passes through
+them. The quotient of the remainder and the norm is
+$\frac{1}{2\sqrt{1 + x^2}}$, that is about $0.354$, $0.447$, $0.485$, $0.496$;
+as $x \to 0$ this quotient tends to $\frac12$, not to $0$. Right: the unit
+vectors with the same directions (red) turn toward $\bm{u} = \bm{e}_1$ (black),
+which is the velocity of the parabola $(t, t^2)$ at $t = 0$.}
+\label{fig:badpoints}
+\end{figure}
 
 \begin{proof}
 Suppose that $f$ satisfies the hypotheses but is not differentiable at $\pt{a}$.
@@ -3860,6 +4063,7 @@ lies in this plane. The other dot is the minimum point.}
 \label{fig:two_constraints}
 \end{figure}
 
+\Needspace{8cm} % no page break inside this box
 \begin{warningbox}[The Full-Rank Condition Cannot Be Dropped]
 When $\rank D\bm{F}(\pt{c}) < m$, the Implicit Function Theorem does not apply,
 and multipliers can fail to exist. Minimize $f(x,y) = x$ on the curve
