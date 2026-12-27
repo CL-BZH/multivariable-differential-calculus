@@ -2145,6 +2145,11 @@ The chain rule is equivalent to differentiability.
 \section{Vector-Valued Maps \texorpdfstring{$\bm{f}\colon \R^n \to \R^m$}
 {from Rn to Rm} and the Jacobian Matrix}\label{sec:vector}
 
+So far the values of $f$ were numbers. Many maps have several numbers as value:
+$(r,\theta) \mapsto (r\cos\theta, r\sin\theta)$ has two. The definition of the
+derivative does not change: it is the linear map that approximates the
+increment. Its matrix now has one row for each component of the value.
+
 \subsection{Definition and Uniqueness of the Jacobian Matrix}
 
 \begin{definition}[Differentiability of Vector-Valued Maps]
@@ -2192,8 +2197,11 @@ D\bm{f}(\pt{a}) = \begin{pmatrix}
 Every $\bm{v} = (v_1, \dots, v_m)^{\T} \in \R^m$ satisfies
 \begin{equation}\label{eq:components}
 \abs{v_i} \le \norm{\bm{v}} \le \abs{v_1} + \dots + \abs{v_m}
-\qquad (i = 1, \dots, m).
+\qquad (i = 1, \dots, m),
 \end{equation}
+because $v_i^2 \le v_1^2 + \dots + v_m^2 \le (\abs{v_1} + \dots +
+\abs{v_m})^2$: expanding the last square gives the $v_j^2$ and products that are
+not negative.
 Let $L\colon \R^n \to \R^m$ be linear with components $L_1, \dots, L_m$, which
 are linear maps $\R^n \to \R$. Apply~\eqref{eq:components} to the vector
 $\bm{v} = \bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a}) - L(\bm{h})$, whose
@@ -2214,8 +2222,30 @@ $\pt{a}$ is continuous at $\pt{a}$
 (Proposition~\ref{prop:consequences}(c)), and a $C^1$ map on $U$ is
 differentiable at every point of $U$ (Theorem~\ref{thm:c1_implies_diff}).
 
+\begin{example}[A Jacobian matrix with three rows]\label{ex:jacobian_small}
+Let $\bm{f}\colon \R^2 \to \R^3$, $\bm{f}(x,y) = (x^2y,\ xy,\ x+y)^{\T}$. There
+are three components and two variables, so the Jacobian matrix has three rows
+and two columns:
+\[
+D\bm{f}(x,y) = \begin{pmatrix} 2xy & x^2 \\ y & x \\ 1 & 1 \end{pmatrix},
+\qquad
+D\bm{f}(1,2) = \begin{pmatrix} 4 & 1 \\ 2 & 1 \\ 1 & 1 \end{pmatrix}.
+\]
+The first row is the row $Df(1,2)$ of $f(x,y) = x^2y$ in
+Example~\ref{ex:chain_numbers}. For $\bm{h} = (0.1, 0)^{\T}$ the linear map
+gives $D\bm{f}(1,2)\,\bm{h} = (0.4,\ 0.2,\ 0.1)^{\T}$. The true increment is
+\[
+\bm{f}(1.1, 2) - \bm{f}(1,2) = (2.42,\ 2.2,\ 3.1)^{\T} - (2,\ 2,\ 3)^{\T}
+= (0.42,\ 0.2,\ 0.1)^{\T};
+\]
+the remainder is $(0.02,\ 0,\ 0)^{\T}$.
+\end{example}
+
 \subsection{General Matrix Chain Rule via Operator Norms}\label{sec:genchain}
 
+In the proof of the chain rule a matrix $A$ is applied to a small remainder
+$\bm{v}$, and we must know that $A\bm{v}$ is small too. How many times longer
+than $\bm{v}$ can $A\bm{v}$ be? The answer is a number that depends on $A$ only.
 The \textbf{operator norm} of a $p \times m$ matrix $A = (A_{ij})$ is
 \[
 \norm{A}_{\op} := \sup\bigl\{\norm{A\bm{v}}_{\R^p} : \bm{v} \in \R^m,\
@@ -2247,6 +2277,69 @@ gives $\norm{AB\bm{w}} \le \norm{A}_{\op}\norm{B\bm{w}}
 For instance, the diagonal matrix $A$ with entries $1$ and $5$ satisfies
 $\norm{A\bm{v}}^2 = v_1^2 + 25v_2^2 \le 25\norm{\bm{v}}^2$, with equality for
 $\bm{v} = \bm{e}_2$; hence $\norm{A}_{\op} = 5$, the largest stretching factor.
+The next example shows that the vector that is stretched most need not be one of
+the $\bm{e}_j$.
+
+\begin{example}[The largest stretching]\label{ex:opnorm}
+Let $A = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$. The
+unit vectors of $\R^2$ are the $\bm{v} = (\cos t, \sin t)^{\T}$, and
+$A\bm{v} = (\cos t + \sin t,\ \sin t)^{\T}$. Therefore
+\[
+\norm{A\bm{v}}^2 = (\cos t + \sin t)^2 + \sin^2 t
+= 1 + 2\sin t\cos t + \sin^2 t
+= \tfrac32 + \sin 2t - \tfrac12\cos 2t.
+\]
+The last two terms are the dot product of $(-\frac12, 1)$ and the unit vector
+$(\cos 2t, \sin 2t)$. By the Cauchy--Schwarz inequality this product is at most
+$\sqrt{\frac14 + 1} = \frac{\sqrt5}{2}$, and it takes this value when the unit
+vector has the direction of $(-\frac12, 1)$, that is for
+$2t \approx 116.6^\circ$, $t \approx 58.3^\circ$. Hence
+\[
+\norm{A}_{\op} = \sqrt{\tfrac32 + \tfrac{\sqrt5}{2}} \approx 1.618.
+\]
+The images of $\bm{e}_1$ and $\bm{e}_2$, the columns of $A$, have the norms $1$
+and $\sqrt2 \approx 1.414$ only (Figure~\ref{fig:opnorm}). The bound of
+Lemma~\ref{lem:opnorm} is $\sqrt{1 + 1 + 0 + 1} \approx 1.732$: it is larger
+than $\norm{A}_{\op}$, but it needs no maximization.
+\end{example}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.45]
+    \draw[axis] (-1.5,0) -- (1.75,0) node[right] {$v_1$};
+    \draw[axis] (0,-1.35) -- (0,1.55) node[above] {$v_2$};
+    \draw[very thick, blue!70!black] (0,0) circle (1);
+    \draw[vect, gray] (0,0) -- (1,0);
+    \draw[vect, gray] (0,0) -- (0,1);
+    \draw[vect, red!75!black] (0,0) -- (58.2825:1);
+    \node[slab, anchor=north west] at (0.98,-0.03) {$\bm{e}_1$};
+    \node[slab, anchor=south east] at (-0.03,1.0) {$\bm{e}_2$};
+    \node[slab, red!75!black, anchor=south west] at (58.2825:1) {$\bm{v}$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.45]
+    \draw[axis] (-1.9,0) -- (2.25,0) node[right] {};
+    \draw[axis] (0,-1.75) -- (0,1.95) node[above] {};
+    \draw[thick, dashed, orange!90!black] (0,0) circle (1.618034);
+    \draw[very thick, blue!70!black] plot[domain=0:360, samples=120,
+        smooth cycle] ({cos(\x)+sin(\x)},{sin(\x)});
+    \draw[vect, gray] (0,0) -- (1,0);
+    \draw[vect, gray] (0,0) -- (1,1);
+    \draw[vect, red!75!black] (0,0) -- (1.376382,0.850651);
+    \node[slab, anchor=north] at (0.4,-0.02) {$A\bm{e}_1$};
+    \draw[thin, gray] (1.02,1.04) -- (1.15,1.32);
+    \node[slab, anchor=south west] at (1.02,1.28) {$A\bm{e}_2$};
+    \node[slab, red!75!black, anchor=west] at (1.5,0.86) {$A\bm{v}$};
+    \node[slab, orange!80!black, anchor=west] at (1.2,-1.25)
+        {radius $1.618$};
+\end{tikzpicture}
+\caption{Example~\ref{ex:opnorm}. The matrix $A$ sends the unit circle (left,
+blue) to an ellipse (right, blue). The unit vector $\bm{v}$ at the angle
+$58.3^\circ$ (red) is stretched most. The operator norm is the length of
+$A\bm{v}$, the radius of the smallest circle around the origin (orange, dashed)
+that contains the ellipse.}
+\label{fig:opnorm}
+\end{figure}
 
 \begin{theorem}[General Matrix Chain Rule]\label{thm:chain_vector}
 Let $U \subseteq \R^n$ and $V \subseteq \R^m$ be open. Suppose that
@@ -2269,8 +2362,14 @@ D(\bm{g} \circ \bm{f})(\pt{a})\,\bm{h}
 The displacement $\bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a})$, a difference of two
 points, is replaced by its linear part $D\bm{f}(\pt{a})\,\bm{h}$, on which
 $D\bm{g}$ acts, at the point $\bm{f}(\pt{a})$.
+The sizes fit: a $p \times m$ matrix times an $m \times n$ matrix is a
+$p \times n$ matrix, as it must be for a map from $\R^n$ to $\R^p$.
 
 \begin{proof}
+The idea is to replace each map by its linear part plus a remainder. The linear
+parts give the product of the matrices; it remains to show that what is left
+over is small compared with $\norm{\bm{h}}$.
+
 \emph{Step 1: expansions.} Set
 $\bm{k}(\bm{h}) := \bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a})$. By
 differentiability,
@@ -2460,26 +2559,14 @@ from $(\bm{g}\circ\bm{f})(1,2) = (5,0)^{\T}$.
 
 The two matrices act one after the other on the unit square spanned by the
 displacement vectors $\bm{e}_1$ and $\bm{e}_2$ at $(1,2)$, as shown in
-Figure~\ref{fig:parallelograms}:
-\begin{itemize}
-\item \textbf{Stage 1, $D\bm{f}(1,2)$, into the $(\Delta r, \Delta\theta)$
-plane.} The columns of the matrix are the images of the basis vectors:
-$\bm{e}_1 \mapsto (2,2)^{\T}$ and $\bm{e}_2 \mapsto (4,-1)^{\T}$. The square
-becomes a parallelogram of signed area
-$\det D\bm{f}(1,2) = 2\cdot(-1) - 4\cdot 2 = -10$: the area is multiplied by
-$10$, and the negative sign says that the orientation is reversed. Turning from
-$\bm{e}_1$ to $\bm{e}_2$ is counterclockwise; turning from the image of
-$\bm{e}_1$ to the image of $\bm{e}_2$ is clockwise.
-\item \textbf{Stage 2, $D\bm{g}(5,0)$, into the $(\Delta x, \Delta y)$ plane.}
-This matrix keeps the first coordinate and multiplies the second by $r_0 = 5$:
-$(2,2)^{\T} \mapsto (2,10)^{\T}$ and $(4,-1)^{\T} \mapsto (4,-5)^{\T}$. The
-signed area becomes $\det D(\bm{g}\circ\bm{f})(1,2)
-= \det D\bm{g}(5,0)\cdot\det D\bm{f}(1,2) = 5\cdot(-10) = -50$.
-\end{itemize}
+Figure~\ref{fig:parallelograms}. Recall that the determinant of a $2 \times 2$
+matrix is the \textbf{signed area} of the parallelogram spanned by its columns:
+its area, with the sign $+$ if the shortest turn from the first column to the
+second is counterclockwise, and $-$ if it is clockwise.
 
 \begin{figure}[H]
 \centering
-\begin{tikzpicture}[scale=0.46]
+\begin{tikzpicture}[scale=0.42]
 % Panel 0: unit square
 \begin{scope}[shift={(0,0)}]
     \draw[axis] (-0.6,0) -- (3.4,0) node[right] {$\Delta u$};
@@ -2531,6 +2618,26 @@ successive images of $\bm{e}_1$ and $\bm{e}_2$.}
 \label{fig:parallelograms}
 \end{figure}
 
+\begin{itemize}
+\item \textbf{Stage 1, $D\bm{f}(1,2)$, into the $(\Delta r, \Delta\theta)$
+plane.} The columns of the matrix are the images of the basis vectors:
+$\bm{e}_1 \mapsto (2,2)^{\T}$ and $\bm{e}_2 \mapsto (4,-1)^{\T}$. The square
+becomes a parallelogram of signed area
+$\det D\bm{f}(1,2) = 2\cdot(-1) - 4\cdot 2 = -10$: the area is multiplied by
+$10$, and the negative sign says that the orientation is reversed. Turning from
+$\bm{e}_1$ to $\bm{e}_2$ is counterclockwise; turning from the image of
+$\bm{e}_1$ to the image of $\bm{e}_2$ is clockwise.
+\item \textbf{Stage 2, $D\bm{g}(5,0)$, into the $(\Delta x, \Delta y)$ plane.}
+This matrix keeps the first coordinate and multiplies the second by $r_0 = 5$:
+$(2,2)^{\T} \mapsto (2,10)^{\T}$ and $(4,-1)^{\T} \mapsto (4,-5)^{\T}$. The
+signed area becomes $\det D(\bm{g}\circ\bm{f})(1,2)
+= \det D\bm{g}(5,0)\cdot\det D\bm{f}(1,2) = 5\cdot(-10) = -50$.
+\end{itemize}
+These are the images under the linear maps. The map $\bm{g}\circ\bm{f}$ itself
+sends a small square of side $s$ at $(1,2)$ to a curved region. Up to an error
+of size $o(s)$, the displacements in this region are those of the last
+parallelogram, reduced by the factor $s$.
+
 \subsection{Reverse Mode: Multiplying from the Left}\label{sec:reverse}
 
 In machine learning one needs the gradient of a real function that is a long
@@ -2550,7 +2657,10 @@ Then $\pt{x}_N = \bm{f}(\pt{x}_0)$ with
 $\bm{f} := \bm{f}_N \circ \dots \circ \bm{f}_1$. For $\bm{v} \in \R^{n_N}$, the
 row vector $\bm{v}^{\T}D\bm{f}(\pt{x}_0)$ is called a \textbf{vector--Jacobian
 product}. It is the transposed gradient at $\pt{x}_0$ of the real function
-$\pt{x} \mapsto \bm{v}^{\T}\bm{f}(\pt{x})$.
+$\pt{x} \mapsto \bm{v}^{\T}\bm{f}(\pt{x})$, by Theorem~\ref{thm:chain_vector},
+because the Jacobian matrix of the linear map $\pt{y} \mapsto \bm{v}^{\T}\pt{y}$
+is the row $\bm{v}^{\T}$. If $\bm{f}$ has only one output, $n_N = 1$, then
+$\bm{v} = 1$ gives the transposed gradient of $\bm{f}$ itself.
 
 \begin{proposition}[Reverse Accumulation]\label{prop:reverse}
 Let $\bm{v}_N := \bm{v}$ and $\bm{v}_{k-1}^{\T} := \bm{v}_k^{\T}J_k$ for
@@ -2698,9 +2808,16 @@ $\mathcal{E}(\bm{y}) = \frac12\cdot 1^2 + \frac12\cdot(-2)^2 = \frac52$.
 $\bm{v} = \grad\mathcal{E}(\bm{y}) = (y_1 - 8,\ y_2 - 3)^{\T}
 = (1,-2)^{\T}$. Since $\sigma'(s) = 2s$, we have
 $\bm{w} = (1\cdot 6,\ -2\cdot 2)^{\T} = (6,-4)^{\T}$. By
-Theorem~\ref{thm:chain_vector} and Proposition~\ref{prop:layer}, the
-derivatives of the error with respect to $\bm{x}$, $C$ and $\bm{d}$ are those of
-$\bm{v}^{\T}\bm{y}$ with the fixed vector $\bm{v} = (1,-2)^{\T}$, that is
+Theorem~\ref{thm:chain_vector}, the derivative of the error with respect to
+$x_j$ is
+\[
+\pd{\mathcal{E}}{y_1}\pd{y_1}{x_j} + \pd{\mathcal{E}}{y_2}\pd{y_2}{x_j}
+= v_1\pd{y_1}{x_j} + v_2\pd{y_2}{x_j}.
+\]
+This is the derivative of $\bm{v}^{\T}\bm{y}$ when the vector
+$\bm{v} = (1,-2)^{\T}$ is kept fixed. The same holds for the variables $C_{ij}$
+and $d_i$. Therefore Proposition~\ref{prop:layer} gives the derivatives of the
+error with respect to $\bm{x}$, $C$ and $\bm{d}$:
 \[
 C^{\T}\bm{w} = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}
 \begin{pmatrix} 6 \\ -4 \end{pmatrix}
@@ -2723,9 +2840,29 @@ vector $\bm{v}$ for the layer before.
 
 If the Jacobian matrix of a $C^1$ map is invertible at a point, then the linear
 approximation of the map at this point can be inverted. The Inverse Function
-Theorem says that the map itself can then be inverted near this point. The
+Theorem says that the map itself can then be inverted near this point. (For
+$n = 1$: if $g'(p_0) \neq 0$, then $g'$ keeps its sign near $p_0$, so $g$ is
+strictly monotone there and has an inverse.) The
 proof needs two tools: a bound for increments, and a method for solving
 equations by iteration.
+
+The bound replaces the equality of the Mean Value Theorem, which fails for maps
+with values in $\R^m$, $m \ge 2$. For
+$\bm{\varphi}(t) = (\cos t, \sin t)^{\T}$ we have
+$\bm{\varphi}(2\pi) - \bm{\varphi}(0) = \bm{0}$, but $\bm{\varphi}'(t)$ has norm
+$1$ for every $t$: no intermediate point gives
+$\bm{\varphi}(2\pi) - \bm{\varphi}(0) = 2\pi\,\bm{\varphi}'(t)$. An inequality
+remains true. In it the points must be joined by a segment. A set
+$C \subseteq \R^n$ is \textbf{convex} if it contains, with any two points
+$\pt{p}_1, \pt{p}_2$, the whole segment
+$\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)$, $0 \le \tau \le 1$. For example, every
+closed ball $\cball{\pt{a}}{s}$ is convex: if
+$\norm{\pt{p}_1 - \pt{a}} \le s$ and $\norm{\pt{p}_2 - \pt{a}} \le s$, then
+\[
+\norm{\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2) - \pt{a}}
+= \norm{\tau(\pt{p}_1 - \pt{a}) + (1 - \tau)(\pt{p}_2 - \pt{a})}
+\le \tau s + (1 - \tau)s = s.
+\]
 
 \begin{lemma}[Mean Value Inequality]\label{lem:mvi}
 Let $\bm{\varphi}\colon U \to \R^m$ be $C^1$ on an open set
@@ -2736,6 +2873,9 @@ $\norm{\bm{\varphi}(\pt{p}_1) - \bm{\varphi}(\pt{p}_2)}
 \end{lemma}
 
 \begin{proof}
+The idea is to take the dot product with a fixed vector: this gives a real
+function, to which the one-variable Mean Value Theorem applies.
+
 Put $\bm{w} := \bm{\varphi}(\pt{p}_1) - \bm{\varphi}(\pt{p}_2)$; if
 $\bm{w} = \bm{0}$ there is nothing to prove. The segment
 $\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)$, $0 \le \tau \le 1$, lies in $C$ by
@@ -2768,6 +2908,9 @@ $T(\pt{p}) = \pt{p}$.
 \end{lemma}
 
 \begin{proof}
+A point $\pt{p}$ with $T(\pt{p}) = \pt{p}$ is called a \textbf{fixed point} of
+$T$. We find it by applying $T$ again and again.
+
 \emph{Uniqueness.} If $T(\pt{p}_1) = \pt{p}_1$ and $T(\pt{p}_2) = \pt{p}_2$,
 then $\norm{\pt{p}_1 - \pt{p}_2} \le \kappa\norm{\pt{p}_1 - \pt{p}_2}$, that is
 $(1-\kappa)\norm{\pt{p}_1 - \pt{p}_2} \le 0$. Since $1 - \kappa > 0$, we get
@@ -2806,18 +2949,45 @@ D(\bm{g}^{-1})(\pt{q}) = \bigl[D\bm{g}(\pt{p})\bigr]^{-1}.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}
+How can one solve $\bm{g}(\pt{p}) = \pt{q}$ for $\pt{p}$, when $\pt{q}$ is close
+to $\pt{q}_0$? Let $A := D\bm{g}(\pt{p}_0)$. If $\pt{p}$ is an approximate
+solution, its error is $\pt{q} - \bm{g}(\pt{p})$. Near $\pt{p}_0$ a displacement
+$\bm{h}$ changes the value of $\bm{g}$ by about $A\bm{h}$. To correct the error
+we therefore move $\pt{p}$ by $\bm{h} = A^{-1}(\pt{q} - \bm{g}(\pt{p}))$, and
+start again from the new point.
+
+\begin{example}[The iteration with numbers]\label{ex:iteration}
+Let $n = 1$, $g(x) = x^2$ and $p_0 = 1$, so $q_0 = 1$ and $A = g'(1) = 2$. We
+solve $g(p) = q$ for $q = 1.2$. One correction replaces $p$ by
+$T(p) := p + \frac12(1.2 - p^2)$. Starting from $p_0 = 1$, we get
+\begin{align*}
+T(1) &= 1 + \tfrac12(1.2 - 1) = 1.1, \\
+T(1.1) &= 1.1 + \tfrac12(1.2 - 1.21) = 1.095, \\
+T(1.095) &= 1.095 + \tfrac12(1.2 - 1.199025) = 1.0954875.
+\end{align*}
+The solution is $\sqrt{1.2} \approx 1.0954451$. The distances of the four points
+$1$, $1.1$, $1.095$, $1.0954875$ from it are about $0.0954$, $0.0046$,
+$0.0004$ and $0.00004$. The solution is the point that $T$ does not move:
+$T(p) = p$ means $1.2 - p^2 = 0$.
+\end{example}
+
+\begin{proof}[Proof of Theorem~\ref{thm:inverse_fn}]
 Let $A := D\bm{g}(\pt{p}_0)$ and $\beta := \norm{A^{-1}}_{\op}$; then
-$\beta > 0$. The idea is that, for a given $\pt{q}$, solving
+$\beta > 0$. For a given $\pt{q}$, solving
 $\bm{g}(\pt{p}) = \pt{q}$ is the same as finding a fixed point of
 \[
 T_{\pt{q}}(\pt{p}) := \pt{p} + A^{-1}\bigl(\pt{q} - \bm{g}(\pt{p})\bigr),
 \qquad \pt{p} \in U,
 \]
 because $A^{-1}$ is invertible: $T_{\pt{q}}(\pt{p}) = \pt{p}$ if and only if
-$\pt{q} - \bm{g}(\pt{p}) = \bm{0}$.
+$\pt{q} - \bm{g}(\pt{p}) = \bm{0}$. Steps 1 to 3 show that there is exactly one
+fixed point near $\pt{p}_0$ if $\pt{q}$ is close enough to $\pt{q}_0$. This
+gives the inverse map. Steps 4 to 6 show that the inverse map is $C^1$.
 
-\emph{Step 1: $T_{\pt{q}}$ is a contraction near $\pt{p}_0$.} For every
+\emph{Step 1: $T_{\pt{q}}$ is a contraction near $\pt{p}_0$.} The Jacobian
+matrix of $\pt{p} \mapsto \pt{p}$ is $I_n$, and that of
+$\pt{p} \mapsto A^{-1}\bigl(\pt{q} - \bm{g}(\pt{p})\bigr)$ is
+$-A^{-1}D\bm{g}(\pt{p})$, by Theorem~\ref{thm:chain_vector}. Hence, for every
 $\pt{q}$,
 \[
 DT_{\pt{q}}(\pt{p}) = I_n - A^{-1}D\bm{g}(\pt{p})
@@ -2833,7 +3003,8 @@ is an $s > 0$ with $\cball{\pt{p}_0}{s} \subseteq U$ and
 \norm{I_n - A^{-1}D\bm{g}(\pt{p})}_{\op} \le \tfrac{1}{2}
 \qquad\text{for all } \pt{p} \in \cball{\pt{p}_0}{s}.
 \end{equation}
-A ball is convex, so Lemma~\ref{lem:mvi} gives, for all
+The closed ball $\cball{\pt{p}_0}{s}$ is convex. Therefore, by
+Lemma~\ref{lem:mvi} with $K = \frac12$, for all
 $\pt{p}_1, \pt{p}_2 \in \cball{\pt{p}_0}{s}$ and all $\pt{q}$,
 \begin{equation}\label{eq:contraction}
 \norm{T_{\pt{q}}(\pt{p}_1) - T_{\pt{q}}(\pt{p}_2)}
@@ -2856,12 +3027,15 @@ $\norm{\pt{p}_1 - \pt{p}_2} \le \frac12\norm{\pt{p}_1 - \pt{p}_2}
 \end{equation}
 In particular $\bm{g}$ is injective on $\cball{\pt{p}_0}{s}$.
 
-\emph{Step 3: the sets $V$ and $W$ (Figure~\ref{fig:ift}).} Let
+\emph{Step 3: the sets $V$ and $W$ (Figure~\ref{fig:ift}).} The set $W$ will
+contain the right-hand sides $\pt{q}$ for which we can solve
+$\bm{g}(\pt{p}) = \pt{q}$, and $V$ the solutions $\pt{p}$. Let
 \[
 W := \ball{\pt{q}_0}{\tfrac{s}{2\beta}}, \qquad
 V := \{\pt{p} \in \ball{\pt{p}_0}{s} : \bm{g}(\pt{p}) \in W\}.
 \]
-Both are open, $V$ because $\bm{g}$ is continuous, and $\pt{p}_0 \in V$. Let
+Both are open, $V$ because $\bm{g}$ is continuous, and $\pt{p}_0 \in V$ because
+$\bm{g}(\pt{p}_0) = \pt{q}_0 \in W$. Let
 $\pt{q} \in W$. For $\pt{p} \in \cball{\pt{p}_0}{s}$, since
 $T_{\pt{q}}(\pt{p}_0) - \pt{p}_0 = A^{-1}(\pt{q} - \pt{q}_0)$,
 \[
@@ -2872,7 +3046,8 @@ $T_{\pt{q}}(\pt{p}_0) - \pt{p}_0 = A^{-1}(\pt{q} - \pt{q}_0)$,
 < \tfrac{s}{2} + \tfrac{s}{2} = s.
 \]
 Thus $T_{\pt{q}}$ maps $\cball{\pt{p}_0}{s}$ into $\ball{\pt{p}_0}{s}$. By
-Lemma~\ref{lem:contraction} there is a $\pt{p} \in \cball{\pt{p}_0}{s}$ with
+Lemma~\ref{lem:contraction} with $C = \cball{\pt{p}_0}{s}$ and
+$\kappa = \frac12$, there is a $\pt{p} \in \cball{\pt{p}_0}{s}$ with
 $T_{\pt{q}}(\pt{p}) = \pt{p}$; then $\bm{g}(\pt{p}) = \pt{q}$, and
 $\pt{p} = T_{\pt{q}}(\pt{p}) \in \ball{\pt{p}_0}{s}$, so $\pt{p} \in V$. Hence
 $\bm{g}\colon V \to W$ is surjective, and by Step~2 it is injective; therefore
@@ -2927,7 +3102,8 @@ matrix whose kernel is $\{\bm{0}\}$ is invertible.
 $\pt{p} = \bm{g}^{-1}(\pt{q})$ and $B := D\bm{g}(\pt{p})$. For
 $\bm{k} \neq \bm{0}$ with $\pt{q} + \bm{k} \in W$, set
 $\bm{h} := \bm{g}^{-1}(\pt{q} + \bm{k}) - \bm{g}^{-1}(\pt{q})$. Then
-$\bm{h} \neq \bm{0}$, $\bm{g}(\pt{p} + \bm{h}) = \pt{q} + \bm{k}$,
+$\bm{h} \neq \bm{0}$ because $\bm{g}^{-1}$ is injective,
+$\bm{g}(\pt{p} + \bm{h}) = \pt{q} + \bm{k}$,
 and~\eqref{eq:separate} gives $\norm{\bm{h}} \le 2\beta\norm{\bm{k}}$. Since
 $\bm{g}$ is differentiable at $\pt{p}$,
 \[
@@ -2945,7 +3121,8 @@ with $\bm{\rho}(\bm{h}) = o(\norm{\bm{h}})$. Consequently
 &\le 2\beta\,\norm{B^{-1}}_{\op}\,
 \frac{\norm{\bm{\rho}(\bm{h})}}{\norm{\bm{h}}}.
 \end{align*}
-As $\bm{k} \to \bm{0}$, also $\bm{h} \to \bm{0}$, and the right-hand side tends
+As $\bm{k} \to \bm{0}$, also $\bm{h} \to \bm{0}$, because
+$\norm{\bm{h}} \le 2\beta\norm{\bm{k}}$, and the right-hand side tends
 to $0$. Therefore $\bm{g}^{-1}$ is differentiable at $\pt{q}$ with
 $D(\bm{g}^{-1})(\pt{q}) = B^{-1} = \bigl[D\bm{g}(\pt{p})\bigr]^{-1}$.
 
@@ -2958,12 +3135,28 @@ $\pt{p} = \bm{g}^{-1}(\pt{q})$ shows that the entries of
 $D(\bm{g}^{-1})(\pt{q})$ are continuous on $W$. Hence $\bm{g}^{-1}$ is $C^1$.
 \end{proof}
 
+In Example~\ref{ex:iteration} the numbers and sets of the proof are easy to
+compute. We have $\beta = \abs{A^{-1}} = \frac12$ and
+$\abs{1 - A^{-1}g'(p)} = \abs{1 - \frac12\cdot 2p} = \abs{1 - p}$, which is at
+most $\frac12$ for $\abs{p - 1} \le \frac12$. So we can take $s = \frac12$. Then
+$\frac{s}{2\beta} = \frac12$, and
+\[
+W = \bigl(\tfrac12, \tfrac32\bigr), \qquad
+V = \bigl\{p \in \bigl(\tfrac12, \tfrac32\bigr) : p^2 \in W\bigr\}
+= \Bigl(\sqrt{\tfrac12}, \sqrt{\tfrac32}\Bigr) \approx (0.707,\ 1.225).
+\]
+For every $q \in W$, for example $q = 1.2$, the equation $p^2 = q$ has exactly
+one solution in $V$. The set $V$ is smaller than the ball
+$\ball{p_0}{s} = (\frac12, \frac32)$: for $p = 1.4$ the value $1.96$ is not in
+$W$.
+
 \begin{example}[Inverting Polar-to-Cartesian Coordinates]\label{ex:polar_inv}
 For $\bm{g}(r,\theta) = (r\cos\theta, r\sin\theta)^{\T}$ we have
 $\det D\bm{g}(r,\theta) = \cos\theta\cdot r\cos\theta
 - (-r\sin\theta)\cdot\sin\theta = r(\cos^2\theta + \sin^2\theta) = r$. By
 Theorem~\ref{thm:inverse_fn}, $\bm{g}$ is locally invertible near every point
-with $r > 0$ (Figure~\ref{fig:polar}), and
+with $r > 0$ (Figure~\ref{fig:polar}), and the Jacobian matrix of the local
+inverse at the point $\bm{g}(r,\theta)$ is
 \[
 \bigl[D\bm{g}(r,\theta)\bigr]^{-1}
 = \frac{1}{r}\begin{pmatrix} r\cos\theta & r\sin\theta \\
@@ -3049,12 +3242,27 @@ local invertibility really fails, since the whole line $\{r = 0\}$ is sent to
 the single point $(0,0)$. But a zero determinant alone does not prove this:
 $g(x) = x^3$ has $g'(0) = 0$ and is a bijection of $\R$. What is lost is the
 differentiability of the inverse: $g^{-1}(y) = \sqrt[3]{y}$ is not
-differentiable at $0$.
+differentiable at $0$, because its difference quotient
+$\frac{\sqrt[3]{y} - 0}{y - 0} = \frac{1}{\sqrt[3]{y^2}}$ tends to $+\infty$ as
+$y \to 0$. This is so for every map with a zero determinant at $\pt{p}_0$: if an
+inverse were differentiable at $\bm{g}(\pt{p}_0)$, the chain rule for
+$\bm{g}^{-1} \circ \bm{g}$ would give
+$D(\bm{g}^{-1})\bigl(\bm{g}(\pt{p}_0)\bigr)\,D\bm{g}(\pt{p}_0) = I_n$, and
+$D\bm{g}(\pt{p}_0)$ would be invertible.
 \end{itemize}
 \end{warningbox}
 
 \subsection{Deducing the Implicit Function Theorem from the Inverse Function
 Theorem}
+
+When do $m$ equations $\bm{F}(\pt{x}, \pt{y}) = \ptzero$ determine $m$ unknowns
+$\pt{y}$ as functions of $\pt{x}$? Suppose first that $\bm{F}$ is linear,
+$\bm{F}(\pt{x}, \pt{y}) = M_{\pt{x}}\,\pt{x} + M_{\pt{y}}\,\pt{y}$ with an
+$m \times n$ matrix $M_{\pt{x}}$ and an $m \times m$ matrix $M_{\pt{y}}$. The
+equations read $M_{\pt{y}}\,\pt{y} = -M_{\pt{x}}\,\pt{x}$. If $M_{\pt{y}}$ is
+invertible, there is exactly one solution for each $\pt{x}$, namely
+$\pt{y} = -M_{\pt{y}}^{-1}M_{\pt{x}}\,\pt{x}$. The Implicit Function Theorem
+says that a $C^1$ map behaves in the same way near a solution.
 
 For a map $\bm{F}$ of $(\pt{x}, \pt{y}) \in \R^n \times \R^m$ with values in
 $\R^m$, we split the Jacobian matrix into two blocks,
@@ -3090,6 +3298,11 @@ D_{\pt{x}}\bm{F}(\pt{x}_0, \pt{y}_0).
 \end{theorem}
 
 \begin{proof}
+The Inverse Function Theorem needs as many equations as unknowns. The idea is to
+add the $n$ values $\pt{x}$ to the $m$ values of $\bm{F}$. The new map
+$\bm{\Phi}$ can be inverted, and applying its inverse to $(\pt{x}, \ptzero)$
+solves $\bm{F}(\pt{x}, \pt{y}) = \ptzero$ for the given $\pt{x}$.
+
 \emph{Step 1: a square map.} Define $\bm{\Phi}\colon U \to \R^n \times \R^m$ by
 $\bm{\Phi}(\pt{x}, \pt{y}) := \bigl(\pt{x}, \bm{F}(\pt{x}, \pt{y})\bigr)$. It is
 $C^1$, $\bm{\Phi}(\pt{x}_0, \pt{y}_0) = (\pt{x}_0, \ptzero)$, and its
@@ -3116,7 +3329,10 @@ with a $C^1$ map $\bm{\psi}$ satisfying
 $\bm{F}\bigl(\pt{x}, \bm{\psi}(\pt{x}, \pt{w})\bigr) = \pt{w}$ and
 $\bm{\psi}(\pt{x}_0, \ptzero) = \pt{y}_0$.
 
-\emph{Step 2: the neighborhoods.} Since $N$ is open, there are open balls
+\emph{Step 2: the neighborhoods.} The set $N$, where $\bm{\Phi}$ is inverted,
+need not be a product $V \times W$. We choose a product inside $N$
+(Figure~\ref{fig:straighten}), and we take $V$ so small that the solution
+$\pt{y}$ for $\pt{x} \in V$ lies in $W$. Since $N$ is open, there are open balls
 $V_1$ around $\pt{x}_0$ and $W$ around $\pt{y}_0$ with
 $V_1 \times W \subseteq N$. Let
 \[
@@ -3127,7 +3343,75 @@ V := \{\pt{x} \in V_1 : (\pt{x}, \ptzero) \in N_1 \text{ and }
 The set $V$ is open because $N_1$ and $W$ are open and $\bm{\psi}$ is
 continuous, and $\pt{x}_0 \in V$ because
 $\bm{\psi}(\pt{x}_0, \ptzero) = \pt{y}_0 \in W$. The map
-$\bm{\phi}\colon V \to W$ is $C^1$.
+$\bm{\phi}\colon V \to W$ is $C^1$, because $\bm{\psi}$ is.
+
+\begin{figure}[H]
+\centering
+% F(x,y) = x^2 + y^2 - 25, N = disk of radius 1.25 around (3,4),
+% V x W = (2.4,3.6) x (3.1,4.9); right: the exact images under Phi
+\begin{tikzpicture}[scale=1.3]
+    \begin{scope}
+        \fill[blue!6] (3,4) circle (1.25);
+        \fill[teal!20] (2.4,3.1) rectangle (3.6,4.9);
+        \draw[dashed, thick, teal!75!black] (2.4,3.1) rectangle (3.6,4.9);
+        \begin{scope}
+            \clip (3,4) circle (1.25);
+            \foreach \q in {20,30}
+                \draw[gray, thick] plot[domain=1.7:4.3, samples=50, smooth]
+                    (\x,{sqrt(\q-\x*\x)});
+            \draw[very thick, red!75!black] plot[domain=1.7:4.3,
+                samples=50, smooth] (\x,{sqrt(25-\x*\x)});
+        \end{scope}
+        \draw[thick, dashed, blue!70!black] (3,4) circle (1.25);
+        \fill (3,4) circle (1.5pt);
+        \draw[axis] (1.5,2.3) -- (4.75,2.3) node[right] {$x$};
+        \draw[axis] (1.5,2.3) -- (1.5,5.6) node[above] {$y$};
+        \draw[ultra thick, teal!75!black] (2.4,2.3) -- (3.6,2.3);
+        \node[slab, below, teal!60!black] at (3,2.27) {$V$};
+        \draw[ultra thick, teal!75!black] (1.5,3.1) -- (1.5,4.9);
+        \node[slab, left, teal!60!black] at (1.47,4) {$W$};
+        \node[lab, blue!70!black, anchor=west] at (4.05,4.75) {$N$};
+    \end{scope}
+    \draw[vect] (5.1,4.5) to[bend left=18] node[above, lab] {$\bm{\Phi}$}
+        (6.2,4.5);
+    \draw[vect] (6.2,3.5) to[bend left=18] node[below, lab]
+        {$\bm{\Phi}^{-1}$} (5.1,3.5);
+    \begin{scope}[shift={(5,3.85)}, y=0.115cm]
+        \fill[blue!6] plot[domain=0:360, samples=120, smooth cycle]
+            ({3+1.25*cos(\x)},{(3+1.25*cos(\x))^2+(4+1.25*sin(\x))^2-25});
+        \fill[teal!20] plot[domain=2.4:3.6, samples=30] (\x,{\x*\x-15.39})
+            -- plot[domain=3.6:2.4, samples=30] (\x,{\x*\x-0.99}) -- cycle;
+        \draw[dashed, thick, teal!75!black]
+            plot[domain=2.4:3.6, samples=30] (\x,{\x*\x-15.39})
+            -- plot[domain=3.6:2.4, samples=30] (\x,{\x*\x-0.99}) -- cycle;
+        \begin{scope}
+            \clip plot[domain=0:360, samples=120, smooth cycle]
+                ({3+1.25*cos(\x)},
+                 {(3+1.25*cos(\x))^2+(4+1.25*sin(\x))^2-25});
+            \draw[gray, thick] (1.7,-5) -- (4.3,-5);
+            \draw[gray, thick] (1.7,5) -- (4.3,5);
+            \draw[very thick, red!75!black] (1.7,0) -- (4.3,0);
+        \end{scope}
+        \draw[thick, dashed, blue!70!black] plot[domain=0:360, samples=120,
+            smooth cycle]
+            ({3+1.25*cos(\x)},{(3+1.25*cos(\x))^2+(4+1.25*sin(\x))^2-25});
+        \fill (3,0) circle (1.5pt);
+        \draw[axis] (1.5,-13.5) -- (4.75,-13.5) node[right] {$x$};
+        \draw[axis] (1.5,-13.5) -- (1.5,15.2) node[above] {$w$};
+        \draw[ultra thick, teal!75!black] (2.4,-13.5) -- (3.6,-13.5);
+        \node[slab, below, teal!60!black] at (3,-13.8) {$V$};
+        \draw (1.54,0) -- (1.46,0) node[left, slab] {$0$};
+        \node[lab, blue!70!black, anchor=west] at (4.2,8.5) {$N_1$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Steps 1 and 2 for $F(x,y) = x^2 + y^2 - 25$ near $(3,4)$. The map
+$\bm{\Phi}(x,y) = \bigl(x, F(x,y)\bigr)$ sends $N$ to $N_1$ (both blue, dashed)
+and keeps $x$. The level curves of $F$ (left, gray) become horizontal lines
+(right), and the solutions of $F = 0$ (red) become a part of the line $w = 0$.
+The product $V \times W$ (left, green) lies in $N$; the green set on the right
+is its image.}
+\label{fig:straighten}
+\end{figure}
 
 \emph{Step 3: the zeros of $\bm{F}$ in $V \times W$.} Let $\pt{x} \in V$ and
 $\pt{y} \in W$. If $\pt{y} = \bm{\phi}(\pt{x})$, then
@@ -3156,6 +3440,12 @@ Multiplying on the left by
 $\bigl[D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)\bigr]^{-1}$ and solving for
 $D\bm{\phi}(\pt{x}_0)$ gives~\eqref{eq:implicit_deriv}.
 \end{proof}
+
+Formula~\eqref{eq:implicit_deriv} holds at the other points of $V$ too, with
+$\pt{x}$ and $\bm{\phi}(\pt{x})$ instead of $\pt{x}_0$ and $\pt{y}_0$. By
+Theorem~\ref{thm:inverse_fn}, $D\bm{\Phi}$ is invertible at every point of $N$;
+its determinant is $\det D_{\pt{y}}\bm{F}$, so $D_{\pt{y}}\bm{F}$ is invertible
+there, and Step~4 can be repeated at $\pt{x}$.
 
 \begin{example}[Solving $x^2 + y^2 - 25 = 0$ for $y$]\label{ex:circle_implicit}
 Let $F(x,y) = x^2 + y^2 - 25$ and $(x_0, y_0) = (3,4)$. Then
@@ -3306,6 +3596,14 @@ minimum} of $f$ restricted to $S$ if $f \geq f(\text{this point})$ at all
 points of $S$ close enough to it; a \textbf{local maximum} is defined with
 $\leq$, and a \textbf{local extremum} is one or the other.
 
+At such a point $\pt{c}$ the gradient of $f$ need not be $\bm{0}$, because we
+may only move along $S$. The idea is geometric. To first order, $f$ does
+not change when we move from $\pt{c}$ along $S$; so $\grad f(\pt{c})$ is
+perpendicular to $S$. Each $F_i$ is constant on $S$; so $\grad F_i(\pt{c})$ is
+perpendicular to $S$ too. If $\grad F_1(\pt{c}), \dots, \grad F_m(\pt{c})$ are
+linearly independent, every vector perpendicular to $S$ is a combination of
+them. In particular $\grad f(\pt{c})$ is. The next theorem makes this precise.
+
 \begin{theorem}[Method of Lagrange Multipliers]\label{thm:lagrange}
 Let $n, m \geq 1$, let $U \subseteq \R^{n+m}$ be open, and let
 $f\colon U \to \R$ and $\bm{F} = (F_1, \dots, F_m)^{\T}\colon U \to \R^m$ be
@@ -3318,7 +3616,16 @@ unique numbers $\lambda_1, \dots, \lambda_m \in \R$ such that
 \end{equation}
 \end{theorem}
 
+The rows of $D\bm{F}(\pt{c})$ are the transposed gradients of the $F_i$. Full
+rank $m$ means that these $m$ gradients are linearly independent: for $m = 1$,
+that $\grad F_1(\pt{c}) \neq \bm{0}$; for $m = 2$, that neither of the two
+gradients is a multiple of the other.
+
 \begin{proof}
+The idea is to solve the constraints for $m$ of the coordinates. On $S$, the
+function $f$ then depends on the $n$ other coordinates only. These are free, so
+the derivative with respect to them must be $0$.
+
 \emph{Step 1: the constraint set is a graph near $\pt{c}$.} Since
 $\rank D\bm{F}(\pt{c}) = m$, the matrix $D\bm{F}(\pt{c})$ has $m$ linearly
 independent columns. After renumbering the coordinates, which only permutes the
@@ -3462,6 +3769,81 @@ $f(x,y) = x$ (gray). The level line of the minimum, $x = 0$ (orange), meets the
 curve at the tip without being tangent to it; there $\grad f = (1,0)^{\T}$ (red)
 but $\grad F = \bm{0}$.}
 \label{fig:lagrange}
+\end{figure}
+
+\begin{example}[Two constraints in $\R^3$]\label{ex:two_constraints}
+Find the extrema of $f(x, y_1, y_2) = x$ on the circle in which the sphere and
+the plane of Figure~\ref{fig:system} meet:
+\[
+F_1 = x^2 + y_1^2 + y_2^2 - 14 = 0, \qquad F_2 = x + y_1 + y_2 - 6 = 0.
+\]
+The circle is compact, so a maximum and a minimum exist. The gradients are
+$\grad F_1 = (2x, 2y_1, 2y_2)^{\T}$ and $\grad F_2 = (1,1,1)^{\T}$. Neither is
+$\bm{0}$ on the circle. They are parallel only if $x = y_1 = y_2$; then
+$F_2 = 0$ gives $x = y_1 = y_2 = 2$, but $4 + 4 + 4 \neq 14$. Therefore
+the rank is $2$ at every point of the circle and Theorem~\ref{thm:lagrange}
+applies. The equation $\grad f = \lambda_1\grad F_1 + \lambda_2\grad F_2$ reads
+\[
+1 = 2\lambda_1x + \lambda_2, \qquad 0 = 2\lambda_1y_1 + \lambda_2, \qquad
+0 = 2\lambda_1y_2 + \lambda_2.
+\]
+Subtracting the last two gives $2\lambda_1(y_1 - y_2) = 0$. If $\lambda_1 = 0$,
+the second equation gives $\lambda_2 = 0$, and the first one becomes $1 = 0$.
+Hence $y_1 = y_2$. The constraints then give $x = 6 - 2y_1$ and
+$(6 - 2y_1)^2 + 2y_1^2 = 14$, that is $6y_1^2 - 24y_1 + 22 = 0$. Therefore
+\[
+y_1 = y_2 = 2 \mp \tfrac{1}{\sqrt3}, \qquad x = 2 \pm \tfrac{2}{\sqrt3}.
+\]
+The maximum of $x$ is $2 + \frac{2}{\sqrt3} \approx 3.155$ and the minimum is
+$2 - \frac{2}{\sqrt3} \approx 0.845$: these are the right and the left end of
+the curves of Figure~\ref{fig:system}. At the maximum point $\pt{c}$,
+subtracting the second equation from the first gives $1 = 2\lambda_1(x - y_1) =
+2\sqrt3\,\lambda_1$, so $\lambda_1 = \frac{1}{2\sqrt3} \approx 0.289$ and
+$\lambda_2 = -2\lambda_1y_1 = \frac13 - \frac{2}{\sqrt3} \approx -0.821$. The
+two gradients span the plane through $\pt{c}$ perpendicular to the circle, and
+$\grad f(\pt{c})$ lies in this plane (Figure~\ref{fig:two_constraints}).
+\end{example}
+
+\begin{figure}[H]
+\centering
+% orthographic view of R^3; circle: (2,2,2) + sqrt2 (cos s m + sin s t),
+% m = (2,-1,-1)/sqrt6, t = (0,1,-1)/sqrt2; c = (3.1547,1.4226,1.4226)
+\begin{tikzpicture}[scale=1.4, x={(0.7071cm,-0.6146cm)},
+    y={(0.7071cm,0.6146cm)}, z={(0.0cm,0.4945cm)}]
+    % plane perpendicular to the circle at c: c + a(1,0,0) + b(0,1,1)/sqrt2
+    \fill[teal!15] (2.7547,1.1397,1.1397) -- (5.6047,1.1397,1.1397)
+        -- (5.6047,2.9782,2.9782) -- (2.7547,2.9782,2.9782) -- cycle;
+    \draw[teal!75!black] (2.7547,1.1397,1.1397) -- (5.6047,1.1397,1.1397)
+        -- (5.6047,2.9782,2.9782) -- (2.7547,2.9782,2.9782) -- cycle;
+    \draw[very thick, blue!70!black] plot[domain=0:360, samples=120,
+        smooth cycle] ({2+1.154701*cos(\x)},{2-0.577350*cos(\x)+sin(\x)},
+        {2-0.577350*cos(\x)-sin(\x)});
+    \draw[vect, blue!50] (3.1547,1.4226,1.4226) -- (4.7320,2.1340,2.1340);
+    \draw[vect, blue!50] (3.1547,1.4226,1.4226) -- (4.1547,2.4226,2.4226);
+    \draw[vect, red!75!black] (3.1547,1.4226,1.4226)
+        -- (4.1547,1.4226,1.4226);
+    \fill (3.1547,1.4226,1.4226) circle (1.6pt);
+    \fill (0.8453,2.5774,2.5774) circle (1.6pt);
+    \node[lab, anchor=north east] at (3.12,1.40,1.40) {$\pt{c}$};
+    \node[slab, red!75!black, anchor=west] at (4.17,1.4226,1.4226)
+        {$\grad f$};
+    \node[slab, blue!70!black, anchor=west] at (4.75,2.1340,2.1340)
+        {$\grad F_1$};
+    \node[slab, blue!70!black, anchor=south] at (4.1547,2.44,2.44)
+        {$\grad F_2$};
+    \node[lab, blue!70!black] at (2,2,2) {$S$};
+    \begin{scope}[shift={(-1.2,1.2,1.0)}]
+        \draw[axis] (0,0,0) -- (0.9,0,0) node[right] {$x$};
+        \draw[axis] (0,0,0) -- (0,0.9,0) node[above] {$y_1$};
+        \draw[axis] (0,0,0) -- (0,0,0.9) node[above] {$y_2$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Example~\ref{ex:two_constraints}. The constraint set $S$ is a circle in
+$\R^3$ (blue). At the maximum point $\pt{c}$ of $f = x$ the gradients
+$\grad F_1$ (drawn at one quarter of its length) and $\grad F_2$ (both light
+blue) span the plane perpendicular to $S$ (green). The gradient $\grad f$ (red)
+lies in this plane. The other dot is the minimum point.}
+\label{fig:two_constraints}
 \end{figure}
 
 \begin{warningbox}[The Full-Rank Condition Cannot Be Dropped]
@@ -3644,7 +4026,8 @@ be
 checked separately.) In
 Example~\ref{ex:sensitivity} the equations are $1 - 2\lambda x = 0$,
 $2 - 2\lambda y = 0$, $x^2 + y^2 - b = 0$, and at
-$(x,y,\lambda) = (1,2,\frac12)$ the determinant is
+$(x,y,\lambda) = (1,2,\frac12)$ the determinant, expanded along its first row,
+is
 \[
 \det\begin{pmatrix} -2\lambda & 0 & -2x \\ 0 & -2\lambda & -2y \\
 2x & 2y & 0 \end{pmatrix}
@@ -3668,6 +4051,16 @@ whole space; $m = 0$ (no equation) is allowed. The constraint $G_i \le 0$ is
 \textbf{active} at $\pt{c} \in S$ if $G_i(\pt{c}) = 0$, and \textbf{inactive} if
 $G_i(\pt{c}) < 0$. An inactive constraint remains satisfied at all points close
 to $\pt{c}$, because $G_i$ is continuous: it plays no part near $\pt{c}$.
+
+What is new compared with an equation is a sign. Take $n = 1$ and the
+constraint $G(x) = -x \le 0$, that is $x \ge 0$, and suppose that $f$ has a
+local minimum at the end $x = 0$ of this half-line. We may move to the right
+only. Therefore $f'(0) \ge 0$, but $f'(0)$ need not be $0$: for $f(x) = x$ it is
+$1$. With $\mu := f'(0)$ and $G'(0) = -1$ this reads
+\[
+f'(0) + \mu\,G'(0) = 0, \qquad \mu \ge 0.
+\]
+The general theorem has the same form, with one number for each constraint.
 
 \begin{theorem}[Karush--Kuhn--Tucker Conditions]\label{thm:kkt}
 Let $\pt{c} \in S$ be a local minimum of $f$ restricted to $S$. Suppose that
@@ -3694,7 +4087,10 @@ coordinates near $\pt{c}$. In these coordinates $S$ is described by equations
 $w_j = 0$ and inequalities $w_j \le 0$, and one-variable calculus suffices.
 
 \begin{proof}
-Number the inequalities so that $G_1, \dots, G_q$ are the active ones.
+Number the inequalities so that $G_1, \dots, G_q$ are the active ones. In the
+proof, $V$ is a neighborhood of $\pt{c}$ in the space of the points $\pt{p}$,
+and $W$ is the corresponding neighborhood of $\ptzero$ in the space of the new
+coordinates $\pt{w}$.
 
 \emph{Step 1: new coordinates.} The $m + q$ gradients at $\pt{c}$ are linearly
 independent, so $m + q \le n$, and we can add vectors
@@ -3720,8 +4116,10 @@ $\chi(\pt{w}) := f\bigl(\bm{\Psi}^{-1}(\pt{w})\bigr)$ for $\pt{w} \in W$. The
 point $\bm{\Psi}^{-1}(\pt{w})$ belongs to $S$ if and only if
 \begin{equation}\label{eq:straight}
 w_1 = \dots = w_m = 0 \quad\text{and}\quad
-w_{m+1} \le 0, \dots, w_{m+q} \le 0.
+w_{m+1} \le 0, \dots, w_{m+q} \le 0,
 \end{equation}
+because $w_j = F_j(\pt{p})$ and $w_{m+i} = G_i(\pt{p})$ for
+$\pt{p} = \bm{\Psi}^{-1}(\pt{w})$, and the inactive constraints hold on $V$.
 Hence $\chi(\pt{w}) \ge \chi(\ptzero)$ for every $\pt{w} \in W$
 satisfying~\eqref{eq:straight}.
 
@@ -3881,7 +4279,16 @@ function $G\colon \R^n \to \R$ \textbf{convex} if its graph lies on or above all
 its tangent planes:
 $G(\pt{p}) \ge G(\pt{c}) + \grad G(\pt{c})\cdot(\pt{p} - \pt{c})$ for all
 $\pt{p}, \pt{c} \in \R^n$. (For $C^1$ functions this is equivalent to the
-definition with chords; we do not use this fact.)
+definition with chords; we do not use this fact.) An affine function is convex,
+with equality. So is the squared distance $f(\pt{p}) = \norm{\pt{p} - \pt{z}}^2$
+to a fixed point $\pt{z}$: writing
+$\pt{p} - \pt{z} = (\pt{c} - \pt{z}) + (\pt{p} - \pt{c})$ and expanding the
+square, we get
+\[
+f(\pt{p}) = \norm{\pt{c} - \pt{z}}^2 + 2(\pt{c} - \pt{z})\cdot(\pt{p} - \pt{c})
++ \norm{\pt{p} - \pt{c}}^2
+\ge f(\pt{c}) + \grad f(\pt{c})\cdot(\pt{p} - \pt{c}).
+\]
 
 \begin{proposition}[Sufficiency for Convex Problems]\label{prop:convex}
 Let $U = \R^n$, let $f$ and $G_1, \dots, G_k$ be convex, and let each $F_j$ be
@@ -3909,6 +4316,96 @@ f(\pt{p}) - f(\pt{c}) \ge \grad f(\pt{c})\cdot(\pt{p} - \pt{c})
 \]
 \end{proof}
 
+\begin{example}[Two active constraints at a corner]\label{ex:kkt_corner}
+Let $S$ be given by $G_1(x,y) = x - 2 \le 0$ and $G_2(x,y) = x + y - 3 \le 0$.
+At the corner $\pt{c} = (2,1)$ both constraints are active. Their gradients
+$(1,0)^{\T}$ and $(1,1)^{\T}$ are linearly independent. Which point of $S$ is
+closest to a given point $\pt{z}$?
+\begin{itemize}
+\item Let $\pt{z} = (4,2)$ and $f(x,y) = (x-4)^2 + (y-2)^2$. Then
+$\grad f(2,1) = (-4,-2)^{\T}$, and stationarity at the corner is
+\[
+\begin{pmatrix} -4 \\ -2 \end{pmatrix}
++ \mu_1\begin{pmatrix} 1 \\ 0 \end{pmatrix}
++ \mu_2\begin{pmatrix} 1 \\ 1 \end{pmatrix}
+= \begin{pmatrix} 0 \\ 0 \end{pmatrix},
+\qquad\text{so}\qquad \mu_2 = 2, \quad \mu_1 = 4 - 2 = 2.
+\]
+Both numbers are $\ge 0$, and $f$, $G_1$, $G_2$ are convex; therefore, by
+Proposition~\ref{prop:convex}, the corner is the closest point.
+\item Let $\pt{z} = (3,3)$ and $f(x,y) = (x-3)^2 + (y-3)^2$. Now
+$\grad f(2,1) = (-2,-4)^{\T}$, and stationarity gives $\mu_2 = 4$ and
+$\mu_1 = 2 - 4 = -2 < 0$. By Theorem~\ref{thm:kkt} the corner is not even a
+local minimum. At the point $(\frac32,\frac32)$ only $G_2$ is active, and
+$\grad f = (-3,-3)^{\T} = -3\,\grad G_2$, so $\mu_1 = 0$ and $\mu_2 = 3$
+satisfy all the conditions; therefore, by Proposition~\ref{prop:convex}, this is
+the closest point. Its squared distance to $\pt{z}$ is $4.5$, that of the corner
+is $5$.
+\end{itemize}
+At the corner, the condition on the signs says that $-\grad f(\pt{c})$ lies in
+the angle between the two gradients $\grad G_1(\pt{c})$ and
+$\grad G_2(\pt{c})$ (Figure~\ref{fig:kkt_corner}).
+\end{example}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.02]
+    \begin{scope}
+        \clip (-0.4,-1.1) rectangle (4.7,3.6);
+        \fill[blue!8] (-1,-2) -- (2,-2) -- (2,1) -- (-1,4) -- cycle;
+        \fill[teal!20] (2,1) -- (2.8,1) arc (0:45:0.8) -- cycle;
+        \draw[orange!90!black, thick] (4,2) circle (2.23607);
+        \draw[very thick, blue!70!black] (2,-2) -- (2,1) -- (-1,4);
+    \end{scope}
+    \draw[axis] (-0.4,0) -- (4.9,0) node[right] {$x$};
+    \draw[axis] (0,-1.1) -- (0,3.7) node[above] {$y$};
+    \draw[vect, blue!50] (2,1) -- (3,1);
+    \draw[vect, blue!50] (2,1) -- (3,2);
+    \draw[vect, red!75!black] (2,1) -- (3.4,1.7);
+    \fill (2,1) circle (2.2pt);
+    \fill (4,2) circle (2.2pt);
+    \node[slab, anchor=north east] at (1.98,0.95) {$(2,1)$};
+    \node[slab, anchor=west] at (4.05,2.05) {$(4,2)$};
+    \node[slab, blue!70!black, anchor=north] at (2.95,0.95) {$\grad G_1$};
+    \node[slab, blue!70!black, anchor=south] at (2.98,2.02) {$\grad G_2$};
+    \node[slab, red!75!black, anchor=north west] at (3.35,1.72)
+        {$-\grad f$};
+    \node[slab, blue!70!black] at (0.8,0.6) {$S$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.02]
+    \begin{scope}
+        \clip (-0.4,-1.1) rectangle (4.2,3.6);
+        \fill[blue!8] (-1,-2) -- (2,-2) -- (2,1) -- (-1,4) -- cycle;
+        \fill[teal!20] (2,1) -- (2.8,1) arc (0:45:0.8) -- cycle;
+        \draw[orange!90!black, thick] (3,3) circle (2.12132);
+        \draw[very thick, blue!70!black] (2,-2) -- (2,1) -- (-1,4);
+    \end{scope}
+    \draw[axis] (-0.4,0) -- (4.4,0) node[right] {$x$};
+    \draw[axis] (0,-1.1) -- (0,3.7) node[above] {$y$};
+    \draw[vect, red!75!black] (2,1) -- (2.6,2.2);
+    \draw[vect, red!75!black] (1.5,1.5) -- (2.4,2.4);
+    \fill (2,1) circle (2.2pt);
+    \fill (1.5,1.5) circle (2.2pt);
+    \fill (3,3) circle (2.2pt);
+    \node[slab, anchor=north east] at (1.98,0.95) {$(2,1)$};
+    \node[slab, anchor=north east] at (1.45,1.5)
+        {$\bigl(\frac32,\frac32\bigr)$};
+    \node[slab, anchor=west] at (3.05,3.0) {$(3,3)$};
+    \node[slab, red!75!black, anchor=west] at (2.62,2.1) {$-\grad f$};
+    \node[slab, blue!70!black] at (0.7,0.6) {$S$};
+\end{tikzpicture}
+\caption{Example~\ref{ex:kkt_corner}. The feasible set $S$ is shaded in blue.
+The green angle at the corner $(2,1)$ contains the combinations
+$\mu_1\grad G_1 + \mu_2\grad G_2$ with $\mu_1, \mu_2 \ge 0$. Left: for the given
+point $(4,2)$, $-\grad f$ (red) lies in this angle, and the corner is the
+minimum. Right: for $(3,3)$, $-\grad f$ at the corner lies outside; the minimum
+is at $(\frac32,\frac32)$, where $-\grad f$ is perpendicular to the edge. The
+orange circles are the level lines of $f$ through the two minima. (The gradients
+of $f$ are drawn at $0.35$ and $0.3$ of their length.)}
+\label{fig:kkt_corner}
+\end{figure}
+
 \begin{warningbox}[The Cusp Again]
 The independence of the active gradients cannot be dropped. Minimize
 $f(x,y) = x$ subject to $G(x,y) = y^2 - x^3 \le 0$. Every feasible point has
@@ -3932,7 +4429,8 @@ unchanged: the chain rule along curves no longer implies differentiability.
 \subsection{Bounded Linear Maps, Gateaux and Fr\'echet Derivatives}
 
 A \textbf{Banach space} is a real vector space with a norm for which every
-Cauchy sequence converges. In this section $X$, $Y$, $Z$ are Banach spaces, and
+Cauchy sequence converges. The spaces $\R^n$ are Banach spaces. In this
+section $X$, $Y$, $Z$ are Banach spaces, and
 all norms are written $\norm{\cdot}$. Points and displacements are now elements
 of
 the same vector space, but we keep the two fonts according to their roles. Two
@@ -3945,13 +4443,19 @@ examples suffice for us:
 \ell^2 = \Bigl\{\bm{x} : \sum_{k=1}^\infty x_k^2 < \infty\Bigr\}, \quad
 \norm{\bm{x}} = \Bigl(\sum_{k=1}^\infty x_k^2\Bigr)^{1/2}.
 \]
+We use without proof that both spaces are complete, that is, that their Cauchy
+sequences converge.
 The sequence whose $k$-th entry is $1$ and whose other entries are $0$ is again
 written $\bm{e}_k$.
 
 A linear map $L\colon X \to Y$ is \textbf{bounded} if
 $\norm{L}_{\op} := \sup\{\norm{L\bm{h}} : \norm{\bm{h}} \leq 1\} < \infty$. Then
 $\norm{L\bm{h}} \le \norm{L}_{\op}\norm{\bm{h}}$ for all $\bm{h} \in X$; hence
-$L$ is continuous. Every linear map $\R^n \to \R^m$ is bounded, by
+$\norm{L\bm{x} - L\bm{y}} = \norm{L(\bm{x} - \bm{y})}
+\le \norm{L}_{\op}\norm{\bm{x} - \bm{y}}$, so
+$L$ is continuous. (The word ``bounded'' concerns the values on the unit ball
+only: a linear map $L \neq 0$ takes arbitrarily large values on $X$.) Every
+linear map $\R^n \to \R^m$ is bounded, by
 Lemma~\ref{lem:opnorm}. In infinite dimensions this is no longer automatic.
 
 \begin{example}[An unbounded linear map]\label{ex:unbounded}
@@ -4083,6 +4587,20 @@ convergent subsequence from unit vectors $\bm{h}_k/\norm{\bm{h}_k}$, using the
 compactness of the unit sphere. In $\ell^1$ this is impossible in general: for
 $j \neq k$ we have $\norm{\bm{e}_j - \bm{e}_k} = 1 + 1 = 2$, so no subsequence
 of $(\bm{e}_k)$ is a Cauchy sequence. The conclusion fails too.
+
+The counterexample is the norm of $\ell^1$ at a point $\pt{a}$ whose entries are
+all different from $0$. The idea is the following. The function $\abs{\cdot}$ is
+affine near $a_k \neq 0$, but only up to the distance $\abs{a_k}$, where the
+entry changes its sign. These distances tend to $0$ as $k \to \infty$. If we
+move in a fixed direction $\bm{h}$, all but finitely many entries $h_k$ together
+contribute very little, so the finitely many others decide. But if the direction
+may change with the step, a very small step suffices to change the sign of
+an entry $a_k$ far out in the sequence.
+
+As in $\R^n$, a curve $\bm{r}\colon I \to X$ is differentiable at $0$ if
+$\frac{\bm{r}(t) - \bm{r}(0)}{t}$ converges in the norm of $X$ as $t \to 0$; the
+limit is $\bm{r}'(0)$. For a number $a \neq 0$, let $\operatorname{sgn}(a)$ be
+$1$ if $a > 0$ and $-1$ if $a < 0$.
 
 \begin{proposition}[The Chain Rule Holds, but Not Fr\'echet Differentiability]
 \label{prop:l1}
@@ -4230,7 +4748,12 @@ The sufficient condition of Theorem~\ref{thm:c1_implies_diff} has a counterpart.
 Its proof cannot use partial derivatives. It uses the
 \textbf{Hahn--Banach theorem} in this form: for every $\bm{y} \in Y$ there is a
 bounded linear map $y^*\colon Y \to \R$ with $\norm{y^*}_{\op} \leq 1$ and
-$y^*(\bm{y}) = \norm{\bm{y}}$.
+$y^*(\bm{y}) = \norm{\bm{y}}$. We quote this theorem without proof. In $\R^m$
+the map $y^*(\bm{v}) = \frac{\bm{y}}{\norm{\bm{y}}}\cdot\bm{v}$ has these
+properties for $\bm{y} \neq \bm{0}$, by the Cauchy--Schwarz inequality. Thus
+$y^*$ replaces the dot product with $\bm{w}$ in the proof of
+Lemma~\ref{lem:mvi}: it turns a vector into a real number, to which the
+one-variable Mean Value Theorem applies.
 
 \begin{theorem}[Continuity of the Gateaux Derivative Suffices]
 \label{thm:gateaux_c1}
@@ -4251,7 +4774,8 @@ this $\bm{y}$ by the Hahn--Banach theorem, and let
 \]
 Then $\omega(1) - \omega(0) = y^*(\bm{y}) = \norm{\bm{y}}$. The Gateaux
 derivative at the point $\pt{a} + \tau\bm{h}$ in the direction $\bm{h}$, and the
-linearity and continuity of $y^*$, give
+linearity and continuity of $y^*$, give, since $y^*(\bm{v}) \le \norm{\bm{v}}$
+for all $\bm{v} \in Y$,
 \[
 \omega'(\tau) = y^*\bigl(Df(\pt{a} + \tau\bm{h})\bm{h}
 - Df(\pt{a})\bm{h}\bigr)
@@ -4332,9 +4856,15 @@ convergence of Cauchy sequences, so the lemma holds in the Banach space $X$,
 here with $C = X$. Therefore there is exactly one solution $\bm{x}$, and
 $I - E$ is bijective. From $\bm{x} = \bm{y} + E\bm{x}$ we get
 $\norm{\bm{x}} \le \norm{\bm{y}} + \kappa\norm{\bm{x}}$, that is
-$\norm{\bm{x}} \le \frac{1}{1-\kappa}\norm{\bm{y}}$. (Starting the iteration at
-$\bm{0}$ gives $\bm{x} = \sum_{k=0}^\infty E^k\bm{y}$, whence the name.)
+$\norm{\bm{x}} \le \frac{1}{1-\kappa}\norm{\bm{y}}$.
 \end{proof}
+
+The name comes from the iteration of the proof. Starting at $\bm{0}$, it gives
+$\bm{y}$, then $\bm{y} + E\bm{y}$, then $\bm{y} + E\bm{y} + E^2\bm{y}$, and so
+on; therefore $(I - E)^{-1}\bm{y} = \sum_{k=0}^\infty E^k\bm{y}$, the
+\textbf{Neumann series}. For $X = \R$ and $E = \frac12$ it is the geometric
+series: $\bigl(1 - \frac12\bigr)^{-1} = 1 + \frac12 + \frac14 + \dots = 2$, and
+the bound is $\frac{1}{1 - 1/2} = 2$ too.
 
 \begin{theorem}[Inverse Function Theorem in Banach Spaces]
 \label{thm:inverse_banach}
@@ -4370,19 +4900,29 @@ $\omega(\tau) := x^*\bigl(T_{\pt{q}}(\pt{p}_2
 + \tau(\pt{p}_1 - \pt{p}_2))\bigr)$. By the Mean Value Theorem there is a
 $\tau \in (0,1)$ with
 $\norm{\bm{w}} = \omega(1) - \omega(0) = \omega'(\tau)$. By
-Theorem~\ref{thm:chain_banach} and~\eqref{eq:half_banach},
-$\omega'(\tau) \le \frac12\norm{\pt{p}_1 - \pt{p}_2}$.
+Theorem~\ref{thm:chain_banach}, \eqref{eq:half_banach} and
+$\norm{x^*}_{\op} \le 1$, with $\pt{p} := \pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)$,
+\[
+\omega'(\tau) = x^*\bigl((I - A^{-1}Dg(\pt{p}))(\pt{p}_1 - \pt{p}_2)\bigr)
+\le \tfrac12\norm{\pt{p}_1 - \pt{p}_2}.
+\]
 
-\emph{Steps 2, 3 and 5.} These steps of the proof of
-Theorem~\ref{thm:inverse_fn} use only the bound of Step~1, the differentiability
-of $g$, the continuity of $g$ (Proposition~\ref{prop:frechet_first}(c)), the
-linearity of $A^{-1}$ and $B^{-1}$, the triangle inequality, the bounds
-$\norm{A^{-1}\bm{k}} \le \beta\norm{\bm{k}}$ and
-$\norm{B^{-1}\bm{k}} \le \norm{B^{-1}}_{\op}\norm{\bm{k}}$, and
+\emph{Steps 2 and 3.} These steps of the proof of
+Theorem~\ref{thm:inverse_fn} use only the bound of Step~1, the continuity of $g$
+(Proposition~\ref{prop:frechet_first}(c)), the linearity of $A^{-1}$, the
+triangle inequality, the bound $\norm{A^{-1}\bm{k}} \le \beta\norm{\bm{k}}$, and
 Lemma~\ref{lem:contraction} on the closed set $\cball{\pt{p}_0}{s}$, which is
-valid in $X$ as noted in the proof of Lemma~\ref{lem:neumann}. They remain
-valid with the same constants, once $B := Dg(\pt{p})$ is known to have a bounded
-inverse. This is Step~4.
+valid in $X$ as noted in the proof of Lemma~\ref{lem:neumann}. They give again
+\begin{equation}\label{eq:separate_banach}
+\norm{\pt{p}_1 - \pt{p}_2} \le 2\beta\norm{g(\pt{p}_1) - g(\pt{p}_2)}
+\qquad\text{for all } \pt{p}_1, \pt{p}_2 \in \cball{\pt{p}_0}{s},
+\end{equation}
+and, with $\pt{q}_0 := g(\pt{p}_0)$, a bijection $g\colon V \to W$ between the
+open sets
+\[
+W := \ball{\pt{q}_0}{\tfrac{s}{2\beta}}, \qquad
+V := \{\pt{p} \in \ball{\pt{p}_0}{s} : g(\pt{p}) \in W\}.
+\]
 
 \emph{Step 4.} Let $\pt{p} \in V$, $B := Dg(\pt{p})$ and
 $E := I - A^{-1}B$. By~\eqref{eq:half_banach}, $\norm{E}_{\op} \le \frac12$, so
@@ -4392,14 +4932,36 @@ $\norm{(A^{-1}B)^{-1}}_{\op} \le 2$. Hence $B = A(A^{-1}B)$ is bijective and
 B^{-1} = (A^{-1}B)^{-1}A^{-1}, \qquad \norm{B^{-1}}_{\op} \le 2\beta.
 \]
 
+\emph{Step 5.} Let $\pt{q} = g(\pt{p}) \in W$. For $\bm{k} \neq \bm{0}$ with
+$\pt{q} + \bm{k} \in W$ put
+$\bm{h} := g^{-1}(\pt{q} + \bm{k}) - g^{-1}(\pt{q}) \neq \bm{0}$, so that
+$\norm{\bm{h}} \le 2\beta\norm{\bm{k}}$ by~\eqref{eq:separate_banach}. Since $g$
+is Fr\'echet differentiable at $\pt{p}$,
+$\bm{k} = g(\pt{p} + \bm{h}) - g(\pt{p}) = B\bm{h} + \bm{\rho}(\bm{h})$ with
+$\norm{\bm{\rho}(\bm{h})}/\norm{\bm{h}} \to 0$ as $\bm{h} \to \bm{0}$. Hence
+$\bm{h} - B^{-1}\bm{k} = -B^{-1}\bm{\rho}(\bm{h})$ and
+\[
+\frac{\norm{\bm{h} - B^{-1}\bm{k}}}{\norm{\bm{k}}}
+\le \norm{B^{-1}}_{\op}\,\frac{\norm{\bm{\rho}(\bm{h})}}{\norm{\bm{h}}}
+\cdot\frac{\norm{\bm{h}}}{\norm{\bm{k}}}
+\le (2\beta)^2\,\frac{\norm{\bm{\rho}(\bm{h})}}{\norm{\bm{h}}}
+\xrightarrow[\bm{k} \to \bm{0}]{} 0.
+\]
+Therefore $g^{-1}$ is Fr\'echet differentiable at $\pt{q}$ with
+$D(g^{-1})(\pt{q}) = B^{-1}$, a bounded linear map.
+
 \emph{Step 6.} Let $\pt{p}_1, \pt{p}_2 \in V$ and $B_i := Dg(\pt{p}_i)$. Then
 \begin{equation}\label{eq:resolvent}
 B_1^{-1} - B_2^{-1} = B_1^{-1}(B_2 - B_1)B_2^{-1}, \qquad\text{so}\qquad
 \norm{B_1^{-1} - B_2^{-1}}_{\op}
 \le (2\beta)^2\norm{B_2 - B_1}_{\op}.
 \end{equation}
-As $g$ is $C^1$ and $g^{-1}$ is continuous, the right-hand side tends to $0$ as
-$g(\pt{p}_1) \to g(\pt{p}_2)$. Therefore $g^{-1}$ is $C^1$.
+(Multiply out the product to verify the equality.) Let
+$g(\pt{p}_1) \to g(\pt{p}_2)$. By~\eqref{eq:separate_banach},
+$\pt{p}_1 \to \pt{p}_2$; as $g$ is $C^1$, $\norm{B_2 - B_1}_{\op} \to 0$. Hence
+$D(g^{-1})\bigl(g(\pt{p}_1)\bigr) = B_1^{-1}$ tends to
+$B_2^{-1} = D(g^{-1})\bigl(g(\pt{p}_2)\bigr)$ in the operator norm. Therefore
+$g^{-1}$ is $C^1$.
 \end{proof}
 
 \begin{remark}
