@@ -681,10 +681,11 @@ Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
 \]
 that is, by two climbs, one for each leg of the staircase
 (Figure~\ref{fig:tangent3d}, left). This rise is exactly the difference of
-height between $P_0$ and the point of the tangent plane above $R$. A plane has
-the same slopes at all its points, so the slope of the second climb, which
-starts above $Q$, is still the slope of $f$ at $P = (x_0, y_0)$. The graph is in
-general not a plane: its slope above $Q$ in the direction of $y$ is
+height between $P_0$ and the point of the tangent plane above $R$. In a given
+direction, a plane has the same slope at all its points. Therefore the slope of
+the second climb, which starts above $Q$, is still the slope of $f$ at
+$P = (x_0, y_0)$ in the direction of $y$, that is, $\pd{f}{y}(P)$. The graph is
+in general not a plane: its slope above $Q$ in the direction of $y$ is
 $\pd{f}{y}(Q)$. The graph rises by
 $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The vertical plane
 through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
@@ -695,7 +696,7 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
 %   z = 2.5 + 0.30(x-1) + 0.45(y-1) + 0.09((x-1)^2 + (y-1)^2)
 % P=(1,1), Delta x = 2.6, Delta y = 2
 \begin{tikzpicture}[x={(1.08cm,-0.13cm)}, y={(0.58cm,0.40cm)},
-    z={(0cm,0.76cm)}]
+    z={(0cm,0.73cm)}]
     % vertical plane through P, R and P_0
     \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
         (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
@@ -750,8 +751,6 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
     % surface along the segment: remainder 0.09*(2.6^2+2^2)=0.9684
     \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
         ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x});
-    \node[slab, purple!75!black, anchor=south east] at (2.62,2.0,3.72)
-        {graph of $f$};
     \draw[vect, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
     \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
         {remainder};
@@ -764,7 +763,7 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
 % projection onto the vertical plane: horizontal axis = distance from P,
 % |h| = sqrt(2.6^2 + 2^2) = 3.280; H is at 2.6^2/|h| = 2.061;
 % heights 2.5 + 1.68 s + 0.9684 s^2
-\begin{tikzpicture}[x=0.95cm, y=0.93cm]
+\begin{tikzpicture}[x=0.95cm, y=0.90cm]
     \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
         (0,0) rectangle (3.28,5.35);
     \draw[dotted, thick, gray] (0,0) -- (0,2.5) (2.061,0) -- (2.061,2.5)
@@ -789,6 +788,8 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
     \node[slab, red!75!black, anchor=west] at (2.1,2.87) {$\Delta z_1$};
     \node[slab, teal!75!black, anchor=west] at (3.32,3.7) {$\Delta z_2$};
     \node[slab, orange!80!black, anchor=west] at (3.32,4.75) {remainder};
+    \node[slab, purple!75!black, anchor=north west, align=left] at (0.05,5.25)
+        {curve on the\\graph of $f$};
     \draw[thin, gray] (2.15,2.5) -- (6.0,2.5) (3.75,4.18) -- (4.3,4.18)
         (3.33,5.1484) -- (6.0,5.1484);
     \draw[<->, blue!70!black] (4.2,2.5) -- (4.2,4.18);
@@ -802,14 +803,15 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
 \end{tikzpicture}
 \caption{Left: the staircase lifted to the tangent plane at $P_0$. Above the leg
 $PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
-$\Delta z_2$ (green triangle). The purple curve is the part of the graph of $f$
-above the segment $PR$, and $H$ is the orthogonal projection of $Q$ onto $PR$.
-Right: the vertical plane through $P$, $R$ and $P_0$ (yellow in both drawings)
-seen from the front. This plane meets the tangent plane in the blue line and the
-graph in the purple curve. The two triangles are projected orthogonally onto
-this plane: $Q$ goes to $H$, and the heights do not change. Above $R$, the blue
-line has climbed by $Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ and the graph by
-$\Delta f$; the orange arrow is the remainder $\Delta f - Df(P)\,\bm{h}$.}
+$\Delta z_2$ (green triangle). The graph of $f$ is a surface (not drawn); the
+purple curve is the part of this surface above the segment $PR$. The point $H$
+is the orthogonal projection of $Q$ onto $PR$. Right: the vertical plane through
+$P$, $R$ and $P_0$ (yellow in both drawings) seen from the front. This plane
+meets the tangent plane in the blue line and the graph in the purple curve. The
+two triangles are projected orthogonally onto this plane: $Q$ goes to $H$, and
+the heights do not change. Above $R$, the blue line has climbed by
+$Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ and the graph by $\Delta f$; the
+orange arrow is the remainder $\Delta f - Df(P)\,\bm{h}$.}
 \label{fig:tangent3d}
 \end{figure}
 
@@ -825,9 +827,9 @@ By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
 hence $\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t} \to 0$. This is written
 $\Delta f - Df(P)\,\bm{h} = o(\Delta t)$: the remainder shrinks \emph{faster}
 than $\Delta t$. Table~\ref{tab:remainder} shows it for
-Example~\ref{ex:chain_numbers}, where $f(x,y) = x^2y$, the point is
-$(x_0, y_0) = (1,2)$ at $t = 1$, and $Df(P)\,\bm{h} = 4\,\Delta x + 1\,\Delta y$
-with $\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$.
+Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y$, $(x_0, y_0) = (1,2)$ at
+$t = 1$, and $Df(P)\,\bm{h} = 4\,\Delta x + 1\,\Delta y$ with
+$\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$.
 
 \begin{table}[H]
 \centering
