@@ -31,6 +31,9 @@ notions are introduced with figures, counterexamples and examples with numbers.
 7. **What changes in infinite dimensions (optional):** Gateaux and Fréchet
    derivatives, and what changes in Banach spaces.
 
+Appendix: **the graph of a map**: what continuity and differentiability give, its
+tangent vectors and its dimension.
+
 **Prerequisites:** calculus in one variable (the Mean Value Theorem), linear
 algebra (matrices, determinants, rank, linear independence), the Cauchy–Schwarz
 inequality, and convergence, continuity and compactness in $\mathbb{R}^n$. The

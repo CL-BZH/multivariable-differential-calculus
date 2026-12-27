@@ -138,13 +138,14 @@ distortion of area and orientation, and prove the Inverse Function Theorem,
 the Implicit Function Theorem, and the method of Lagrange multipliers. Further
 topics are reverse-mode differentiation (backpropagation), multipliers as
 sensitivities, and the Karush--Kuhn--Tucker conditions. An optional last section
-shows what changes in Banach spaces.
+shows what changes in Banach spaces, and an appendix studies the graph of
+a map and its dimension.
 \end{abstract}
 
 {\small
 \makeatletter
 % less space between the sections of the table of contents
-\patchcmd{\l@section}{1.0em}{0.35em}{}{}
+\patchcmd{\l@section}{1.0em}{0.2em}{}{}
 \makeatother
 \enlargethispage{2\baselineskip}
 \tableofcontents
@@ -431,15 +432,16 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
 
-The \textbf{graph} of $f$ is the set of points
+The \textbf{graph} of a function $f\colon U \to \R$ is the set of points
 \[
 \{(x,y,z) \in \R^3 : (x,y) \in U,\ z = f(x,y)\}
 = \{(x,y,f(x,y)) : (x,y) \in U\}.
 \]
-For a $C^1$ function $f$ this set is a surface: it lies in $\R^3$, but two
-numbers, $x$ and $y$, determine each of its points. Its equation is
-$z = f(x,y)$. Figure~\ref{fig:slopes} shows the two legs for $f(x,y) = x^2y^2$
-and the curve $\bm{r}(t) = (t,t)$ at $t = 1$. Here
+If $f$ is continuous, this set is a surface: it lies in $\R^3$, but two numbers,
+$x$ and $y$, determine each of its points, which vary continuously with $x$ and
+$y$ (Appendix~\ref{sec:graph}). Its equation is $z = f(x,y)$.
+Figure~\ref{fig:slopes} shows the two
+legs for $f(x,y) = x^2y^2$ and the curve $\bm{r}(t) = (t,t)$ at $t = 1$. Here
 $\Delta x = \Delta y = \Delta t$, $P = (1,1)$, $Q = (1 + \Delta t, 1)$ and
 $R = (1 + \Delta t, 1 + \Delta t)$. The slope $\pd{f}{y}(x,y) = 2x^2y$ is $2$ at
 $P$. On the second leg this slope increases from $2(1 + \Delta t)^2$ at $Q$ to
@@ -3813,6 +3815,7 @@ and $(1,3)$ have the slopes $-2$ and $1$, the two entries of $D\bm{\phi}(1)$.}
 \end{figure}
 
 \subsection{Lagrange Multipliers on Regular Constraint Sets}
+\label{sec:lagrange}
 
 We look for the extrema of a function $f$ on the set $S$ of solutions of $m$
 equations $F_1 = 0, \dots, F_m = 0$. A point of $S$ is a \textbf{local
@@ -5214,6 +5217,376 @@ on $A^{-1}$ in Theorem~\ref{thm:inverse_banach} is therefore
 satisfied as soon as $A$ is bijective.
 \end{remark}
 
+% ============================================================================
+% APPENDIX: THE GRAPH OF A MAP
+% ============================================================================
+\clearpage
+\appendix
+% only the title of the appendix in the table of contents (page 1 is full)
+\addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
+\section{The Graph of a Map}\label{sec:graph}
+
+Section~\ref{sec:staircase} calls the graph of a continuous function of two
+variables a surface. It lies in $\R^3$; why do we say that its dimension is $2$?
+This appendix answers for maps between spaces of any dimension, in three steps.
+Each step needs more from the map:
+\begin{enumerate}
+\item the graph is defined for \emph{every} map;
+\item if the map is \emph{continuous}, the graph is a copy of its domain,
+without
+tears: this is what the word ``surface'' means for two variables;
+\item if the map is \emph{$C^1$}, the graph has tangent vectors, and they form a
+vector space. This gives its dimension.
+\end{enumerate}
+The last step uses Sections~\ref{sec:total} and~\ref{sec:vector}, and at the end
+also Section~\ref{sec:lagrange}.
+
+\subsection{Every Map Has a Graph}
+
+Let $U \subseteq \R^n$ be open and not empty, and let $\bm{f}\colon U \to \R^m$
+be \emph{any} map. We write the points of $\R^{n+m}$ as $(\pt{x}, \pt{y})$ with
+$\pt{x} \in \R^n$ and $\pt{y} \in \R^m$. The \textbf{graph} of $\bm{f}$ is
+\[
+\Gamma := \{(\pt{x}, \pt{y}) \in \R^{n+m} :
+\pt{x} \in U,\ \pt{y} = \bm{f}(\pt{x})\}
+= \{(\pt{x}, \bm{f}(\pt{x})) : \pt{x} \in U\}.
+\]
+This set can be described in two ways.
+\begin{itemize}
+\item \emph{By an equation.} A point $(\pt{x}, \pt{y})$ of $U \times \R^m$
+belongs to $\Gamma$ if and only if $\pt{y} = \bm{f}(\pt{x})$, that is, if and only if
+$\bm{F}(\pt{x}, \pt{y}) = \bm{0}$ for the map
+\[
+\bm{F}\colon U \times \R^m \to \R^m, \qquad
+\bm{F}(\pt{x}, \pt{y}) := \pt{y} - \bm{f}(\pt{x}).
+\]
+\item \emph{By listing its points.} When $\pt{x}$ takes all values in $U$,
+$\bm{G}(\pt{x})$ takes all values in $\Gamma$ for the map
+\[
+\bm{G}\colon U \to \R^{n+m}, \qquad
+\bm{G}(\pt{x}) := (\pt{x}, \bm{f}(\pt{x})).
+\]
+\end{itemize}
+For example, let $f\colon \R \to \R$, $f(x) = x^2$. The parabola $\Gamma$ is the
+set of the points $(x,y)$ with $F(x,y) = y - x^2 = 0$, and also the set of the
+points $\bm{G}(x) = (x, x^2)$ with $x \in \R$.
+
+\subsection{What Continuity Gives}
+
+\begin{proposition}[The Graph as a Copy of $U$]\label{prop:graph_copy}
+Let $\bm{f}\colon U \to \R^m$ be any map.
+\begin{enumerate}[label=(\alph*)]
+\item The map $\bm{G}\colon U \to \Gamma$ is bijective, and its inverse
+$(\pt{x}, \pt{y}) \mapsto \pt{x}$ is continuous.
+\item The map $\bm{G}$ is continuous if and only if $\bm{f}$ is continuous.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Every point of $\Gamma$ is $\bm{G}(\pt{x})$ for some $\pt{x} \in U$, by
+definition. If $\bm{G}(\pt{x}_1) = \bm{G}(\pt{x}_2)$, then the first $n$ entries
+give $\pt{x}_1 = \pt{x}_2$; therefore $\bm{G}$ is bijective. The inverse keeps
+the first $n$ entries of a point; it is continuous because
+$\norm{\pt{x}_1 - \pt{x}_2} \le
+\norm{(\pt{x}_1, \pt{y}_1) - (\pt{x}_2, \pt{y}_2)}$.
+
+(b) A map is continuous if and only if all its components are. The components of
+$\bm{G}$ are the coordinates $x_1, \dots, x_n$, which are continuous, and the
+components of $\bm{f}$. Therefore $\bm{G}$ is continuous if and only if $\bm{f}$
+is.
+\end{proof}
+
+For a continuous $\bm{f}$ the maps $\bm{G}$ and $\bm{G}^{-1}$ are both
+continuous: for points $\pt{x}_k$ and $\pt{x}$ of $U$, we have
+$\bm{G}(\pt{x}_k) \to \bm{G}(\pt{x})$ if and only if $\pt{x}_k \to \pt{x}$. The
+graph is then a bent copy of $U$, neither
+torn nor glued. For $n = 2$ we call it a \textbf{surface}, for $n = 1$ and an
+interval $U$ a \textbf{curve}.
+
+\Needspace{9cm} % the paragraph and its figure on one page
+Without continuity the graph can be torn. Let $f\colon \R \to \R$ be $0$ for
+$x < 0$ and $1$ for $x \ge 0$. The points $x = -\frac1k$ tend to $0$ as
+$k \to \infty$, but the points $(-\frac1k, 0)$ of the graph do not tend to
+$(0, f(0)) = (0,1)$: their distance to $(0,1)$ is at least $1$. The graph
+consists of two separate pieces (Figure~\ref{fig:three_graphs}, left).
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.05]
+    \draw[axis] (-1.7,0) -- (1.9,0) node[right] {$x$};
+    \draw[axis] (0,-0.4) -- (0,2.1) node[above] {$y$};
+    \draw[very thick, purple!75!black] (-1.6,0) -- (0,0);
+    \draw[very thick, purple!75!black] (0,1) -- (1.6,1);
+    \filldraw[draw=purple!75!black, fill=white, thick] (0,0) circle (1.8pt);
+    \fill[purple!75!black] (0,1) circle (1.8pt);
+    \node[slab, anchor=east] at (-0.06,1) {$1$};
+    \node[slab, anchor=north] at (0.1,-0.5) {not continuous at $0$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.05]
+    \draw[axis] (-1.7,0) -- (1.9,0) node[right] {$x$};
+    \draw[axis] (0,-0.4) -- (0,2.1) node[above] {$y$};
+    \draw[very thick, purple!75!black] (-1.6,1.6) -- (0,0) -- (1.6,1.6);
+    \fill (0,0) circle (1.6pt);
+    \node[slab, purple!75!black, anchor=west] at (1.05,0.75) {$y = \abs{x}$};
+    \node[slab, anchor=north] at (0.1,-0.5) {continuous};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.05]
+    \draw[axis] (-1.7,0) -- (1.9,0) node[right] {$x$};
+    \draw[axis] (0,-0.4) -- (0,2.1) node[above] {$y$};
+    \draw[very thick, purple!75!black] plot[domain=-1.6:1.75, samples=40,
+        smooth] (\x,{\x*\x/2});
+    \draw[thick, blue!60!black] (0.3,-0.2) -- (1.9,1.4);
+    \draw[vect, red!75!black] (1,0.5) -- (1.6,1.1);
+    \fill (1,0.5) circle (1.6pt);
+    \node[slab, purple!75!black, anchor=south] at (-0.95,1.2)
+        {$y = \frac{x^2}{2}$};
+    \node[slab, anchor=north] at (0.1,-0.5) {$C^1$};
+\end{tikzpicture}
+\caption{What each hypothesis gives, for $n = m = 1$. Left: the graph of a
+function that is not continuous is torn. Middle: the graph of $\abs{x}$ is a
+curve, but at the corner $(0,0)$ it has no tangent line. Right: the graph of the
+$C^1$ function $\frac{x^2}{2}$ has a tangent line at each point; the line at
+$(1,\frac12)$ (blue) has the direction $(1,1)^{\T}$ (red, drawn at $0.6$ of its
+length).}
+\label{fig:three_graphs}
+\end{figure}
+
+\subsection{What Differentiability Gives: Tangent Vectors and Dimension}
+
+\textbf{From now on $\bm{f}$ is $C^1$.} Then the components of $\bm{G}$ and
+$\bm{F}$ are $C^1$ too.
+
+\begin{proposition}[The Two Jacobian Matrices]\label{prop:graph_jacobians}
+Let $\bm{f}\colon U \to \R^m$ be $C^1$.
+\begin{enumerate}[label=(\alph*)]
+\item For every $\pt{a} \in U$ the $n$ columns of $D\bm{G}(\pt{a})$ are linearly
+independent.
+\item For every $(\pt{a}, \pt{b}) \in U \times \R^m$ the $m$ rows of
+$D\bm{F}(\pt{a}, \pt{b})$ are linearly independent.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+The Jacobian matrices consist of two blocks:
+\begin{equation}\label{eq:graph_jacobians}
+D\bm{G}(\pt{a}) = \begin{pmatrix} I_n \\ D\bm{f}(\pt{a}) \end{pmatrix},
+\qquad
+D\bm{F}(\pt{a}, \pt{b})
+= \begin{pmatrix} -D\bm{f}(\pt{a}) & I_m \end{pmatrix}.
+\end{equation}
+(a) If $D\bm{G}(\pt{a})\,\bm{h} = \bm{0}$, then the first $n$ entries give
+$I_n\bm{h} = \bm{h} = \bm{0}$; hence the columns of $D\bm{G}(\pt{a})$ are
+linearly independent.
+
+(b) If $\bm{\lambda}^{\T}D\bm{F}(\pt{a}, \pt{b}) = \bm{0}^{\T}$ for some
+$\bm{\lambda} \in \R^m$, then the last $m$ entries give
+$\bm{\lambda}^{\T}I_m = \bm{\lambda}^{\T} = \bm{0}^{\T}$; hence the rows of
+$D\bm{F}(\pt{a}, \pt{b})$ are linearly independent.
+\end{proof}
+
+The maps $\bm{F}$ and $\bm{G}$ are only two ways to describe $\Gamma$. To speak
+of \emph{the}
+dimension of $\Gamma$, we want a number that depends on the set $\Gamma$ alone.
+We get it from the curves that stay in $\Gamma$.
+
+\begin{definition}[Tangent Vectors and Dimension]\label{def:tangent_graph}
+Let $\pt{p} \in \Gamma$. A vector $\bm{v} \in \R^{n+m}$ is \textbf{tangent} to
+$\Gamma$ at $\pt{p}$ if $\bm{v} = \bm{r}'(0)$ for a curve $\bm{r}$, defined on
+an open interval containing $0$ and differentiable at $0$, with all its values
+in $\Gamma$ and $\bm{r}(0) = \pt{p}$. The set of these vectors is written
+$T_{\pt{p}}\Gamma$. If it is a vector space, its dimension is called the
+\textbf{dimension} of $\Gamma$ at $\pt{p}$.
+\end{definition}
+
+\begin{proposition}[The Dimension of the Graph Is $n$]\label{prop:graph_dim}
+Let $\bm{f}\colon U \to \R^m$ be $C^1$, let $\pt{a} \in U$ and
+$\pt{p} = (\pt{a}, \bm{f}(\pt{a}))$. Then
+\[
+T_{\pt{p}}\Gamma
+= \{(\bm{h}, D\bm{f}(\pt{a})\,\bm{h}) : \bm{h} \in \R^n\}
+= \{D\bm{G}(\pt{a})\,\bm{h} : \bm{h} \in \R^n\}
+= \{\bm{v} \in \R^{n+m} : D\bm{F}(\pt{p})\,\bm{v} = \bm{0}\}.
+\]
+This is a vector space of dimension $n$, and the columns of $D\bm{G}(\pt{a})$
+are a basis.
+\end{proposition}
+
+\begin{proof}
+\emph{The first equality.} Let $\bm{r}$ be a curve as in
+Definition~\ref{def:tangent_graph}, and write
+$\bm{r}(t) = (\bm{r}_1(t), \bm{r}_2(t))$ with $\bm{r}_1(t) \in U$ and
+$\bm{r}_2(t) \in \R^m$. Since $\bm{r}(t) \in \Gamma$, we have
+$\bm{r}_2(t) = \bm{f}(\bm{r}_1(t))$. Put $\bm{h} := \bm{r}_1'(0)$. By
+Theorem~\ref{thm:chain_vector}, $\bm{r}_2'(0) = D\bm{f}(\pt{a})\,\bm{h}$;
+therefore $\bm{r}'(0) = (\bm{h}, D\bm{f}(\pt{a})\,\bm{h})$. Conversely, let
+$\bm{h} \in \R^n$. Since $U$ is open, $\pt{a} + t\bm{h} \in U$ for small
+$\abs{t}$, and the curve
+$\bm{r}(t) := (\pt{a} + t\bm{h}, \bm{f}(\pt{a} + t\bm{h}))$ lies in $\Gamma$. It
+satisfies $\bm{r}(0) = \pt{p}$ and, by Theorem~\ref{thm:chain_vector},
+$\bm{r}'(0) = (\bm{h}, D\bm{f}(\pt{a})\,\bm{h})$.
+
+\emph{The two other equalities.} By~\eqref{eq:graph_jacobians},
+$D\bm{G}(\pt{a})\,\bm{h} = (\bm{h}, D\bm{f}(\pt{a})\,\bm{h})$. For
+$\bm{v} = (\bm{h}, \bm{k})$ with $\bm{h} \in \R^n$ and $\bm{k} \in \R^m$,
+\eqref{eq:graph_jacobians} gives
+$D\bm{F}(\pt{p})\,\bm{v} = \bm{k} - D\bm{f}(\pt{a})\,\bm{h}$, which is $\bm{0}$
+if and only if $\bm{k} = D\bm{f}(\pt{a})\,\bm{h}$.
+
+\emph{The dimension.} The vectors $D\bm{G}(\pt{a})\,\bm{h}$ are the linear
+combinations of the $n$ columns of $D\bm{G}(\pt{a})$. By
+Proposition~\ref{prop:graph_jacobians}(a) these columns are linearly
+independent;
+hence they are a basis of $T_{\pt{p}}\Gamma$, and the dimension is $n$.
+\end{proof}
+
+The number $n$ can be read in both descriptions. For $\bm{G}$, it is the number
+of free coordinates $x_1, \dots, x_n$. For $\bm{F}$, it is the number of
+unknowns minus the number of equations: $(n + m) - m = n$. The rows of
+$D\bm{F}(\pt{p})$ are perpendicular to all tangent vectors, because
+$D\bm{F}(\pt{p})\,\bm{v} = \bm{0}$.
+
+The points $\pt{p} + \bm{v}$ with $\bm{v} \in T_{\pt{p}}\Gamma$ are the points
+$(\pt{a} + \bm{h},\ \bm{f}(\pt{a}) + D\bm{f}(\pt{a})\,\bm{h})$. They form the
+graph of the affine approximation $\mathcal{A}_{\pt{a}}\bm{f}$; for $n = 2$ and
+$m = 1$ this is the tangent plane.
+
+\begin{example}[A surface in $\R^3$]\label{ex:graph_surface}
+Let $f(x,y) = 2 - \frac14(x^2 + y^2)$ on the open disk $U$ with center $(0,0)$
+and radius $\frac85$, and let $\pt{a} = (1,0)$. Then $f(1,0) = \frac74$ and
+$Df(x,y) = \begin{pmatrix} -\frac{x}{2} & -\frac{y}{2} \end{pmatrix}$, so
+$Df(1,0) = \begin{pmatrix} -\frac12 & 0 \end{pmatrix}$ and
+\[
+D\bm{G}(1,0) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ -\frac12 & 0 \end{pmatrix},
+\qquad
+F(x,y,z) = z - 2 + \tfrac14(x^2 + y^2), \qquad
+\grad F\bigl(1,0,\tfrac74\bigr)
+= \begin{pmatrix} \frac12 \\ 0 \\ 1 \end{pmatrix}.
+\]
+The two columns are a basis of the tangent vectors at
+$\pt{p} = (1, 0, \frac74)$: the dimension is $2$. Both are perpendicular to
+$\grad F$, since $1\cdot\frac12 + 0 - \frac12\cdot 1 = 0$ and
+$0 + 1 \cdot 0 + 0 = 0$ (Figure~\ref{fig:graph}).
+
+In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y^2$ and $P = (1,1)$, the columns
+of $D\bm{G}(1,1)$ are $(1,0,2)^{\T}$ and $(0,1,2)^{\T}$. The vectors $\bm{v}_1$
+and $\bm{w}$ of that figure are $\Delta x$ times the first column and $\Delta y$
+times the second.
+\end{example}
+
+\begin{figure}[H]
+\centering
+% orthographic view of R^3 (azimuth -60, elevation 25 degrees)
+% f = 2 - (x^2+y^2)/4 on the disk of radius 1.6; p = (1,0,1.75)
+\begin{tikzpicture}[scale=1.75, x={(0.8660cm,-0.2113cm)},
+    y={(0.5cm,0.3660cm)}, z={(0cm,0.9063cm)},
+    mesh/.style={thin, purple!40}]
+    \filldraw[fill=gray!10, draw=gray] plot[domain=0:360, samples=90,
+        smooth cycle] ({1.6*cos(\x)},{1.6*sin(\x)},0);
+    \foreach \q in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2}{
+        \draw[thin, gray!50] (\q,{-sqrt(2.56-\q*\q)},0)
+            -- (\q,{sqrt(2.56-\q*\q)},0);
+        \draw[thin, gray!50] ({-sqrt(2.56-\q*\q)},\q,0)
+            -- ({sqrt(2.56-\q*\q)},\q,0);
+    }
+    \draw[vect, red!75!black] (1,0,0) -- (1.6,0,0);
+    \draw[vect, teal!75!black] (1,0,0) -- (1,0.6,0);
+    \node[slab, red!75!black, anchor=west] at (1.62,0,0) {$\bm{e}_1$};
+    \node[slab, teal!75!black, anchor=west] at (1.02,0.64,0)
+        {$\bm{e}_2$};
+    \draw[dotted, thick] (1,0,0) -- (1,0,1.36);
+    \fill (1,0,0) circle (1pt);
+    \node[slab, anchor=north east] at (1,0,0) {$\pt{a}$};
+    \node[lab, gray!80!black] at (-0.75,-0.75,0) {$U$};
+    \filldraw[fill=purple!10, fill opacity=0.85, draw=purple!75!black, thick]
+        plot[domain=0:360, samples=90, smooth cycle]
+        ({1.6*cos(\x)},{1.6*sin(\x)},1.36);
+    \foreach \q in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2}{
+        \draw[mesh] plot[domain=-1:1, samples=30, smooth]
+            (\q,{\x*sqrt(2.56-\q*\q)},
+             {2-(\q*\q+\x*\x*(2.56-\q*\q))/4});
+        \draw[mesh] plot[domain=-1:1, samples=30, smooth]
+            ({\x*sqrt(2.56-\q*\q)},\q,
+             {2-(\q*\q+\x*\x*(2.56-\q*\q))/4});
+    }
+    \filldraw[fill=blue!15, fill opacity=0.6, draw=blue!60!black]
+        (0.3,-0.7,2.1) -- (1.7,-0.7,1.4) -- (1.7,0.7,1.4)
+        -- (0.3,0.7,2.1) -- cycle;
+    \draw[vect, red!75!black] (1,0,1.75) -- (1.6,0,1.45);
+    \draw[vect, teal!75!black] (1,0,1.75) -- (1,0.6,1.75);
+    \draw[vect, orange!90!black] (1,0,1.75) -- (1.3,0,2.35);
+    \fill (1,0,1.75) circle (1pt);
+    \node[slab, anchor=north east] at (1,0,1.75) {$\pt{p}$};
+    \draw[thin, gray] (1.62,0.05,1.45) -- (2.05,0.25,1.45);
+    \node[slab, red!75!black, anchor=west] at (2.05,0.25,1.45)
+        {first column of $D\bm{G}(\pt{a})$};
+    \draw[thin, gray] (1.03,0.62,1.76) -- (1.85,0.9,1.95);
+    \node[slab, teal!75!black, anchor=west] at (1.85,0.9,1.95)
+        {second column of $D\bm{G}(\pt{a})$};
+    \node[slab, orange!80!black, anchor=west] at (1.33,0,2.38)
+        {$\grad F(\pt{p})$};
+    \node[lab, purple!75!black, anchor=south east] at (-1.05,0.6,1.75)
+        {$\Gamma$};
+    \draw[vect] (-1.75,-0.35,0.25) -- (-1.75,-0.35,1.1)
+        node[midway, left, lab] {$\bm{G}$};
+\end{tikzpicture}
+\caption{Example~\ref{ex:graph_surface}. The map $\bm{G}$ lifts the disk $U$
+(gray) to the graph $\Gamma$ (purple): each point keeps its coordinates $x$ and
+$y$, and the lines of the grid become curves. The columns of $D\bm{G}(\pt{a})$
+(red and green) lie above the displacements $\bm{e}_1$ and $\bm{e}_2$ and span
+the tangent plane at $\pt{p}$ (blue); $\grad F(\pt{p})$ (orange) is
+perpendicular to this plane. All five vectors are drawn at $0.6$ of their
+length.}
+\label{fig:graph}
+\end{figure}
+
+\begin{example}[Curves]\label{ex:graph_curves}
+A graph with $n = 1$ has dimension $1$: it is a curve, whatever $m$ is.
+\begin{itemize}
+\item For $n = m = 1$, let $\phi(x) = \sqrt{25 - x^2}$ as in
+Example~\ref{ex:circle_implicit}. The tangent vectors of the circle at $(3,4)$
+are the multiples of $(1, \phi'(3))^{\T} = (1, -\frac34)^{\T}$. For
+$F(x,y) = y - \phi(x)$ we have $\grad F(3,4) = (\frac34, 1)^{\T}$, and
+$1\cdot\frac34 - \frac34\cdot 1 = 0$.
+\item For $n = 1$ and $m = 2$, the curve of Example~\ref{ex:system} in $\R^3$ is
+near $(1,2,3)$ the graph of $\bm{\phi} = (\phi_1, \phi_2)^{\T}$, with
+$D\bm{\phi}(1) = (-2, 1)^{\T}$. Its tangent vectors at $(1,2,3)$ are the
+multiples of $(1,-2,1)^{\T}$. This curve is the intersection of the sphere and
+the plane of that example. The gradients of the two equations are
+$(2,4,6)^{\T}$ and $(1,1,1)^{\T}$ at $(1,2,3)$, and both are perpendicular to
+$(1,-2,1)^{\T}$: $2 - 8 + 6 = 0$ and $1 - 2 + 1 = 0$.
+\end{itemize}
+\end{example}
+
+\begin{warningbox}[A Continuous Graph Need Not Have Tangents]
+The function $f(x) = \abs{x}$ is continuous, so its graph is a curve by
+Proposition~\ref{prop:graph_copy} (Figure~\ref{fig:three_graphs}, middle). But
+$f$
+is not differentiable at $0$, and at the corner $(0,0)$ the
+only tangent vector is $\bm{0}$. Indeed, let $\bm{r}(t) = (x(t), \abs{x(t)})$ be
+differentiable at $0$ with $x(0) = 0$, and let $c := x'(0)$. For $t \neq 0$ the
+second entry of $\frac{\bm{r}(t) - \bm{r}(0)}{t}$ is
+$\frac{\abs{x(t)}}{t} = \frac{\abs{t}}{t}\,\abs{\frac{x(t)}{t}}$. As $t \to 0$
+it tends to $\abs{c}$ from the right and to $-\abs{c}$ from the left. Since the
+limit exists, $\abs{c} = -\abs{c}$; therefore $c = 0$ and $\bm{r}'(0) = \bm{0}$.
+A curve can pass through the corner only by stopping there, and the graph has no
+tangent line at $(0,0)$.
+\end{warningbox}
+
+\paragraph{Sets given by equations.} Let $\bm{F}\colon N \to \R^m$ be any $C^1$
+map on an open set $N \subseteq \R^{n+m}$ with $n \ge 1$, let
+$S = \{\pt{p} \in N : \bm{F}(\pt{p}) = \ptzero\}$, and let $\pt{c} \in S$ be a
+point where $D\bm{F}(\pt{c})$ has rank $m$. After renumbering the coordinates,
+Theorem~\ref{thm:implicit_fn} applies: near $\pt{c}$, the set $S$ is the graph
+of a $C^1$ map $\bm{\phi}$ of $n$ variables. By
+Proposition~\ref{prop:graph_dim}, $S$ has dimension $n$ at $\pt{c}$: each of the
+$m$ independent equations removes one dimension from the $n + m$ dimensions of
+the space. This is the constraint set of Section~\ref{sec:lagrange}. The
+gradients of the constraints are perpendicular to the tangent vectors, and the
+condition of Lagrange says that $\grad f(\pt{c})$ is perpendicular to them too.
+
+\Needspace{7cm} % the references on one page
 \begin{thebibliography}{9}
 \addcontentsline{toc}{section}{References}
 
