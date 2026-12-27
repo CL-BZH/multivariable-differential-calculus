@@ -2098,20 +2098,40 @@ the origins. A new frame in $\R^n$ consists of a new origin $\pt{x}_0$ and of a
 basis, the columns of an invertible matrix $M_1$: a point $\pt{x}$ has the new
 coordinates $\tilde{\pt{x}}$ given by $\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
 In
-the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$. A map
-$\pt{y} = \bm{f}(\pt{x})$ is written in the new coordinates as
+the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
+invertible matrix $M_2$.
+
+\begin{proposition*}[Change of Frames]
+Let $U \subseteq \R^n$ be open, let $\bm{f}\colon U \to \R^m$, and let
+$\pt{a} = \pt{x}_0 + M_1\tilde{\pt{a}} \in U$. In the new coordinates the map
+$\pt{y} = \bm{f}(\pt{x})$ is
 \[
 \tilde{\bm{f}}(\tilde{\pt{x}})
 = M_2^{-1}\bigl(\bm{f}(\pt{x}_0 + M_1\tilde{\pt{x}}) - \pt{y}_0\bigr),
-\qquad\text{and so}\qquad
-D\tilde{\bm{f}}(\tilde{\pt{a}}) = M_2^{-1}\,D\bm{f}(\pt{a})\,M_1
-\quad\text{for } \pt{a} = \pt{x}_0 + M_1\tilde{\pt{a}},
 \]
-by Theorem~\ref{thm:chain_vector}, because the affine maps
-$\tilde{\pt{x}} \mapsto \pt{x}_0 + M_1\tilde{\pt{x}}$ and
-$\pt{y} \mapsto M_2^{-1}(\pt{y} - \pt{y}_0)$ have the Jacobian matrices $M_1$
-and
-$M_2^{-1}$.
+defined for all $\tilde{\pt{x}} \in \R^n$ with
+$\pt{x}_0 + M_1\tilde{\pt{x}} \in U$. The map $\tilde{\bm{f}}$ is differentiable
+at $\tilde{\pt{a}}$ if and only if $\bm{f}$ is differentiable at $\pt{a}$, and
+then $D\tilde{\bm{f}}(\tilde{\pt{a}}) = M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$.
+\end{proposition*}
+
+\begin{proof}
+The maps $S_1(\tilde{\pt{x}}) := \pt{x}_0 + M_1\tilde{\pt{x}}$ and
+$S_2(\pt{y}) := M_2^{-1}(\pt{y} - \pt{y}_0)$ are affine, so their remainders
+in~\eqref{eq:little_o_vector} are $\bm{0}$: they are differentiable at every
+point, with the Jacobian matrices $M_1$ and $M_2^{-1}$. If $\bm{f}$ is
+differentiable at $\pt{a} = S_1(\tilde{\pt{a}})$, then
+Theorem~\ref{thm:chain_vector}, applied twice to
+$\tilde{\bm{f}} = S_2 \circ \bm{f} \circ S_1$, shows that $\tilde{\bm{f}}$ is
+differentiable at $\tilde{\pt{a}}$ with the Jacobian matrix
+$M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$. Conversely,
+$\bm{f} = S_2^{-1} \circ \tilde{\bm{f}} \circ S_1^{-1}$, and the maps
+$S_1^{-1}(\pt{x}) = M_1^{-1}(\pt{x} - \pt{x}_0)$ and
+$S_2^{-1}(\tilde{\pt{y}}) = \pt{y}_0 + M_2\tilde{\pt{y}}$ are affine too;
+therefore, by Theorem~\ref{thm:chain_vector}, if $\tilde{\bm{f}}$ is
+differentiable at $\tilde{\pt{a}}$, then $\bm{f}$ is differentiable at $\pt{a}$.
+\end{proof}
+
 For example, if $m = 2$ and the second
 coordinate of $\pt{y}$ is an angle in radians and $\tilde{\pt{y}}$ gives it in
 degrees, then $M_1 = I_n$, $\pt{x}_0 = \ptzero$, $\pt{y}_0 = \ptzero$ and $M_2$
@@ -2121,7 +2141,9 @@ the
 Jacobian matrix is multiplied by $\frac{180}{\pi}$. The origins $\pt{x}_0$ and
 $\pt{y}_0$ have disappeared from the formula: the
 derivative acts on displacements, and a displacement does not depend on an
-origin. The definitions and the chain rule therefore make sense for maps between
+origin. The norm of the column of a displacement does depend on the basis, but
+by the proposition differentiability does not. The definitions and the chain
+rule therefore make sense for maps between
 finite-dimensional affine spaces, that is, spaces of points with displacements
 but without a distinguished origin. After a choice of frames one is back in
 $\R^n$ and $\R^m$.
@@ -2297,9 +2319,10 @@ associative; therefore
     \node[lab, blue!70!black, anchor=east] at (-0.6,0.3) {start: $\pt{x}_0$};
 \end{tikzpicture}
 \caption{Reverse mode for $N = 3$. The forward pass (blue, left to right)
-computes and stores $\pt{x}_1, \pt{x}_2, \pt{x}_3$. The backward pass (red,
-right to left) carries only the row vectors $\bm{v}_k^{\T}$; the matrices
-$J_k$ are taken at the stored points $\pt{x}_{k-1}$.}
+computes $\pt{x}_1, \pt{x}_2, \pt{x}_3$ and stores the points
+$\pt{x}_0, \pt{x}_1, \pt{x}_2$. The backward pass (red, right to left) carries
+only the row vectors $\bm{v}_k^{\T}$; the matrix $J_k$ is taken at the stored
+point $\pt{x}_{k-1}$.}
 \label{fig:reverse}
 \end{figure}
 
@@ -2339,8 +2362,11 @@ about $500$ times more. Reverse mode has two limits:
 \begin{itemize}
 \item one backward pass gives one row vector $\bm{v}^{\T}D\bm{f}(\pt{x}_0)$. The
 full Jacobian matrix needs $n_N$ passes, with $\bm{v} = \bm{e}_1, \dots,
-\bm{e}_{n_N}$. For few inputs and many outputs, computing the $n_0$ columns
-$D\bm{f}(\pt{x}_0)\bm{e}_j$ from the right (\textbf{forward mode}) is cheaper;
+\bm{e}_{n_N}$. The matrix can also be computed column by column, from the right:
+$D\bm{f}(\pt{x}_0)\bm{e}_j = J_N(\cdots(J_2(J_1\bm{e}_j))\cdots)$ for
+$j = 1, \dots, n_0$ (\textbf{forward mode}). One such pass costs
+$\sum_{k=1}^N n_kn_{k-1}$ too; therefore forward mode is cheaper if there are
+fewer inputs than outputs, $n_0 < n_N$;
 \item the points $\pt{x}_0, \dots, \pt{x}_{N-1}$ of the forward pass must be
 stored, or computed again.
 \end{itemize}
@@ -2403,7 +2429,8 @@ $\bm{v} = \grad\mathcal{E}(\bm{y}) = (y_1 - 8,\ y_2 - 3)^{\T}
 = (1,-2)^{\T}$. Since $\sigma'(s) = 2s$, we have
 $\bm{w} = (1\cdot 6,\ -2\cdot 2)^{\T} = (6,-4)^{\T}$. By
 Theorem~\ref{thm:chain_vector} and Proposition~\ref{prop:layer}, the
-derivatives of the error with respect to $\bm{x}$, $C$ and $\bm{d}$ are
+derivatives of the error with respect to $\bm{x}$, $C$ and $\bm{d}$ are those of
+$\bm{v}^{\T}\bm{y}$ with the fixed vector $\bm{v} = (1,-2)^{\T}$, that is
 \[
 C^{\T}\bm{w} = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}
 \begin{pmatrix} 6 \\ -4 \end{pmatrix}
@@ -2442,10 +2469,12 @@ $\norm{\bm{\varphi}(\pt{p}_1) - \bm{\varphi}(\pt{p}_2)}
 Put $\bm{w} := \bm{\varphi}(\pt{p}_1) - \bm{\varphi}(\pt{p}_2)$; if
 $\bm{w} = \bm{0}$ there is nothing to prove. The segment
 $\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)$, $0 \le \tau \le 1$, lies in $C$ by
-convexity. By Theorem~\ref{thm:chain_vector}, the real function
+convexity. Since $U$ is open and contains $\pt{p}_1$ and $\pt{p}_2$, the points
+with $\tau$ slightly below $0$ or above $1$ lie in $U$ too, so the real function
 $\omega(\tau) := \bm{w} \cdot
 \bm{\varphi}\bigl(\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)\bigr)$
-is differentiable on $[0,1]$ with
+is defined on an open interval containing $[0,1]$. By
+Theorem~\ref{thm:chain_vector} it is differentiable on $[0,1]$ with
 \[
 \omega'(\tau) = \bm{w} \cdot
 D\bm{\varphi}\bigl(\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)\bigr)
@@ -3199,8 +3228,10 @@ extremum.
 
 The multipliers are more than auxiliary unknowns. Replace the constraint
 $\bm{F}(\pt{p}) = \ptzero$ by $\bm{F}(\pt{p}) = \pt{b}$, where the levels
-$\pt{b} = (b_1, \dots, b_m)^{\T}$ may vary. The multiplier $\lambda_i$ is the
-rate at which the optimal value changes with the level $b_i$.
+$\pt{b} = (b_1, \dots, b_m)^{\T}$ may vary. If the point where the optimal value
+is attained depends on $\pt{b}$ in a differentiable way, then the multiplier
+$\lambda_i$ is the rate at which the optimal value changes with the level
+$b_i$.
 
 \begin{proposition}[Sensitivity of the Optimal Value]\label{prop:sensitivity}
 Let $U \subseteq \R^{n+m}$ be open, let $f\colon U \to \R$ and
@@ -3220,10 +3251,13 @@ differentiable at $\pt{b}_0$, and
 \]
 \end{proposition}
 
-In the applications, $\bm{\pi}(\pt{b})$ is the extremum of $f$ on the set
-$\{\bm{F} = \pt{b}\}$ and $\nu(\pt{b})$ is the optimal value; (ii) is then
-Theorem~\ref{thm:lagrange} for the constraint $\bm{F} - \pt{b}_0 = \bm{0}$,
-which has the same Jacobian matrix as $\bm{F}$.
+In the applications, $\bm{\pi}(\pt{b})$ is a point where $f$ attains its
+maximum, or its minimum, on the set $\{\bm{F} = \pt{b}\}$, and
+$\nu(\pt{b})$ is the optimal value. For $n \ge 1$, (ii) then follows from (i) by
+Theorem~\ref{thm:lagrange} for the constraint $\bm{F} - \pt{b}_0 = \bm{0}$: this
+constraint has the same Jacobian matrix as $\bm{F}$, and the equality
+$D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0) = I_m$ of the next proof shows that the
+rank of $D\bm{F}(\pt{c})$ is $m$.
 
 \begin{proof}
 With $\bm{\lambda}^{\T} = (\lambda_1, \dots, \lambda_m)$, condition (ii) reads
@@ -3243,9 +3277,14 @@ $\pd{\nu}{b_i}(\pt{b}_0) = \lambda_i$.
 
 \begin{keyidea}[The Economic Reading: a Shadow Price]
 Let $f$ be a revenue to be maximized, and let $F(\pt{p}) = b$ say that the
-available quantity $b$ of a resource is used up. One more small unit raises the
-best revenue by about $\lambda$. Hence $\lambda$, the \textbf{shadow price} of
-the resource, is the highest price worth paying for one more unit.
+available quantity $b$ of a resource is used up. Under the hypotheses of
+Proposition~\ref{prop:sensitivity}, a small additional quantity $\Delta b$
+changes the best revenue by about $\lambda\,\Delta b$. The multiplier $\lambda$
+is thus a revenue per unit of the resource, called the \textbf{shadow price} of
+the resource. If $\lambda > 0$, a small additional quantity is worth buying as
+long as its price per unit is less than $\lambda$. If $\lambda < 0$, it lowers
+the best revenue, because the equation $F(\pt{p}) = b$ does not allow us to
+leave a part of the resource unused.
 \end{keyidea}
 
 \begin{example}[The linear function on a circle of variable radius]
@@ -3309,8 +3348,10 @@ $f(x,y) = x$ on $y^2 - x^3 = b$; for $b = 0$ this is the cusp of
 Figure~\ref{fig:lagrange}, where the rank is $0$. On the curve
 $x^3 = y^2 - b \ge -b$, with equality for $y = 0$. Therefore the minimum is
 $\nu(b) = \sqrt[3]{-b} = -\sqrt[3]{b}$, which is not differentiable at $b = 0$
-(Figure~\ref{fig:sensitivity}, right). Both conclusions fail together: there is
-no multiplier at the cusp, and the optimal value has no finite rate of change.
+(Figure~\ref{fig:sensitivity}, right). Here the conclusions of
+Theorem~\ref{thm:lagrange} and of Proposition~\ref{prop:sensitivity} fail
+together: there is no multiplier at the cusp, and the optimal value has no
+finite rate of change.
 \end{warningbox}
 
 \begin{remark}
@@ -3320,9 +3361,10 @@ partial derivatives, consider the $n + 2m$ equations
 \grad f(\pt{p}) - \sum_{i=1}^m \lambda_i\grad F_i(\pt{p}) = \bm{0}, \qquad
 \bm{F}(\pt{p}) - \pt{b} = \bm{0}
 \]
-for the $n + 2m$ unknowns $(\pt{p}, \bm{\lambda})$. If their Jacobian matrix
-with respect to $(\pt{p}, \bm{\lambda})$ is invertible, then by
-Theorem~\ref{thm:implicit_fn} the solution near $(\pt{c}, \bm{\lambda})$ is a
+for the $n + 2m$ unknowns $(\pt{p}, \bm{\lambda})$. For $\pt{b} = \pt{b}_0$ they
+have a solution with $\pt{p} = \pt{c}$. If the Jacobian matrix of the left-hand
+sides with respect to $(\pt{p}, \bm{\lambda})$ is invertible at this solution,
+then by Theorem~\ref{thm:implicit_fn} the solution near it is a
 $C^1$ function of $\pt{b}$ near $\pt{b}_0$, and
 Proposition~\ref{prop:sensitivity} applies to its component $\bm{\pi}(\pt{b})$.
 (That $\bm{\pi}(\pt{b})$ is still the extremum for $\pt{b} \neq \pt{b}_0$ must
@@ -3371,7 +3413,10 @@ $\lambda_1, \dots, \lambda_m$ and $\mu_1, \dots, \mu_k$ such that
 \end{align}
 \end{theorem}
 
-Complementary slackness says that $\mu_i = 0$ whenever $G_i$ is inactive. The
+Complementary slackness says that $\mu_i = 0$ whenever $G_i$ is inactive. If
+there is no equation and no active inequality, there are no gradients that could
+be dependent: the hypothesis is satisfied, and the theorem says that
+$\grad f(\pt{c}) = \bm{0}$. The
 idea of the proof is to use the constraint functions themselves as new
 coordinates near $\pt{c}$. In these coordinates $S$ is described by equations
 $w_j = 0$ and inequalities $w_j \le 0$, and one-variable calculus suffices.
@@ -3394,7 +3439,9 @@ transposes of the basis vectors, so $D\bm{\Psi}(\pt{c})$ is invertible. By
 Theorem~\ref{thm:inverse_fn}, $\bm{\Psi}$ is a bijection from an open
 neighborhood $V$ of $\pt{c}$ to an open neighborhood $W$ of $\ptzero$, with a
 $C^1$ inverse. We choose $V$ so small that the inactive constraints hold on $V$
-and that $f \ge f(\pt{c})$ on $S \cap V$.
+and that $f \ge f(\pt{c})$ on $S \cap V$. (If $V$ is replaced by a smaller open
+neighborhood of $\pt{c}$, then $W$ is replaced by its image, which is open
+because $\bm{\Psi}^{-1}$ is continuous.)
 
 \emph{Step 2: the problem in these coordinates.} Let
 $\chi(\pt{w}) := f\bigl(\bm{\Psi}^{-1}(\pt{w})\bigr)$ for $\pt{w} \in W$. The
@@ -3450,9 +3497,11 @@ unique.
 On an equality constraint one may not leave the level $F_j = 0$ on either side,
 so $\lambda_j$ can have both signs. An inequality may be left towards
 $G_i < 0$. At a minimum, moving inwards must not decrease $f$. With one active
-constraint, $\grad f(\pt{c}) = -\mu\grad G(\pt{c})$: the direction
-$-\grad f(\pt{c})$ in which $f$ decreases fastest points out of the feasible
-set. For a \emph{maximum} of $f$, apply Theorem~\ref{thm:kkt} to $-f$.
+constraint $G \le 0$ and no equation, $\grad f(\pt{c}) = -\mu\grad G(\pt{c})$.
+If $\mu > 0$, the direction $-\grad f(\pt{c}) = \mu\grad G(\pt{c})$, in which
+$f$ decreases fastest, points out of the feasible set; if $\mu = 0$, then
+$\grad f(\pt{c}) = \bm{0}$.
+For a \emph{maximum} of $f$, apply Theorem~\ref{thm:kkt} to $-f$.
 \end{keyidea}
 
 \begin{example}[The point of a disk closest to a given point]\label{ex:kkt}
@@ -3530,23 +3579,37 @@ $\grad f = \bm{0}$ at the minimum.}
 \label{fig:kkt}
 \end{figure}
 
-The multiplier $\mu$ is again a sensitivity. On the disk
-$x^2 + y^2 \le b$ with $0 < b < 20$, the point closest to $(2,4)$ is at the
-distance $\sqrt{20} - \sqrt{b}$, so the minimum of $f$ is
-$\nu(b) = (\sqrt{20} - \sqrt{b})^2$ and
+\begin{example}[The multiplier of the disk as a sensitivity]
+\label{ex:kkt_sensitivity}
+Replace the disk of Example~\ref{ex:kkt} by $x^2 + y^2 \le b$ with $0 < b < 20$,
+and let $\pt{z} = (2,4)$, so that $\norm{\pt{z} - \ptzero} = \sqrt{20}$. For
+every point $\pt{p}$ of the disk, the triangle inequality gives
+\[
+\norm{\pt{p} - \pt{z}} \ge \norm{\pt{z} - \ptzero} - \norm{\pt{p} - \ptzero}
+\ge \sqrt{20} - \sqrt{b} > 0,
+\]
+with equality at the point $\bm{\pi}(b) = \sqrt{\frac{b}{20}}\,(2,4)$ of the
+circle $x^2 + y^2 = b$. Therefore the minimum of $f$ on the disk is
+$\nu(b) = (\sqrt{20} - \sqrt{b})^2$, and
 \[
 \nu'(b) = -\frac{\sqrt{20} - \sqrt{b}}{\sqrt{b}}, \qquad
 \nu'(5) = -\frac{2\sqrt5 - \sqrt5}{\sqrt5} = -1 = -\mu.
 \]
-Enlarging the feasible set lowers the minimum, at the rate $\mu$.
+Here enlarging the disk lowers the minimum; at $b = 5$ the rate is $\mu = 1$.
+The sign agrees
+with Proposition~\ref{prop:sensitivity} for the equation $x^2 + y^2 = b$: in
+$\grad f = -\mu\grad G$ the number $-\mu$ has the place of $\lambda$. For
+$b \ge 20$ the disk contains $(2,4)$; the minimum is then $0$, and enlarging the
+disk changes nothing.
+\end{example}
 
 Like the equation of Lagrange, the conditions of Theorem~\ref{thm:kkt} are
 necessary only. They are sufficient for convex problems. We call a $C^1$
-function $G\colon \R^n \to \R$ \textbf{convex} if its graph lies above all its
-tangent planes:
+function $G\colon \R^n \to \R$ \textbf{convex} if its graph lies on or above all
+its tangent planes:
 $G(\pt{p}) \ge G(\pt{c}) + \grad G(\pt{c})\cdot(\pt{p} - \pt{c})$ for all
 $\pt{p}, \pt{c} \in \R^n$. (For $C^1$ functions this is equivalent to the
-definition with chords.)
+definition with chords; we do not use this fact.)
 
 \begin{proposition}[Sufficiency for Convex Problems]\label{prop:convex}
 Let $U = \R^n$, let $f$ and $G_1, \dots, G_k$ be convex, and let each $F_j$ be
@@ -3605,8 +3668,10 @@ examples suffice for us:
 \[
 \ell^1 = \Bigl\{\bm{x} = (x_1, x_2, \dots) : \sum_{k=1}^\infty\abs{x_k}
 < \infty\Bigr\}, \quad \norm{\bm{x}} = \sum_{k=1}^\infty\abs{x_k};
-\qquad
-\ell^2, \quad \norm{\bm{x}} = \Bigl(\sum_{k=1}^\infty x_k^2\Bigr)^{1/2}.
+\]
+\[
+\ell^2 = \Bigl\{\bm{x} : \sum_{k=1}^\infty x_k^2 < \infty\Bigr\}, \quad
+\norm{\bm{x}} = \Bigl(\sum_{k=1}^\infty x_k^2\Bigr)^{1/2}.
 \]
 The sequence whose $k$-th entry is $1$ and whose other entries are $0$ is again
 written $\bm{e}_k$.
@@ -3614,13 +3679,20 @@ written $\bm{e}_k$.
 A linear map $L\colon X \to Y$ is \textbf{bounded} if
 $\norm{L}_{\op} := \sup\{\norm{L\bm{h}} : \norm{\bm{h}} \leq 1\} < \infty$. Then
 $\norm{L\bm{h}} \le \norm{L}_{\op}\norm{\bm{h}}$ for all $\bm{h} \in X$; hence
-$L$ is continuous. On $\R^n$ every linear map is bounded, by
-Lemma~\ref{lem:opnorm}. In infinite dimensions this is no longer automatic. On
+$L$ is continuous. Every linear map $\R^n \to \R^m$ is bounded, by
+Lemma~\ref{lem:opnorm}. In infinite dimensions this is no longer automatic.
+
+\begin{example}[An unbounded linear map]\label{ex:unbounded}
+On
 the space of sequences with finitely many nonzero entries, with the norm of
 $\ell^1$ (a normed space that is not complete), the linear map
 $L(\bm{x}) = \sum_k k\,x_k$ satisfies $\norm{\bm{e}_k} = 1$ and
-$L(\bm{e}_k) = k$, so it is unbounded. The definitions must therefore require
-boundedness.
+$L(\bm{e}_k) = k$ for every $k$; therefore $L$ is unbounded.
+\end{example}
+
+Unbounded linear maps exist on every infinite-dimensional Banach space too, but
+the proof uses the axiom of choice and gives no formula. The definitions must
+therefore require boundedness.
 
 \begin{definition}[Gateaux and Fr\'echet Derivatives]\label{def:frechet}
 Let $U \subseteq X$ be open, $f\colon U \to Y$ and $\pt{a} \in U$.
@@ -3640,11 +3712,43 @@ linear map $L\colon X \to Y$ such that
 \end{definition}
 
 In (a) the limit is taken for each direction separately; in (b) it is uniform
-over all directions. Fr\'echet differentiability implies Gateaux
-differentiability with the same $L$: for $\bm{h} \neq \bm{0}$, replace $\bm{h}$
-by $t\bm{h}$ in (b) and multiply the quotient by $\norm{\bm{h}}$. In both cases
-the limit in (a) determines $L$, which is therefore unique and is written
-$Df(\pt{a})$. On $\R^n$, Fr\'echet differentiability is the differentiability of
+over all directions.
+
+\begin{proposition}[First Consequences in Banach Spaces]
+\label{prop:frechet_first}
+Let $U \subseteq X$ be open, $f\colon U \to Y$ and $\pt{a} \in U$.
+\begin{enumerate}[label=(\alph*)]
+\item If $f$ is Gateaux differentiable at $\pt{a}$, then the map $L$ is unique.
+\item If $f$ is Fr\'echet differentiable at $\pt{a}$ with the map $L$, then $f$
+is Gateaux differentiable at $\pt{a}$ with the same $L$, and $L$ is unique.
+\item If $f$ is Fr\'echet differentiable at $\pt{a}$, then $f$ is continuous at
+$\pt{a}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For each $\bm{h} \in X$ the vector $L(\bm{h})$ is a limit that depends on
+$f$, $\pt{a}$ and $\bm{h}$ only.
+
+(b) For $\bm{h} = \bm{0}$ the difference quotient and $L(\bm{h})$ are $\bm{0}$.
+Let $\bm{h} \neq \bm{0}$. For small $t \neq 0$, since $L(t\bm{h}) = tL(\bm{h})$,
+\[
+\norm{\frac{f(\pt{a} + t\bm{h}) - f(\pt{a})}{t} - L(\bm{h})}
+= \norm{\bm{h}}\,
+\frac{\norm{f(\pt{a} + t\bm{h}) - f(\pt{a}) - L(t\bm{h})}}{\norm{t\bm{h}}}.
+\]
+As $t \to 0$ we have $t\bm{h} \to \bm{0}$, so the right-hand side tends to $0$.
+Therefore $f$ is Gateaux differentiable with $L$, and by (a) $L$ is unique.
+
+(c) For small $\bm{h} \neq \bm{0}$ the quotient in
+Definition~\ref{def:frechet}(b) is at most $1$; hence
+$\norm{f(\pt{a} + \bm{h}) - f(\pt{a})} \le \norm{L(\bm{h})} + \norm{\bm{h}}
+\le (\norm{L}_{\op} + 1)\norm{\bm{h}}$, which tends to $0$ as
+$\bm{h} \to \bm{0}$.
+\end{proof}
+
+In both cases the unique map $L$ is written $Df(\pt{a})$. On $\R^n$, Fr\'echet
+differentiability is the differentiability of
 Definitions~\ref{def:diff_scalar} and~\ref{def:diff_vector}.
 
 The two notions already differ on $\R^2$, as Section~\ref{sec:hierarchy} shows
@@ -3663,7 +3767,7 @@ gives $\frac43 \neq 1 + \frac12$.
 
 \begin{theorem}[Chain Rule in Banach Spaces]\label{thm:chain_banach}
 Let $U \subseteq X$ and $V \subseteq Y$ be open. If $f\colon U \to V$ is
-Fr\'echet differentiable at $\pt{a}$ and $g\colon V \to Z$ is Fr\'echet
+Fr\'echet differentiable at $\pt{a} \in U$ and $g\colon V \to Z$ is Fr\'echet
 differentiable at $\pt{b} = f(\pt{a})$, then $g \circ f$ is Fr\'echet
 differentiable at $\pt{a}$ and
 $D(g \circ f)(\pt{a}) = Dg(\pt{b})\,Df(\pt{a})$.
@@ -3761,7 +3865,8 @@ By (a) the second quotient tends to $L(\bm{u})$; therefore the first one does
 too.
 
 (c) If $f$ were Fr\'echet differentiable at $\pt{a}$, its derivative would be
-the Gateaux derivative $L$. Let $\bm{h}_k := -2a_k\bm{e}_k$. Adding $\bm{h}_k$
+the Gateaux derivative $L$, by Proposition~\ref{prop:frechet_first}(b). Let
+$\bm{h}_k := -2a_k\bm{e}_k$. Adding $\bm{h}_k$
 to $\pt{a}$ changes the sign of the $k$-th entry and nothing else
 (Figure~\ref{fig:l1}), so $\norm{\pt{a} + \bm{h}_k} = \norm{\pt{a}}$. Moreover
 $\norm{\bm{h}_k} = 2\abs{a_k} \to 0$, because the terms of a convergent series
@@ -3844,8 +3949,8 @@ third property (Figure~\ref{fig:banach}).
 \end{tikzpicture}
 \caption{The hierarchy in Banach spaces. The green arrows are implications; the
 dashed red arrows are the converses, which fail. In $\R^n$ the first converse
-holds, by Proposition~\ref{prop:hadamard}: this is what the compactness of the
-unit sphere gives.}
+holds, by Proposition~\ref{prop:hadamard} (for maps into $\R^m$, applied to each
+component): this is what the compactness of the unit sphere gives.}
 \label{fig:banach}
 \end{figure}
 
@@ -3897,7 +4002,11 @@ $\bm{h} \to \bm{0}$, by hypothesis.
 A map is \textbf{$C^1$} on $U \subseteq X$ if it is Fr\'echet differentiable at
 every point and $\norm{Dg(\pt{x}) - Dg(\pt{a})}_{\op} \to 0$ as
 $\pt{x} \to \pt{a}$, for each $\pt{a} \in U$. Three steps of
-Section~\ref{sec:inverse} used finite dimension:
+Section~\ref{sec:inverse} used finite dimension and need a replacement
+(Table~\ref{tab:banach}). A fourth step becomes shorter: in Step~1 of the proof
+of Theorem~\ref{thm:inverse_fn} we deduced
+$\norm{A - D\bm{g}(\pt{p})}_{\op} \to 0$ from the continuity of the entries,
+whereas now this limit is part of the definition of $C^1$.
 
 \begin{table}[H]
 \centering
@@ -3926,9 +4035,14 @@ replaced.}
 \label{tab:banach}
 \end{table}
 
-The second row is a real obstacle. On $\ell^2$ the shift
-$(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)$ preserves the norm, so its
-kernel is $\{\bm{0}\}$, but it is not surjective: $\bm{e}_1$ is not a value.
+The second row is a real obstacle, as the next example shows.
+
+\begin{example}[Injective but not surjective]\label{ex:shift}
+On $\ell^2$ the shift $(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)$ is linear
+and preserves the norm, so its kernel is $\{\bm{0}\}$. The first entry of each
+of its values is $0$; hence $\bm{e}_1$ is not a value, and the shift is not
+surjective.
+\end{example}
 
 \begin{lemma}[Neumann Series]\label{lem:neumann}
 Let $E\colon X \to X$ be linear and bounded with
@@ -3988,8 +4102,9 @@ Theorem~\ref{thm:chain_banach} and~\eqref{eq:half_banach},
 $\omega'(\tau) \le \frac12\norm{\pt{p}_1 - \pt{p}_2}$.
 
 \emph{Steps 2, 3 and 5.} These steps of the proof of
-Theorem~\ref{thm:inverse_fn} use only the bound of Step~1, the triangle
-inequality, the bounds
+Theorem~\ref{thm:inverse_fn} use only the bound of Step~1, the differentiability
+of $g$, the continuity of $g$ (Proposition~\ref{prop:frechet_first}(c)), the
+linearity of $A^{-1}$ and $B^{-1}$, the triangle inequality, the bounds
 $\norm{A^{-1}\bm{k}} \le \beta\norm{\bm{k}}$ and
 $\norm{B^{-1}\bm{k}} \le \norm{B^{-1}}_{\op}\norm{\bm{k}}$, and
 Lemma~\ref{lem:contraction} on the closed set $\cball{\pt{p}_0}{s}$, which is
