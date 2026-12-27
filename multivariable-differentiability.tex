@@ -2214,6 +2214,7 @@ Every $\bm{v} = (v_1, \dots, v_m)^{\T} \in \R^m$ satisfies
 because $v_i^2 \le v_1^2 + \dots + v_m^2 \le (\abs{v_1} + \dots +
 \abs{v_m})^2$: expanding the last square gives the $v_j^2$ and products that are
 not negative.
+
 Let $L\colon \R^n \to \R^m$ be linear with components $L_1, \dots, L_m$, which
 are linear maps $\R^n \to \R$. Apply~\eqref{eq:components} to the vector
 $\bm{v} = \bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a}) - L(\bm{h})$, whose
@@ -2275,14 +2276,14 @@ $\norm{AB}_{\op} \le \norm{A}_{\op}\norm{B}_{\op}$.
 \begin{proof}
 Let $\norm{\bm{v}} = 1$. The $i$-th component of $A\bm{v}$ is
 $\sum_j A_{ij}v_j$, and the Cauchy--Schwarz inequality gives
-$\bigl(\sum_j A_{ij}v_j\bigr)^2 \le \bigl(\sum_j A_{ij}^2\bigr)
-\norm{\bm{v}}^2 = \sum_j A_{ij}^2$. Adding over $i$ gives
+$\bigl(\sum_j A_{ij}v_j\bigr)^2 \le \bigl(\sum_j
+A_{ij}^2\bigr) \norm{\bm{v}}^2 = \sum_j A_{ij}^2$. Adding over $i$ gives
 $\norm{A\bm{v}}^2 \le \sum_{i,j}A_{ij}^2$, which proves the first claim. For
 $\bm{v} \neq \bm{0}$, the vector $\bm{v}/\norm{\bm{v}}$ has norm $1$, so
 $\norm{A\bm{v}} = \norm{\bm{v}}\,\norm{A\frac{\bm{v}}{\norm{\bm{v}}}}
 \le \norm{A}_{\op}\norm{\bm{v}}$; for $\bm{v} = \bm{0}$ both sides are $0$.
-Finally, for $\bm{w} \in \R^n$ with $\norm{\bm{w}} = 1$, applying this twice
-gives $\norm{AB\bm{w}} \le \norm{A}_{\op}\norm{B\bm{w}}
+Finally, for $\bm{w} \in \R^n$ with $\norm{\bm{w}} = 1$, applying this
+inequality twice gives $\norm{AB\bm{w}} \le \norm{A}_{\op}\norm{B\bm{w}}
 \le \norm{A}_{\op}\norm{B}_{\op}$.
 \end{proof}
 
@@ -2319,6 +2320,7 @@ than $\norm{A}_{\op}$, but it needs no maximization.
 \noindent
 \begin{tikzpicture}[scale=1.45]
     \draw[axis] (-1.5,0) -- (1.75,0) node[right] {$v_1$};
+
     \draw[axis] (0,-1.35) -- (0,1.55) node[above] {$v_2$};
     \draw[very thick, blue!70!black] (0,0) circle (1);
     \draw[vect, gray] (0,0) -- (1,0);
@@ -2330,8 +2332,8 @@ than $\norm{A}_{\op}$, but it needs no maximization.
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=1.45]
-    \draw[axis] (-1.9,0) -- (2.25,0) node[right] {};
-    \draw[axis] (0,-1.75) -- (0,1.95) node[above] {};
+    \draw[axis] (-1.9,0) -- (2.25,0) node[right] {$(A\bm{v})_1$};
+    \draw[axis] (0,-1.75) -- (0,1.95) node[above] {$(A\bm{v})_2$};
     \draw[thick, dashed, orange!90!black] (0,0) circle (1.618034);
     \draw[very thick, blue!70!black] plot[domain=0:360, samples=120,
         smooth cycle] ({cos(\x)+sin(\x)},{sin(\x)});
@@ -2480,8 +2482,7 @@ is $\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})(\pt{a} + \bm{h})$.
 the origins. A new frame in $\R^n$ consists of a new origin $\pt{x}_0$ and of a
 basis, the columns of an invertible matrix $M_1$: a point $\pt{x}$ has the new
 coordinates $\tilde{\pt{x}}$ given by $\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
-In
-the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
+In the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
 invertible matrix $M_2$.
 
 \begin{proposition}[Change of Frames]\label{prop:frames}
@@ -2733,8 +2734,8 @@ From the left,
 = (1\cdot 2 + 5\cdot 2,\ 1\cdot 4 + 5\cdot(-1)) = (12,-1).
 \]
 Hence the gradient of $x + y$ with respect to $(u,v)$ is $(12,-1)^{\T}$. The
-matrix $D\bm{g}(5,0)\,D\bm{f}(1,2)$ was not computed. It gives the same result:
-$(1,1)\left(\begin{smallmatrix} 2 & 4 \\ 10 & -5
+matrix $D\bm{g}(5,0)\,D\bm{f}(1,2)$ was not computed. Using this product gives
+the same result: $(1,1)\left(\begin{smallmatrix} 2 & 4 \\ 10 & -5
 \end{smallmatrix}\right) = (12,-1)$.
 \end{example}
 
@@ -2764,12 +2765,11 @@ fewer inputs than outputs, $n_0 < n_N$;
 stored, or computed again.
 \end{itemize}
 
-\paragraph{No Jacobian matrix has to be formed.}
-The backward pass needs the products $\bm{v}_k^{\T}J_k$, not the matrices
-$J_k$. For a layer of a neural network, there is a formula for these products.
-In this formula $\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are treated as columns
-of
-numbers, and all are written in bold.
+\paragraph{No Jacobian matrix has to be formed.} The backward pass needs the
+products $\bm{v}_k^{\T}J_k$, not the matrices $J_k$. For a layer of a neural
+network, there is a formula for these products. In this formula
+$\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are treated as columns of numbers, and
+all are written in bold.
 
 \begin{proposition}[Vector--Jacobian Products of One Layer]\label{prop:layer}
 Let $\sigma\colon \R \to \R$ be $C^1$, applied to a vector entry by entry. Let
@@ -2860,17 +2860,16 @@ proof needs two tools: a bound for increments, and a method for solving
 equations by iteration.
 
 The bound replaces the equality of the Mean Value Theorem, which fails for maps
-with values in $\R^m$, $m \ge 2$. For
-$\bm{\varphi}(t) = (\cos t, \sin t)^{\T}$ we have
-$\bm{\varphi}(2\pi) - \bm{\varphi}(0) = \bm{0}$, but $\bm{\varphi}'(t)$ has norm
-$1$ for every $t$: no intermediate point gives
+with values in $\R^m$, $m \ge 2$. For $\bm{\varphi}(t) = (\cos t, \sin t)^{\T}$
+we have $\bm{\varphi}(2\pi) - \bm{\varphi}(0) = \bm{0}$, but $\bm{\varphi}'(t)$
+has norm $1$ for every $t$: no intermediate point gives
 $\bm{\varphi}(2\pi) - \bm{\varphi}(0) = 2\pi\,\bm{\varphi}'(t)$. An inequality
-remains true. In it the points must be joined by a segment. A set
-$C \subseteq \R^n$ is \textbf{convex} if it contains, with any two points
-$\pt{p}_1, \pt{p}_2$, the whole segment
+remains true, for two points that are joined by a segment in the set where the
+derivative is bounded. A set $C \subseteq \R^n$ is \textbf{convex} if it
+contains, with any two points $\pt{p}_1, \pt{p}_2$, the whole segment
 $\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)$, $0 \le \tau \le 1$. For example, every
-closed ball $\cball{\pt{a}}{s}$ is convex: if
-$\norm{\pt{p}_1 - \pt{a}} \le s$ and $\norm{\pt{p}_2 - \pt{a}} \le s$, then
+closed ball $\cball{\pt{a}}{s}$ is convex: if $\norm{\pt{p}_1 - \pt{a}} \le s$
+and $\norm{\pt{p}_2 - \pt{a}} \le s$, then
 \[
 \norm{\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2) - \pt{a}}
 = \norm{\tau(\pt{p}_1 - \pt{a}) + (1 - \tau)(\pt{p}_2 - \pt{a})}
@@ -3184,9 +3183,8 @@ where $\hat{\bm{e}}_r = (\cos\theta, \sin\theta)^{\T}$ and
 $\hat{\bm{e}}_\theta = (-\sin\theta, \cos\theta)^{\T}$ are the unit vectors in
 the radial and in the tangential direction. A small displacement
 $\Delta\bm{x} = (\Delta x, \Delta y)^{\T}$ therefore changes the polar
-coordinates by
-$\Delta r \approx \hat{\bm{e}}_r \cdot \Delta\bm{x}$, the radial component of
-the displacement, and
+coordinates by $\Delta r \approx \hat{\bm{e}}_r \cdot \Delta\bm{x}$, the radial
+component of the displacement, and
 $\Delta\theta \approx \frac{1}{r}\,\hat{\bm{e}}_\theta \cdot \Delta\bm{x}$, the
 tangential component (an arc length) divided by the radius.
 
@@ -3792,7 +3790,8 @@ the plane of Example~\ref{ex:system} meet:
 \[
 F_1 = x^2 + y_1^2 + y_2^2 - 14 = 0, \qquad F_2 = x + y_1 + y_2 - 6 = 0.
 \]
-The circle is compact, so a maximum and a minimum exist. The gradients are
+The circle is compact and $f$ is continuous, so a maximum and a minimum exist.
+The gradients are
 $\grad F_1 = (2x, 2y_1, 2y_2)^{\T}$ and $\grad F_2 = (1,1,1)^{\T}$. Neither is
 $\bm{0}$ on the circle. They are parallel only if $x = y_1 = y_2$; then
 $F_2 = 0$ gives $x = y_1 = y_2 = 2$, but $4 + 4 + 4 \neq 14$. Therefore
@@ -3871,13 +3870,12 @@ $\grad F(x,y) = (-3x^2, 2y)^{\T}$ gives $\grad F(0,0) = (0,0)^{\T}$. No
 $\lambda \in \R$ satisfies $(1,0)^{\T} = \lambda(0,0)^{\T}$.
 
 The figure shows what goes wrong. On the circle, the level line of an extremum
-is tangent to the constraint curve. The cusp is the curve
-$(\tau^2, \tau^3)$; the chord from the tip to this point has the direction
-$(1, \tau)$, which tends to $(1,0)$ as $\tau \to 0$. Hence the cusp leaves the
-tip along the $x$-axis, perpendicular to the level line $x = 0$. Both branches
-leave in the \emph{same} direction, in which $f$ increases, so the tip is a
-minimum although
-$\grad f$ is not perpendicular to the curve.
+is tangent to the constraint curve. The cusp is the curve $(\tau^2, \tau^3)$;
+the chord from the tip to this point has the direction $(1, \tau)$, which tends
+to $(1,0)$ as $\tau \to 0$. Hence the cusp leaves the tip along the $x$-axis,
+perpendicular to the level line $x = 0$. Both branches leave in the \emph{same}
+direction, in which $f$ increases, so the tip is a minimum although $\grad f$ is
+not perpendicular to the curve.
 
 In practice, the points of $S$ where the rank is less than $m$ must be examined
 separately.
@@ -3949,9 +3947,9 @@ Proposition~\ref{prop:sensitivity}, a small additional quantity $\Delta b$
 changes the best revenue by about $\lambda\,\Delta b$. The multiplier $\lambda$
 is thus a revenue per unit of the resource, called the \textbf{shadow price} of
 the resource. If $\lambda > 0$, a small additional quantity is worth buying as
-long as its price per unit is less than $\lambda$. If $\lambda < 0$, it lowers
-the best revenue, because the equation $F(\pt{p}) = b$ does not allow us to
-leave a part of the resource unused.
+long as its price per unit is less than $\lambda$. If $\lambda < 0$, a small
+additional quantity lowers the best revenue, because the equation
+$F(\pt{p}) = b$ does not allow us to leave a part of the resource unused.
 \end{keyidea}
 
 \begin{example}[The linear function on a circle of variable radius]
@@ -3959,7 +3957,8 @@ leave a part of the resource unused.
 Maximize $f(x,y) = x + 2y$ on $x^2 + y^2 = b$ with $b > 0$; for $b = 5$ this is
 Example~\ref{ex:lagrange_circle}, where the maximum $5$ was found at $(1,2)$
 with $\lambda = \frac12$. The equations $1 = 2\lambda x$ and $2 = 2\lambda y$
-give $y = 2x$, so $x^2 + 4x^2 = b$, and the maximum is at
+give $y = 2x$, so $x^2 + 4x^2 = b$ and $x = \pm\sqrt{b/5}$. There
+$f(x,2x) = x + 4x = 5x$, which is largest for the sign $+$. The maximum is at
 \[
 \bm{\pi}(b) = \sqrt{\tfrac{b}{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad
 \nu(b) = \sqrt{\tfrac{b}{5}}\,(1 + 2\cdot 2) = \sqrt{5b}, \qquad
@@ -4036,16 +4035,13 @@ for the $n + 2m$ unknowns $(\pt{p}, \bm{\lambda})$. In this remark the
 $\lambda_i$ are unknowns, like the coordinates of $\pt{p}$. For
 $\pt{b} = \pt{b}_0$ the equations have the solution in which $\pt{p} = \pt{c}$
 and the $\lambda_i$ are the numbers of hypothesis (ii). If the Jacobian matrix
-of the left-hand
-sides with respect to $(\pt{p}, \bm{\lambda})$ is invertible at this solution,
-then by Theorem~\ref{thm:implicit_fn} the solution near it is a
+of the left-hand sides with respect to $(\pt{p}, \bm{\lambda})$ is invertible at
+this solution, then by Theorem~\ref{thm:implicit_fn} the solution near it is a
 $C^1$ function of $\pt{b}$ near $\pt{b}_0$, and
 Proposition~\ref{prop:sensitivity} applies to its component $\bm{\pi}(\pt{b})$.
 (That $\bm{\pi}(\pt{b})$ is still the extremum for $\pt{b} \neq \pt{b}_0$ must
-be
-checked separately.) In
-Example~\ref{ex:sensitivity} the equations are $1 - 2\lambda x = 0$,
-$2 - 2\lambda y = 0$, $x^2 + y^2 - b = 0$, and at
+be checked separately.) In Example~\ref{ex:sensitivity} the equations are
+$1 - 2\lambda x = 0$, $2 - 2\lambda y = 0$, $x^2 + y^2 - b = 0$, and at
 $(x,y,\lambda) = (1,2,\frac12)$ the determinant, expanded along its first row,
 is
 \[
@@ -4150,11 +4146,9 @@ satisfies~\eqref{eq:straight} for both signs of $t$. The function
 $t \mapsto \chi(\ptzero + t\bm{e}_j)$ has a local minimum at $t = 0$; therefore
 $\pd{\chi}{w_j}(\ptzero) = 0$.
 \item Let $1 \le i \le q$. For small $t > 0$, the point
-$\ptzero - t\bm{e}_{m+i}$
-satisfies~\eqref{eq:straight}, so
+$\ptzero - t\bm{e}_{m+i}$ satisfies~\eqref{eq:straight}, so
 $\chi(\ptzero - t\bm{e}_{m+i}) - \chi(\ptzero) \ge 0$. Dividing by $-t < 0$ and
-letting
-$t \to 0^+$ gives
+letting $t \to 0^+$ gives
 \[
 \pd{\chi}{w_{m+i}}(\ptzero)
 = \lim_{t \to 0^+}\frac{\chi(\ptzero - t\bm{e}_{m+i}) - \chi(\ptzero)}{-t} \le
@@ -4287,11 +4281,10 @@ $\nu(b) = (\sqrt{20} - \sqrt{b})^2$, and
 \nu'(5) = -\frac{2\sqrt5 - \sqrt5}{\sqrt5} = -1 = -\mu.
 \]
 Here enlarging the disk lowers the minimum; at $b = 5$ the rate is $\mu = 1$.
-The sign agrees
-with Proposition~\ref{prop:sensitivity} for the equation $x^2 + y^2 = b$: in
-$\grad f = -\mu\grad G$ the number $-\mu$ has the place of $\lambda$. For
-$b \ge 20$ the disk contains $(2,4)$; the minimum is then $0$, and enlarging the
-disk changes nothing.
+The sign agrees with Proposition~\ref{prop:sensitivity} for the equation
+$x^2 + y^2 = b$: in $\grad f = -\mu\grad G$ the number $-\mu$ has the place of
+$\lambda$. For $b \ge 20$ the disk contains $(2,4)$; the minimum is then $0$,
+and enlarging the disk changes nothing.
 \end{example}
 
 Like the equation of Lagrange, the conditions of Theorem~\ref{thm:kkt} are
@@ -4415,6 +4408,7 @@ $\grad G_2(\pt{c})$ (Figure~\ref{fig:kkt_corner}).
         {$\bigl(\frac32,\frac32\bigr)$};
     \node[slab, anchor=west] at (3.05,3.0) {$(3,3)$};
     \node[slab, red!75!black, anchor=west] at (2.62,2.1) {$-\grad f$};
+    \node[slab, red!75!black, anchor=south] at (2.3,2.42) {$-\grad f$};
     \node[slab, blue!70!black] at (0.7,0.6) {$S$};
 \end{tikzpicture}
 \caption{Example~\ref{ex:kkt_corner}. The feasible set $S$ is shaded in blue.
@@ -4451,13 +4445,12 @@ unchanged: the chain rule along curves no longer implies differentiability.
 \subsection{Bounded Linear Maps, Gateaux and Fr\'echet Derivatives}
 
 A \textbf{Banach space} is a real vector space with a norm for which every
-Cauchy sequence converges. The spaces $\R^n$ are Banach spaces. In this
-section $X$, $Y$, $Z$ are Banach spaces, and
-all norms are written $\norm{\cdot}$. Points and displacements are now elements
-of
-the same vector space, but we keep the two fonts according to their roles. A map
-between Banach spaces is written with a plain letter ($f$, $g$, $T$), whatever
-its values are. Two examples of Banach spaces suffice for us:
+Cauchy sequence converges. The spaces $\R^n$ are Banach spaces. In this section
+$X$, $Y$, $Z$ are Banach spaces, and all norms are written $\norm{\cdot}$.
+Points and displacements are now elements of the same vector space, but we keep
+the two fonts according to their roles. A map between Banach spaces is written
+with a plain letter ($f$, $g$, $T$), whatever its values are. Two examples of
+Banach spaces suffice for us:
 \[
 \ell^1 = \Bigl\{\bm{x} = (x_1, x_2, \dots) : \sum_{k=1}^\infty\abs{x_k}
 < \infty\Bigr\}, \quad \norm{\bm{x}} = \sum_{k=1}^\infty\abs{x_k};
@@ -4475,23 +4468,22 @@ written $\bm{e}_k$.
 
 A linear map $L\colon X \to Y$ is \textbf{bounded} if
 $\norm{L}_{\op} := \sup\{\norm{L\bm{h}} : \norm{\bm{h}} \leq 1\} < \infty$. For
-$\bm{h} \neq \bm{0}$ we have $\norm{L\bm{h}}
-= \norm{\bm{h}}\,\norm{L\frac{\bm{h}}{\norm{\bm{h}}}}$. For
+$\bm{h} \neq \bm{0}$ we have
+$\norm{L\bm{h}} = \norm{\bm{h}}\,\norm{L\frac{\bm{h}}{\norm{\bm{h}}}}$. For
 $\norm{\bm{h}} \le 1$ this is at most the value at the vector
-$\bm{h}/\norm{\bm{h}}$ of norm $1$; so the vectors of norm $1$ alone give the
-same supremum, and for a matrix $\norm{L}_{\op}$ is the operator norm of
-Section~\ref{sec:genchain}. The same equality gives
+$\bm{h}/\norm{\bm{h}}$ of norm $1$; so, if $X \neq \{\bm{0}\}$, the vectors of
+norm $1$ alone give the same supremum, and for a matrix $\norm{L}_{\op}$ is the
+operator norm of Section~\ref{sec:genchain}. The same equality gives
 $\norm{L\bm{h}} \le \norm{L}_{\op}\norm{\bm{h}}$ for all $\bm{h} \in X$; hence
-$\norm{L\bm{x} - L\bm{y}} = \norm{L(\bm{x} - \bm{y})}
-\le \norm{L}_{\op}\norm{\bm{x} - \bm{y}}$, so
-$L$ is continuous. (The word ``bounded'' concerns the values on the unit ball
-only: a linear map $L \neq 0$ takes arbitrarily large values on $X$.) Every
-linear map $\R^n \to \R^m$ is bounded, by
-Lemma~\ref{lem:opnorm}. In infinite dimensions this is no longer automatic.
+$\norm{L\bm{x} - L\bm{y}} = \norm{L(\bm{x}
+- \bm{y})} \le \norm{L}_{\op}\norm{\bm{x} - \bm{y}}$, so $L$ is continuous. (The
+word ``bounded'' concerns the values on the unit ball only: a linear map
+$L \neq 0$ takes arbitrarily large values on $X$.) Every linear map
+$\R^n \to \R^m$ is bounded, by Lemma~\ref{lem:opnorm}. In infinite dimensions
+this is no longer automatic.
 
 \begin{example}[An unbounded linear map]\label{ex:unbounded}
-On
-the space of sequences with finitely many nonzero entries, with the norm of
+On the space of sequences with finitely many nonzero entries, with the norm of
 $\ell^1$ (a normed space that is not complete), the linear map
 $L(\bm{x}) = \sum_k k\,x_k$ satisfies $\norm{\bm{e}_k} = 1$ and
 $L(\bm{e}_k) = k$ for every $k$; therefore $L$ is unbounded.
@@ -4687,12 +4679,12 @@ too.
 
 (c) If $f$ were Fr\'echet differentiable at $\pt{a}$, its derivative would be
 the Gateaux derivative $L$, by Proposition~\ref{prop:frechet_first}(b). Let
-$\bm{h}_k := -2a_k\bm{e}_k$. Adding $\bm{h}_k$
-to $\pt{a}$ changes the sign of the $k$-th entry and nothing else
-(Figure~\ref{fig:l1}), so $\norm{\pt{a} + \bm{h}_k} = \norm{\pt{a}}$. Moreover
+$\bm{h}_k := -2a_k\bm{e}_k$. Adding $\bm{h}_k$ to $\pt{a}$ changes the sign of
+the $k$-th entry and nothing else (Figure~\ref{fig:l1}), so
+$\norm{\pt{a} + \bm{h}_k} = \norm{\pt{a}}$. Moreover
 $\norm{\bm{h}_k} = 2\abs{a_k} \to 0$, because the terms of a convergent series
-tend to $0$, and
-$L(\bm{h}_k) = \operatorname{sgn}(a_k)\cdot(-2a_k) = -2\abs{a_k}$. Hence
+tend to $0$, and $L(\bm{h}_k) = \operatorname{sgn}(a_k)\cdot(-2a_k)
+= -2\abs{a_k}$. Hence
 \[
 \frac{\abs{f(\pt{a} + \bm{h}_k) - f(\pt{a}) - L(\bm{h}_k)}}{\norm{\bm{h}_k}}
 = \frac{\abs{0 + 2\abs{a_k}}}{2\abs{a_k}} = 1 \qquad\text{for all } k.
@@ -4737,15 +4729,16 @@ predicts a decrease by $2a_2 = \frac12$.}
 \label{fig:l1}
 \end{figure}
 
-Say that $f$ \textbf{obeys the chain rule along curves} at $\pt{a}$ if there is
-a bounded linear map $L$ with $(f \circ \bm{r})'(0) = L(\bm{r}'(0))$ for every
-curve $\bm{r}$ that is differentiable at $0$ with $\bm{r}(0) = \pt{a}$. This
-property is also called \emph{Hadamard differentiability}
-(\cite[Lemma~2.3]{zajicek}, with curves that start at $\pt{a}$; such a curve can
-be extended to $t < 0$ by its tangent line). The curves
-$\bm{r}(t) = \pt{a} + t\bm{h}$ show that it implies Gateaux differentiability.
-Between the two derivatives of Definition~\ref{def:frechet} there is thus a
-third property (Figure~\ref{fig:banach}).
+Let $U \subseteq X$ be open and $\pt{a} \in U$. Say that a map $f\colon U \to Y$
+\textbf{obeys the chain rule along curves} at $\pt{a}$ if there is a bounded
+linear map $L\colon X \to Y$ with $(f \circ \bm{r})'(0) = L(\bm{r}'(0))$ for
+every curve $\bm{r}$ in $U$ that is differentiable at $0$ with
+$\bm{r}(0) = \pt{a}$. This property is also called \emph{Hadamard
+differentiability} (\cite[Lemma~2.3]{zajicek}, with curves that start at
+$\pt{a}$; such a curve can be extended to $t < 0$ by its tangent line). The
+curves $\bm{r}(t) = \pt{a} + t\bm{h}$ show that it implies Gateaux
+differentiability. Between the two derivatives of Definition~\ref{def:frechet}
+there is thus a third property (Figure~\ref{fig:banach}).
 
 \begin{figure}[H]
 \centering
@@ -4793,10 +4786,9 @@ one-variable Mean Value Theorem applies.
 \begin{theorem}[Continuity of the Gateaux Derivative Suffices]
 \label{thm:gateaux_c1}
 Let $U \subseteq X$ be open, let $\pt{a} \in U$, and let $f\colon U \to Y$ be
-Gateaux differentiable at every point of a ball
-$\ball{\pt{a}}{s} \subseteq U$, and suppose that
-$\norm{Df(\pt{x}) - Df(\pt{a})}_{\op} \to 0$ as $\pt{x} \to \pt{a}$. Then $f$ is
-Fr\'echet differentiable at $\pt{a}$.
+Gateaux differentiable at every point of a ball $\ball{\pt{a}}{s} \subseteq U$.
+Suppose that $\norm{Df(\pt{x}) - Df(\pt{a})}_{\op} \to 0$ as
+$\pt{x} \to \pt{a}$. Then $f$ is Fr\'echet differentiable at $\pt{a}$.
 \end{theorem}
 
 \begin{proof}
@@ -4916,9 +4908,8 @@ $\pt{p} \in V$.
 \begin{proof}
 We follow the proof of Theorem~\ref{thm:inverse_fn}, with
 $\beta := \norm{A^{-1}}_{\op}$ (we may assume $X \neq \{\bm{0}\}$, so
-$\beta > 0$) and
-$T_{\pt{q}}(\pt{p}) := \pt{p} + A^{-1}\bigl(\pt{q} - g(\pt{p})\bigr)$, which
-maps $U$ into $X$.
+$\beta > 0$) and $T_{\pt{q}}(\pt{p}) := \pt{p} + A^{-1}\bigl(\pt{q}
+- g(\pt{p})\bigr)$, which maps $U$ into $X$.
 
 \emph{Step 1.} Since $g$ is $C^1$, there is an $s > 0$ with
 $\cball{\pt{p}_0}{s} \subseteq U$ and
