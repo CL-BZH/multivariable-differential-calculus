@@ -16,7 +16,7 @@ notions are introduced with figures, counterexamples and examples with numbers.
 2. **A graded sequence of counterexamples at the origin:** functions whose
    partial derivatives exist but for which continuity, the tangent plane or the
    chain rule fails.
-3. **Total differentiability and the little-$o$ chain rule:** the definition,
+3. **Total differentiability and the little-*o* chain rule:** the definition,
    the chain rule without continuous partial derivatives, the affine point of
    view, and the fact that a function that obeys the chain rule along every
    curve is differentiable.
