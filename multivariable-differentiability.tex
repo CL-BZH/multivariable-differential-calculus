@@ -431,14 +431,20 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
 
-Figure~\ref{fig:slopes} shows the two legs for $f(x,y) = x^2y^2$ and the curve
-$\bm{r}(t) = (t,t)$ at $t = 1$. Here $\Delta x = \Delta y = \Delta t$,
-$P = (1,1)$, $Q = (1 + \Delta t, 1)$ and $R = (1 + \Delta t, 1 + \Delta t)$. The
-slope $\pd{f}{y}(x,y) = 2x^2y$ is $2$ at $P$. On the second leg this slope
-increases from $2(1 + \Delta t)^2$ at $Q$ to $2(1 + \Delta t)^3$ at $R$: from
-$4.5$ to $6.75$ for $\Delta t = 0.5$, but only from $2.42$ to $2.662$ for
-$\Delta t = 0.1$. The
-figure compares the vectors
+The \textbf{graph} of $f$ is the set of points
+\[
+\{(x,y,z) \in \R^3 : (x,y) \in U,\ z = f(x,y)\}
+= \{(x,y,f(x,y)) : (x,y) \in U\}.
+\]
+For a $C^1$ function $f$ this set is a surface: it lies in $\R^3$, but two
+numbers, $x$ and $y$, determine each of its points. Its equation is
+$z = f(x,y)$. Figure~\ref{fig:slopes} shows the two legs for $f(x,y) = x^2y^2$
+and the curve $\bm{r}(t) = (t,t)$ at $t = 1$. Here
+$\Delta x = \Delta y = \Delta t$, $P = (1,1)$, $Q = (1 + \Delta t, 1)$ and
+$R = (1 + \Delta t, 1 + \Delta t)$. The slope $\pd{f}{y}(x,y) = 2x^2y$ is $2$ at
+$P$. On the second leg this slope increases from $2(1 + \Delta t)^2$ at $Q$ to
+$2(1 + \Delta t)^3$ at $R$: from $4.5$ to $6.75$ for $\Delta t = 0.5$, but only
+from $2.42$ to $2.662$ for $\Delta t = 0.1$. The figure compares the vectors
 \[
 \bm{v}_1 = \bigl(\Delta x,\ 0,\ \pd{f}{x}(P)\,\Delta x\bigr), \qquad
 \bm{v}_2 = \bigl(0,\ \Delta y,\ \pd{f}{y}(Q)\,\Delta y\bigr), \qquad
@@ -655,9 +661,9 @@ kind.
 
 \subsection{The Tangent Plane}\label{sec:tangent}
 
-Let us lift the staircase from the $xy$-plane to the graph $z = f(x,y)$ in
-$\R^3$. At the point $P_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ of the graph, the
-tangent plane has the equation
+Let us lift the staircase from the $xy$-plane to the tangent plane of the graph
+of $f$. At the point $P_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ of the graph, this
+plane has the equation
 \[
 z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
   + \pd{f}{y}(x_0, y_0)(y - y_0).
