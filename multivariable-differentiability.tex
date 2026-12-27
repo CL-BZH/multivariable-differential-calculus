@@ -1,0 +1,4025 @@
+\documentclass[11pt, a4paper]{article}
+
+% ============================================================================
+% PACKAGES
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins, breakable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!60!black,
+    urlcolor=blue!60!black,
+    pdftitle={Multivariable Differentiability, the Chain Rule, and Local
+      Inversion},
+    pdfauthor={Course Notes}
+}
+
+% ============================================================================
+% THEOREM & CALLOUT ENVIRONMENTS
+% ============================================================================
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem*{example*}{Example}
+\newtheorem{counterexample}{Counterexample}[section]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem*{proposition*}{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newtcolorbox{keyidea}[1][Key Geometric Intuition]{
+    colback=blue!4!white,
+    colframe=blue!55!black,
+    fonttitle=\bfseries,
+    title={#1},
+    before skip=10pt plus 2pt,
+    after skip=10pt plus 2pt,
+    breakable
+}
+
+\newtcolorbox{warningbox}[1][Common Pitfall]{
+    colback=red!4!white,
+    colframe=red!60!black,
+    fonttitle=\bfseries,
+    title={#1},
+    before skip=10pt plus 2pt,
+    after skip=10pt plus 2pt,
+    breakable
+}
+
+% ============================================================================
+% MACROS
+% ============================================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\pd}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\grad}{\nabla}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\pt}[1]{\mathsf{#1}}         % a point (vectors: \bm)
+% the origin as a point: sans-serif zero with a dot inside
+\makeatletter
+\DeclareRobustCommand{\ptzero}{\mathord{\mathpalette\pt@zero\relax}}
+\newcommand{\pt@zero}[2]{\begingroup
+  \sbox\z@{$\m@th#1\mathsf{0}$}%
+  \begin{tikzpicture}[baseline=0pt, x=\wd\z@, y=\ht\z@]
+    \useasboundingbox (0,0) rectangle (1,1);
+    \node[inner sep=0pt, outer sep=0pt, anchor=base west] at (0,0) {\usebox\z@};
+    \fill (0.5,0.5) circle[radius=0.075\ht\z@];
+  \end{tikzpicture}\endgroup}
+\makeatother
+\newcommand{\T}{\mathsf{T}}               % transpose
+\newcommand{\ball}[2]{B(#1, #2)}          % open ball
+\newcommand{\cball}[2]{\overline{B}(#1, #2)} % closed ball
+\DeclareMathOperator{\rank}{rank}
+% The five counterexample functions
+\newcommand{\fA}{f_{\mathrm{A}}}
+\newcommand{\fB}{f_{\mathrm{B}}}
+\newcommand{\fC}{f_{\mathrm{C}}}
+\newcommand{\fD}{f_{\mathrm{D}}}
+\newcommand{\fE}{f_{\mathrm{E}}}
+
+\tikzset{
+    axis/.style={-{Stealth[length=2.2mm]}, thick},
+    vect/.style={-{Stealth[length=2.4mm]}, very thick},
+    lab/.style={font=\small},
+    slab/.style={font=\footnotesize}
+}
+
+% ============================================================================
+% TITLE
+% ============================================================================
+\title{\vspace{-3.2em}\textbf{Multivariable Differentiability, the Chain Rule,\\
+and Local Inversion}\\[0.4em]
+\large A Rigorous and Geometric Course with Complete Proofs and
+Counterexamples}
+\author{Advanced Calculus \& Analysis Lecture Notes}
+\date{\today}
+
+\begin{document}
+\setlength{\abovedisplayshortskip}{7pt plus 2pt minus 2pt}
+
+\maketitle
+
+\begin{abstract}
+These notes develop the foundations of multivariable differential calculus.
+Starting from the geometric intuition of the two-variable chain rule---the
+dependency graph, the staircase in the domain, and the tangent plane---we
+examine why the existence of partial derivatives alone does not guarantee
+differentiability. A graded sequence of counterexamples, together with
+proofs, settles which implications hold between continuous partial
+derivatives, total (Fr\'echet) differentiability, the chain rule, continuity,
+directional derivatives, and partial derivatives. We then prove the chain rule
+with the little-$o$ definition, extend the theory to maps
+$\bm{f}\colon \R^n \to \R^m$ and their Jacobian matrices, picture the local
+distortion of area and orientation, and prove the Inverse Function Theorem,
+the Implicit Function Theorem, and the method of Lagrange multipliers. Further
+topics are reverse-mode differentiation (backpropagation), multipliers as
+sensitivities, and the Karush--Kuhn--Tucker conditions. An optional last section
+shows what changes in Banach spaces.
+\end{abstract}
+
+{\small
+\makeatletter
+% less space between the sections of the table of contents
+\patchcmd{\l@section}{1.0em}{0.35em}{}{}
+\makeatother
+\enlargethispage{2\baselineskip}
+\tableofcontents
+}
+
+\subsection*{Conventions}
+The elements of $\R^n$ play two roles. \textbf{Points} are set in sans-serif:
+$\pt{a}, \pt{b}, \pt{p}, \pt{x}$. \textbf{Vectors}, or displacements, are set in
+bold: $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In plane figures, points are also called
+$P, Q, R$. A map is neither a point nor a vector; maps into $\R^m$ and curves
+are
+written in bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). The nature of an expression
+follows from its parts:
+\begin{center}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Expression & $\text{point} + \text{vector}$ & $\text{point} - \text{point}$ &
+$\bm{f}(\text{point})$ & $D\bm{f}(\text{point})\,\text{vector}$ &
+$\text{point} + \text{point}$ \\
+Result & point & vector & point & vector & no meaning \\
+\bottomrule
+\end{tabular}
+\end{center}
+(The last sum would depend on the choice of an origin.) For a real-valued $f$, a
+``point'' of $\R$ is a value $f(\pt{a})$, and a ``vector'' of $\R$ is a
+difference
+of two values; both are numbers. The zero vector is $\bm{0}$. The origin, a
+point, is written $\ptzero$:
+sans-serif like every point, with a dot that distinguishes it from the number
+$0$. In $\R^n$ the zero vector and the origin are the same tuple
+$(0, \dots, 0)$; only their roles differ.
+
+\paragraph{Tuples and columns.}
+An element of $\R^n$ is an $n$-tuple, whereas a matrix product is defined
+between matrices only. In a product with a matrix, a tuple is therefore replaced
+by the $n \times 1$ matrix of its entries, its \textbf{column} (or column
+vector):
+\[
+\bm{h} = (h_1, \dots, h_n) \;\longmapsto\;
+\begin{pmatrix} h_1 \\ \vdots \\ h_n \end{pmatrix}.
+\]
+This map from $\R^n$ to the space of $n \times 1$ matrices is one-to-one, onto
+and linear: it is an isomorphism. Computing with tuples or with their columns
+therefore gives the same results, and we use the same letter for both. Points
+are replaced by columns in the same way. For example, let
+$L\colon \R^2 \to \R$ be the linear map $L(h_1, h_2) = 4h_1 + h_2$ and let
+$\bm{h} = (2,3)$. Then
+\[
+L(\bm{h}) = 4 \cdot 2 + 3 = 11
+\qquad\text{and}\qquad
+\begin{pmatrix} 4 & 1 \end{pmatrix}\begin{pmatrix} 2 \\ 3 \end{pmatrix}
+= \begin{pmatrix} 11 \end{pmatrix}.
+\]
+On the left, a linear map is applied to a vector, without any matrix. On the
+right, the $1 \times 2$ matrix of $L$ is multiplied by the $2 \times 1$ matrix
+of $\bm{h}$, and the result is a $1 \times 1$ matrix, which we identify with its
+entry. In the same way, $Df(\pt{a})$ will denote a linear map from $\R^n$ to
+$\R$ and also the $1 \times n$ matrix of this map. Thus $Df(\pt{a})\,\bm{h}$ is
+the value of the map at the vector $\bm{h}$, and this value is computed as the
+product of the $1 \times n$ matrix and the column of $\bm{h}$ (an $n \times 1$
+matrix).
+
+The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
+of
+a column is a $1 \times n$ matrix, a \textbf{row} (or row vector), and the
+product $\bm{u}^{\T}\bm{v}$ is the dot product $\bm{u}\cdot\bm{v}$. To save
+space,
+the column of $\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$.
+
+The entries of $\bm{h}$ are its coordinates in the standard basis
+$\bm{e}_1, \dots, \bm{e}_n$ of $\R^n$, where $\bm{e}_j$ has the $j$-th entry $1$
+and the others $0$: indeed $\bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n$. In
+another basis the coordinates of $\bm{h}$ are in general other numbers. In a
+general vector space the column of a vector depends on the choice of a basis,
+and in an affine space the column of a point depends on the choice of a frame,
+that is, of an origin and a basis (see the end of Section~\ref{sec:genchain}).
+
+\paragraph{Norm, balls and derivatives.}
+The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
+\[
+\ball{\pt{a}}{s} = \{\pt{x} \in \R^n : \norm{\pt{x} - \pt{a}} < s\}
+\quad\text{and}\quad
+\cball{\pt{a}}{s} = \{\pt{x} \in \R^n : \norm{\pt{x} - \pt{a}} \le s\}
+\]
+are the open and the closed ball of center $\pt{a}$ and radius $s$. A prime
+always denotes a derivative. A real function on an open set $U \subseteq \R^n$
+is
+\textbf{of class $C^1$} (or \textbf{$C^1$}) if all its partial derivatives exist
+at every point of $U$ and are continuous on $U$; a map into $\R^m$ is $C^1$ if
+each of its $m$ components is $C^1$.
+
+% ============================================================================
+% SECTION 1: GEOMETRIC INTUITION OF THE CHAIN RULE
+% ============================================================================
+\section{Geometric Intuition for the Multivariable Chain Rule}
+
+Let $f\colon U \to \R$ be a $C^1$ function on an open set $U \subseteq \R^2$,
+and let $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ be a differentiable curve in $U$
+defined on an open interval $I \subseteq \R$. Consider the composite function
+\[
+z(t) = f\bigl(x(t), y(t)\bigr), \qquad t \in I.
+\]
+Our goal is to understand, by computation and by geometry, why its derivative
+is given by the multivariable chain rule
+\begin{equation}\label{eq:chain2d}
+z'(t) = \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
+      + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t),
+\end{equation}
+which is often abbreviated to
+$\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this
+short form one must remember that both partial derivatives are taken at the
+\emph{same} point $\bigl(x(t), y(t)\bigr)$.
+In \textbf{matrix form}, the formula is the product of a row, which contains the
+slopes of $f$, and a column, the velocity of the curve:
+\[
+z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
+Df(x,y) := \begin{pmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{pmatrix},
+\qquad
+\bm{r}'(t) = \begin{pmatrix} x'(t) \\ y'(t) \end{pmatrix}.
+\]
+
+The chain rule holds more generally whenever $f$ is \emph{differentiable}
+(defined in Section~\ref{sec:total}) at the point $\bigl(x(t), y(t)\bigr)$: see
+Theorem~\ref{thm:chain_scalar}. Being $C^1$ is sufficient for this
+(Theorem~\ref{thm:c1_implies_diff}), but not necessary
+(Counterexample~\ref{ex:oscillating}). We assume $C^1$ in this section because
+the elementary proof of Section~\ref{sec:staircase} uses the continuity of the
+partial derivatives.
+
+\subsection{The Dependency Diagram (Tracking Rates of Change)}
+
+A small change $\Delta t$ of the parameter $t$ acts on the output through two
+channels, $x(t)$ and $y(t)$. Figure~\ref{fig:dependency} summarizes this flow.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    varnode/.style={rectangle, rounded corners=4pt, draw=blue!60!black,
+        fill=blue!6!white, thick, minimum width=2.4cm,
+        minimum height=0.9cm},
+    arr/.style={-{Stealth[length=2.5mm]}, thick, draw=black!80}
+]
+    \node[varnode] (t) at (0,0) {$t$};
+    \node[varnode] (x) at (5,0.95) {$x(t)$};
+    \node[varnode] (y) at (5,-0.95) {$y(t)$};
+    \node[varnode] (f) at (10,0) {$z = f(x,y)$};
+    \draw[arr] (t) -- node[above left=-1pt, lab] {$\dfrac{dx}{dt}$} (x);
+    \draw[arr] (t) -- node[below left=-1pt, lab] {$\dfrac{dy}{dt}$} (y);
+    \draw[arr] (x) -- node[above right=-1pt, lab]
+        {$\dfrac{\partial f}{\partial x}$} (f);
+    \draw[arr] (y) -- node[below right=-1pt, lab]
+        {$\dfrac{\partial f}{\partial y}$} (f);
+\end{tikzpicture}
+\caption{Dependency graph of $z(t) = f\bigl(x(t), y(t)\bigr)$. Multiply the
+rates along each directed path from $t$ to $z$, then add the results of all
+paths. The rates $\frac{dx}{dt}$ and $\frac{dy}{dt}$ are taken at $t$, the rates
+$\pd{f}{x}$ and $\pd{f}{y}$ at the point $\bigl(x(t), y(t)\bigr)$.}
+\label{fig:dependency}
+\end{figure}
+
+\begin{keyidea}[Reading the Dependency Graph]
+The two paths from $t$ to $z$ go through $x$ and through $y$. The rate
+$\frac{dz}{dt}$ is the sum of the contribution $\pd{f}{x}\frac{dx}{dt}$ of the
+$x$-channel and the contribution $\pd{f}{y}\frac{dy}{dt}$ of the $y$-channel.
+\end{keyidea}
+
+\begin{example}[The two channels with numbers]\label{ex:chain_numbers}
+Let $f(x,y) = x^2 y$ with $x(t) = t^2$ and $y(t) = 3t - 1$, and let us compute
+$z'(1)$. At $t = 1$ the point is $\bigl(x(1), y(1)\bigr) = (1, 2)$, and
+\begin{align*}
+\pd{f}{x}(x,y) &= 2xy, & \pd{f}{x}(1,2) &= 2\cdot 1\cdot 2 = 4, &
+x'(t) &= 2t, & x'(1) &= 2,\\
+\pd{f}{y}(x,y) &= x^2, & \pd{f}{y}(1,2) &= 1^2 = 1, &
+y'(t) &= 3, & y'(1) &= 3.
+\end{align*}
+The $x$-channel contributes $4 \cdot 2 = 8$ and the $y$-channel
+$1 \cdot 3 = 3$; therefore~\eqref{eq:chain2d} gives $z'(1) = 8 + 3 = 11$. In
+matrix
+form, $z'(1) = \begin{pmatrix} 4 & 1 \end{pmatrix}
+\left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right)
+= 4\cdot 2 + 1\cdot 3 = 11$.
+A direct computation agrees: $z(t) = (t^2)^2(3t - 1) = 3t^5 - t^4$, so
+$z'(t) = 15t^4 - 4t^3$ and $z'(1) = 15 - 4 = 11$.
+\end{example}
+
+\subsection{The Domain-Space Staircase and the Role of Continuous Partials}
+\label{sec:staircase}
+
+Figure~\ref{fig:dependency} is a mnemonic for~\eqref{eq:chain2d}. A
+decomposition in the $xy$-plane shows \emph{why} the two contributions add,
+and where the \textbf{continuity of the partial derivatives} is used in the
+elementary proof.
+
+Fix $t \in I$ and let $\Delta t \neq 0$ be small. The point moves along the
+curve from $P\bigl(x(t), y(t)\bigr)$ to
+$R\bigl(x(t+\Delta t), y(t+\Delta t)\bigr)$. Instead of going directly from $P$
+to $R$, go through the corner $Q\bigl(x(t+\Delta t), y(t)\bigr)$, as shown in
+Figure~\ref{fig:staircase}. Write
+\[
+\Delta x = x(t+\Delta t) - x(t), \qquad \Delta y = y(t+\Delta t) - y(t).
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.82]
+    \draw[axis] (0,0) -- (6.4,0) node[right] {$x$};
+    \draw[axis] (0,0) -- (0,4.2) node[above] {$y$};
+    \coordinate (P) at (1.3, 1.0);
+    \coordinate (Q) at (4.3, 1.0);
+    \coordinate (R) at (4.3, 3.2);
+    % The curve passes exactly through P and R (three Bezier pieces, C^1)
+    \draw[very thick, blue!70!black] (0.55,0.75)
+        .. controls (0.8,0.80) and (1.05,0.90) .. (P)
+        .. controls (2.3,1.4) and (3.5,2.0) .. (R)
+        .. controls (4.5,3.5) and (4.65,3.7) .. (4.75,4.0);
+    \node[lab, blue!70!black, anchor=south east] at (2.95,2.05)
+        {the curve $\bm{r}$};
+    \draw[dashed, very thick, red!75!black] (P) -- (Q)
+        node[midway, below=2pt, lab] {$\Delta x$};
+    \draw[dashed, very thick, teal!75!black] (Q) -- (R)
+        node[midway, right=2pt, lab] {$\Delta y$};
+    \fill (P) circle (2.2pt) node[above left=1pt, lab] {$P$};
+    \fill (Q) circle (2.2pt) node[below right=1pt, lab] {$Q$};
+    \fill (R) circle (2.2pt) node[right=4pt, lab] {$R$};
+    \draw[dotted, gray] (P) -- (1.3,0) node[below, slab, black] {$x(t)$};
+    \draw[dotted, gray] (Q) -- (4.3,0)
+        node[below, slab, black] {$x(t+\Delta t)$};
+    \draw[dotted, gray] (P) -- (0,1.0) node[left, slab, black] {$y(t)$};
+    \draw[dotted, gray] (R) -- (0,3.2)
+        node[left, slab, black] {$y(t+\Delta t)$};
+\end{tikzpicture}
+\caption{The staircase. The displacement from $P$ to $R$ is split into a
+horizontal leg $P \to Q$ of signed length $\Delta x$ (red) and a vertical leg
+$Q \to R$ of signed length $\Delta y$ (green). The first leg starts at $P$, the
+second at the corner $Q$.}
+\label{fig:staircase}
+\end{figure}
+
+The set $U$ is open, so it contains an open disk centered at $P$. The curve is
+continuous; therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and both
+legs lie in this disk. Adding and subtracting $f(Q)$ gives
+\[
+z(t+\Delta t) - z(t) = f(R) - f(P)
+= \bigl[f(Q) - f(P)\bigr] + \bigl[f(R) - f(Q)\bigr].
+\]
+
+\paragraph{The idea.} Only $x$ changes on the first leg, which starts at $P$.
+For a small $\Delta x$, the first bracket is therefore about
+$\pd{f}{x}(P)\,\Delta x$: the slope of $f$ at $P$ in the direction of $x$, times
+$\Delta x$. Only $y$ changes on the second leg. This leg starts at $Q$, not at
+$P$; the second bracket is therefore about $\pd{f}{y}(Q)\,\Delta y$, with the
+slope of $f$ at $Q$ in the direction of $y$. But the chain rule contains the
+slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
+\emph{and at the other points of the second leg} tend to $\pd{f}{y}(P)$ when
+$\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
+\textbf{continuity of the partial derivatives} at $P$ guarantees this.
+
+\paragraph{The proof.} The Mean Value Theorem of one-variable calculus replaces
+``about'' by equalities. The price is that the slopes are taken at two
+intermediate points:
+\begin{enumerate}
+    \item \textbf{Horizontal leg} ($P \to Q$, second coordinate fixed at
+    $y(t)$). There is a number $c_1$ between $x(t)$ and $x(t+\Delta t)$ with
+    \[
+    f(Q) - f(P) = f\bigl(x(t+\Delta t), y(t)\bigr) - f\bigl(x(t), y(t)\bigr)
+    = \pd{f}{x}\bigl(c_1, y(t)\bigr)\,\Delta x.
+    \]
+    \item \textbf{Vertical leg} ($Q \to R$, first coordinate fixed at
+    $x(t+\Delta t)$). There is a number $c_2$ between $y(t)$ and
+    $y(t+\Delta t)$ with
+    \[
+    f(R) - f(Q) = f\bigl(x(t+\Delta t), y(t+\Delta t)\bigr)
+    - f\bigl(x(t+\Delta t), y(t)\bigr)
+    = \pd{f}{y}\bigl(x(t+\Delta t), c_2\bigr)\,\Delta y.
+    \]
+\end{enumerate}
+If $\Delta x = 0$, both sides of the first equality are $0$ and we take
+$c_1 = x(t)$; if $\Delta y = 0$, we take $c_2 = y(t)$. Dividing the sum by
+$\Delta t$ yields
+\[
+\frac{z(t+\Delta t) - z(t)}{\Delta t}
+= \pd{f}{x}\bigl(c_1, y(t)\bigr)\frac{\Delta x}{\Delta t}
++ \pd{f}{y}\bigl(x(t+\Delta t), c_2\bigr)\frac{\Delta y}{\Delta t}.
+\]
+Neither partial derivative is evaluated at $P$ itself: the first is taken at
+$\bigl(c_1, y(t)\bigr)$, the second at $\bigl(x(t+\Delta t), c_2\bigr)$. Let
+$\Delta t \to 0$. Since $x$ and $y$ are continuous at $t$, we have
+$x(t+\Delta t) \to x(t)$ and $y(t+\Delta t) \to y(t)$; the numbers $c_1$ and
+$c_2$ are squeezed between, so $c_1 \to x(t)$ and $c_2 \to y(t)$. Both points
+of evaluation therefore converge to $P$. Because $\pd{f}{x}$ and $\pd{f}{y}$
+are \textbf{continuous at $P$}, their values converge to $\pd{f}{x}(P)$ and
+$\pd{f}{y}(P)$. Finally $\frac{\Delta x}{\Delta t} \to x'(t)$ and
+$\frac{\Delta y}{\Delta t} \to y'(t)$, which proves~\eqref{eq:chain2d}.
+
+\begin{remark}[One continuous partial derivative is enough]\label{rem:one}
+The first leg starts at $P$ itself, so it does not need any continuity. Indeed,
+the function $\tau \mapsto f\bigl(x(\tau), y(t)\bigr)$ is a composite of two
+functions of one variable. By the one-variable chain rule, its derivative at
+$\tau = t$ is $\pd{f}{x}(P)\,x'(t)$; since $\frac{f(Q) - f(P)}{\Delta t}$ is its
+difference quotient, this quotient tends to $\pd{f}{x}(P)\,x'(t)$. Only the
+existence of $\pd{f}{x}$ at $P$ was used. For the second leg we used the
+continuity of $\pd{f}{y}$ at $P$. If we go through the other corner
+$\bigl(x(t), y(t+\Delta t)\bigr)$, the roles of $x$ and $y$ are exchanged.
+
+Hence the chain rule holds at $P$ as soon as both partial derivatives exist near
+$P$ and \emph{one} of them is continuous at $P$. Consequently, if both exist
+near $P$ and the chain rule fails at $P$, then neither of them is continuous at
+$P$.
+\end{remark}
+
+\subsection{The Tangent Plane}
+
+Let us lift the staircase from the $xy$-plane to the graph $z = f(x,y)$ in
+$\R^3$. At the point $P_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ of the graph, the
+tangent plane has the equation
+\[
+z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
+  + \pd{f}{y}(x_0, y_0)(y - y_0).
+\]
+This plane passes through $P_0$ and has the same slopes as $f$ at the point
+$(x_0, y_0)$: $\pd{f}{x}(x_0, y_0)$ in the direction of $x$ and
+$\pd{f}{y}(x_0, y_0)$ in the direction of $y$. A displacement $(\Delta x,
+\Delta y)$ makes this plane rise by
+\[
+df = \Delta z_1 + \Delta z_2, \qquad
+\Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
+\Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
+\]
+that is, by two climbs, one for each leg of the staircase
+(Figure~\ref{fig:tangent3d}). A plane has the same slopes at all its points, so
+the slope of the second climb, which starts above $Q$, is still the slope of $f$
+at $P = (x_0, y_0)$. The graph is not a plane: its slope above $Q$ is
+$\pd{f}{y}(Q)$. The graph rises by
+$\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
+
+\begin{figure}[H]
+\centering
+% Exact projection of the surface
+%   z = 2.5 + 0.30(x-1) + 0.45(y-1) + 0.09((x-1)^2 + (y-1)^2)
+% P=(1,1), Delta x = 2.6, Delta y = 2
+\begin{tikzpicture}[x={(1.35cm,-0.16cm)}, y={(0.72cm,0.50cm)}, z={(0cm,0.85cm)}]
+    \draw[axis] (0,0,0) -- (5.0,0,0) node[right] {$x$};
+    \draw[axis] (0,0,0) -- (0,3.0,0) node[above right] {$y$};
+    \draw[axis] (0,0,0) -- (0,0,5.0) node[above] {$z$};
+    % tangent plane patch: z = 2.5 + 0.30(x-1) + 0.45(y-1)
+    \filldraw[fill=blue!10, fill opacity=0.65, draw=blue!55!black, thick]
+        (0.5,0.5,2.125) -- (4.9,0.5,3.445) -- (4.9,3.4,4.75)
+        -- (0.5,3.4,3.43) -- cycle;
+    \node[blue!65!black, lab, anchor=south] at (0.95,3.4,3.58)
+        {tangent plane};
+    % base staircase
+    \draw[dashed, thick, gray] (1,1,0) -- (3.6,1,0)
+        node[midway, below, slab, black] {$\Delta x$};
+    \draw[dashed, thick, gray] (3.6,1,0) -- (3.6,3,0)
+        node[midway, below right=-2pt, slab, black] {$\Delta y$};
+    \fill (1,1,0) circle (1.6pt) node[below left=-1pt, slab] {$P$};
+    \fill (3.6,1,0) circle (1.6pt) node[below, slab] {$Q$};
+    \fill (3.6,3,0) circle (1.6pt) node[right, slab] {$R$};
+    \draw[dotted, gray] (1,1,0) -- (1,1,2.5);
+    \draw[dotted, gray] (3.6,1,0) -- (3.6,1,2.5);
+    \draw[dotted, gray] (3.6,3,0) -- (3.6,3,3.28);
+    % climb 1: 0.30*2.6 = 0.78 ; climb 2: 0.45*2 = 0.90
+    \draw[dashed, thick, red!75!black] (1,1,2.5) -- (3.6,1,2.5);
+    \draw[vect, red!75!black] (3.6,1,2.5) -- (3.6,1,3.28);
+    \node[slab, red!75!black, anchor=west] at (3.64,1,2.56) {$\Delta z_1$};
+    \draw[thick, red!75!black] (1,1,2.5) -- (3.6,1,3.28);
+    \draw[dashed, thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,3.28);
+    \draw[vect, teal!75!black] (3.6,3,3.28) -- (3.6,3,4.18);
+    \node[slab, teal!75!black, anchor=west] at (3.63,3,3.65) {$\Delta z_2$};
+    \draw[thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,4.18);
+    % surface along the segment: remainder 0.09*(2.6^2+2^2)=0.9684
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
+        ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x});
+    \node[lab, purple!75!black, anchor=south east] at (2.5,2.0,3.80)
+        {graph of $f$};
+    \draw[vect, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
+    \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
+        {remainder $\Delta f - df$};
+    \fill (1,1,2.5) circle (2pt) node[above=2pt, lab] {$P_0$};
+    \fill (3.6,1,3.28) circle (2pt);
+    \fill (3.6,3,4.18) circle (2pt);
+    \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
+\end{tikzpicture}
+\caption{The staircase lifted to the tangent plane at $P_0$. Above the leg
+$PQ$ the plane climbs by $\Delta z_1$ (red), above the leg $QR$ by $\Delta z_2$
+(green), so that $df = \Delta z_1 + \Delta z_2$ above $R$. The purple curve is
+the part of the graph of $f$ above the segment $PR$; the orange arrow is the
+remainder $\Delta f - df$.}
+\label{fig:tangent3d}
+\end{figure}
+
+The notation $\Delta f - df = o(\Delta t)$ means that
+$\frac{\Delta f - df}{\Delta t} \to 0$ as $\Delta t \to 0$: the remainder
+shrinks \emph{faster} than $\Delta t$. Table~\ref{tab:remainder} shows it for
+Example~\ref{ex:chain_numbers}, where $f(x,y) = x^2y$, the point is
+$(x_0, y_0) = (1,2)$ at $t = 1$, and
+$df = 4\,\Delta x + 1\,\Delta y$ with $\Delta x = (1+\Delta t)^2 - 1$ and
+$\Delta y = 3\,\Delta t$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\Delta t$ & $\Delta f$ & $df$ & $\Delta f - df$ &
+$(\Delta f - df)/\Delta t$ \\
+\midrule
+$0.1$   & $1.367430$ & $1.140000$ & $0.227430$ & $2.2743$ \\
+$0.01$  & $0.112426$ & $0.110400$ & $0.002026$ & $0.2026$ \\
+$0.001$ & $0.011024$ & $0.011004$ & $0.000020$ & $0.0200$ \\
+\bottomrule
+\end{tabular}
+\caption{The remainder for $f(x,y) = x^2y$ along $x(t) = t^2$,
+$y(t) = 3t-1$, at $t = 1$. Each time $\Delta t$ is divided by $10$, the last
+column is divided by about $10$: it tends to $0$. (Rounded values.)}
+\label{tab:remainder}
+\end{table}
+
+% ============================================================================
+% SECTION 2: GRADED COUNTEREXAMPLES
+% ============================================================================
+\section{A Graded Sequence of Counterexamples at the Origin}
+
+What happens when the partial derivatives exist at a point but are not
+continuous there? The three counterexamples of this section show, in
+progressively subtler ways, how differentiability and the chain rule can break
+down at $(0,0)$. The five counterexample functions of these notes are called
+$\fA, \fB, \fC, \fD, \fE$, so that they can be compared in
+Section~\ref{sec:hierarchy}.
+
+\begin{counterexample}[Partial Derivatives Exist, Function Discontinuous,
+Chain Rule Fails]\label{ex:discontinuous}
+Define $\fA\colon \R^2 \to \R$ by
+\[
+\fA(x,y) = \begin{cases}
+\dfrac{xy}{x^2 + y^2} & \text{if } (x,y) \neq (0,0), \\[1.5ex]
+0 & \text{if } (x,y) = (0,0).
+\end{cases}
+\]
+\begin{enumerate}
+\item \textbf{The partial derivatives exist at $(0,0)$.} On the coordinate
+axes, $\fA(s,0) = 0$ and $\fA(0,s) = 0$ for all $s \in \R$, so
+\[
+\pd{\fA}{x}(0,0) = \lim_{s \to 0} \frac{\fA(s,0) - \fA(0,0)}{s} = 0,
+\qquad
+\pd{\fA}{y}(0,0) = \lim_{s \to 0} \frac{\fA(0,s) - \fA(0,0)}{s} = 0.
+\]
+\item \textbf{The function is not continuous at $(0,0)$.} On the diagonal
+$y = x$ with $x \neq 0$,
+\[
+\fA(x,x) = \frac{x^2}{x^2 + x^2} = \frac{1}{2} \neq 0 = \fA(0,0).
+\]
+The values on the diagonal do not tend to $\fA(0,0)$; therefore $\fA$ is
+discontinuous at $(0,0)$. In polar coordinates,
+$\fA(r\cos\theta, r\sin\theta) = \cos\theta\sin\theta
+= \frac{1}{2}\sin 2\theta$ for $r > 0$: the value depends on the direction
+$\theta$ only, and every value of $\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$ is
+taken arbitrarily close to the origin (Figure~\ref{fig:fA}, left).
+\item \textbf{The chain rule fails.} Along the smooth curve
+$x(t) = t$, $y(t) = t$, the formula~\eqref{eq:chain2d} would give at $t = 0$
+\[
+\pd{\fA}{x}(0,0)\,x'(0) + \pd{\fA}{y}(0,0)\,y'(0) = 0\cdot 1 + 0\cdot 1 = 0,
+\]
+whereas the composite function $z(t) = \fA(t,t)$ satisfies $z(0) = 0$ and
+$z(t) = \frac{1}{2}$ for $t \neq 0$ (Figure~\ref{fig:fA}, right). It is not
+continuous at $0$; hence $z'(0)$ does not exist.
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=1.0]
+    \draw[axis] (-2.5,0) -- (2.7,0) node[right] {$x$};
+    \draw[axis] (0,-2.5) -- (0,2.7) node[above] {$y$};
+    \foreach \a in {15,75,195,255}
+        \draw[orange!90!black, thick] (\a:0.08) -- (\a:2.3);
+    \foreach \a in {45,225}
+        \draw[red!75!black, very thick] (\a:0.08) -- (\a:2.3);
+    \foreach \a in {105,165,285,345}
+        \draw[cyan!70!black, thick] (\a:0.08) -- (\a:2.3);
+    \foreach \a in {135,315}
+        \draw[blue!75!black, very thick] (\a:0.08) -- (\a:2.3);
+    \node[slab] at (15:2.6) {$\frac14$};
+    \node[slab] at (45:2.6) {$\frac12$};
+    \node[slab] at (75:2.6) {$\frac14$};
+    \node[slab] at (105:2.65) {$-\frac14$};
+    \node[slab] at (135:2.65) {$-\frac12$};
+    \node[slab] at (165:2.7) {$-\frac14$};
+    \fill (0,0) circle (1.8pt);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.0]
+    \draw[axis] (-2.5,0) -- (2.7,0) node[right] {$t$};
+    \draw[axis] (0,-1.2) -- (0,3.0) node[above] {$\fA(t,t)$};
+    \draw[very thick, red!75!black] (-2.4,1.6) -- (2.4,1.6);
+    \filldraw[draw=red!75!black, fill=white, very thick] (0,1.6)
+        circle (2.4pt);
+    \fill[red!75!black] (0,0) circle (2.4pt);
+    \node[lab, anchor=south east] at (-0.08,1.65) {$\frac12$};
+    \node[lab, anchor=north east] at (-0.05,-0.05) {$0$};
+    \path (0,-2.5);
+\end{tikzpicture}
+\caption{The function $\fA(x,y) = xy/(x^2+y^2)$. Left: $\fA$ is constant on
+every open half-line from the origin; the values $\pm\frac12$ (red and dark
+blue) and $\pm\frac14$ (orange and light blue) are written at the ends of some
+of them, and the value is $0$ on the axes. All these values meet at the origin.
+Right: along the diagonal, $\fA(t,t) = \frac12$ except at $t = 0$, where the
+value is $0$.}
+\label{fig:fA}
+\end{figure}
+\item \textbf{Where the staircase proof breaks.} Away from $(0,0)$,
+\[
+\pd{\fA}{y}(x,y) = \frac{x(x^2+y^2) - xy\cdot 2y}{(x^2+y^2)^2}
+= \frac{x(x^2-y^2)}{(x^2+y^2)^2}, \qquad\text{so}\qquad
+\pd{\fA}{y}(x,0) = \frac{1}{x}.
+\]
+For the curve $(t,t)$ and $P = (0,0)$, the corner of the staircase is
+$Q = (t,0)$. The slope at $Q$ in the direction of $y$ is $\frac{1}{t}$, which is
+unbounded as $t \to 0$, whereas the slope at $P$ is $0$: the first cannot be
+replaced by the second. The Mean Value Theorem sees this too. On the vertical
+leg from $Q = (t,0)$ to $R = (t,t)$, the function rises from $0$ to
+$\frac{1}{2}$ over the length $\abs{t}$. The partial derivative at the
+intermediate point $(t, c_2)$ of the Mean Value
+Theorem is therefore
+\[
+\pd{\fA}{y}(t, c_2) = \frac{\fA(t,t) - \fA(t,0)}{t} = \frac{1}{2t},
+\]
+which does not converge to $\pd{\fA}{y}(0,0) = 0$: the continuity of
+$\pd{\fA}{y}$ at $P$, needed for the second leg, is missing.
+\end{enumerate}
+\end{counterexample}
+
+Can continuity rescue the chain rule? The next example shows that
+\textbf{continuity together with partial derivatives that exist everywhere is
+still not enough}.
+
+\begin{counterexample}[Continuous Everywhere, Partials Exist Everywhere, Chain
+Rule Fails]\label{ex:continuous_pinched}
+Define $\fB\colon \R^2 \to \R$ by
+\[
+\fB(x,y) = \begin{cases}
+\dfrac{x^2 y}{x^2 + y^2} & \text{if } (x,y) \neq (0,0), \\[1.5ex]
+0 & \text{if } (x,y) = (0,0).
+\end{cases}
+\]
+\begin{enumerate}
+\item \textbf{The function is continuous everywhere.} Since
+$0 \le x^2 \le x^2 + y^2$, for all $(x,y) \neq (0,0)$ we have
+\[
+\abs{\fB(x,y) - \fB(0,0)} = \frac{x^2}{x^2 + y^2}\,\abs{y} \le \abs{y},
+\]
+and $\abs{y} \to 0$ as $(x,y) \to (0,0)$. Therefore, by the Squeeze Theorem,
+$\fB$ is continuous at $(0,0)$. Elsewhere $\fB$ is a quotient of polynomials
+whose denominator is not $0$; hence $\fB$ is continuous there too.
+\item \textbf{The partial derivatives exist everywhere.} At $(0,0)$, the
+equalities $\fB(s,0) = \fB(0,s) = 0$ for all $s$ give
+$\pd{\fB}{x}(0,0) = \pd{\fB}{y}(0,0) = 0$. Away from $(0,0)$, the quotient
+rule gives
+\begin{align*}
+\pd{\fB}{x}(x,y) &= \frac{2xy(x^2+y^2) - x^2y\cdot 2x}{(x^2+y^2)^2}
+= \frac{2xy^3}{(x^2 + y^2)^2}, \\
+\pd{\fB}{y}(x,y) &= \frac{x^2(x^2+y^2) - x^2y\cdot 2y}{(x^2+y^2)^2}
+= \frac{x^2(x^2 - y^2)}{(x^2 + y^2)^2}.
+\end{align*}
+For $x \neq 0$, $\pd{\fB}{x}(x,x) = \frac{2x^4}{4x^4} = \frac{1}{2}$ and
+$\pd{\fB}{y}(x,0) = \frac{x^4}{x^4} = 1$. As $x \to 0$, these values do not tend
+to $\pd{\fB}{x}(0,0) = 0$ and $\pd{\fB}{y}(0,0) = 0$; hence neither partial
+derivative is continuous at $(0,0)$.
+\item \textbf{The chain rule fails.} Along $x(t) = t$, $y(t) = t$, the
+formula~\eqref{eq:chain2d} would give $0\cdot 1 + 0\cdot 1 = 0$ at $t = 0$.
+However, for all $t \neq 0$,
+\[
+z(t) = \fB(t,t) = \frac{t^3}{2t^2} = \frac{1}{2}\,t,
+\]
+and $z(0) = 0$ as well; thus $z'(0) = \frac{1}{2} \neq 0$.
+\item \textbf{Where the staircase proof breaks.} The corner between $P = (0,0)$
+and $R = (t,t)$ is $Q = (t,0)$. On the first leg $\fB$ stays equal to $0$, so
+this leg contributes $0$, as the formula says. On the second leg $\fB$ takes the
+values $\fB(t,y) = \frac{t^2y}{t^2+y^2}$, for $y$ from $0$ to $t$. It starts at
+$Q$ with the slope
+\[
+\pd{\fB}{y}(t,0) = \lim_{y \to 0} \frac{\fB(t,y) - \fB(t,0)}{y}
+= \lim_{y \to 0} \frac{t^2}{t^2 + y^2} = 1,
+\]
+\emph{however small $t \neq 0$ is}, whereas the slope at $P$ is $0$
+(Figure~\ref{fig:corner}). The slope at $Q$ never gets close to the slope at
+$P$. The mean slope of the second leg is $\frac{\fB(t,t) - \fB(t,0)}{t}
+= \frac{t/2}{t} = \frac12$. This is the contribution to $z'(0)$ that the formula
+misses.
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=4.2cm, y=2.7cm]
+    \draw[axis] (-0.08,0) -- (1.28,0) node[right] {$x$};
+    \draw[axis] (0,-0.08) -- (0,1.2) node[above] {$y$};
+    \draw[thick, blue!70!black] (0,0) -- (1.12,1.12);
+    \node[lab, blue!70!black, anchor=south east] at (0.74,0.76) {$(t,t)$};
+    \draw[very thick, red!75!black] (0,0) -- (1,0);
+    \draw[very thick, teal!75!black] (1,0) -- (1,1);
+    \draw[very thick, dashed, teal!75!black] (0.5,0) -- (0.5,0.5);
+    \fill (0,0) circle (2pt) node[below left=1pt, lab] {$P$};
+    \fill (1,1) circle (2pt) node[right=3pt, lab] {$R$};
+    \fill (0.5,0.5) circle (2pt);
+    \foreach \q in {0.5,1}
+        \fill[orange!90!black] (\q,0) circle (2.4pt);
+    \node[slab, orange!80!black, anchor=west] at (1.03,0.13) {slope $1$};
+    \node[slab, orange!80!black, anchor=west] at (0.53,0.13) {slope $1$};
+    \node[slab, anchor=north] at (0.5,-0.03) {$Q$ ($t = \frac12$)};
+    \node[slab, anchor=north] at (1,-0.03) {$Q$ ($t = 1$)};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=5.6cm, y=4.4cm]
+    \draw[axis] (-0.06,0) -- (1.2,0) node[right] {$y$};
+    \draw[axis] (0,-0.05) -- (0,0.72) node[above] {$\fB(t,y)$};
+    \draw[thick, dashed, orange!90!black] (0,0) -- (0.63,0.63);
+    \node[slab, orange!80!black, anchor=west] at (0.64,0.63)
+        {slope $1$: at $Q$};
+    \draw[thick, dotted] (0,0) -- (1.1,0.55);
+    \draw[very thick, teal!75!black] plot[domain=0:1, samples=80, smooth]
+        (\x,{\x/(1+\x*\x)});
+    \draw[very thick, dashed, teal!75!black] plot[domain=0:0.5, samples=60,
+        smooth] (\x,{0.25*\x/(0.25+\x*\x)});
+    \fill (1,0.5) circle (2pt);
+    \fill (0.5,0.25) circle (2pt);
+    \node[slab, anchor=north west] at (0.98,0.47)
+        {$t = 1$: $\bigl(1,\frac12\bigr)$};
+    \node[slab, anchor=north west] at (0.5,0.225)
+        {$t = \frac12$: $\bigl(\frac12,\frac14\bigr)$};
+    \fill[orange!90!black] (0,0) circle (2.4pt);
+\end{tikzpicture}
+\caption{The second leg of the staircase for $\fB$. Left: the legs $P \to Q$
+(red) and $Q \to R$ (green) for $t = 1$, and the second leg for $t = \frac12$
+(green, dashed). At both corners (orange) the slope of $\fB$ in the direction of
+$y$ is $1$; at $P$ it is $0$. Right: the values of $\fB$ along these two second
+legs. Both curves leave $Q$ with the slope $1$ (orange, dashed). Their ends lie
+on the line of slope $\frac12$ (dotted): the mean slope is $\frac12$ for every
+$t$.}
+\label{fig:corner}
+\end{figure}
+\item \textbf{Geometric picture.} For $s \neq 0$ and $(x,y) \neq (0,0)$,
+\[
+\fB(sx, sy) = \frac{s^3 x^2 y}{s^2(x^2+y^2)} = s\,\fB(x,y),
+\]
+so the graph is made of straight lines through the origin of $\R^3$. In polar
+coordinates $\fB(r\cos\theta, r\sin\theta) = r\cos^2\theta\sin\theta$: the
+half-line in direction $\theta$ has slope
+$m(\theta) = \cos^2\theta\sin\theta$ per unit of length. A non-vertical plane
+through the origin, $z = \alpha x + \beta y$, has slope
+$\alpha\cos\theta + \beta\sin\theta$ in direction $\theta$. The slopes
+$m(0) = 0$ and $m\bigl(\frac{\pi}{2}\bigr) = 0$ would force
+$\alpha = \beta = 0$, but
+$m\bigl(\frac{\pi}{4}\bigr) = \frac{1}{2}\cdot\frac{\sqrt2}{2}
+= \frac{\sqrt2}{4} \neq 0$ (Figure~\ref{fig:fB}). The lines of the graph
+therefore do not lie in one plane, and there is no tangent plane at the origin.
+\end{enumerate}
+\end{counterexample}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.75cm, y=2.6cm]
+    \draw[axis] (-0.1,0) -- (6.75,0) node[right] {$\theta$};
+    \draw[axis] (0,-0.47) -- (0,0.52) node[above] {slope};
+    \draw[very thick, blue!70!black] plot[domain=0:6.2832, samples=160,
+        smooth] (\x,{cos(\x r)*cos(\x r)*sin(\x r)});
+    \draw[very thick, dashed, red!75!black] (0,0) -- (6.2832,0);
+    \foreach \q/\n in {1.5708/{\frac{\pi}{2}}, 4.7124/{\frac{3\pi}{2}}}
+        \draw (\q,0.015) -- (\q,-0.015) node[below, slab] {$\n$};
+    \draw (3.1416,0.015) -- (3.1416,-0.015)
+        node[below left=-1pt, slab] {$\pi$};
+    \draw (6.2832,0.015) -- (6.2832,-0.015) node[below right=-1pt, slab]
+        {$2\pi$};
+    \foreach \q in {0,1.5708,3.1416,4.7124,6.2832}
+        \fill[blue!70!black] (\q,0) circle (2pt);
+    \draw[dotted, thick] (0,0.35355) node[left, lab] {$\frac{\sqrt2}{4}$}
+        -- (0.7854,0.35355) -- (0.7854,0)
+        node[below, slab] {$\frac{\pi}{4}$};
+    \fill[orange!90!black] (0.7854,0.35355) circle (2.4pt);
+    \node[lab, blue!70!black, anchor=west] at (3.0,0.36)
+        {$m(\theta) = \cos^2\theta\sin\theta$};
+\end{tikzpicture}
+\caption{The slope $m(\theta)$ of the graph of $\fB$ in the direction $\theta$
+(blue). It is $0$ in the directions of the axes (blue dots), so the only
+candidate for a tangent plane is $z = 0$, of slope $0$ in every direction (red,
+dashed). On the diagonal $\theta = \frac{\pi}{4}$ the slope is
+$\frac{\sqrt2}{4} \approx 0.354$ (orange dot), not $0$.}
+\label{fig:fB}
+\end{figure}
+
+\begin{remark}
+The derivative $z'(0) = \frac12$ and the slope $\frac{\sqrt2}{4}$ do not
+contradict each other: the curve $(t,t)$ has speed $\norm{(1,1)} = \sqrt2$,
+and $\sqrt2 \cdot \frac{\sqrt2}{4} = \frac12$.
+\end{remark}
+
+What if the slices of the graph above \emph{all} straight lines through a
+point have a tangent there?
+
+\begin{definition}[Directional Derivative]\label{def:directional}
+Let $U \subseteq \R^n$ be open, $f\colon U \to \R$, $\pt{a} \in U$, and let
+$\bm{u} \in \R^n$ be a unit vector. The \textbf{directional derivative} of $f$
+at $\pt{a}$ in the direction $\bm{u}$ is
+\[
+D_{\bm{u}}f(\pt{a}) = \lim_{t \to 0}
+\frac{f(\pt{a} + t\bm{u}) - f(\pt{a})}{t},
+\]
+whenever this limit exists in $\R$. For $\bm{u} = \bm{e}_j$ it is the partial
+derivative $\pd{f}{x_j}(\pt{a})$.
+\end{definition}
+
+Even the existence of all directional derivatives guarantees neither
+continuity nor differentiability, because straight lines do not detect curved
+ridges.
+
+\begin{counterexample}[All Directional Derivatives Exist at $(0,0)$, Yet
+Discontinuous]\label{ex:parabolic_ridge}
+Define $\fC\colon \R^2 \to \R$ by
+\[
+\fC(x,y) = \begin{cases}
+\dfrac{x^2 y}{x^4 + y^2} & \text{if } (x,y) \neq (0,0), \\[1.5ex]
+0 & \text{if } (x,y) = (0,0).
+\end{cases}
+\]
+\begin{enumerate}
+\item \textbf{All directional derivatives exist at $(0,0)$.} Let
+$\bm{u} = (u_1, u_2)$ be a unit vector. If $u_2 = 0$, then
+$\fC(tu_1, 0) = 0$ for all $t$, so $D_{\bm{u}}\fC(0,0) = 0$. If
+$u_2 \neq 0$, then for $t \neq 0$
+\[
+\frac{\fC(tu_1, tu_2) - \fC(0,0)}{t}
+= \frac{1}{t}\cdot\frac{t^3 u_1^2 u_2}{t^4 u_1^4 + t^2 u_2^2}
+= \frac{u_1^2 u_2}{t^2 u_1^4 + u_2^2}
+\xrightarrow[t \to 0]{} \frac{u_1^2 u_2}{u_2^2} = \frac{u_1^2}{u_2}.
+\]
+Therefore
+\[
+D_{\bm{u}}\fC(0,0) = \begin{cases}
+u_1^2/u_2 & \text{if } u_2 \neq 0, \\ 0 & \text{if } u_2 = 0.
+\end{cases}
+\]
+These slopes are finite but not bounded: they tend to $\pm\infty$ as
+$u_2 \to 0^{\pm}$. For example, $\bm{u} = (0.6, 0.8)$ gives
+$0.36/0.8 = 0.45$, while the almost horizontal
+$\bm{u} = (\cos 0.1, \sin 0.1) \approx (0.995, 0.0998)$ gives
+$\cos^2 0.1/\sin 0.1 \approx 9.92$.
+\item \textbf{The function is not continuous at $(0,0)$.} On the parabola
+$y = x^2$ with $x \neq 0$,
+\[
+\fC(x,x^2) = \frac{x^2 \cdot x^2}{x^4 + (x^2)^2} = \frac{x^4}{2x^4}
+= \frac{1}{2} \neq 0 = \fC(0,0).
+\]
+The graph has a ridge of constant height $\frac{1}{2}$ above this parabola,
+all the way to the origin. A line $y = mx$ with $m \neq 0$ crosses the parabola
+at $x = m$, where it meets the ridge, and then leaves it: as
+$x \to 0$, $\fC(x, mx) = mx/(x^2 + m^2) \to 0$
+(Figure~\ref{fig:fC}). The smaller $\abs{m}$ is, the closer to the origin this
+descent takes place. The chain rule fails too: along the smooth curve
+$\bm{r}(t) = (t,t^2)$, the function $z(t) = \fC(t,t^2)$ is $\frac12$ for
+$t \neq 0$ and $z(0) = 0$, so $z'(0)$ does not exist.
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=5cm, y=3.4cm]
+    \draw[axis] (-0.08,0) -- (1.08,0) node[right] {$x$};
+    \draw[axis] (0,-0.08) -- (0,1.0) node[above] {$y$};
+    \draw[very thick, red!75!black] plot[domain=0:0.95, samples=60, smooth]
+        (\x,{\x*\x});
+    \node[lab, red!75!black, anchor=east] at (0.88,0.82) {$y = x^2$};
+    \draw[thick, blue!75!black] (0,0) -- (1,0.6);
+    \draw[thick, teal!80!black] (0,0) -- (1,0.3);
+    \draw[thick, orange!90!black] (0,0) -- (1,0.1);
+    \fill[blue!75!black] (0.6,0.36) circle (2.2pt);
+    \fill[teal!80!black] (0.3,0.09) circle (2.2pt);
+    \fill[orange!90!black] (0.1,0.01) circle (2.2pt);
+    \node[slab, blue!75!black, anchor=west] at (1.0,0.61) {$m = 0.6$};
+    \node[slab, teal!80!black, anchor=west] at (1.0,0.31) {$m = 0.3$};
+    \node[slab, orange!90!black, anchor=west] at (1.0,0.11) {$m = 0.1$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=5cm, y=4.9cm]
+    \draw[axis] (-0.08,0) -- (1.08,0) node[right] {$x$};
+    \draw[axis] (0,-0.06) -- (0,0.66) node[above] {$\fC$};
+    \draw[very thick, red!75!black] (0.012,0.5) -- (1,0.5);
+    \node[lab, red!75!black, anchor=south] at (0.6,0.505)
+        {on $y = x^2$};
+    \draw[thick, blue!75!black] plot[domain=0:1, samples=100, smooth]
+        (\x,{0.6*\x/(\x*\x+0.36)});
+    \draw[thick, teal!80!black] plot[domain=0:1, samples=140, smooth]
+        (\x,{0.3*\x/(\x*\x+0.09)});
+    \draw[thick, orange!90!black] plot[domain=0:1, samples=300]
+        (\x,{0.1*\x/(\x*\x+0.01)});
+    \fill[blue!75!black] (0.6,0.5) circle (2.2pt);
+    \fill[teal!80!black] (0.3,0.5) circle (2.2pt);
+    \fill[orange!90!black] (0.1,0.5) circle (2.2pt);
+    \filldraw[draw=red!75!black, fill=white, thick] (0,0.5) circle (2.2pt);
+    \fill (0,0) circle (2pt);
+    \node[lab, left] at (-0.01,0.5) {$\frac12$};
+    \node[slab, blue!75!black, anchor=west] at (1.0,0.441)
+        {$m = 0.6$};
+    \node[slab, teal!80!black, anchor=west] at (1.0,0.275)
+        {$m = 0.3$};
+    \node[slab, orange!90!black, anchor=west] at (1.0,0.099)
+        {$m = 0.1$};
+\end{tikzpicture}
+\caption{Why straight lines miss the ridge of $\fC(x,y) = x^2y/(x^4+y^2)$.
+Left: three lines $y = mx$ and the parabola $y = x^2$ (red); each line crosses
+the parabola at $x = m$ (dot). Right: the values of $\fC$ along the same
+curves. On the parabola the value is constantly $\frac12$; on each line it
+reaches $\frac12$ at $x = m$ and falls to $0$ as $x \to 0$.}
+\label{fig:fC}
+\end{figure}
+\item \textbf{A continuous variant.} Replacing $x^2y$ by $x^3y$ gives
+\[
+\fD(x,y) = \begin{cases}
+\dfrac{x^3 y}{x^4 + y^2} & \text{if } (x,y) \neq (0,0), \\[1.5ex]
+0 & \text{if } (x,y) = (0,0).
+\end{cases}
+\]
+From $(x^2 - \abs{y})^2 \ge 0$ we get $x^4 + y^2 \ge 2x^2\abs{y}$. Hence, for
+$x \neq 0$ and $y \neq 0$,
+\[
+\abs{\fD(x,y)} = \frac{\abs{x}\, x^2 \abs{y}}{x^4 + y^2}
+\le \frac{\abs{x}\, x^2\abs{y}}{2x^2\abs{y}} = \frac{\abs{x}}{2},
+\]
+and $\abs{\fD(x,y)} = 0 \le \frac{\abs{x}}{2}$ if $x = 0$ or $y = 0$. Thus
+$\fD$ is \textbf{continuous} at $(0,0)$, and also elsewhere as a quotient of
+polynomials with a nonzero denominator. Every directional derivative at the
+origin is $0$: this is immediate if $u_2 = 0$, and if $u_2 \neq 0$,
+\[
+\frac{\fD(tu_1,tu_2)}{t}
+= \frac{1}{t}\cdot\frac{t^4u_1^3u_2}{t^4u_1^4 + t^2u_2^2}
+= \frac{t\,u_1^3u_2}{t^2u_1^4 + u_2^2}
+\xrightarrow[t \to 0]{} \frac{0}{u_2^2} = 0.
+\]
+In particular both partial derivatives are $0$, so the chain rule would give
+the derivative $0$ along every differentiable curve through the origin. Yet
+along the smooth curve $\bm{r}(t) = (t, t^2)$,
+\[
+\fD(t,t^2) = \frac{t^5}{2t^4} = \frac{1}{2}\,t \qquad (t \neq 0),
+\]
+whose derivative at $0$ is $\frac{1}{2}$. The chain rule fails for $\fD$, even
+though $\fD$ is continuous and all its slopes at the origin are equal to $0$.
+\end{enumerate}
+\end{counterexample}
+
+\paragraph{The four failures at the corner.} In each case $P = (0,0)$, both
+partial derivatives at $P$ are $0$, and the function is $0$ on the first leg,
+from $P$ to the corner $Q = (t,0)$. The second leg, from $Q$ to the point $R$ of
+the curve, is responsible for the failure. Table~\ref{tab:corner} compares the
+slope at $Q$ with the slope at $P$, which the formula uses. The slopes at $Q$
+come from
+\begin{align*}
+\pd{\fC}{y}(x,y) &= \frac{x^2(x^4 + y^2) - x^2y\cdot 2y}{(x^4+y^2)^2}
+= \frac{x^2(x^4 - y^2)}{(x^4+y^2)^2}, \\
+\pd{\fD}{y}(x,y) &= x\,\pd{\fC}{y}(x,y) = \frac{x^3(x^4 - y^2)}{(x^4+y^2)^2},
+\end{align*}
+where the second formula holds because $\fD(x,y) = x\,\fC(x,y)$. At $(t,0)$ they
+give $\frac{t^6}{t^8} = \frac{1}{t^2}$ and $\frac{t^7}{t^8} = \frac{1}{t}$.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Function & Point $R$ & Slope at $Q$ & Slope at $P$ & $f(R) - f(Q)$ &
+$\frac{f(R) - f(Q)}{t}$ \\
+\midrule
+$\fA$ & $(t,t)$ & $\frac1t$ & $0$ & $\frac12$ & $\frac{1}{2t}$ \\
+$\fB$ & $(t,t)$ & $1$ & $0$ & $\frac{t}{2}$ & $\frac12$ \\
+$\fC$ & $(t,t^2)$ & $\frac{1}{t^2}$ & $0$ & $\frac12$ & $\frac{1}{2t}$ \\
+$\fD$ & $(t,t^2)$ & $\frac1t$ & $0$ & $\frac{t}{2}$ & $\frac12$ \\
+\bottomrule
+\end{tabular}
+\caption{The second leg $Q \to R$ in the four counterexamples ($t \neq 0$). The
+slopes are those in the direction of $y$. In no case does the slope at $Q$ tend
+to the slope at $P$ as $t \to 0$. The last column is the contribution of the
+second leg to the difference quotient of $z$ at $0$; the formula predicts the
+limit $0$.}
+\label{tab:corner}
+\end{table}
+
+\begin{warningbox}[Looking at the Corner Alone Is Not Enough]
+In these four examples the slope at $Q$ already reveals the failure. This is not
+always so. Exchange $x$ and $y$ in $\fB$: let
+$f(x,y) = \fB(y,x) = xy^2/(x^2+y^2)$ for $(x,y) \neq (0,0)$ and
+$f(0,0) = 0$. Then, for $(x,y) \neq (0,0)$ and $t \neq 0$,
+\begin{gather*}
+\pd{f}{y}(x,y) = \frac{2xy(x^2+y^2) - xy^2\cdot 2y}{(x^2+y^2)^2}
+= \frac{2x^3y}{(x^2+y^2)^2}, \\
+\pd{f}{y}(t,0) = 0, \qquad \pd{f}{y}(t,t) = \frac{2t^4}{4t^4} = \frac12.
+\end{gather*}
+The slope at the corner $Q = (t,0)$ is $0$, exactly the slope at $P$, and $f$ is
+$0$ on the first leg. Still the chain rule fails along $(t,t)$, since
+$f(t,t) = \frac{t}{2}$: the slope changes from $0$ to $\frac12$ \emph{along} the
+second leg, however short this leg is. The staircase proof therefore needs
+$\pd{f}{y}$ to be close to $\pd{f}{y}(P)$ on the whole leg, not only at $Q$. The
+continuity of $\pd{f}{y}$ at $P$ gives exactly this.
+\end{warningbox}
+
+% ============================================================================
+% SECTION 3: TOTAL DIFFERENTIABILITY AND THE LITTLE-O CHAIN RULE
+% ============================================================================
+\section{Total Differentiability and the Little-\texorpdfstring{$o$}{o} Chain
+Rule}\label{sec:total}
+
+Counterexample~\ref{ex:parabolic_ridge} shows that checking straight lines one
+direction at a time is not sufficient. True differentiability requires a linear
+approximation that is \textbf{uniform} over all directions.
+
+\subsection{The \texorpdfstring{$\varepsilon$--$\delta$}{epsilon-delta} and
+Little-\texorpdfstring{$o$}{o} Definitions}
+
+\begin{definition}[Total Differentiability in $\R^n$]\label{def:diff_scalar}
+Let $U \subseteq \R^n$ be open, $f\colon U \to \R$ and $\pt{a} \in U$. We say
+that $f$ is \textbf{differentiable} at $\pt{a}$ if there is a linear map
+$L\colon \R^n \to \R$ such that the remainder
+\[
+\rho(\bm{h}) := f(\pt{a} + \bm{h}) - f(\pt{a}) - L(\bm{h}),
+\]
+defined for all $\bm{h}$ with $\pt{a} + \bm{h} \in U$, satisfies
+$\rho(\bm{h}) = o(\norm{\bm{h}})$ as $\bm{h} \to \bm{0}$, meaning
+\begin{equation}\label{eq:little_o_scalar}
+\lim_{\bm{h} \to \bm{0}}
+\frac{\abs{f(\pt{a} + \bm{h}) - f(\pt{a}) - L(\bm{h})}}{\norm{\bm{h}}} = 0.
+\end{equation}
+In $\varepsilon$--$\delta$ form: for every $\varepsilon > 0$ there is a
+$\delta > 0$ such that, for all $\bm{h} \in \R^n$ with
+$0 < \norm{\bm{h}} < \delta$, we have $\pt{a} + \bm{h} \in U$ and
+\begin{equation}\label{eq:eps_delta_scalar}
+\abs{f(\pt{a} + \bm{h}) - f(\pt{a}) - L(\bm{h})}
+< \varepsilon \norm{\bm{h}}.
+\end{equation}
+\end{definition}
+
+Equivalently,
+\[
+\underbrace{f(\underbrace{\pt{a}}_{\text{point}}
++ \underbrace{\bm{h}}_{\text{vector}})}_{\text{point}}
+= \underbrace{f(\pt{a})}_{\text{point}}
++ \underbrace{L(\bm{h})}_{\text{vector}}
++ \underbrace{\rho(\bm{h})}_{\text{vector}},
+\qquad \rho(\bm{h}) = o(\norm{\bm{h}}).
+\]
+Here ``point'' and ``vector'' on the right-hand side are those of $\R$:
+$f(\pt{a})$
+is a value, $L(\bm{h})$ and $\rho(\bm{h})$ are differences of values.
+
+The definition does not say what $L$ is. The next proposition shows that there
+is only one candidate, and that it is given by the partial derivatives.
+
+\begin{proposition}[First Consequences of Differentiability]
+\label{prop:consequences}
+Let $f\colon U \to \R$ be differentiable at $\pt{a} \in U$, with a linear map
+$L$ as in Definition~\ref{def:diff_scalar}. Then:
+\begin{enumerate}[label=(\alph*)]
+\item for every unit vector $\bm{u}$, the directional derivative
+$D_{\bm{u}}f(\pt{a})$ exists and equals $L(\bm{u})$;
+\item all partial derivatives of $f$ exist at $\pt{a}$, and for every
+$\bm{h} = (h_1, \dots, h_n)^{\T}$,
+\[
+L(\bm{h}) = \sum_{j=1}^n \pd{f}{x_j}(\pt{a})\,h_j;
+\]
+in particular $L$ is unique;
+\item $f$ is continuous at $\pt{a}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $t \neq 0$ be small enough that $\pt{a} + t\bm{u} \in U$. Since $L$ is
+linear, $L(t\bm{u}) = tL(\bm{u})$, and since $\norm{\bm{u}} = 1$,
+$\norm{t\bm{u}} = \abs{t}$. Hence
+\[
+\abs{\frac{f(\pt{a} + t\bm{u}) - f(\pt{a})}{t} - L(\bm{u})}
+= \frac{\abs{f(\pt{a} + t\bm{u}) - f(\pt{a}) - L(t\bm{u})}}{\abs{t}}
+= \frac{\abs{\rho(t\bm{u})}}{\norm{t\bm{u}}}.
+\]
+By~\eqref{eq:little_o_scalar} the right-hand side tends to $0$ as $t \to 0$;
+therefore $D_{\bm{u}}f(\pt{a}) = L(\bm{u})$.
+
+(b) Taking $\bm{u} = \bm{e}_j$ in (a) shows that
+$\pd{f}{x_j}(\pt{a})$ exists and equals $L(\bm{e}_j)$. By linearity,
+\[
+L(\bm{h}) = L\Bigl(\sum_{j=1}^n h_j\bm{e}_j\Bigr)
+= \sum_{j=1}^n h_j L(\bm{e}_j)
+= \sum_{j=1}^n \pd{f}{x_j}(\pt{a})\,h_j.
+\]
+The right-hand side depends on $f$ and $\pt{a}$ only; thus $L$ is unique.
+
+(c) For $\bm{h} \neq \bm{0}$ the triangle inequality gives
+\[
+\abs{f(\pt{a} + \bm{h}) - f(\pt{a})}
+\le \abs{L(\bm{h})} + \abs{\rho(\bm{h})}
+\le \sum_{j=1}^n \abs{\pd{f}{x_j}(\pt{a})}\abs{h_j}
++ \frac{\abs{\rho(\bm{h})}}{\norm{\bm{h}}}\,\norm{\bm{h}}.
+\]
+As $\bm{h} \to \bm{0}$, each $\abs{h_j}$ tends to $0$, and so does the last
+term, a product of two factors tending to $0$. Hence
+$f(\pt{a} + \bm{h}) \to f(\pt{a})$, so $f$ is continuous at $\pt{a}$.
+\end{proof}
+
+When all partial derivatives of $f$ exist at $\pt{a}$, the vector
+\[
+\grad f(\pt{a}) = \Bigl(\pd{f}{x_1}(\pt{a}), \dots,
+\pd{f}{x_n}(\pt{a})\Bigr)^{\T}
+\]
+is called the \textbf{gradient} of $f$ at $\pt{a}$. With it,
+Proposition~\ref{prop:consequences} reads
+$L(\bm{h}) = \grad f(\pt{a}) \cdot \bm{h}$ and
+$D_{\bm{u}}f(\pt{a}) = \grad f(\pt{a}) \cdot \bm{u}$. To test
+differentiability there is therefore only one map $L$ to try.
+
+The transpose of the gradient is the $1 \times n$ matrix
+\[
+Df(\pt{a}) := \grad f(\pt{a})^{\T}
+= \begin{pmatrix} \pd{f}{x_1}(\pt{a}) & \cdots & \pd{f}{x_n}(\pt{a})
+\end{pmatrix}, \qquad\text{so that}\qquad L(\bm{h}) = Df(\pt{a})\,\bm{h}.
+\]
+The row $Df(\pt{a})$ and the column $\grad f(\pt{a})$ contain the same numbers
+but
+play different roles. The row is the matrix of $L$, which is defined without any
+dot product. The gradient is the vector that represents $L$ \emph{by means of}
+the dot product; with another scalar product it would be another vector. For
+example, $L(\bm{h}) = 4h_1 + h_2$ is $(4,1)^{\T}\cdot\bm{h}$, but for the scalar
+product $\langle\bm{u}, \bm{v}\rangle = u_1v_1 + 4u_2v_2$ it is
+$\langle(4,\frac14)^{\T}, \bm{h}\rangle$.
+
+\begin{example}[The definition at work]\label{ex:product}
+Let $f(x,y) = xy$ and $\pt{a} = (a_1, a_2)$. The gradient is
+$\grad f(\pt{a}) = (a_2, a_1)^{\T}$, and
+\[
+\rho(\bm{h}) = (a_1 + h_1)(a_2 + h_2) - a_1a_2 - (a_2h_1 + a_1h_2) = h_1h_2.
+\]
+From $(\abs{h_1} - \abs{h_2})^2 \ge 0$ we get
+$\abs{h_1h_2} \le \frac{1}{2}(h_1^2 + h_2^2) = \frac{1}{2}\norm{\bm{h}}^2$, so
+$\frac{\abs{\rho(\bm{h})}}{\norm{\bm{h}}} \le \frac{\norm{\bm{h}}}{2} \to 0$ and
+$f$ is differentiable at $\pt{a}$. Given $\varepsilon > 0$, the choice
+$\delta = 2\varepsilon$ works in~\eqref{eq:eps_delta_scalar} for all directions
+at once, because $0 < \norm{\bm{h}} < 2\varepsilon$ gives
+$\abs{\rho(\bm{h})} \le \frac{\norm{\bm{h}}}{2}\norm{\bm{h}}
+< \varepsilon\norm{\bm{h}}$ (Figure~\ref{fig:wedge}).
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=3.4cm, y=3.0cm]
+    \fill[yellow!30] (-1,0.5) -- (0,0) -- (-1,-0.5) -- cycle;
+    \fill[yellow!30] (1,0.5) -- (0,0) -- (1,-0.5) -- cycle;
+    \draw[axis] (-1.45,0) -- (1.5,0) node[right] {$s$};
+    \draw[axis] (0,-0.95) -- (0,0.98) node[above] {remainder};
+    \draw[thick, orange!90!black] (-1.3,0.65) -- (1.3,-0.65);
+    \draw[thick, orange!90!black] (-1.3,-0.65) -- (1.3,0.65);
+    \draw[very thick, blue!70!black] plot[domain=-1.3:1.3, samples=80,
+        smooth] (\x,{0.5*\x*\x});
+    \draw[very thick, teal!80!black] plot[domain=-1.3:1.3, samples=80,
+        smooth] (\x,{-0.5*\x*\x});
+    \draw[dashed] (1,-0.5) -- (1,0.5);
+    \draw[dashed] (-1,-0.5) -- (-1,0.5);
+    \node[lab, below right] at (1,0) {$\delta = 1$};
+    \node[lab, below left] at (-1,0) {$-\delta$};
+    \node[lab, blue!70!black, anchor=west] at (1.31,0.85)
+        {$\rho = \frac{s^2}{2}$};
+    \node[lab, teal!80!black, anchor=west] at (1.31,-0.85)
+        {$\rho = -\frac{s^2}{2}$};
+    \node[lab, orange!80!black, anchor=west] at (1.31,0.60)
+        {$\varepsilon s$};
+    \node[lab, orange!80!black, anchor=west] at (1.31,-0.60)
+        {$-\varepsilon s$};
+\end{tikzpicture}
+\caption{The remainder $\rho(\bm{h}) = h_1h_2$ of Example~\ref{ex:product} for
+$\varepsilon = \frac12$, along $\bm{h} = \frac{s}{\sqrt2}(1,1)$ (blue) and
+$\bm{h} = \frac{s}{\sqrt2}(1,-1)$ (green), where $\norm{\bm{h}} = \abs{s}$.
+These are the two extreme directions. For $0 < \abs{s} < \delta = 2\varepsilon
+= 1$ the remainder stays in the yellow region between the lines
+$\pm\varepsilon s$ (orange); beyond $\delta$ it leaves it.}
+\label{fig:wedge}
+\end{figure}
+
+\begin{keyidea}[How Uniformity Rules Out Parabolic Ridges]
+Suppose that every directional derivative of $f$ at $\pt{a}$ exists and equals
+$L(\bm{u})$. Then, for a given $\varepsilon$, every direction $\bm{u}$ has its
+own radius $\delta_{\bm{u}} > 0$ below which~\eqref{eq:eps_delta_scalar} holds
+for $\bm{h} = t\bm{u}$; but these radii may have the infimum $0$.
+Differentiability requires a \textbf{single $\delta > 0$} for all directions:
+above the ball $\ball{\pt{a}}{\delta}$, the graph of $f$ lies between the two
+cones $f(\pt{a}) + L(\bm{h}) \pm \varepsilon\norm{\bm{h}}$ around the tangent
+plane.
+
+Take $\fD(x,y) = x^3y/(x^4+y^2)$ at $(0,0)$, where $L = 0$. Let
+$\bm{u} = (u_1, u_2)$ be a unit vector with $u_1, u_2 \neq 0$. At the distance
+$t = \abs{u_2}/u_1^2$ from the origin, where the line meets one of the
+parabolas $y = \pm x^2$, we have $t^2u_1^4 = u_2^2$ and
+\[
+\frac{\abs{\fD(\ptzero + t\bm{u})}}{\norm{t\bm{u}}}
+= \frac{t\,\abs{u_1}^3\abs{u_2}}{t^2u_1^4 + u_2^2}
+= \frac{\abs{u_2}}{u_1^2}\cdot\frac{\abs{u_1}^3\abs{u_2}}{2u_2^2}
+= \frac{\abs{u_1}}{2}.
+\]
+If $\varepsilon < \frac12$, then every direction with
+$\abs{u_1} \geq 2\varepsilon$ violates~\eqref{eq:eps_delta_scalar} at this
+distance. Hence $\delta_{\bm{u}} \le \abs{u_2}/u_1^2$, which tends to $0$ as
+$u_2 \to 0$ (and then $\abs{u_1} \to 1$): no $\delta > 0$ serves all
+directions, and $\fD$ is not differentiable at $(0,0)$.
+\end{keyidea}
+
+\subsection{Direct Little-\texorpdfstring{$o$}{o} Proof of the Chain Rule
+(Without Continuous Partials)}
+
+With Definition~\ref{def:diff_scalar} we can prove the chain rule assuming
+\emph{only} that $f$ is differentiable at the point $\pt{a} = \bm{r}(t_0)$,
+even if its partial derivatives are not continuous there.
+
+\begin{theorem}[Chain Rule for Differentiable Functions]\label{thm:chain_scalar}
+Let $U \subseteq \R^n$ be open, let $\bm{r} = (r_1, \dots, r_n)^{\T}\colon I
+\to U$ be defined on an open interval $I$ and differentiable at $t_0 \in I$,
+with $\bm{r}(t_0) = \pt{a}$, and let $f\colon U \to \R$ be differentiable at
+$\pt{a}$. Then $z(t) = f\bigl(\bm{r}(t)\bigr)$ is differentiable at $t_0$, and
+\[
+z'(t_0) = Df(\pt{a})\,\bm{r}'(t_0) = \grad f(\pt{a}) \cdot \bm{r}'(t_0)
+= \sum_{j=1}^n \pd{f}{x_j}(\pt{a})\,r_j'(t_0).
+\]
+For $n = 2$ and $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ this is
+formula~\eqref{eq:chain2d} at $t = t_0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the increment of the curve.} For $\Delta t \neq 0$ with
+$t_0 + \Delta t \in I$, set
+$\bm{h}(\Delta t) := \bm{r}(t_0 + \Delta t) - \bm{r}(t_0)$. Since $\bm{r}$ is
+differentiable at $t_0$,
+\[
+\frac{\bm{h}(\Delta t)}{\Delta t} \to \bm{r}'(t_0), \qquad
+\frac{\norm{\bm{h}(\Delta t)}}{\abs{\Delta t}} \to \norm{\bm{r}'(t_0)},
+\qquad
+\norm{\bm{h}(\Delta t)}
+= \abs{\Delta t}\,\frac{\norm{\bm{h}(\Delta t)}}{\abs{\Delta t}} \to 0
+\]
+as $\Delta t \to 0$. In particular $\norm{\bm{h}(\Delta t)}/\abs{\Delta t}$ is
+bounded near $\Delta t = 0$.
+
+\emph{Step 2: a remainder that can be divided safely.} Since $f$ is
+differentiable at $\pt{a}$,
+\[
+f(\pt{a} + \bm{h}) - f(\pt{a}) = \grad f(\pt{a}) \cdot \bm{h} + \rho(\bm{h}),
+\qquad \lim_{\bm{h} \to \bm{0}} \frac{\rho(\bm{h})}{\norm{\bm{h}}} = 0.
+\]
+The vector $\bm{h}(\Delta t)$ can be $\bm{0}$ although $\Delta t \neq 0$, so we
+must not divide by its norm. Define, for all $\bm{h}$ with
+$\pt{a} + \bm{h} \in U$,
+\[
+\eta(\bm{h}) := \begin{cases}
+\dfrac{\rho(\bm{h})}{\norm{\bm{h}}} & \text{if } \bm{h} \neq \bm{0}, \\[1.5ex]
+0 & \text{if } \bm{h} = \bm{0}.
+\end{cases}
+\]
+By~\eqref{eq:little_o_scalar}, $\eta$ is continuous at $\bm{0}$ with
+$\eta(\bm{0}) = 0$. The identity
+$\rho(\bm{h}) = \eta(\bm{h})\norm{\bm{h}}$ holds for \emph{all} these $\bm{h}$,
+including $\bm{h} = \bm{0}$, since $\rho(\bm{0}) = 0$.
+
+\emph{Step 3: the limit.} Substituting $\bm{h} = \bm{h}(\Delta t)$ and dividing
+by $\Delta t$ gives
+\[
+\frac{z(t_0 + \Delta t) - z(t_0)}{\Delta t}
+= \grad f(\pt{a}) \cdot \frac{\bm{h}(\Delta t)}{\Delta t}
++ \eta\bigl(\bm{h}(\Delta t)\bigr)
+\frac{\norm{\bm{h}(\Delta t)}}{\Delta t}.
+\]
+As $\Delta t \to 0$, the first term tends to
+$\grad f(\pt{a}) \cdot \bm{r}'(t_0)$. In the second term,
+$\eta\bigl(\bm{h}(\Delta t)\bigr) \to \eta(\bm{0}) = 0$ by the continuity of
+$\eta$ at $\bm{0}$, while the other factor is bounded by Step~1; hence the
+product tends to $0$. Therefore $z'(t_0)$ exists and equals
+$\grad f(\pt{a}) \cdot \bm{r}'(t_0)$.
+\end{proof}
+
+This proof has no corner. It goes from $\pt{a}$ to $\pt{a} + \bm{h}$ in one
+step, and the only slopes that appear are those of $f$ at $\pt{a}$. The
+staircase compares slopes at different points, and needs continuity for this
+comparison;
+differentiability at $\pt{a}$ controls all directions from $\pt{a}$ at once, and
+makes the comparison unnecessary.
+
+Counterexample~\ref{ex:parabolic_ridge} found a \emph{curve} that detects the
+failure of $\fD$ to be differentiable. This always works: a function that obeys
+the chain rule along every curve is differentiable.
+
+\begin{proposition}[The Chain Rule Characterizes Differentiability]
+\label{prop:hadamard}
+Let $U \subseteq \R^n$ be open, $f\colon U \to \R$ and $\pt{a} \in U$. Suppose
+that all partial derivatives of $f$ exist at $\pt{a}$ and that, for every curve
+$\bm{r}\colon I \to U$ on an open interval $I$ containing $0$ that is
+differentiable at $0$ with $\bm{r}(0) = \pt{a}$, the function
+$z = f \circ \bm{r}$ is differentiable at $0$ with
+$z'(0) = \grad f(\pt{a}) \cdot \bm{r}'(0)$. Then $f$ is differentiable at
+$\pt{a}$.
+\end{proposition}
+
+\begin{proof}
+We assume that $f$ is not differentiable at $\pt{a}$ and construct a curve
+along which the chain rule fails, going through points where the remainder is
+large (Figure~\ref{fig:hadamard}).
+
+\emph{Step 1: bad points.} Let
+$\rho(\bm{h}) = f(\pt{a} + \bm{h}) - f(\pt{a}) - \grad f(\pt{a})\cdot\bm{h}$.
+Since $f$ is not differentiable at $\pt{a}$, condition
+\eqref{eq:eps_delta_scalar} fails for $L(\bm{h}) = \grad f(\pt{a})\cdot\bm{h}$:
+there is an $\varepsilon > 0$ such that every ball around $\bm{0}$ contains a
+vector $\bm{h} \neq \bm{0}$ with
+$\abs{\rho(\bm{h})} \ge \varepsilon\norm{\bm{h}}$. We can therefore choose
+$\bm{h}_1, \bm{h}_2, \dots$ one after the other, all different from $\bm{0}$,
+with
+\[
+\abs{\rho(\bm{h}_k)} \ge \varepsilon\norm{\bm{h}_k}, \qquad
+\norm{\bm{h}_k} < \tfrac{1}{k}, \qquad
+\norm{\bm{h}_{k+1}} < \norm{\bm{h}_k}.
+\]
+The unit vectors $\bm{h}_k/\norm{\bm{h}_k}$ lie on the unit sphere, which is
+compact. By the Bolzano--Weierstrass theorem a subsequence converges to a unit
+vector $\bm{u}$. We keep only this subsequence and still call it $(\bm{h}_k)$.
+Set $t_k := \norm{\bm{h}_k}$; the numbers $t_k$ are positive, strictly
+decreasing, and tend to $0$.
+
+\emph{Step 2: a curve through the bad points.} Choose $s > 0$ with
+$\ball{\pt{a}}{s} \subseteq U$, and define for $\abs{t} < s$
+\[
+\bm{r}(t) := \begin{cases}
+\pt{a} + \bm{h}_k & \text{if } t = t_k \text{ for some } k, \\
+\pt{a} + t\bm{u} & \text{otherwise.}
+\end{cases}
+\]
+In both cases $\norm{\bm{r}(t) - \pt{a}} = \abs{t} < s$, so $\bm{r}(t) \in U$,
+and $\bm{r}(0) = \pt{a}$. For $t \neq 0$,
+\[
+\norm{\frac{\bm{r}(t) - \bm{r}(0)}{t} - \bm{u}} =
+\begin{cases}
+\norm{\dfrac{\bm{h}_k}{\norm{\bm{h}_k}} - \bm{u}} & \text{if } t = t_k,\\[2ex]
+0 & \text{otherwise.}
+\end{cases}
+\]
+As $t \to 0$ along the values $t_k$, the index $k$ tends to $\infty$, so this
+quantity tends to $0$. Hence $\bm{r}$ is differentiable at $0$ and
+$\bm{r}'(0) = \bm{u}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    \draw[thick, blue!70!black] (188:1.6) -- (8:6.4);
+    \draw[vect, blue!70!black] (0,0) -- (8:5.6)
+        node[below=3pt, lab] {$\bm{u}$};
+    \foreach \rad/\ang/\k in {5.2/40/1, 3.4/28/2, 2.1/20/3}{
+        \draw[-{Stealth[length=2mm]}, gray, thick] (0,0) -- (\ang:\rad-0.07);
+        \fill[red!75!black] (\ang:\rad) circle (2.4pt);
+        \node[lab, red!75!black, anchor=west] at ($(\ang:\rad)+(0.06,0.02)$)
+            {$\pt{a} + \bm{h}_{\k}$};
+        \filldraw[draw=blue!70!black, fill=white, thick]
+            (8:\rad) circle (2.2pt);
+    }
+    \foreach \rad/\ang in {1.2/15, 0.7/12}{
+        \fill[red!75!black] (\ang:\rad) circle (2pt);
+        \filldraw[draw=blue!70!black, fill=white, thick]
+            (8:\rad) circle (1.6pt);
+    }
+    \fill (0,0) circle (2.2pt) node[below=3pt, lab] {$\pt{a}$};
+\end{tikzpicture}
+\caption{The curve of Proposition~\ref{prop:hadamard}. It follows the line
+$\pt{a} + t\bm{u}$ (blue), except at the times $t_k = \norm{\bm{h}_k}$, when it
+is at the bad point $\pt{a} + \bm{h}_k$ (red) instead of the point of the line
+at the same distance from $\pt{a}$ (white dots). The directions of the
+$\bm{h}_k$ (gray arrows) tend to $\bm{u}$, so $\bm{r}'(0) = \bm{u}$.}
+\label{fig:hadamard}
+\end{figure}
+
+\emph{Step 3: the chain rule fails.} For $z = f \circ \bm{r}$ and $t = t_k < s$,
+\[
+\frac{z(t_k) - z(0)}{t_k}
+= \grad f(\pt{a}) \cdot \frac{\bm{h}_k}{t_k} + \frac{\rho(\bm{h}_k)}{t_k},
+\qquad
+\grad f(\pt{a}) \cdot \frac{\bm{h}_k}{t_k} \to \grad f(\pt{a}) \cdot \bm{u},
+\qquad
+\frac{\abs{\rho(\bm{h}_k)}}{t_k} \ge \varepsilon.
+\]
+These difference quotients do not converge to $\grad f(\pt{a}) \cdot \bm{u} =
+\grad f(\pt{a}) \cdot \bm{r}'(0)$, which contradicts the hypothesis. Therefore
+$f$ is differentiable at $\pt{a}$.
+\end{proof}
+
+\subsection{The Affine Point of View}\label{sec:affine}
+
+In $f(\pt{a} + \bm{h})$ we add a displacement $\bm{h}$ to a point $\pt{a}$. The
+linear map $L$ of Definition~\ref{def:diff_scalar} acts on the displacement
+only;
+what approximates $f$ near $\pt{a}$ is the map
+$\pt{a} + \bm{h} \mapsto f(\pt{a}) + L(\bm{h})$, which acts on points. Such a
+map
+is not linear, but affine. A map $S\colon \R^n \to \R^m$ is \textbf{affine} if
+there is a linear map $L\colon \R^n \to \R^m$, its \textbf{linear part}, with
+\[
+S(\pt{p} + \bm{h}) = S(\pt{p}) + L(\bm{h})
+\qquad\text{for all points } \pt{p} \text{ and all displacements } \bm{h}.
+\]
+For example, $S(\pt{x}) = C\pt{x} + \bm{d}$, with a matrix $C$ and a vector
+$\bm{d}$, satisfies $S(\pt{p} + \bm{h}) = C\pt{p} + C\bm{h} + \bm{d}
+= S(\pt{p}) + C\bm{h}$: it is affine, and its linear part is
+$\bm{h} \mapsto C\bm{h}$.
+
+\begin{definition}[Affine Approximation]\label{def:affine}
+Let $f\colon U \to \R$ be differentiable at $\pt{a} \in U$, and let
+$\bm{r}\colon I \to \R^n$ be differentiable at $t_0 \in I$. The \textbf{affine
+approximations} of $f$ at $\pt{a}$ and of $\bm{r}$ at $t_0$ are the maps
+$\mathcal{A}_{\pt{a}}f\colon \R^n \to \R$ and
+$\mathcal{A}_{t_0}\bm{r}\colon \R \to \R^n$ given by
+\[
+\mathcal{A}_{\pt{a}}f(\pt{a} + \bm{h})
+= \underbrace{f(\pt{a})}_{\text{point}}
++ \underbrace{Df(\pt{a})\,\bm{h}}_{\text{vector}},
+\qquad
+\mathcal{A}_{t_0}\bm{r}(t_0 + \tau)
+= \underbrace{\bm{r}(t_0)}_{\text{point}}
++ \underbrace{\tau\,\bm{r}'(t_0)}_{\text{vector}}.
+\]
+\end{definition}
+
+The graph of $\mathcal{A}_{\pt{a}}f$ is the tangent plane (for $n = 2$), and
+$\mathcal{A}_{t_0}\bm{r}$ runs along the tangent line of the curve. In this
+language the chain rule says: \emph{the affine approximation of a composite is
+the composite of the affine approximations}.
+
+\begin{proposition}[Chain Rule for Affine Approximations]\label{prop:affine}
+Let $\bm{r}$ be differentiable at $t_0$, let $\pt{a} = \bm{r}(t_0)$, and let $f$
+be differentiable at $\pt{a}$, as in Theorem~\ref{thm:chain_scalar}. Then
+\[
+\mathcal{A}_{t_0}(f \circ \bm{r})
+= \mathcal{A}_{\pt{a}}f \circ \mathcal{A}_{t_0}\bm{r}.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\tau \in \R$. The point
+$\mathcal{A}_{t_0}\bm{r}(t_0 + \tau) = \pt{a} + \tau\,\bm{r}'(t_0)$ is $\pt{a}$
+plus the displacement $\bm{h} = \tau\,\bm{r}'(t_0)$. Therefore, by the
+definition of $\mathcal{A}_{\pt{a}}f$ and the linearity of
+$\bm{h} \mapsto Df(\pt{a})\,\bm{h}$,
+\[
+\mathcal{A}_{\pt{a}}f\bigl(\pt{a} + \tau\,\bm{r}'(t_0)\bigr)
+= f(\pt{a}) + Df(\pt{a})\bigl(\tau\,\bm{r}'(t_0)\bigr)
+= f(\pt{a}) + \tau\,Df(\pt{a})\,\bm{r}'(t_0).
+\]
+For $z = f \circ \bm{r}$ we have $z(t_0) = f(\pt{a})$, and
+$z'(t_0) = Df(\pt{a})\,\bm{r}'(t_0)$ by Theorem~\ref{thm:chain_scalar}. Hence
+the
+right-hand side is $z(t_0) + \tau\,z'(t_0) = \mathcal{A}_{t_0}z(t_0 + \tau)$.
+\end{proof}
+
+This also shows why the partial derivatives of $f$ are taken at
+$\pt{a} = \bm{r}(t_0)$: it is the point where the first approximation arrives,
+and where the second one must be attached.
+
+\begin{example}[The affine approximations with numbers]\label{ex:affine}
+Take again $f(x,y) = x^2y$ and $\bm{r}(t) = (t^2,\ 3t-1)^{\T}$ from
+Example~\ref{ex:chain_numbers}, at $t_0 = 1$. There $\pt{a} = \bm{r}(1) =
+(1,2)^{\T}$, $f(\pt{a}) = 2$, $\bm{r}'(1) = (2,3)^{\T}$ and
+$Df(\pt{a}) = \begin{pmatrix} 4 & 1 \end{pmatrix}$. With $\tau = t - 1$,
+\begin{align*}
+\mathcal{A}_1\bm{r}(t) &= \begin{pmatrix} 1 \\ 2 \end{pmatrix}
++ (t-1)\begin{pmatrix} 2 \\ 3 \end{pmatrix}
+= \begin{pmatrix} 2t - 1 \\ 3t - 1 \end{pmatrix}, \\
+\mathcal{A}_{\pt{a}}f(x,y) &= 2 + 4(x-1) + 1(y-2) = 4x + y - 4.
+\end{align*}
+Their composite is $4(2t-1) + (3t-1) - 4 = 11t - 9 = 2 + 11(t-1)$. This is the
+tangent line of $z(t) = 3t^5 - t^4$ at $t = 1$, since $z(1) = 2$ and
+$z'(1) = 11$ (Figure~\ref{fig:affine}).
+
+Affine maps have a matrix form too, if we add an entry $1$ below the
+coordinates of each point:
+\[
+\underbrace{\begin{pmatrix} 4 & 1 & -4 \\ 0 & 0 & 1 \end{pmatrix}}
+_{\mathcal{A}_{\pt{a}}f}
+\underbrace{\begin{pmatrix} 2 & -1 \\ 3 & -1 \\ 0 & 1 \end{pmatrix}}
+_{\mathcal{A}_1\bm{r}}
+= \underbrace{\begin{pmatrix} 11 & -9 \\ 0 & 1 \end{pmatrix}}
+_{\mathcal{A}_1(f \circ \bm{r})}, \qquad
+\begin{pmatrix} 11 & -9 \\ 0 & 1 \end{pmatrix}
+\begin{pmatrix} t \\ 1 \end{pmatrix}
+= \begin{pmatrix} 11t - 9 \\ 1 \end{pmatrix}.
+\]
+The block of the linear parts is the chain rule in matrix form:
+$\begin{pmatrix} 4 & 1 \end{pmatrix}
+\left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right) = 11$.
+\end{example}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=1.75cm, y=1.05cm]
+    \draw[axis] (-0.35,0) -- (2.95,0) node[right] {$x$};
+    \draw[axis] (0,-0.3) -- (0,4.4) node[above] {$y$};
+    % level lines of 4x+y-4 through the three dots
+    \begin{scope}
+        \clip (-0.35,-0.3) rectangle (2.85,4.3);
+        \foreach \q in {-3.5,2,7.5}
+            \draw[gray, dashed] ({(\q+4-5)/4},5) -- ({(\q+4+1)/4},-1);
+    \end{scope}
+    \draw[very thick, blue!70!black] plot[domain=0.36:1.62, samples=60,
+        smooth] ({\x*\x},{3*\x-1});
+    \draw[thick, red!75!black] (-0.2,0.2) -- (2.3,3.95);
+    \foreach \q/\p in {0/0.5, 1/2, 2/3.5}
+        \fill[orange!90!black] (\q,\p) circle (2.6pt);
+    \node[lab, anchor=west] at (1.1,1.92) {$\pt{a}$};
+    \node[slab, anchor=south] at (-0.24,1.62) {$-3.5$};
+    \node[slab, anchor=west] at (1.5,0.35) {$2$};
+    \node[slab, anchor=west] at (2.36,2.45) {$7.5$};
+    \node[lab, blue!70!black, anchor=west] at (2.66,3.86) {$\bm{r}$};
+    \node[lab, red!75!black, anchor=east] at (1.5,3.3)
+        {$\mathcal{A}_1\bm{r}$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=3.3cm, y=0.27cm]
+    \draw[axis] (0.2,0) -- (1.85,0) node[right] {$t$};
+    \draw[axis] (0.3,-4.6) -- (0.3,14) node[above] {$z$};
+    \draw[very thick, blue!70!black] plot[domain=0.36:1.42, samples=80,
+        smooth] (\x,{3*\x^5-\x^4});
+    \draw[thick, red!75!black] (0.44,-4.16) -- (1.64,9.04);
+    \foreach \q/\p in {0.5/-3.5, 1/2, 1.5/7.5}{
+        \draw[dotted] (\q,0) -- (\q,\p);
+        \fill[orange!90!black] (\q,\p) circle (2.6pt);
+    }
+    \node[slab, above] at (0.5,0.1) {$0.5$};
+    \node[slab, below] at (1,-0.1) {$1$};
+    \node[slab, below] at (1.5,-0.1) {$1.5$};
+    \node[slab, anchor=west] at (0.54,-3.6) {$-3.5$};
+    \node[slab, anchor=south east] at (1.0,2.2) {$2$};
+    \node[slab, anchor=north west] at (1.5,7.4) {$7.5$};
+    \node[lab, blue!70!black, anchor=east] at (1.36,11.6) {$f \circ \bm{r}$};
+    \node[lab, red!75!black, anchor=west] at (1.52,10.6)
+        {$\mathcal{A}_1(f \circ \bm{r})$};
+\end{tikzpicture}
+\caption{Example~\ref{ex:affine}. Left: the curve $\bm{r}$ (blue) and its affine
+approximation $\mathcal{A}_1\bm{r}$ (red), with the points for $t = 0.5$, $1$,
+$1.5$ (orange). The dashed lines are the level lines of
+$\mathcal{A}_{\pt{a}}f$ through these points, with its values $-3.5$, $2$,
+$7.5$.
+Right: these three values lie on the tangent line (red) of $f \circ \bm{r}$
+(blue) at $t = 1$.}
+\label{fig:affine}
+\end{figure}
+
+\subsection{A Sufficient Condition and an Oscillating Counterexample}
+
+\begin{theorem}[Continuous Partials Imply Differentiability]
+\label{thm:c1_implies_diff}
+Let $U \subseteq \R^n$ be open, $f\colon U \to \R$ and $\pt{a} \in U$. If all
+partial derivatives $\pd{f}{x_1}, \dots, \pd{f}{x_n}$ exist in a neighborhood
+of $\pt{a}$ and are continuous at $\pt{a}$, then $f$ is differentiable at
+$\pt{a}$. In particular, a $C^1$ function on $U$ is differentiable at every
+point of $U$.
+\end{theorem}
+
+\begin{proof}
+The idea is the staircase of Figure~\ref{fig:staircase}, with one leg for each
+of the $n$ coordinates. Choose $s > 0$ such that the partial derivatives exist
+on $\ball{\pt{a}}{s} \subseteq U$, and let
+$\bm{h} = (h_1, \dots, h_n)^{\T}$ with $0 < \norm{\bm{h}} < s$.
+
+\emph{Step 1: the corners.} Set $\pt{a}_0 := \pt{a}$ and
+\[
+\pt{a}_j := \pt{a} + h_1\bm{e}_1 + \dots + h_j\bm{e}_j
+\qquad (j = 1, \dots, n),
+\]
+so that $\pt{a}_n = \pt{a} + \bm{h}$ and
+$\pt{a}_j = \pt{a}_{j-1} + h_j\bm{e}_j$. Every point of the leg from
+$\pt{a}_{j-1}$ to $\pt{a}_j$ has the form
+$\pt{a} + h_1\bm{e}_1 + \dots + h_{j-1}\bm{e}_{j-1} + \tau h_j\bm{e}_j$ with
+$0 \le \tau \le 1$. Its distance to $\pt{a}$ is
+$\bigl(h_1^2 + \dots + h_{j-1}^2 + \tau^2h_j^2\bigr)^{1/2} \le \norm{\bm{h}}$,
+so the leg lies in $\ball{\pt{a}}{s}$.
+
+\emph{Step 2: the Mean Value Theorem on each leg.} On the $j$-th leg only the
+$j$-th coordinate changes. The function $\tau \mapsto
+f(\pt{a}_{j-1} + \tau h_j\bm{e}_j)$ is differentiable on $[0,1]$ with
+derivative $\pd{f}{x_j}(\pt{a}_{j-1} + \tau h_j\bm{e}_j)\,h_j$. By the Mean
+Value Theorem there is a point $\pt{q}_j$ on the leg with
+\[
+f(\pt{a}_j) - f(\pt{a}_{j-1}) = \pd{f}{x_j}(\pt{q}_j)\,h_j,
+\qquad \norm{\pt{q}_j - \pt{a}} \le \norm{\bm{h}}.
+\]
+
+\emph{Step 3: the remainder.} Adding the $n$ equalities, the left-hand sides
+telescope to $f(\pt{a} + \bm{h}) - f(\pt{a})$. Subtracting
+$\grad f(\pt{a})\cdot\bm{h} = \sum_j \pd{f}{x_j}(\pt{a})h_j$ and using
+$\abs{h_j} \le \norm{\bm{h}}$, we get
+\[
+\abs{f(\pt{a}+\bm{h}) - f(\pt{a}) - \grad f(\pt{a})\cdot\bm{h}}
+= \abs{\sum_{j=1}^n \Bigl(\pd{f}{x_j}(\pt{q}_j)
+- \pd{f}{x_j}(\pt{a})\Bigr)h_j}
+\le \norm{\bm{h}} \sum_{j=1}^n \abs{\pd{f}{x_j}(\pt{q}_j)
+- \pd{f}{x_j}(\pt{a})}.
+\]
+The last sum compares, for each leg, the slope at the point $\pt{q}_j$ of the
+leg with the slope at $\pt{a}$, which appears in the linear map. This is where
+the continuity is needed. Divide by $\norm{\bm{h}}$ and let
+$\bm{h} \to \bm{0}$. Then
+$\norm{\pt{q}_j - \pt{a}} \le \norm{\bm{h}} \to 0$, so
+$\pt{q}_j \to \pt{a}$, and by the continuity of $\pd{f}{x_j}$ at $\pt{a}$
+each of the $n$ terms of the last sum tends to $0$.
+Therefore~\eqref{eq:little_o_scalar} holds with
+$L(\bm{h}) = \grad f(\pt{a})\cdot\bm{h}$, and $f$ is differentiable at
+$\pt{a}$.
+\end{proof}
+
+\begin{remark}[One partial derivative need not be
+continuous]\label{rem:nminusone}
+As in Remark~\ref{rem:one}, the first leg starts at $\pt{a}$ itself. If
+$\pd{f}{x_1}$ exists at $\pt{a}$, the definition of this derivative gives
+$f(\pt{a}_1) - f(\pt{a}) = \pd{f}{x_1}(\pt{a})\,h_1 + o(\abs{h_1})$, where
+$\abs{h_1} \le \norm{\bm{h}}$; no continuity is needed for this leg. The proof
+therefore works as soon as $\pd{f}{x_1}$ exists at $\pt{a}$ and the other
+$n - 1$ partial derivatives exist near $\pt{a}$ and are continuous at $\pt{a}$.
+The
+order of the coordinates is free, so any one of the $n$ partial derivatives can
+play
+the role of $\pd{f}{x_1}$.
+\end{remark}
+
+The converse of Theorem~\ref{thm:c1_implies_diff} is \textbf{false}: a function
+can be differentiable at $\pt{a}$, so that Theorem~\ref{thm:chain_scalar}
+applies, although its partial derivatives are not continuous at $\pt{a}$.
+
+\begin{counterexample}[Differentiable at $(0,0)$ with Discontinuous Partial
+Derivatives]\label{ex:oscillating}
+Define $\fE\colon \R^2 \to \R$ by
+\[
+\fE(x,y) = \begin{cases}
+(x^2 + y^2)\sin\!\left(\dfrac{1}{\sqrt{x^2 + y^2}}\right)
+& \text{if } (x,y) \neq (0,0), \\[1.8ex]
+0 & \text{if } (x,y) = (0,0).
+\end{cases}
+\]
+\begin{enumerate}
+\item \textbf{Partial derivatives at $(0,0)$.} For $s \neq 0$,
+\[
+\abs{\frac{\fE(s,0) - \fE(0,0)}{s}} = \abs{s\sin\frac{1}{\abs{s}}}
+\le \abs{s} \to 0,
+\]
+so $\pd{\fE}{x}(0,0) = 0$. Since $\fE(x,y) = \fE(y,x)$, also
+$\pd{\fE}{y}(0,0) = 0$.
+\item \textbf{Total differentiability at $(0,0)$.} The only candidate is
+$L = 0$. For $\bm{h} \neq \bm{0}$,
+\[
+\frac{\abs{\fE(\ptzero + \bm{h}) - \fE(\ptzero) - 0}}{\norm{\bm{h}}}
+= \norm{\bm{h}}\,\abs{\sin\frac{1}{\norm{\bm{h}}}} \le \norm{\bm{h}} \to 0.
+\]
+Thus $\fE$ is differentiable at $(0,0)$ with the tangent plane $z = 0$. Its
+graph is trapped between the two paraboloids $z = \pm(x^2+y^2)$, which touch
+this plane at the origin (Figure~\ref{fig:fE}, left).
+\item \textbf{The partial derivatives are not continuous at $(0,0)$.} Put
+$r = \sqrt{x^2+y^2} > 0$, so that $\pd{r}{x} = \frac{x}{r}$. The product rule
+and the one-variable chain rule give
+\[
+\pd{\fE}{x}(x,y) = 2x\sin\frac{1}{r}
++ r^2\cos\Bigl(\frac{1}{r}\Bigr)\cdot\Bigl(-\frac{1}{r^2}\Bigr)
+\cdot\frac{x}{r}
+= 2x\sin\frac{1}{r} - \frac{x}{r}\cos\frac{1}{r}.
+\]
+On the positive $x$-axis, where $r = x$, this is
+$\pd{\fE}{x}(x,0) = 2x\sin\frac{1}{x} - \cos\frac{1}{x}$. At the points
+$x = \frac{1}{2k\pi}$ its value is $-1$, and at the points
+$x = \frac{1}{(2k+1)\pi}$ its value is $+1$ ($k = 1, 2, 3, \dots$). Both
+sequences of points tend to $0$; therefore $\pd{\fE}{x}(x,0)$ has no limit as
+$x \to 0^+$, and $\pd{\fE}{x}$ is not continuous at $(0,0)$
+(Figure~\ref{fig:fE}, right). By symmetry neither is $\pd{\fE}{y}$.
+\item \textbf{The chain rule holds all the same.} Neither partial derivative is
+continuous at $(0,0)$, so the staircase proof does not apply, not even in the
+form of Remark~\ref{rem:one}. But $\fE$ is differentiable at $(0,0)$; therefore,
+by Theorem~\ref{thm:chain_scalar}, the chain rule holds along every
+differentiable curve through the origin. The continuity of the partial
+derivatives is needed by the staircase proof, not by the chain rule itself.
+\end{enumerate}
+\end{counterexample}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=8.4cm, y=15cm]
+    \draw[axis] (-0.36,0) -- (0.37,0) node[below=1pt] {$x$};
+    \draw[axis] (0,-0.125) -- (0,0.135) node[above] {$\fE(x,0)$};
+    \draw[dashed, thick, orange!90!black] plot[domain=-0.34:0.34,
+        samples=60, smooth] (\x,{\x*\x});
+    \draw[dashed, thick, orange!90!black] plot[domain=-0.34:0.34,
+        samples=60, smooth] (\x,{-\x*\x});
+    \draw[blue!70!black, thick] plot[domain=2.95:60, samples=900]
+        ({1/\x},{sin(\x r)/(\x*\x)});
+    \draw[blue!70!black, thick] plot[domain=2.95:60, samples=900]
+        ({-1/\x},{sin(\x r)/(\x*\x)});
+    \node[slab, orange!80!black, anchor=east] at (0.31,0.108) {$x^2$};
+    \node[slab, orange!80!black, anchor=east] at (0.31,-0.108) {$-x^2$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=17cm, y=1.35cm]
+    \draw[axis] (-0.015,0) -- (0.37,0) node[below=1pt] {$x$};
+    \draw[axis] (0,-1.55) -- (0,1.75) node[above]
+        {$\pd{\fE}{x}(x,0)$};
+    \draw[blue!70!black, thick] plot[domain=2.95:110, samples=1500]
+        ({1/\x},{2*sin(\x r)/\x - cos(\x r)});
+    \draw[dashed, gray] (0,1) -- (0.35,1);
+    \draw[dashed, gray] (0,-1) -- (0.35,-1);
+    \node[slab, left] at (0,1) {$1$};
+    \node[slab, left] at (0,-1) {$-1$};
+    \fill[red!75!black] (0,0) circle (2.2pt);
+    \foreach \k in {1,2,3}{
+        \fill[orange!90!black] ({1/(2*\k*3.14159265)},-1) circle (1.8pt);
+        \fill[teal!80!black] ({1/((2*\k+1)*3.14159265)},1) circle (1.8pt);
+    }
+\end{tikzpicture}
+\caption{The function $\fE$ on the $x$-axis (drawn up to a small distance from
+$0$). Left: $\fE(x,0)$ (blue) oscillates between $x^2$ and $-x^2$ (orange,
+dashed), so its derivative at $0$ is $0$. Right: the partial derivative
+$\pd{\fE}{x}(x,0)$ for $x > 0$ keeps returning to $-1$ (orange dots,
+$x = \frac{1}{2k\pi}$) and to $+1$ (green dots, $x = \frac{1}{(2k+1)\pi}$),
+while its value at $x = 0$ is $0$ (red dot).}
+\label{fig:fE}
+\end{figure}
+
+% ============================================================================
+% SECTION 4: IMPLICATION HIERARCHY
+% ============================================================================
+\section{The Implication Hierarchy of Multivariable Differentiability}
+\label{sec:hierarchy}
+
+Figure~\ref{fig:hierarchy} and Table~\ref{tab:hierarchy} collect the
+implications proved so far between the regularity properties of a function $f$
+at a point $\pt{a}$. Here ``the chain rule holds at $\pt{a}$'' means that all
+partial derivatives exist at $\pt{a}$ and that $z'(t_0) =
+\grad f(\pt{a})\cdot\bm{r}'(t_0)$ for \emph{every} curve $\bm{r}$ that is
+differentiable at $t_0$ with $\bm{r}(t_0) = \pt{a}$. By
+Remark~\ref{rem:nminusone}, the first property can be weakened: one of the $n$
+partial derivatives need only exist at $\pt{a}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    prop/.style={rectangle, rounded corners=4pt, draw=blue!65!black,
+        fill=blue!5!white, thick, align=center, minimum width=3.9cm,
+        minimum height=1.05cm, font=\small\bfseries},
+    imp/.style={-{Stealth[length=2.4mm]}, very thick, draw=teal!70!black},
+    eqv/.style={{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}, very thick,
+        draw=teal!70!black},
+    noimp/.style={dashed, very thick, draw=red!75!black}
+]
+    \node[prop, fill=teal!8!white, draw=teal!70!black] (c1) at (0,0)
+        {Partials exist near $\pt{a}$,\\ continuous at $\pt{a}$};
+    \node[prop] (diff) at (0,-2.0) {Differentiable at $\pt{a}$};
+    \node[prop] (chain) at (7.2,-2.0) {Chain rule holds at $\pt{a}$};
+    \node[prop] (cont) at (0,-4.0) {Continuous at $\pt{a}$};
+    \node[prop] (dir) at (7.2,-4.0)
+        {All directional\\ derivatives exist at $\pt{a}$};
+    \node[prop] (part) at (7.2,-5.9) {All partial\\ derivatives exist
+        at $\pt{a}$};
+    \draw[imp] (c1) -- node[right, slab] {Theorem~\ref{thm:c1_implies_diff}}
+        (diff);
+    \draw[eqv] (diff) -- node[above, slab]
+        {Thm.~\ref{thm:chain_scalar}, Prop.~\ref{prop:hadamard}} (chain);
+    \draw[imp] (diff) -- node[left, slab]
+        {Prop.~\ref{prop:consequences}(c)} (cont);
+    \draw[imp] (diff) -- node[above right=-2pt, slab]
+        {Prop.~\ref{prop:consequences}(a)} (dir);
+    \draw[imp] (dir) -- node[right, slab] {take $\bm{u} = \bm{e}_j$} (part);
+    \draw[noimp] (cont) -- node[pos=0.42, above, slab, text=red!75!black]
+        {independent} (dir);
+    \draw[noimp] (cont) -- node[pos=0.5, below left=-1pt, slab,
+        text=red!75!black] {independent} (part);
+\end{tikzpicture}
+\caption{Implications at a point $\pt{a}$. A green arrow is an implication; the
+green double arrow is an equivalence. None of the single arrows can be
+reversed, and the properties joined by a dashed red line are independent:
+neither implies the other. Table~\ref{tab:hierarchy} gives the counterexamples.}
+\label{fig:hierarchy}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.3cm}
+>{\raggedright\arraybackslash}p{5.5cm}
+>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+\textbf{Implication} & \textbf{Does it hold?} &
+\textbf{Does the converse hold?} \\
+\midrule
+Continuous partials $\Rightarrow$ differentiable
+& \textbf{Yes}, Theorem~\ref{thm:c1_implies_diff}.
+& \textbf{No}: $\fE = r^2\sin\frac1r$ with $r = \sqrt{x^2+y^2}$ is
+differentiable, but $\pd{\fE}{x}$ is not continuous. \\
+Differentiable $\Rightarrow$ chain rule
+& \textbf{Yes}, Theorem~\ref{thm:chain_scalar}.
+& \textbf{Yes}, Proposition~\ref{prop:hadamard}. \\
+Differentiable $\Rightarrow$ continuous
+& \textbf{Yes}, Proposition~\ref{prop:consequences}(c).
+& \textbf{No}: $\sqrt{x^2+y^2}$ is continuous, but has no partial derivatives
+at the vertex of its cone. \\
+Differentiable $\Rightarrow$ all $D_{\bm{u}}f$ exist
+& \textbf{Yes}, Proposition~\ref{prop:consequences}(a).
+& \textbf{No}: $\fD = x^3y/(x^4+y^2)$ is even continuous with all
+$D_{\bm{u}}\fD = 0$, but the chain rule fails along $y = x^2$. \\
+All $D_{\bm{u}}f$ exist $\Rightarrow$ partials exist
+& \textbf{Yes}, take $\bm{u} = \bm{e}_j$.
+& \textbf{No}: $\fA = xy/(x^2+y^2)$ has both partials equal to $0$, but
+$D_{\bm{u}}\fA$ does not exist for $\bm{u} = \frac{1}{\sqrt2}(1,1)$. \\
+All $D_{\bm{u}}f$ exist $\Rightarrow$ continuous
+& \textbf{No}: $\fC = x^2y/(x^4+y^2)$ has all its $D_{\bm{u}}\fC$, but
+equals $\frac12$ on $y = x^2$, $x \neq 0$.
+& \textbf{No}: $\sqrt{x^2+y^2}$ is continuous without any directional
+derivative at $(0,0)$. \\
+Partials exist $\Rightarrow$ continuous
+& \textbf{No}: $\fA$ has both partials equal to $0$, but equals $\frac12$ on
+$y = x$, $x \neq 0$.
+& \textbf{No}: $\sqrt{x^2+y^2}$ again. \\
+\bottomrule
+\end{tabular}
+\caption{The implications, their converses, and counterexamples, all at the
+point $(0,0)$.}
+\label{tab:hierarchy}
+\end{table}
+
+For $f(x,y) = \sqrt{x^2+y^2}$ and any unit vector $\bm{u}$, the quotient of the
+directional derivative at the origin is
+$\frac{f(\ptzero + t\bm{u}) - f(\ptzero)}{t} = \frac{\abs{t}}{t}$, which is $1$
+for
+$t > 0$ and $-1$ for $t < 0$. It has no limit as $t \to 0$; hence no
+directional derivative, and in particular no partial derivative, exists at
+$(0,0)$.
+
+% ============================================================================
+% SECTION 5: VECTOR-VALUED MAPS AND THE JACOBIAN MATRIX
+% ============================================================================
+\section{Vector-Valued Maps \texorpdfstring{$\bm{f}\colon \R^n \to \R^m$}
+{from Rn to Rm} and the Jacobian Matrix}
+
+\subsection{Definition and Uniqueness of the Jacobian Matrix}
+
+\begin{definition}[Differentiability of Vector-Valued Maps]
+\label{def:diff_vector}
+Let $U \subseteq \R^n$ be open, $\bm{f}\colon U \to \R^m$ and $\pt{a} \in U$.
+We say that $\bm{f}$ is \textbf{differentiable} at $\pt{a}$ if there is a
+linear map $L\colon \R^n \to \R^m$ such that
+\begin{equation}\label{eq:little_o_vector}
+\lim_{\bm{h} \to \bm{0}}
+\frac{\norm{\bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a}) - L(\bm{h})}_{\R^m}}
+{\norm{\bm{h}}_{\R^n}} = 0.
+\end{equation}
+Equivalently, for every $\varepsilon > 0$ there is a $\delta > 0$ such that
+$0 < \norm{\bm{h}}_{\R^n} < \delta$ implies $\pt{a} + \bm{h} \in U$ and
+$\norm{\bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a}) - L(\bm{h})}_{\R^m}
+< \varepsilon \norm{\bm{h}}_{\R^n}$.
+\end{definition}
+
+The subscripts recall in which space each norm is taken; we omit them when no
+confusion is possible.
+
+\begin{proposition}[Components and the Jacobian Matrix]\label{prop:jacobian}
+Write $\bm{f}(\pt{x}) = \bigl(f_1(\pt{x}), \dots, f_m(\pt{x})\bigr)^{\T}$. The
+map $\bm{f}$ is differentiable at $\pt{a}$ if and only if each component
+$f_i\colon U \to \R$ is differentiable at $\pt{a}$. In that case the linear map
+$L$ of~\eqref{eq:little_o_vector} is unique, and
+$L(\bm{h}) = D\bm{f}(\pt{a})\,\bm{h}$ with the $m \times n$ \textbf{Jacobian
+matrix}
+\[
+D\bm{f}(\pt{a}) = \begin{pmatrix}
+\pd{f_1}{x_1}(\pt{a}) & \pd{f_1}{x_2}(\pt{a}) & \cdots
+& \pd{f_1}{x_n}(\pt{a}) \\[1.2ex]
+\pd{f_2}{x_1}(\pt{a}) & \pd{f_2}{x_2}(\pt{a}) & \cdots
+& \pd{f_2}{x_n}(\pt{a}) \\
+\vdots & \vdots & \ddots & \vdots \\
+\pd{f_m}{x_1}(\pt{a}) & \pd{f_m}{x_2}(\pt{a}) & \cdots
+& \pd{f_m}{x_n}(\pt{a})
+\end{pmatrix}
+= \begin{pmatrix} \grad f_1(\pt{a})^{\T} \\[0.4ex] \grad f_2(\pt{a})^{\T} \\
+\vdots \\ \grad f_m(\pt{a})^{\T} \end{pmatrix}.
+\]
+\end{proposition}
+
+\begin{proof}
+Every $\bm{v} = (v_1, \dots, v_m)^{\T} \in \R^m$ satisfies
+\begin{equation}\label{eq:components}
+\abs{v_i} \le \norm{\bm{v}} \le \abs{v_1} + \dots + \abs{v_m}
+\qquad (i = 1, \dots, m).
+\end{equation}
+Let $L\colon \R^n \to \R^m$ be linear with components $L_1, \dots, L_m$, which
+are linear maps $\R^n \to \R$. Apply~\eqref{eq:components} to the vector
+$\bm{v} = \bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a}) - L(\bm{h})$, whose
+components are $v_i = f_i(\pt{a} + \bm{h}) - f_i(\pt{a}) - L_i(\bm{h})$, and
+divide by $\norm{\bm{h}}$. The left inequality shows that if the quotient
+in~\eqref{eq:little_o_vector} tends to $0$, then so does
+$\abs{v_i}/\norm{\bm{h}}$ for each $i$; the right inequality shows the
+converse. Therefore $\bm{f}$ is differentiable at $\pt{a}$ with the linear map
+$L$ if and only if each $f_i$ is differentiable at $\pt{a}$ with the linear map
+$L_i$. In that case Proposition~\ref{prop:consequences}(b) gives
+$L_i(\bm{h}) = \sum_{j=1}^n \pd{f_i}{x_j}(\pt{a})\,h_j$, which is the $i$-th
+component of $D\bm{f}(\pt{a})\,\bm{h}$. Hence $L$ is unique and
+$L(\bm{h}) = D\bm{f}(\pt{a})\,\bm{h}$.
+\end{proof}
+
+Two consequences follow component by component: a map that is differentiable at
+$\pt{a}$ is continuous at $\pt{a}$
+(Proposition~\ref{prop:consequences}(c)), and a $C^1$ map on $U$ is
+differentiable at every point of $U$ (Theorem~\ref{thm:c1_implies_diff}).
+
+\subsection{General Matrix Chain Rule via Operator Norms}\label{sec:genchain}
+
+The \textbf{operator norm} of a $p \times m$ matrix $A = (A_{ij})$ is
+\[
+\norm{A}_{\op} := \sup\bigl\{\norm{A\bm{v}}_{\R^p} : \bm{v} \in \R^m,\
+\norm{\bm{v}}_{\R^m} = 1\bigr\}.
+\]
+
+\begin{lemma}[Properties of the Operator Norm]\label{lem:opnorm}
+Let $A$ be a $p \times m$ matrix. Then
+$\norm{A}_{\op} \le \bigl(\sum_{i,j} A_{ij}^2\bigr)^{1/2} < \infty$, and
+$\norm{A\bm{v}} \le \norm{A}_{\op}\norm{\bm{v}}$ for all $\bm{v} \in \R^m$.
+If $B$ is an $m \times n$ matrix, then
+$\norm{AB}_{\op} \le \norm{A}_{\op}\norm{B}_{\op}$.
+\end{lemma}
+
+\begin{proof}
+Let $\norm{\bm{v}} = 1$. The $i$-th component of $A\bm{v}$ is
+$\sum_j A_{ij}v_j$, and the Cauchy--Schwarz inequality gives
+$\bigl(\sum_j A_{ij}v_j\bigr)^2 \le \bigl(\sum_j A_{ij}^2\bigr)
+\norm{\bm{v}}^2 = \sum_j A_{ij}^2$. Adding over $i$ gives
+$\norm{A\bm{v}}^2 \le \sum_{i,j}A_{ij}^2$, which proves the first claim. For
+$\bm{v} \neq \bm{0}$, the vector $\bm{v}/\norm{\bm{v}}$ has norm $1$, so
+$\norm{A\bm{v}} = \norm{\bm{v}}\,\norm{A\frac{\bm{v}}{\norm{\bm{v}}}}
+\le \norm{A}_{\op}\norm{\bm{v}}$; for $\bm{v} = \bm{0}$ both sides are $0$.
+Finally, for $\bm{w} \in \R^n$ with $\norm{\bm{w}} = 1$, applying this twice
+gives $\norm{AB\bm{w}} \le \norm{A}_{\op}\norm{B\bm{w}}
+\le \norm{A}_{\op}\norm{B}_{\op}$.
+\end{proof}
+
+For instance, the diagonal matrix $A$ with entries $1$ and $5$ satisfies
+$\norm{A\bm{v}}^2 = v_1^2 + 25v_2^2 \le 25\norm{\bm{v}}^2$, with equality for
+$\bm{v} = \bm{e}_2$; hence $\norm{A}_{\op} = 5$, the largest stretching factor.
+
+\begin{theorem}[General Matrix Chain Rule]\label{thm:chain_vector}
+Let $U \subseteq \R^n$ and $V \subseteq \R^m$ be open. Suppose that
+$\bm{f}\colon U \to V$ is differentiable at $\pt{a} \in U$ and that
+$\bm{g}\colon V \to \R^p$ is differentiable at $\pt{b} = \bm{f}(\pt{a})$. Then
+$\bm{g} \circ \bm{f}\colon U \to \R^p$ is differentiable at $\pt{a}$, and its
+Jacobian matrix is the matrix product
+\[
+D(\bm{g} \circ \bm{f})(\pt{a})
+= D\bm{g}\bigl(\bm{f}(\pt{a})\bigr)\,D\bm{f}(\pt{a}).
+\]
+\end{theorem}
+
+Applied to a displacement $\bm{h}$, the formula reads
+\[
+D(\bm{g} \circ \bm{f})(\pt{a})\,\bm{h}
+= \underbrace{D\bm{g}\bigl(\underbrace{\bm{f}(\pt{a})}_{\text{point}}\bigr)\,
+\underbrace{D\bm{f}(\pt{a})\,\bm{h}}_{\text{vector}}}_{\text{vector}}.
+\]
+The displacement $\bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a})$, a difference of two
+points, is replaced by its linear part $D\bm{f}(\pt{a})\,\bm{h}$, on which
+$D\bm{g}$ acts, at the point $\bm{f}(\pt{a})$.
+
+\begin{proof}
+\emph{Step 1: expansions.} Set
+$\bm{k}(\bm{h}) := \bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a})$. By
+differentiability,
+\begin{align*}
+\bm{k}(\bm{h}) &= D\bm{f}(\pt{a})\,\bm{h} + \bm{\rho}_{\bm{f}}(\bm{h}),
+& \bm{\rho}_{\bm{f}}(\bm{h}) &= o(\norm{\bm{h}}), \\
+\bm{g}(\pt{b} + \bm{k}) - \bm{g}(\pt{b})
+&= D\bm{g}(\pt{b})\,\bm{k} + \bm{\rho}_{\bm{g}}(\bm{k}),
+& \bm{\rho}_{\bm{g}}(\bm{k}) &= o(\norm{\bm{k}}).
+\end{align*}
+Since $\pt{b} + \bm{k}(\bm{h}) = \bm{f}(\pt{a} + \bm{h}) \in V$, we may put
+$\bm{k} = \bm{k}(\bm{h})$ in the second line. The linearity of
+$D\bm{g}(\pt{b})$ then yields
+\[
+(\bm{g} \circ \bm{f})(\pt{a} + \bm{h}) - (\bm{g} \circ \bm{f})(\pt{a})
+= D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})\,\bm{h}
++ \underbrace{D\bm{g}(\pt{b})\,\bm{\rho}_{\bm{f}}(\bm{h})
++ \bm{\rho}_{\bm{g}}\bigl(\bm{k}(\bm{h})\bigr)}
+_{\textstyle =:\ \bm{\rho}(\bm{h})}.
+\]
+We must show that $\norm{\bm{\rho}(\bm{h})}/\norm{\bm{h}} \to 0$ as
+$\bm{h} \to \bm{0}$.
+
+\emph{Step 2: the first term of $\bm{\rho}$.} By Lemma~\ref{lem:opnorm},
+\[
+\frac{\norm{D\bm{g}(\pt{b})\,\bm{\rho}_{\bm{f}}(\bm{h})}}{\norm{\bm{h}}}
+\le \norm{D\bm{g}(\pt{b})}_{\op}
+\frac{\norm{\bm{\rho}_{\bm{f}}(\bm{h})}}{\norm{\bm{h}}}
+\xrightarrow[\bm{h} \to \bm{0}]{} \norm{D\bm{g}(\pt{b})}_{\op}\cdot 0 = 0.
+\]
+
+\emph{Step 3: the second term of $\bm{\rho}$.} As in the proof of
+Theorem~\ref{thm:chain_scalar}, $\bm{k}(\bm{h})$ can be $\bm{0}$ although
+$\bm{h} \neq \bm{0}$. Define $\bm{\eta}(\bm{k}) :=
+\bm{\rho}_{\bm{g}}(\bm{k})/\norm{\bm{k}}$ for $\bm{k} \neq \bm{0}$ and
+$\bm{\eta}(\bm{0}) := \bm{0}$. Then $\bm{\rho}_{\bm{g}}(\bm{k}) =
+\norm{\bm{k}}\,\bm{\eta}(\bm{k})$ for all $\bm{k}$ with
+$\pt{b} + \bm{k} \in V$, and $\bm{\eta}$ is continuous at $\bm{0}$.
+
+Since $\norm{\bm{\rho}_{\bm{f}}(\bm{h})}/\norm{\bm{h}} \to 0$, this quotient is
+at most $1$ for $\norm{\bm{h}}$ small enough and $\bm{h} \neq \bm{0}$. For such
+$\bm{h}$, the triangle inequality and Lemma~\ref{lem:opnorm} give
+\[
+\norm{\bm{k}(\bm{h})}
+\le \norm{D\bm{f}(\pt{a})}_{\op}\norm{\bm{h}}
++ \norm{\bm{\rho}_{\bm{f}}(\bm{h})}
+\le K\norm{\bm{h}}, \qquad K := \norm{D\bm{f}(\pt{a})}_{\op} + 1.
+\]
+Therefore $\bm{k}(\bm{h}) \to \bm{0}$ as $\bm{h} \to \bm{0}$, and
+\[
+\frac{\norm{\bm{\rho}_{\bm{g}}\bigl(\bm{k}(\bm{h})\bigr)}}{\norm{\bm{h}}}
+= \frac{\norm{\bm{k}(\bm{h})}}{\norm{\bm{h}}}\,
+\norm{\bm{\eta}\bigl(\bm{k}(\bm{h})\bigr)}
+\le K\,\norm{\bm{\eta}\bigl(\bm{k}(\bm{h})\bigr)}
+\xrightarrow[\bm{h} \to \bm{0}]{} K\norm{\bm{\eta}(\bm{0})} = 0.
+\]
+
+\emph{Conclusion.} By the triangle inequality and Steps 2 and 3,
+$\bm{\rho}(\bm{h}) = o(\norm{\bm{h}})$. Therefore $\bm{g} \circ \bm{f}$ is
+differentiable at $\pt{a}$ with the linear map
+$\bm{h} \mapsto D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})\,\bm{h}$, and by
+Proposition~\ref{prop:jacobian} its Jacobian matrix is
+$D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})$.
+\end{proof}
+
+\paragraph{In terms of affine approximations.} As in
+Section~\ref{sec:affine}, the affine approximation of a map
+$\bm{f}\colon U \to \R^m$ that is differentiable at $\pt{a}$ is defined by
+$\mathcal{A}_{\pt{a}}\bm{f}(\pt{a} + \bm{h})
+= \bm{f}(\pt{a}) + D\bm{f}(\pt{a})\,\bm{h}$ for $\bm{h} \in \R^n$.
+
+\begin{proposition*}[Composition of Affine Approximations]
+Under the hypotheses of Theorem~\ref{thm:chain_vector},
+$\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})
+= \mathcal{A}_{\bm{f}(\pt{a})}\bm{g} \circ \mathcal{A}_{\pt{a}}\bm{f}$.
+\end{proposition*}
+
+\begin{proof}
+Let $\bm{h} \in \R^n$ and $\pt{b} = \bm{f}(\pt{a})$. The point
+$\mathcal{A}_{\pt{a}}\bm{f}(\pt{a} + \bm{h})$ is $\pt{b} + \bm{k}$ with the
+displacement $\bm{k} = D\bm{f}(\pt{a})\,\bm{h}$. Therefore
+\[
+\mathcal{A}_{\pt{b}}\bm{g}(\pt{b} + \bm{k})
+= \bm{g}(\pt{b}) + D\bm{g}(\pt{b})\,\bm{k}
+= \bm{g}(\pt{b}) + D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})\,\bm{h}
+= (\bm{g} \circ \bm{f})(\pt{a})
++ D(\bm{g} \circ \bm{f})(\pt{a})\,\bm{h},
+\]
+where the last equality is Theorem~\ref{thm:chain_vector}. The right-hand side
+is $\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})(\pt{a} + \bm{h})$.
+\end{proof}
+
+\paragraph{Changing the frames.} Nothing in this theory depends on the choice of
+the origins. A new frame in $\R^n$ consists of a new origin $\pt{x}_0$ and of a
+basis, the columns of an invertible matrix $M_1$: a point $\pt{x}$ has the new
+coordinates $\tilde{\pt{x}}$ given by $\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
+In
+the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$. A map
+$\pt{y} = \bm{f}(\pt{x})$ is written in the new coordinates as
+\[
+\tilde{\bm{f}}(\tilde{\pt{x}})
+= M_2^{-1}\bigl(\bm{f}(\pt{x}_0 + M_1\tilde{\pt{x}}) - \pt{y}_0\bigr),
+\qquad\text{and so}\qquad
+D\tilde{\bm{f}}(\tilde{\pt{a}}) = M_2^{-1}\,D\bm{f}(\pt{a})\,M_1
+\quad\text{for } \pt{a} = \pt{x}_0 + M_1\tilde{\pt{a}},
+\]
+by Theorem~\ref{thm:chain_vector}, because the affine maps
+$\tilde{\pt{x}} \mapsto \pt{x}_0 + M_1\tilde{\pt{x}}$ and
+$\pt{y} \mapsto M_2^{-1}(\pt{y} - \pt{y}_0)$ have the Jacobian matrices $M_1$
+and
+$M_2^{-1}$.
+For example, if $m = 2$ and the second
+coordinate of $\pt{y}$ is an angle in radians and $\tilde{\pt{y}}$ gives it in
+degrees, then $M_1 = I_n$, $\pt{x}_0 = \ptzero$, $\pt{y}_0 = \ptzero$ and $M_2$
+is
+the diagonal matrix with entries $1$ and $\frac{\pi}{180}$: the second row of
+the
+Jacobian matrix is multiplied by $\frac{180}{\pi}$. The origins $\pt{x}_0$ and
+$\pt{y}_0$ have disappeared from the formula: the
+derivative acts on displacements, and a displacement does not depend on an
+origin. The definitions and the chain rule therefore make sense for maps between
+finite-dimensional affine spaces, that is, spaces of points with displacements
+but without a distinguished origin. After a choice of frames one is back in
+$\R^n$ and $\R^m$.
+
+\subsection{Worked 2D-to-2D Example and Geometric Parallelogram Distortion}
+
+\begin{example}[Two-Stage Polar-to-Cartesian Composition]\label{ex:polar_comp}
+Consider $\R^2 \xrightarrow{\ \bm{f}\ } \R^2 \xrightarrow{\ \bm{g}\ } \R^2$
+given by
+\[
+\bm{f}(u,v) = \begin{pmatrix} r(u,v) \\ \theta(u,v) \end{pmatrix}
+= \begin{pmatrix} u^2 + v^2 \\ 2u - v \end{pmatrix}, \qquad
+\bm{g}(r,\theta) = \begin{pmatrix} x(r,\theta) \\ y(r,\theta) \end{pmatrix}
+= \begin{pmatrix} r\cos\theta \\ r\sin\theta \end{pmatrix}.
+\]
+Both maps are $C^1$, and their Jacobian matrices are
+\[
+D\bm{f}(u,v) = \begin{pmatrix} 2u & 2v \\ 2 & -1 \end{pmatrix}, \qquad
+D\bm{g}(r,\theta) = \begin{pmatrix} \cos\theta & -r\sin\theta \\
+\sin\theta & r\cos\theta \end{pmatrix}.
+\]
+At $(u_0, v_0) = (1,2)$ we have
+$\bm{f}(1,2) = (1^2 + 2^2,\ 2\cdot 1 - 2)^{\T} = (5, 0)^{\T}$, that is
+$(r_0, \theta_0) = (5,0)$, and
+\[
+D\bm{f}(1,2) = \begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}, \qquad
+D\bm{g}(5,0) = \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}.
+\]
+By Theorem~\ref{thm:chain_vector},
+\[
+D(\bm{g} \circ \bm{f})(1,2) = D\bm{g}(5,0)\,D\bm{f}(1,2)
+= \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}
+\begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}
+= \begin{pmatrix} 2 & 4 \\ 10 & -5 \end{pmatrix}.
+\]
+Let us test this on a small displacement $\bm{h} = (0.01, 0)^{\T}$. The linear
+map predicts the change $(2\cdot 0.01,\ 10\cdot 0.01)^{\T}
+= (0.02,\ 0.1)^{\T}$. The true values are
+$\bm{f}(1.01, 2) = (5.0201,\ 0.02)^{\T}$ and
+$(\bm{g}\circ\bm{f})(1.01,2) = (5.0201\cos 0.02,\ 5.0201\sin 0.02)^{\T}
+\approx (5.0191,\ 0.1004)^{\T}$, a change of about $(0.0191,\ 0.1004)^{\T}$
+from $(\bm{g}\circ\bm{f})(1,2) = (5,0)^{\T}$.
+\end{example}
+
+The two matrices act one after the other on the unit square spanned by the
+displacement vectors $\bm{e}_1$ and $\bm{e}_2$ at $(1,2)$, as shown in
+Figure~\ref{fig:parallelograms}:
+\begin{itemize}
+\item \textbf{Stage 1, $D\bm{f}(1,2)$, into the $(\Delta r, \Delta\theta)$
+plane.} The columns of the matrix are the images of the basis vectors:
+$\bm{e}_1 \mapsto (2,2)^{\T}$ and $\bm{e}_2 \mapsto (4,-1)^{\T}$. The square
+becomes a parallelogram of signed area
+$\det D\bm{f}(1,2) = 2\cdot(-1) - 4\cdot 2 = -10$: the area is multiplied by
+$10$, and the negative sign says that the orientation is reversed. Turning from
+$\bm{e}_1$ to $\bm{e}_2$ is counterclockwise; turning from the image of
+$\bm{e}_1$ to the image of $\bm{e}_2$ is clockwise.
+\item \textbf{Stage 2, $D\bm{g}(5,0)$, into the $(\Delta x, \Delta y)$ plane.}
+This matrix keeps the first coordinate and multiplies the second by $r_0 = 5$:
+$(2,2)^{\T} \mapsto (2,10)^{\T}$ and $(4,-1)^{\T} \mapsto (4,-5)^{\T}$. The
+signed area becomes $\det D(\bm{g}\circ\bm{f})(1,2)
+= \det D\bm{g}(5,0)\cdot\det D\bm{f}(1,2) = 5\cdot(-10) = -50$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.46]
+% Panel 0: unit square
+\begin{scope}[shift={(0,0)}]
+    \draw[axis] (-0.6,0) -- (3.4,0) node[right] {$\Delta u$};
+    \draw[axis] (0,-1.2) -- (0,3.6) node[above] {$\Delta v$};
+    \fill[gray!25] (0,0) rectangle (1,1);
+    \draw[thick, gray] (0,0) rectangle (1,1);
+    \draw[vect, red!75!black] (0,0) -- (1,0);
+    \draw[vect, orange!90!black] (0,0) -- (0,1);
+    \node[slab, red!75!black, below] at (1,0) {$\bm{e}_1$};
+    \node[slab, orange!80!black, left] at (0,1) {$\bm{e}_2$};
+    \node[lab, align=center] at (1.3,-6.9) {Unit square\\ signed area $1$};
+\end{scope}
+% Panel 1: stage 1
+\begin{scope}[shift={(9.2,0)}]
+    \draw[axis] (-0.6,0) -- (7.2,0) node[right] {$\Delta r$};
+    \draw[axis] (0,-2.2) -- (0,3.6) node[above] {$\Delta\theta$};
+    \filldraw[fill=blue!15, draw=blue!70!black, thick, fill opacity=0.8]
+        (0,0) -- (2,2) -- (6,1) -- (4,-1) -- cycle;
+    \draw[vect, red!75!black] (0,0) -- (2,2);
+    \draw[vect, orange!90!black] (0,0) -- (4,-1);
+    \node[slab, above] at (2.2,2) {$(2,2)$};
+    \node[slab, above right=-1pt] at (6,1) {$(6,1)$};
+    \node[slab, below] at (4,-1.05) {$(4,-1)$};
+    \node[lab, align=center] at (3.2,-6.9)
+        {After $D\bm{f}(1,2)$\\ signed area $-10$};
+\end{scope}
+% Panel 2: stage 2
+\begin{scope}[shift={(22.4,0)}]
+    \draw[axis] (-0.6,0) -- (7.2,0) node[right] {$\Delta x$};
+    \draw[axis] (0,-5.5) -- (0,11.4) node[above] {$\Delta y$};
+    \filldraw[fill=teal!18, draw=teal!75!black, thick, fill opacity=0.8]
+        (0,0) -- (2,10) -- (6,5) -- (4,-5) -- cycle;
+    \draw[dashed, thick, blue!70!black]
+        (0,0) -- (2,2) -- (6,1) -- (4,-1) -- cycle;
+    \draw[vect, red!75!black] (0,0) -- (2,10);
+    \draw[vect, orange!90!black] (0,0) -- (4,-5);
+    \node[slab, above right=-1pt] at (2,10) {$(2,10)$};
+    \node[slab, right] at (6,5) {$(6,5)$};
+    \node[slab, right] at (4.05,-5) {$(4,-5)$};
+    \node[lab, align=center] at (3.2,-6.9)
+        {After $D\bm{g}(5,0)D\bm{f}(1,2)$\\ signed area $-50$};
+\end{scope}
+\end{tikzpicture}
+\caption{The unit square at $(1,2)$ (left), its image under $D\bm{f}(1,2)$
+(middle), and the image of the latter under $D\bm{g}(5,0)$, a vertical stretch
+by the factor $5$ (right; the dashed outline is the parallelogram of the middle
+panel). All panels have the same scale. The red and orange arrows are the
+successive images of $\bm{e}_1$ and $\bm{e}_2$.}
+\label{fig:parallelograms}
+\end{figure}
+
+\subsection{Reverse Mode: Multiplying from the Left}\label{sec:reverse}
+
+In machine learning one needs the gradient of a real function that is a long
+composition of maps, with very many variables. \textbf{Reverse-mode automatic
+differentiation}, also called \textbf{backpropagation}, obtains it from
+Theorem~\ref{thm:chain_vector} by choosing the order of the matrix products
+well.
+
+Let $\bm{f}_k$, for $k = 1, \dots, N$, be a $C^1$ map from $\R^{n_{k-1}}$ to
+$\R^{n_k}$. From an input $\pt{x}_0 \in \R^{n_0}$ compute, one after the other,
+\[
+\pt{x}_k := \bm{f}_k(\pt{x}_{k-1}) \in \R^{n_k}, \qquad
+J_k := D\bm{f}_k(\pt{x}_{k-1}), \text{ a matrix of size } n_k \times n_{k-1}
+\qquad (k = 1, \dots, N).
+\]
+Then $\pt{x}_N = \bm{f}(\pt{x}_0)$ with
+$\bm{f} := \bm{f}_N \circ \dots \circ \bm{f}_1$. For $\bm{v} \in \R^{n_N}$, the
+row vector $\bm{v}^{\T}D\bm{f}(\pt{x}_0)$ is called a \textbf{vector--Jacobian
+product}. It is the transposed gradient at $\pt{x}_0$ of the real function
+$\pt{x} \mapsto \bm{v}^{\T}\bm{f}(\pt{x})$.
+
+\begin{proposition}[Reverse Accumulation]\label{prop:reverse}
+Let $\bm{v}_N := \bm{v}$ and $\bm{v}_{k-1}^{\T} := \bm{v}_k^{\T}J_k$ for
+$k = N, N-1, \dots, 1$. Then
+$\bm{v}_0^{\T} = \bm{v}^{\T}D\bm{f}(\pt{x}_0)$.
+\end{proposition}
+
+\begin{proof}
+Applying Theorem~\ref{thm:chain_vector} $N - 1$ times gives
+$D\bm{f}(\pt{x}_0) = J_N J_{N-1} \cdots J_1$. The matrix product is
+associative; therefore
+\[
+\bm{v}^{\T}D\bm{f}(\pt{x}_0)
+= \bigl(\cdots\bigl((\bm{v}^{\T}J_N)J_{N-1}\bigr)\cdots\bigr)J_1
+= \bigl(\cdots(\bm{v}_{N-1}^{\T}J_{N-1})\cdots\bigr)J_1
+= \dots = \bm{v}_1^{\T}J_1 = \bm{v}_0^{\T}. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    st/.style={circle, draw=black!70, thick, minimum size=0.95cm,
+        inner sep=1pt, fill=gray!8}]
+    \foreach \i/\p in {0/0, 1/3.2, 2/6.4, 3/9.6}
+        \node[st] (x\i) at (\p,0) {$\pt{x}_{\i}$};
+    \foreach \i/\j in {0/1, 1/2, 2/3}{
+        \draw[vect, blue!70!black] (x\i) to[bend left=22]
+            node[above, lab] {$\bm{f}_{\j}$} (x\j);
+        \draw[vect, red!75!black] (x\j) to[bend left=22]
+            node[below, lab] {$\bm{v}_{\i}^{\T} = \bm{v}_{\j}^{\T}J_{\j}$}
+            (x\i);
+    }
+    \node[lab, red!75!black, anchor=west] at (10.2,-0.3)
+        {start: $\bm{v}_3 = \bm{v}$};
+    \node[lab, blue!70!black, anchor=east] at (-0.6,0.3) {start: $\pt{x}_0$};
+\end{tikzpicture}
+\caption{Reverse mode for $N = 3$. The forward pass (blue, left to right)
+computes and stores $\pt{x}_1, \pt{x}_2, \pt{x}_3$. The backward pass (red,
+right to left) carries only the row vectors $\bm{v}_k^{\T}$; the matrices
+$J_k$ are taken at the stored points $\pt{x}_{k-1}$.}
+\label{fig:reverse}
+\end{figure}
+
+\begin{example}[The polar composition from the left]\label{ex:reverse_polar}
+In Example~\ref{ex:polar_comp}, at $(u,v) = (1,2)$, we had
+\[
+D\bm{f}(1,2) = \begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}, \qquad
+D\bm{g}(5,0) = \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}.
+\]
+Take the row vector $(1,1)$, which selects the sum $x + y$ of the two outputs.
+From the left,
+\[
+(1,1)\begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix} = (1,5), \qquad
+(1,5)\begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}
+= (1\cdot 2 + 5\cdot 2,\ 1\cdot 4 + 5\cdot(-1)) = (12,-1).
+\]
+Hence the gradient of $x + y$ with respect to $(u,v)$ is $(12,-1)^{\T}$. The
+matrix $D\bm{g}(5,0)\,D\bm{f}(1,2)$ was not computed. It gives the same result:
+$(1,1)\left(\begin{smallmatrix} 2 & 4 \\ 10 & -5
+\end{smallmatrix}\right) = (12,-1)$.
+\end{example}
+
+\paragraph{The number of operations.}
+Suppose that all entries of the $J_k$ are known, and count multiplications of
+numbers. A row vector with $n_k$ entries times $J_k$ costs $n_kn_{k-1}$, so the
+backward pass costs $\sum_{k=1}^N n_kn_{k-1}$. Multiplying from the right
+instead, the product of $J_k$ with the $n_{k-1} \times n_0$ matrix
+$J_{k-1}\cdots J_1$ costs $n_kn_{k-1}n_0$, for $k = 2, \dots, N$. For $N = 3$,
+$n_0 = n_1 = n_2 = 1000$ and one output, $n_3 = 1$:
+\begin{align*}
+\text{from the left:}\quad & 1\cdot 1000 + 1000\cdot 1000 + 1000\cdot 1000
+= 2\,001\,000, \\
+\text{from the right:}\quad & 1000\cdot 1000\cdot 1000 + 1\cdot 1000\cdot 1000
+= 1\,001\,000\,000,
+\end{align*}
+about $500$ times more. Reverse mode has two limits:
+\begin{itemize}
+\item one backward pass gives one row vector $\bm{v}^{\T}D\bm{f}(\pt{x}_0)$. The
+full Jacobian matrix needs $n_N$ passes, with $\bm{v} = \bm{e}_1, \dots,
+\bm{e}_{n_N}$. For few inputs and many outputs, computing the $n_0$ columns
+$D\bm{f}(\pt{x}_0)\bm{e}_j$ from the right (\textbf{forward mode}) is cheaper;
+\item the points $\pt{x}_0, \dots, \pt{x}_{N-1}$ of the forward pass must be
+stored, or computed again.
+\end{itemize}
+
+\paragraph{No Jacobian matrix has to be formed.}
+The backward pass needs the products $\bm{v}_k^{\T}J_k$, not the matrices
+$J_k$. For a layer of a neural network, there is a formula for these products.
+In this formula $\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are treated as columns
+of
+numbers, and all are written in bold.
+
+\begin{proposition}[Vector--Jacobian Products of One Layer]\label{prop:layer}
+Let $\sigma\colon \R \to \R$ be $C^1$, applied to a vector entry by entry. Let
+$C$ be a $p \times q$ matrix, $\bm{d} \in \R^p$, $\bm{x} \in \R^q$, and
+\[
+\bm{y} = \sigma(\bm{s}), \qquad \bm{s} = C\bm{x} + \bm{d}.
+\]
+For $\bm{v} \in \R^p$ let $\bm{w} \in \R^p$ have the entries
+$w_i := v_i\,\sigma'(s_i)$. Then the derivatives of the real number
+$\bm{v}^{\T}\bm{y}$, seen as a function of $\bm{x}$, $C$ and $\bm{d}$, are
+\[
+\pd{(\bm{v}^{\T}\bm{y})}{x_j} = (C^{\T}\bm{w})_j, \qquad
+\pd{(\bm{v}^{\T}\bm{y})}{C_{ij}} = w_ix_j = (\bm{w}\bm{x}^{\T})_{ij}, \qquad
+\pd{(\bm{v}^{\T}\bm{y})}{d_i} = w_i.
+\]
+\end{proposition}
+
+\begin{proof}
+We have $\bm{v}^{\T}\bm{y} = \sum_{i=1}^p v_i\,\sigma(s_i)$ with
+$s_i = \sum_{j=1}^q C_{ij}x_j + d_i$. The number $x_j$ occurs in every $s_i$,
+with $\pd{s_i}{x_j} = C_{ij}$, so by the chain rule
+\[
+\pd{(\bm{v}^{\T}\bm{y})}{x_j} = \sum_{i=1}^p v_i\,\sigma'(s_i)\,C_{ij}
+= \sum_{i=1}^p C_{ij}w_i = (C^{\T}\bm{w})_j.
+\]
+The numbers $C_{ij}$ and $d_i$ occur in $s_i$ only, with
+$\pd{s_i}{C_{ij}} = x_j$ and $\pd{s_i}{d_i} = 1$. Therefore the derivatives
+with respect to them are $v_i\,\sigma'(s_i)\,x_j = w_ix_j$ and
+$v_i\,\sigma'(s_i) = w_i$.
+\end{proof}
+
+The Jacobian matrix of $\bm{y}$ with respect to the $pq$ entries of $C$ would
+have $p \cdot pq$ entries. The formula uses only the vectors $\bm{w}$ and
+$\bm{x}$.
+
+\begin{example}[Backpropagation through one layer]\label{ex:layer}
+Let $\sigma(s) = s^2$, chosen so that all numbers are exact, and
+\[
+C = \begin{pmatrix} 1 & 1 \\ 2 & -1 \end{pmatrix}, \quad
+\bm{d} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \quad
+\bm{x} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad
+\mathcal{E}(\bm{y}) = \tfrac12(y_1 - 8)^2 + \tfrac12(y_2 - 3)^2.
+\]
+\emph{Forward pass.} $\bm{s} = C\bm{x} + \bm{d} = (1 + 2,\ 2 - 2 + 1)^{\T}
+= (3,1)^{\T}$ and $\bm{y} = (3^2, 1^2)^{\T} = (9,1)^{\T}$. The error is
+$\mathcal{E}(\bm{y}) = \frac12\cdot 1^2 + \frac12\cdot(-2)^2 = \frac52$.
+
+\emph{Backward pass.} Start with
+$\bm{v} = \grad\mathcal{E}(\bm{y}) = (y_1 - 8,\ y_2 - 3)^{\T}
+= (1,-2)^{\T}$. Since $\sigma'(s) = 2s$, we have
+$\bm{w} = (1\cdot 6,\ -2\cdot 2)^{\T} = (6,-4)^{\T}$. By
+Theorem~\ref{thm:chain_vector} and Proposition~\ref{prop:layer}, the
+derivatives of the error with respect to $\bm{x}$, $C$ and $\bm{d}$ are
+\[
+C^{\T}\bm{w} = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}
+\begin{pmatrix} 6 \\ -4 \end{pmatrix}
+= \begin{pmatrix} -2 \\ 10 \end{pmatrix}, \qquad
+\bm{w}\bm{x}^{\T} = \begin{pmatrix} 6 \\ -4 \end{pmatrix}
+\begin{pmatrix} 1 & 2 \end{pmatrix}
+= \begin{pmatrix} 6 & 12 \\ -4 & -8 \end{pmatrix}, \qquad
+\bm{w} = \begin{pmatrix} 6 \\ -4 \end{pmatrix}.
+\]
+In a network with several layers, the vector $C^{\T}\bm{w}$ is the starting
+vector $\bm{v}$ for the layer before.
+\end{example}
+
+% ============================================================================
+% SECTION 6: INVERSE AND IMPLICIT FUNCTION THEOREMS, LAGRANGE MULTIPLIERS
+% ============================================================================
+\section{Local Inversion, Implicit Functions, and Lagrange Multipliers}
+
+\subsection{The Inverse Function Theorem}\label{sec:inverse}
+
+If the Jacobian matrix of a $C^1$ map is invertible at a point, then the linear
+approximation of the map at this point can be inverted. The Inverse Function
+Theorem says that the map itself can then be inverted near this point. The
+proof needs two tools: a bound for increments, and a method for solving
+equations by iteration.
+
+\begin{lemma}[Mean Value Inequality]\label{lem:mvi}
+Let $\bm{\varphi}\colon U \to \R^m$ be $C^1$ on an open set
+$U \subseteq \R^n$, let $C \subseteq U$ be convex, and suppose that
+$\norm{D\bm{\varphi}(\pt{p})}_{\op} \le K$ for all $\pt{p} \in C$. Then
+$\norm{\bm{\varphi}(\pt{p}_1) - \bm{\varphi}(\pt{p}_2)}
+\le K\norm{\pt{p}_1 - \pt{p}_2}$ for all $\pt{p}_1, \pt{p}_2 \in C$.
+\end{lemma}
+
+\begin{proof}
+Put $\bm{w} := \bm{\varphi}(\pt{p}_1) - \bm{\varphi}(\pt{p}_2)$; if
+$\bm{w} = \bm{0}$ there is nothing to prove. The segment
+$\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)$, $0 \le \tau \le 1$, lies in $C$ by
+convexity. By Theorem~\ref{thm:chain_vector}, the real function
+$\omega(\tau) := \bm{w} \cdot
+\bm{\varphi}\bigl(\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)\bigr)$
+is differentiable on $[0,1]$ with
+\[
+\omega'(\tau) = \bm{w} \cdot
+D\bm{\varphi}\bigl(\pt{p}_2 + \tau(\pt{p}_1 - \pt{p}_2)\bigr)
+(\pt{p}_1 - \pt{p}_2).
+\]
+By the one-variable Mean Value Theorem, there is a $\tau \in (0,1)$ with
+$\omega(1) - \omega(0) = \omega'(\tau)$. On the left,
+$\omega(1) - \omega(0) = \bm{w}\cdot\bm{w} = \norm{\bm{w}}^2$. On the right, the
+Cauchy--Schwarz inequality and Lemma~\ref{lem:opnorm} give
+$\omega'(\tau) \le \norm{\bm{w}}\,K\,\norm{\pt{p}_1 - \pt{p}_2}$. Dividing by
+$\norm{\bm{w}} > 0$ yields
+$\norm{\bm{w}} \le K\norm{\pt{p}_1 - \pt{p}_2}$.
+\end{proof}
+
+\begin{lemma}[Contraction Principle]\label{lem:contraction}
+Let $C \subseteq \R^n$ be closed and nonempty, let $0 \le \kappa < 1$, and let
+$T\colon C \to C$ satisfy
+$\norm{T(\pt{p}_1) - T(\pt{p}_2)} \le \kappa\norm{\pt{p}_1 - \pt{p}_2}$ for all
+$\pt{p}_1, \pt{p}_2 \in C$. Then there is exactly one $\pt{p} \in C$ with
+$T(\pt{p}) = \pt{p}$.
+\end{lemma}
+
+\begin{proof}
+\emph{Uniqueness.} If $T(\pt{p}_1) = \pt{p}_1$ and $T(\pt{p}_2) = \pt{p}_2$,
+then $\norm{\pt{p}_1 - \pt{p}_2} \le \kappa\norm{\pt{p}_1 - \pt{p}_2}$, that is
+$(1-\kappa)\norm{\pt{p}_1 - \pt{p}_2} \le 0$. Since $1 - \kappa > 0$, we get
+$\pt{p}_1 = \pt{p}_2$.
+
+\emph{Existence.} Choose any $\pt{x}_0 \in C$ and let
+$\pt{x}_{k+1} := T(\pt{x}_k)$. Applying the hypothesis $k$ times gives
+$\norm{\pt{x}_{k+1} - \pt{x}_k} \le \kappa^k\norm{\pt{x}_1 - \pt{x}_0}$. Hence,
+for $j > k$,
+\[
+\norm{\pt{x}_j - \pt{x}_k}
+\le \sum_{i=k}^{j-1} \norm{\pt{x}_{i+1} - \pt{x}_i}
+\le \sum_{i=k}^{j-1} \kappa^i\,\norm{\pt{x}_1 - \pt{x}_0}
+\le \frac{\kappa^k}{1-\kappa}\,\norm{\pt{x}_1 - \pt{x}_0}.
+\]
+The right-hand side tends to $0$ as $k \to \infty$, so $(\pt{x}_k)$ is a Cauchy
+sequence. It converges in $\R^n$ to a point $\pt{p}$, and $\pt{p} \in C$
+because $C$ is closed. The hypothesis on $T$ implies that $T$ is continuous;
+therefore $T(\pt{p}) = \lim_k T(\pt{x}_k) = \lim_k \pt{x}_{k+1} = \pt{p}$.
+\end{proof}
+
+\begin{theorem}[Inverse Function Theorem]\label{thm:inverse_fn}
+Let $U \subseteq \R^n$ be open and let $\bm{g}\colon U \to \R^n$ be $C^1$.
+Suppose that at a point $\pt{p}_0 \in U$ the Jacobian matrix
+$D\bm{g}(\pt{p}_0)$ is invertible, that is $\det D\bm{g}(\pt{p}_0) \neq 0$.
+Then there are open neighborhoods $V \subseteq U$ of $\pt{p}_0$ and
+$W \subseteq \R^n$ of $\pt{q}_0 = \bm{g}(\pt{p}_0)$ such that:
+\begin{enumerate}
+\item $\bm{g}$ maps $V$ bijectively onto $W$, and the inverse
+$\bm{g}^{-1}\colon W \to V$ is $C^1$;
+\item for every $\pt{p} \in V$, with $\pt{q} = \bm{g}(\pt{p})$, the matrix
+$D\bm{g}(\pt{p})$ is invertible and
+\[
+D(\bm{g}^{-1})(\pt{q}) = \bigl[D\bm{g}(\pt{p})\bigr]^{-1}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $A := D\bm{g}(\pt{p}_0)$ and $\beta := \norm{A^{-1}}_{\op}$; then
+$\beta > 0$. The idea is that, for a given $\pt{q}$, solving
+$\bm{g}(\pt{p}) = \pt{q}$ is the same as finding a fixed point of
+\[
+T_{\pt{q}}(\pt{p}) := \pt{p} + A^{-1}\bigl(\pt{q} - \bm{g}(\pt{p})\bigr),
+\qquad \pt{p} \in U,
+\]
+because $A^{-1}$ is invertible: $T_{\pt{q}}(\pt{p}) = \pt{p}$ if and only if
+$\pt{q} - \bm{g}(\pt{p}) = \bm{0}$.
+
+\emph{Step 1: $T_{\pt{q}}$ is a contraction near $\pt{p}_0$.} For every
+$\pt{q}$,
+\[
+DT_{\pt{q}}(\pt{p}) = I_n - A^{-1}D\bm{g}(\pt{p})
+= A^{-1}\bigl(A - D\bm{g}(\pt{p})\bigr), \quad\text{so}\quad
+\norm{DT_{\pt{q}}(\pt{p})}_{\op}
+\le \beta\,\norm{A - D\bm{g}(\pt{p})}_{\op}.
+\]
+The entries of $D\bm{g}$ are continuous, so by the first claim of
+Lemma~\ref{lem:opnorm}
+$\norm{A - D\bm{g}(\pt{p})}_{\op} \to 0$ as $\pt{p} \to \pt{p}_0$. Hence there
+is an $s > 0$ with $\cball{\pt{p}_0}{s} \subseteq U$ and
+\begin{equation}\label{eq:half}
+\norm{I_n - A^{-1}D\bm{g}(\pt{p})}_{\op} \le \tfrac{1}{2}
+\qquad\text{for all } \pt{p} \in \cball{\pt{p}_0}{s}.
+\end{equation}
+A ball is convex, so Lemma~\ref{lem:mvi} gives, for all
+$\pt{p}_1, \pt{p}_2 \in \cball{\pt{p}_0}{s}$ and all $\pt{q}$,
+\begin{equation}\label{eq:contraction}
+\norm{T_{\pt{q}}(\pt{p}_1) - T_{\pt{q}}(\pt{p}_2)}
+\le \tfrac{1}{2}\norm{\pt{p}_1 - \pt{p}_2}.
+\end{equation}
+
+\emph{Step 2: $\bm{g}$ separates points.} Let
+$\pt{p}_1, \pt{p}_2 \in \cball{\pt{p}_0}{s}$. From the definition of
+$T_{\pt{q}}$,
+\[
+\pt{p}_1 - \pt{p}_2 = T_{\pt{q}}(\pt{p}_1) - T_{\pt{q}}(\pt{p}_2)
++ A^{-1}\bigl(\bm{g}(\pt{p}_1) - \bm{g}(\pt{p}_2)\bigr).
+\]
+Taking norms and using~\eqref{eq:contraction},
+$\norm{\pt{p}_1 - \pt{p}_2} \le \frac12\norm{\pt{p}_1 - \pt{p}_2}
++ \beta\norm{\bm{g}(\pt{p}_1) - \bm{g}(\pt{p}_2)}$, that is
+\begin{equation}\label{eq:separate}
+\norm{\pt{p}_1 - \pt{p}_2}
+\le 2\beta\,\norm{\bm{g}(\pt{p}_1) - \bm{g}(\pt{p}_2)}.
+\end{equation}
+In particular $\bm{g}$ is injective on $\cball{\pt{p}_0}{s}$.
+
+\emph{Step 3: the sets $V$ and $W$ (Figure~\ref{fig:ift}).} Let
+\[
+W := \ball{\pt{q}_0}{\tfrac{s}{2\beta}}, \qquad
+V := \{\pt{p} \in \ball{\pt{p}_0}{s} : \bm{g}(\pt{p}) \in W\}.
+\]
+Both are open, $V$ because $\bm{g}$ is continuous, and $\pt{p}_0 \in V$. Let
+$\pt{q} \in W$. For $\pt{p} \in \cball{\pt{p}_0}{s}$, since
+$T_{\pt{q}}(\pt{p}_0) - \pt{p}_0 = A^{-1}(\pt{q} - \pt{q}_0)$,
+\[
+\norm{T_{\pt{q}}(\pt{p}) - \pt{p}_0}
+\le \norm{T_{\pt{q}}(\pt{p}) - T_{\pt{q}}(\pt{p}_0)}
++ \norm{T_{\pt{q}}(\pt{p}_0) - \pt{p}_0}
+\le \tfrac{1}{2}\norm{\pt{p} - \pt{p}_0} + \beta\norm{\pt{q} - \pt{q}_0}
+< \tfrac{s}{2} + \tfrac{s}{2} = s.
+\]
+Thus $T_{\pt{q}}$ maps $\cball{\pt{p}_0}{s}$ into $\ball{\pt{p}_0}{s}$. By
+Lemma~\ref{lem:contraction} there is a $\pt{p} \in \cball{\pt{p}_0}{s}$ with
+$T_{\pt{q}}(\pt{p}) = \pt{p}$; then $\bm{g}(\pt{p}) = \pt{q}$, and
+$\pt{p} = T_{\pt{q}}(\pt{p}) \in \ball{\pt{p}_0}{s}$, so $\pt{p} \in V$. Hence
+$\bm{g}\colon V \to W$ is surjective, and by Step~2 it is injective; therefore
+it is bijective.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    % schematic picture
+    \begin{scope}
+        \fill[blue!6] (0,0) circle (2);
+        \draw[thick, dashed, blue!70!black] (0,0) circle (2);
+        \filldraw[fill=teal!20, draw=teal!75!black, thick]
+            plot[domain=0:360, samples=90, smooth cycle]
+            ({0.88*cos(\x)-0.45*0.88*sin(\x)},
+             {0.95*sin(\x)-0.28*(0.88*cos(\x)-0.45*0.88*sin(\x))^2});
+        \fill (0,0) circle (2pt) node[below=1pt, lab] {$\pt{p}_0$};
+        \draw[thin] (0,0) -- (150:2);
+        \node[lab] at (138:1.45) {$s$};
+        \node[lab, teal!60!black] at (0.12,0.42) {$V$};
+        \node[lab, blue!70!black, anchor=west] at (45:2.08)
+            {$\ball{\pt{p}_0}{s}$};
+    \end{scope}
+    \draw[vect] (2.9,0.45) to[bend left=18]
+        node[above, lab] {$\bm{g}$} (5.6,0.45);
+    \draw[vect] (5.6,-0.45) to[bend left=18]
+        node[below, lab] {$\bm{g}^{-1}$} (2.9,-0.45);
+    \begin{scope}[shift={(7.9,0)}]
+        \filldraw[fill=teal!20, draw=teal!75!black, thick] (0,0) circle (1.25);
+        \fill (0,0) circle (2pt) node[below=1pt, lab] {$\pt{q}_0$};
+        \draw[thin] (0,0) -- (30:1.25);
+        \node[lab, teal!60!black] at (-0.5,0.55) {$W$};
+        \draw[thin, gray] (30:0.75) -- (1.75,0.85);
+        \node[lab, anchor=west] at (1.72,0.88)
+            {radius $\frac{s}{2\beta}$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Step 3 of the proof (schematic). The ball $W$ around $\pt{q}_0$ is
+chosen first; $V$ is the set of points of the open ball
+$\ball{\pt{p}_0}{s}$ (dashed) that $\bm{g}$ sends into $W$. The map $\bm{g}$ is
+a bijection from $V$ to $W$ (both green).}
+\label{fig:ift}
+\end{figure}
+
+\emph{Step 4: $D\bm{g}(\pt{p})$ is invertible for $\pt{p} \in V$.} Suppose
+$D\bm{g}(\pt{p})\bm{v} = \bm{0}$. Then
+$\bm{v} = \bigl(I_n - A^{-1}D\bm{g}(\pt{p})\bigr)\bm{v}$, and~\eqref{eq:half}
+gives $\norm{\bm{v}} \le \frac12\norm{\bm{v}}$, so $\bm{v} = \bm{0}$. A square
+matrix whose kernel is $\{\bm{0}\}$ is invertible.
+
+\emph{Step 5: $\bm{g}^{-1}$ is differentiable.} Let $\pt{q} \in W$,
+$\pt{p} = \bm{g}^{-1}(\pt{q})$ and $B := D\bm{g}(\pt{p})$. For
+$\bm{k} \neq \bm{0}$ with $\pt{q} + \bm{k} \in W$, set
+$\bm{h} := \bm{g}^{-1}(\pt{q} + \bm{k}) - \bm{g}^{-1}(\pt{q})$. Then
+$\bm{h} \neq \bm{0}$, $\bm{g}(\pt{p} + \bm{h}) = \pt{q} + \bm{k}$,
+and~\eqref{eq:separate} gives $\norm{\bm{h}} \le 2\beta\norm{\bm{k}}$. Since
+$\bm{g}$ is differentiable at $\pt{p}$,
+\[
+\bm{k} = \bm{g}(\pt{p} + \bm{h}) - \bm{g}(\pt{p})
+= B\bm{h} + \bm{\rho}(\bm{h}), \qquad\text{so}\qquad
+\bm{h} - B^{-1}\bm{k} = -B^{-1}\bm{\rho}(\bm{h}),
+\]
+with $\bm{\rho}(\bm{h}) = o(\norm{\bm{h}})$. Consequently
+\begin{align*}
+\frac{\norm{\bm{g}^{-1}(\pt{q} + \bm{k}) - \bm{g}^{-1}(\pt{q})
+- B^{-1}\bm{k}}}{\norm{\bm{k}}}
+&= \frac{\norm{B^{-1}\bm{\rho}(\bm{h})}}{\norm{\bm{k}}}
+\le \norm{B^{-1}}_{\op}\,\frac{\norm{\bm{\rho}(\bm{h})}}{\norm{\bm{h}}}
+\cdot\frac{\norm{\bm{h}}}{\norm{\bm{k}}} \\
+&\le 2\beta\,\norm{B^{-1}}_{\op}\,
+\frac{\norm{\bm{\rho}(\bm{h})}}{\norm{\bm{h}}}.
+\end{align*}
+As $\bm{k} \to \bm{0}$, also $\bm{h} \to \bm{0}$, and the right-hand side tends
+to $0$. Therefore $\bm{g}^{-1}$ is differentiable at $\pt{q}$ with
+$D(\bm{g}^{-1})(\pt{q}) = B^{-1} = \bigl[D\bm{g}(\pt{p})\bigr]^{-1}$.
+
+\emph{Step 6: $\bm{g}^{-1}$ is $C^1$.} By Step~5, $\bm{g}^{-1}$ is
+differentiable, hence continuous, on $W$. By Cramer's rule, the entries of
+$\bigl[D\bm{g}(\pt{p})\bigr]^{-1}$ are polynomials in the entries of
+$D\bm{g}(\pt{p})$ divided by $\det D\bm{g}(\pt{p}) \neq 0$, so they are
+continuous functions of $\pt{p} \in V$. Composing with the continuous map
+$\pt{p} = \bm{g}^{-1}(\pt{q})$ shows that the entries of
+$D(\bm{g}^{-1})(\pt{q})$ are continuous on $W$. Hence $\bm{g}^{-1}$ is $C^1$.
+\end{proof}
+
+\begin{example}[Inverting Polar-to-Cartesian Coordinates]\label{ex:polar_inv}
+For $\bm{g}(r,\theta) = (r\cos\theta, r\sin\theta)^{\T}$ we have
+$\det D\bm{g}(r,\theta) = \cos\theta\cdot r\cos\theta
+- (-r\sin\theta)\cdot\sin\theta = r(\cos^2\theta + \sin^2\theta) = r$. By
+Theorem~\ref{thm:inverse_fn}, $\bm{g}$ is locally invertible near every point
+with $r > 0$ (Figure~\ref{fig:polar}), and
+\[
+\bigl[D\bm{g}(r,\theta)\bigr]^{-1}
+= \frac{1}{r}\begin{pmatrix} r\cos\theta & r\sin\theta \\
+-\sin\theta & \cos\theta \end{pmatrix}
+= \begin{pmatrix} \cos\theta & \sin\theta \\[0.6ex]
+-\dfrac{\sin\theta}{r} & \dfrac{\cos\theta}{r} \end{pmatrix}
+= \begin{pmatrix} \hat{\bm{e}}_r^{\T} \\[0.8ex]
+\dfrac{1}{r}\,\hat{\bm{e}}_\theta^{\T} \end{pmatrix},
+\]
+where $\hat{\bm{e}}_r = (\cos\theta, \sin\theta)^{\T}$ and
+$\hat{\bm{e}}_\theta = (-\sin\theta, \cos\theta)^{\T}$ are the unit vectors in
+the radial and in the tangential direction. A small displacement
+$\Delta\bm{x} = (\Delta x, \Delta y)^{\T}$ therefore changes the polar
+coordinates by
+$\Delta r \approx \hat{\bm{e}}_r \cdot \Delta\bm{x}$, the radial component of
+the displacement, and
+$\Delta\theta \approx \frac{1}{r}\,\hat{\bm{e}}_\theta \cdot \Delta\bm{x}$, the
+tangential component (an arc length) divided by the radius.
+
+At $(r_0, \theta_0) = (5,0)$, applying the inverse matrix to $(2,10)^{\T}$
+gives
+\[
+\bigl[D\bm{g}(5,0)\bigr]^{-1} \begin{pmatrix} 2 \\ 10 \end{pmatrix}
+= \begin{pmatrix} 1 & 0 \\ 0 & \frac{1}{5} \end{pmatrix}
+\begin{pmatrix} 2 \\ 10 \end{pmatrix}
+= \begin{pmatrix} 2 \\ 2 \end{pmatrix},
+\]
+the vector $D\bm{f}(1,2)\,\bm{e}_1$ of Stage~1 in
+Example~\ref{ex:polar_comp}.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.55]
+    \begin{scope}
+        \draw[axis] (-0.15,0) -- (2.7,0) node[right] {$r$};
+        \draw[axis] (0,-0.15) -- (0,2.1) node[above] {$\theta$};
+        \fill[teal!18] (1,0.5236) rectangle (2,1.0472);
+        \foreach \q in {1,1.25,1.5,1.75,2}
+            \draw[blue!70!black] (\q,0.5236) -- (\q,1.0472);
+        \foreach \q in {0.5236,0.6545,0.7854,0.9163,1.0472}
+            \draw[red!75!black] (1,\q) -- (2,\q);
+        \draw[dotted] (1,0.5236) -- (1,0) node[below, slab] {$1$};
+        \draw[dotted] (2,0.5236) -- (2,0) node[below, slab] {$2$};
+        \draw[dotted] (1,0.5236) -- (0,0.5236)
+            node[left, slab] {$\frac{\pi}{6}$};
+        \draw[dotted] (1,1.0472) -- (0,1.0472)
+            node[left, slab] {$\frac{\pi}{3}$};
+        \draw[very thick, orange!90!black] (0,-0.1) -- (0,1.95);
+        \node[slab, orange!80!black, anchor=west] at (0.05,1.75) {$r = 0$};
+    \end{scope}
+    \draw[vect] (3.15,1.0) to[bend left=18] node[above, lab] {$\bm{g}$}
+        (4.35,1.0);
+    \begin{scope}[shift={(4.9,0)}]
+        \draw[axis] (-0.15,0) -- (2.5,0) node[right] {$x$};
+        \draw[axis] (0,-0.15) -- (0,2.1) node[above] {$y$};
+        \fill[teal!18] (30:1) -- (30:2) arc (30:60:2) -- (60:1)
+            arc (60:30:1) -- cycle;
+        \foreach \q in {1,1.25,1.5,1.75,2}
+            \draw[blue!70!black] (30:\q) arc (30:60:\q);
+        \foreach \q in {30,37.5,45,52.5,60}
+            \draw[red!75!black] (\q:1) -- (\q:2);
+        \draw[dotted] (0,0) -- (30:1);
+        \draw[dotted] (0,0) -- (60:1);
+        \fill[orange!90!black] (0,0) circle (1.6pt);
+    \end{scope}
+\end{tikzpicture}
+\caption{The polar map $\bm{g}$ sends the rectangle $1 \le r \le 2$,
+$\frac{\pi}{6} \le \theta \le \frac{\pi}{3}$ one-to-one onto a part of a ring:
+the lines of constant $r$ (blue) become arcs, the lines of constant $\theta$
+(red) become radial segments. The whole line $r = 0$ (orange) is sent to the
+origin (orange dot).}
+\label{fig:polar}
+\end{figure}
+
+\begin{warningbox}[Local Is Not Global, and Zero Determinant Is Not a Verdict]
+\begin{itemize}
+\item On $\{r > 0\}$ the determinant is never $0$, but the polar map is
+\emph{not} globally injective: $\bm{g}(r, \theta + 2\pi) = \bm{g}(r,\theta)$.
+Theorem~\ref{thm:inverse_fn} gives a local inverse only.
+\item At $r = 0$ the determinant is $0$ and the theorem does not apply. Here
+local invertibility really fails, since the whole line $\{r = 0\}$ is sent to
+the single point $(0,0)$. But a zero determinant alone does not prove this:
+$g(x) = x^3$ has $g'(0) = 0$ and is a bijection of $\R$. What is lost is the
+differentiability of the inverse: $g^{-1}(y) = \sqrt[3]{y}$ is not
+differentiable at $0$.
+\end{itemize}
+\end{warningbox}
+
+\subsection{Deducing the Implicit Function Theorem from the Inverse Function
+Theorem}
+
+For a map $\bm{F}$ of $(\pt{x}, \pt{y}) \in \R^n \times \R^m$ with values in
+$\R^m$, we split the Jacobian matrix into two blocks,
+\[
+D\bm{F} = \begin{pmatrix} D_{\pt{x}}\bm{F} & D_{\pt{y}}\bm{F} \end{pmatrix},
+\qquad
+D_{\pt{x}}\bm{F} = \Bigl(\pd{F_i}{x_j}\Bigr) \text{ of size } m \times n,
+\qquad
+D_{\pt{y}}\bm{F} = \Bigl(\pd{F_i}{y_j}\Bigr) \text{ of size } m \times m.
+\]
+
+\begin{theorem}[Implicit Function Theorem]\label{thm:implicit_fn}
+Let $U \subseteq \R^n \times \R^m$ be open and let $\bm{F}\colon U \to \R^m$ be
+$C^1$. Suppose that $(\pt{x}_0, \pt{y}_0) \in U$ satisfies
+$\bm{F}(\pt{x}_0, \pt{y}_0) = \ptzero$ and that the $m \times m$ matrix
+$D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)$ is invertible. Then there are open
+neighborhoods $V \subseteq \R^n$ of $\pt{x}_0$ and $W \subseteq \R^m$ of
+$\pt{y}_0$ with $V \times W \subseteq U$, and a unique map
+$\bm{\phi}\colon V \to W$, such that for all $\pt{x} \in V$ and
+$\pt{y} \in W$
+\begin{equation}\label{eq:implicit_graph}
+\bm{F}(\pt{x}, \pt{y}) = \ptzero
+\quad\Longleftrightarrow\quad \pt{y} = \bm{\phi}(\pt{x}).
+\end{equation}
+In particular $\bm{\phi}(\pt{x}_0) = \pt{y}_0$ and
+$\bm{F}\bigl(\pt{x}, \bm{\phi}(\pt{x})\bigr) = \ptzero$ for all
+$\pt{x} \in V$. Moreover $\bm{\phi}$ is $C^1$, and
+\begin{equation}\label{eq:implicit_deriv}
+D\bm{\phi}(\pt{x}_0)
+= -\bigl[D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)\bigr]^{-1}
+D_{\pt{x}}\bm{F}(\pt{x}_0, \pt{y}_0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: a square map.} Define $\bm{\Phi}\colon U \to \R^n \times \R^m$ by
+$\bm{\Phi}(\pt{x}, \pt{y}) := \bigl(\pt{x}, \bm{F}(\pt{x}, \pt{y})\bigr)$. It is
+$C^1$, $\bm{\Phi}(\pt{x}_0, \pt{y}_0) = (\pt{x}_0, \ptzero)$, and its
+$(n+m)\times(n+m)$ Jacobian matrix is block lower-triangular:
+\[
+D\bm{\Phi}(\pt{x}_0, \pt{y}_0) = \begin{pmatrix}
+I_n & 0 \\
+D_{\pt{x}}\bm{F}(\pt{x}_0, \pt{y}_0) & D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)
+\end{pmatrix}.
+\]
+Its determinant is
+$\det I_n \cdot \det D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0) =
+\det D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0) \neq 0$. By
+Theorem~\ref{thm:inverse_fn} there are open neighborhoods $N \subseteq U$ of
+$(\pt{x}_0, \pt{y}_0)$ and $N_1$ of $(\pt{x}_0, \ptzero)$ such that
+$\bm{\Phi}\colon N \to N_1$ is bijective with a $C^1$ inverse. As $\bm{\Phi}$
+does not change the first component, neither does its inverse, which has the
+form
+\[
+\bm{\Phi}^{-1}(\pt{x}, \pt{w}) = \bigl(\pt{x}, \bm{\psi}(\pt{x}, \pt{w})\bigr),
+\qquad (\pt{x}, \pt{w}) \in N_1,
+\]
+with a $C^1$ map $\bm{\psi}$ satisfying
+$\bm{F}\bigl(\pt{x}, \bm{\psi}(\pt{x}, \pt{w})\bigr) = \pt{w}$ and
+$\bm{\psi}(\pt{x}_0, \ptzero) = \pt{y}_0$.
+
+\emph{Step 2: the neighborhoods.} Since $N$ is open, there are open balls
+$V_1$ around $\pt{x}_0$ and $W$ around $\pt{y}_0$ with
+$V_1 \times W \subseteq N$. Let
+\[
+V := \{\pt{x} \in V_1 : (\pt{x}, \ptzero) \in N_1 \text{ and }
+\bm{\psi}(\pt{x}, \ptzero) \in W\}, \qquad
+\bm{\phi}(\pt{x}) := \bm{\psi}(\pt{x}, \ptzero) \quad (\pt{x} \in V).
+\]
+The set $V$ is open because $N_1$ and $W$ are open and $\bm{\psi}$ is
+continuous, and $\pt{x}_0 \in V$ because
+$\bm{\psi}(\pt{x}_0, \ptzero) = \pt{y}_0 \in W$. The map
+$\bm{\phi}\colon V \to W$ is $C^1$.
+
+\emph{Step 3: the zeros of $\bm{F}$ in $V \times W$.} Let $\pt{x} \in V$ and
+$\pt{y} \in W$. If $\pt{y} = \bm{\phi}(\pt{x})$, then
+$\bm{F}(\pt{x}, \pt{y}) = \bm{F}\bigl(\pt{x}, \bm{\psi}(\pt{x}, \ptzero)\bigr)
+= \ptzero$. Conversely, if $\bm{F}(\pt{x}, \pt{y}) = \ptzero$, then
+$\bm{\Phi}(\pt{x}, \pt{y}) = (\pt{x}, \ptzero)$ with
+$(\pt{x}, \pt{y}) \in V \times W \subseteq N$. Applying $\bm{\Phi}^{-1}$ gives
+$(\pt{x}, \pt{y}) = \bigl(\pt{x}, \bm{\psi}(\pt{x}, \ptzero)\bigr)$; thus
+$\pt{y} = \bm{\phi}(\pt{x})$. This proves~\eqref{eq:implicit_graph}, which
+determines the value $\bm{\phi}(\pt{x})$ for each $\pt{x} \in V$; hence
+$\bm{\phi}$ is unique.
+
+\emph{Step 4: the derivative.} The map
+$\pt{x} \mapsto \bm{F}\bigl(\pt{x}, \bm{\phi}(\pt{x})\bigr)$ is constantly
+$\ptzero$ on $V$, so its Jacobian matrix is $0$. It is the composite of $\bm{F}$
+with $\pt{x} \mapsto (\pt{x}, \bm{\phi}(\pt{x}))$, whose Jacobian matrix has the
+blocks $I_n$ and $D\bm{\phi}$, one above the other. By
+Theorem~\ref{thm:chain_vector},
+\[
+0 = \begin{pmatrix} D_{\pt{x}}\bm{F} & D_{\pt{y}}\bm{F} \end{pmatrix}
+\begin{pmatrix} I_n \\ D\bm{\phi}(\pt{x}_0) \end{pmatrix}
+= D_{\pt{x}}\bm{F}(\pt{x}_0, \pt{y}_0)
++ D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)\,D\bm{\phi}(\pt{x}_0).
+\]
+Multiplying on the left by
+$\bigl[D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)\bigr]^{-1}$ and solving for
+$D\bm{\phi}(\pt{x}_0)$ gives~\eqref{eq:implicit_deriv}.
+\end{proof}
+
+\begin{example}[Solving $x^2 + y^2 - 25 = 0$ for $y$]\label{ex:circle_implicit}
+Let $F(x,y) = x^2 + y^2 - 25$ and $(x_0, y_0) = (3,4)$. Then
+$F(3,4) = 9 + 16 - 25 = 0$ and $\pd{F}{y}(3,4) = 2\cdot 4 = 8 \neq 0$, so
+Theorem~\ref{thm:implicit_fn} applies. The map of its proof is
+$\bm{\Phi}(x,y) = (x,\ x^2 + y^2 - 25)$. Near $(3,4)$, where $y > 0$, solving
+$w = x^2 + y^2 - 25$ for $y$ gives
+\[
+\bm{\Phi}^{-1}(x,w) = \bigl(x,\ \sqrt{25 - x^2 + w}\bigr), \qquad\text{hence}
+\qquad \phi(x) = \sqrt{25 - x^2 + 0} = \sqrt{25 - x^2}.
+\]
+Formula~\eqref{eq:implicit_deriv} gives
+\[
+\phi'(3) = -\Bigl[\pd{F}{y}(3,4)\Bigr]^{-1}\pd{F}{x}(3,4)
+= -\frac{2\cdot 3}{2\cdot 4} = -\frac{3}{4},
+\]
+in agreement with $\phi'(x) = \frac{-x}{\sqrt{25 - x^2}}$ at $x = 3$. The same
+number is the bottom-left entry of
+\[
+\bigl[D\bm{\Phi}(3,4)\bigr]^{-1}
+= \begin{pmatrix} 1 & 0 \\ 6 & 8 \end{pmatrix}^{-1}
+= \begin{pmatrix} 1 & 0 \\ -\frac{3}{4} & \frac{1}{8} \end{pmatrix},
+\]
+which is $\pd{\psi}{x}(3,0) = \phi'(3)$.
+
+Figure~\ref{fig:circle} shows a possible choice of $V$ and $W$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.58]
+    \draw[axis] (-5.9,0) -- (6.7,0) node[right] {$x$};
+    \draw[axis] (0,-5.6) -- (0,6.0) node[above] {$y$};
+    \draw[thick, blue!70!black] (0,0) circle (5);
+    % box V x W = (2,4) x (2.5,5.2)
+    \fill[teal!20, opacity=0.7] (2,2.5) rectangle (4,5.2);
+    \draw[dashed, teal!75!black, thick] (2,2.5) rectangle (4,5.2);
+    \draw[ultra thick, teal!75!black] plot[domain=2:4, samples=40, smooth]
+        (\x,{sqrt(25-\x*\x)});
+    \fill (3,4) circle (3.2pt);
+    \node[slab, anchor=north] at (2.95,3.75) {$(3,4)$};
+    \node[slab, teal!60!black, anchor=west] at (4.1,4.4) {$V \times W$};
+    \draw[very thick, teal!75!black] (2,0) -- (4,0);
+    \node[slab, below, teal!60!black] at (3,0) {$V$};
+    % failure at (5,0)
+    \draw[thick, red!75!black] (4.8,-2.4) -- (4.8,2.4);
+    \fill[red!75!black] (4.8,1.4) circle (3.4pt);
+    \fill[red!75!black] (4.8,-1.4) circle (3.4pt);
+    \fill (5,0) circle (3.2pt);
+    \node[slab, anchor=north west] at (5.0,-0.05) {$(5,0)$};
+    \node[slab, red!75!black, anchor=west] at (4.95,-2.2) {$x = 4.8$};
+\end{tikzpicture}
+\caption{The circle $x^2+y^2 = 25$. In the box
+$V \times W = (2,4)\times(2.5,5.2)$ around $(3,4)$ (green), the circle is the
+graph of $\phi(x) = \sqrt{25-x^2}$. Near $(5,0)$ this is impossible: the
+vertical line $x = 4.8$ (red) meets the circle at the two points
+$(4.8, \pm 1.4)$.}
+\label{fig:circle}
+\end{figure}
+
+At $(5,0)$, on the contrary, $\pd{F}{y}(5,0) = 0$ and
+$\det D\bm{\Phi}(5,0) = 0$: the theorem does not apply. Here no function
+$y = \phi(x)$ describes the circle near $(5,0)$: for $x < 5$ close to $5$ there
+are two solutions $y = \pm\sqrt{25 - x^2}$, both close to $0$, and for $x > 5$
+there is none (Figure~\ref{fig:circle}). However
+$\pd{F}{x}(5,0) = 10 \neq 0$, so the theorem with the roles of $x$ and $y$
+exchanged gives $x = \sqrt{25 - y^2}$ near $(5,0)$.
+\end{example}
+
+\begin{example*}[A system of two equations]
+Theorem~\ref{thm:implicit_fn} covers systems. Take $n = 1$ and $m = 2$: one
+variable $x$, two unknowns $\pt{y} = (y_1, y_2)^{\T}$, and the two equations
+\[
+\bm{F}(x, \pt{y}) = \begin{pmatrix} x^2 + y_1^2 + y_2^2 - 14 \\
+x + y_1 + y_2 - 6 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
+\]
+They describe the intersection of a sphere and a plane. The point $x_0 = 1$,
+$\pt{y}_0 = (2,3)^{\T}$ is a solution, since $1 + 4 + 9 = 14$ and
+$1 + 2 + 3 = 6$. The two blocks of the Jacobian matrix there are
+\[
+D_x\bm{F} = \begin{pmatrix} 2x \\ 1 \end{pmatrix}
+= \begin{pmatrix} 2 \\ 1 \end{pmatrix}, \qquad
+D_{\pt{y}}\bm{F} = \begin{pmatrix} 2y_1 & 2y_2 \\ 1 & 1 \end{pmatrix}
+= \begin{pmatrix} 4 & 6 \\ 1 & 1 \end{pmatrix}, \qquad
+\det D_{\pt{y}}\bm{F} = 4 - 6 = -2 \neq 0.
+\]
+Therefore, by Theorem~\ref{thm:implicit_fn}, both unknowns are $C^1$ functions
+of $x$ near $x_0 = 1$, say $\pt{y} = \bm{\phi}(x)$, and
+by~\eqref{eq:implicit_deriv}
+\[
+D\bm{\phi}(1) = -\begin{pmatrix} 4 & 6 \\ 1 & 1 \end{pmatrix}^{-1}
+\begin{pmatrix} 2 \\ 1 \end{pmatrix}
+= -\frac{1}{-2}\begin{pmatrix} 1 & -6 \\ -1 & 4 \end{pmatrix}
+\begin{pmatrix} 2 \\ 1 \end{pmatrix}
+= \frac12\begin{pmatrix} 2 - 6 \\ -2 + 4 \end{pmatrix}
+= \begin{pmatrix} -2 \\ 1 \end{pmatrix}.
+\]
+Here the system can also be solved by hand. The second equation gives
+$y_1 + y_2 = 6 - x$; inserting $y_2 = 6 - x - y_1$ in the first gives the
+quadratic equation $y_1^2 - (6 - x)y_1 + (x^2 - 6x + 11) = 0$. Its discriminant
+is $(6-x)^2 - 4(x^2 - 6x + 11) = -3x^2 + 12x - 8$, which is $1$ at $x = 1$, so
+near $x_0 = 1$
+\[
+\phi_1(x) = \tfrac12\bigl(6 - x - \sqrt{-3x^2 + 12x - 8}\bigr), \qquad
+\phi_2(x) = \tfrac12\bigl(6 - x + \sqrt{-3x^2 + 12x - 8}\bigr).
+\]
+The derivative of the square root at $x = 1$ is
+$\frac{-6 + 12}{2\sqrt{1}} = 3$; hence $\phi_1'(1) = \frac12(-1 - 3) = -2$ and
+$\phi_2'(1) = \frac12(-1 + 3) = 1$, as found above
+(Figure~\ref{fig:system}).
+\end{example*}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=2.3cm, y=1.05cm]
+    \draw[axis] (0.35,0) -- (3.75,0) node[right] {$x$};
+    \draw[axis] (0.5,-0.25) -- (0.5,3.9)
+        node[left] {$y_1, y_2$};
+    \foreach \q in {1,2,3}{
+        \draw (\q,0.06) -- (\q,-0.06) node[below, slab] {$\q$};
+        \draw (0.53,\q) -- (0.47,\q) node[left, slab] {$\q$};
+    }
+    % x = 2 + (2/sqrt 3) cos s ; sqrt(-3x^2+12x-8) = 2 sin s
+    \draw[very thick, red!75!black] plot[domain=0:180, samples=90, smooth]
+        ({2+1.154700538*cos(\x)},{(4-1.154700538*cos(\x))/2-sin(\x)});
+    \draw[very thick, blue!70!black] plot[domain=0:180, samples=90, smooth]
+        ({2+1.154700538*cos(\x)},{(4-1.154700538*cos(\x))/2+sin(\x)});
+    \draw[dashed, thick] (0.72,2.56) -- (1.42,1.16);
+    \draw[dashed, thick] (0.68,2.68) -- (1.65,3.65);
+    \fill (1,2) circle (2.2pt);
+    \fill (1,3) circle (2.2pt);
+    \draw[dotted] (1,0) -- (1,3);
+    \node[slab, anchor=west] at (1.06,0.62) {slope $-2$};
+    \node[slab, anchor=south east] at (1.5,3.55) {slope $1$};
+    \node[lab, red!75!black, anchor=north] at (2.45,0.78) {$\phi_1$};
+    \node[lab, blue!70!black, anchor=south] at (2.4,2.85) {$\phi_2$};
+\end{tikzpicture}
+\caption{The two unknowns of the system as functions of $x$: $y_1 = \phi_1(x)$
+(red) and $y_2 = \phi_2(x)$ (blue). The dashed lines through the points $(1,2)$
+and $(1,3)$ have the slopes $-2$ and $1$, the two entries of $D\bm{\phi}(1)$.}
+\label{fig:system}
+\end{figure}
+
+\subsection{Lagrange Multipliers on Regular Constraint Sets}
+
+We look for the extrema of a function $f$ on the set $S$ of solutions of $m$
+equations $F_1 = 0, \dots, F_m = 0$. A point of $S$ is a \textbf{local
+minimum} of $f$ restricted to $S$ if $f \geq f(\text{this point})$ at all
+points of $S$ close enough to it; a \textbf{local maximum} is defined with
+$\leq$, and a \textbf{local extremum} is one or the other.
+
+\begin{theorem}[Method of Lagrange Multipliers]\label{thm:lagrange}
+Let $n, m \geq 1$, let $U \subseteq \R^{n+m}$ be open, and let
+$f\colon U \to \R$ and $\bm{F} = (F_1, \dots, F_m)^{\T}\colon U \to \R^m$ be
+$C^1$. Suppose that $\pt{c} \in U$ is a local extremum of $f$ restricted to the
+constraint set $S = \{\pt{p} \in U : \bm{F}(\pt{p}) = \ptzero\}$, and that the
+$m \times (n+m)$ matrix $D\bm{F}(\pt{c})$ has full rank $m$. Then there are
+unique numbers $\lambda_1, \dots, \lambda_m \in \R$ such that
+\begin{equation}\label{eq:lagrange}
+\grad f(\pt{c}) = \sum_{i=1}^m \lambda_i \grad F_i(\pt{c}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1: the constraint set is a graph near $\pt{c}$.} Since
+$\rank D\bm{F}(\pt{c}) = m$, the matrix $D\bm{F}(\pt{c})$ has $m$ linearly
+independent columns. After renumbering the coordinates, which only permutes the
+components of all the gradients in~\eqref{eq:lagrange} in the same way, we may
+assume that they are the last $m$ columns. Write the points of $\R^{n+m}$ as
+$(\pt{x}, \pt{y})$ with $\pt{x} \in \R^n$ and $\pt{y} \in \R^m$, and
+$\pt{c} = (\pt{x}_0, \pt{y}_0)$; then $D_{\pt{y}}\bm{F}(\pt{c})$ is invertible.
+By Theorem~\ref{thm:implicit_fn} there is a $C^1$ map $\bm{\phi}$ on a
+neighborhood $V$ of $\pt{x}_0$ with $\bm{\phi}(\pt{x}_0) = \pt{y}_0$,
+$\bigl(\pt{x}, \bm{\phi}(\pt{x})\bigr) \in S$ for all $\pt{x} \in V$, and
+\[
+D\bm{\phi}(\pt{x}_0) = -\bigl[D_{\pt{y}}\bm{F}(\pt{c})\bigr]^{-1}
+D_{\pt{x}}\bm{F}(\pt{c}).
+\]
+
+\emph{Step 2: an extremum without constraint.} The function
+$\ell(\pt{x}) := f\bigl(\pt{x}, \bm{\phi}(\pt{x})\bigr)$ on the open set $V$ has
+a local extremum at $\pt{x}_0$, because $\bigl(\pt{x}, \bm{\phi}(\pt{x})\bigr)$
+is a point of $S$ that tends to $\pt{c}$ as $\pt{x} \to \pt{x}_0$. For each
+$j$, the one-variable function $t \mapsto \ell(\pt{x}_0 + t\bm{e}_j)$ has a
+local extremum at the interior point $t = 0$, so its derivative there is $0$.
+Hence all partial derivatives of $\ell$ at $\pt{x}_0$ are $0$, that is
+$D\ell(\pt{x}_0) = 0$. By Theorem~\ref{thm:chain_vector},
+\begin{equation}\label{eq:optimality}
+0 = D\ell(\pt{x}_0) = D_{\pt{x}}f(\pt{c})
++ D_{\pt{y}}f(\pt{c})\,D\bm{\phi}(\pt{x}_0)
+= D_{\pt{x}}f(\pt{c}) - D_{\pt{y}}f(\pt{c})
+\bigl[D_{\pt{y}}\bm{F}(\pt{c})\bigr]^{-1} D_{\pt{x}}\bm{F}(\pt{c}).
+\end{equation}
+
+\emph{Step 3: the multipliers.} Define the row vector
+\[
+\bm{\lambda}^{\T} = (\lambda_1, \dots, \lambda_m)
+:= D_{\pt{y}}f(\pt{c})\bigl[D_{\pt{y}}\bm{F}(\pt{c})\bigr]^{-1}.
+\]
+Multiplying on the right by $D_{\pt{y}}\bm{F}(\pt{c})$ gives
+$D_{\pt{y}}f(\pt{c}) = \bm{\lambda}^{\T}D_{\pt{y}}\bm{F}(\pt{c})$,
+and~\eqref{eq:optimality} says that
+$D_{\pt{x}}f(\pt{c}) = \bm{\lambda}^{\T}D_{\pt{x}}\bm{F}(\pt{c})$. The two
+blocks together are
+\[
+Df(\pt{c}) = \bm{\lambda}^{\T}D\bm{F}(\pt{c}).
+\]
+The rows of $D\bm{F}(\pt{c})$ are $\grad F_1(\pt{c})^{\T}, \dots,
+\grad F_m(\pt{c})^{\T}$, so the transpose of this equality
+is~\eqref{eq:lagrange}.
+
+\emph{Step 4: uniqueness.} If $\lambda_1, \dots, \lambda_m$ and
+$\mu_1, \dots, \mu_m$ both satisfy~\eqref{eq:lagrange}, then
+$\sum_i (\lambda_i - \mu_i)\grad F_i(\pt{c}) = \bm{0}$. The vectors
+$\grad F_i(\pt{c})$ are the $m$ rows of a matrix of rank $m$, so they are
+linearly independent; therefore $\lambda_i = \mu_i$ for all $i$.
+\end{proof}
+
+\begin{keyidea}[What the Multiplier Equation Says]
+Let $\bm{r}$ be a differentiable curve in $S$ with $\bm{r}(0) = \pt{c}$.
+Differentiating $F_i\bigl(\bm{r}(t)\bigr) = 0$ gives
+$\grad F_i(\pt{c}) \cdot \bm{r}'(0) = 0$: the gradients of the constraints are
+perpendicular to $S$. By~\eqref{eq:lagrange}, $\grad f(\pt{c})$ is a combination
+of them, so $\grad f(\pt{c}) \cdot \bm{r}'(0) = 0$ too: no direction along $S$
+increases $f$ to first order.
+\end{keyidea}
+
+\begin{example}[A linear function on a circle]\label{ex:lagrange_circle}
+Find the extrema of $f(x,y) = x + 2y$ on the circle
+$F(x,y) = x^2 + y^2 - 5 = 0$. The circle is compact and $f$ is continuous, so a
+maximum and a minimum exist. On the circle
+$\grad F(x,y) = (2x, 2y)^{\T} \neq \bm{0}$, so the rank is $m = 1$ at every
+point and Theorem~\ref{thm:lagrange} applies. The equation
+$\grad f = \lambda\grad F$ reads
+\[
+1 = \lambda\cdot 2x, \qquad 2 = \lambda\cdot 2y.
+\]
+Hence $\lambda \neq 0$, $x = \frac{1}{2\lambda}$ and $y = \frac{1}{\lambda}$.
+Inserting this in the constraint,
+\[
+\frac{1}{4\lambda^2} + \frac{1}{\lambda^2} = \frac{5}{4\lambda^2} = 5
+\quad\Longrightarrow\quad \lambda^2 = \frac14
+\quad\Longrightarrow\quad \lambda = \pm\frac12.
+\]
+For $\lambda = \frac12$ the point is $(1,2)$ with $f(1,2) = 1 + 2\cdot 2 = 5$;
+for $\lambda = -\frac12$ it is $(-1,-2)$ with $f(-1,-2) = -5$. These are the
+only candidates; therefore the maximum is $5$ and the minimum is $-5$
+(Figure~\ref{fig:lagrange}, left).
+\end{example}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=0.66]
+    \draw[axis] (-3.1,0) -- (3.9,0) node[right] {$x$};
+    \draw[axis] (0,-3.1) -- (0,4.3) node[above] {$y$};
+    \begin{scope}
+        \clip (-3.1,-3.1) rectangle (3.5,3.7);
+        \foreach \q in {-2.5,0,2.5}
+            \draw[gray] (-6,{(\q+6)/2}) -- (6,{(\q-6)/2});
+        \draw[orange!90!black, thick] (-6,5.5) -- (6,-0.5);
+        \draw[orange!90!black, thick] (-6,0.5) -- (6,-5.5);
+    \end{scope}
+    \draw[very thick, blue!70!black] (0,0) circle (2.23607);
+    \draw[-{Stealth[length=2.4mm]}, line width=2.6pt, blue!45]
+        (1,2) -- (2,4);
+    \draw[vect, red!75!black] (1,2) -- (1.5,3);
+    \fill (1,2) circle (2.4pt);
+    \fill (-1,-2) circle (2.4pt);
+    \node[slab, anchor=north] at (0.75,1.80) {$(1,2)$};
+    \node[slab, anchor=north east] at (-1.0,-2.05) {$(-1,-2)$};
+    \node[slab, red!75!black, anchor=east] at (1.25,2.95) {$\grad f$};
+    \node[slab, blue!70!black, anchor=west] at (1.98,3.75) {$\grad F$};
+    \node[slab, orange!80!black, anchor=south west] at (2.7,1.15)
+        {$f = 5$};
+    \node[slab, orange!80!black, anchor=west] at (1.2,-2.95)
+        {$f = -5$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.2]
+    \draw[axis] (-0.8,0) -- (2.3,0) node[right] {$x$};
+    \draw[axis] (0,-1.95) -- (0,2.0) node[above] {$y$};
+    \foreach \q in {-0.5,0.5,1,1.5}
+        \draw[gray] (\q,-1.7) -- (\q,1.7);
+    \draw[orange!90!black, very thick] (0,-1.7) -- (0,1.7);
+    \draw[very thick, blue!70!black] plot[domain=-1.17:1.17, samples=120,
+        smooth] ({\x*\x},{\x*\x*\x});
+    \draw[vect, red!75!black] (0,0) -- (1,0);
+    \fill (0,0) circle (1.5pt);
+    \node[slab, anchor=north east, fill=white,
+        inner sep=1.5pt] at (-0.06,-0.07) {$(0,0)$};
+    \node[slab, red!75!black, anchor=north, fill=white, inner sep=1pt]
+        at (0.78,-0.07) {$\grad f$};
+    \node[slab, orange!80!black, anchor=north] at (0,-1.95) {$x = 0$};
+    \node[slab, blue!70!black, anchor=west, fill=white, inner sep=1pt]
+        at (1.56,1.35) {$y^2 = x^3$};
+    \node[slab, anchor=east, fill=white, inner sep=1.5pt]
+        at (-0.12,0.42) {$\grad F(0,0) = \bm{0}$};
+\end{tikzpicture}
+\caption{Left: Example~\ref{ex:lagrange_circle}. The lines are level lines of
+$f(x,y) = x+2y$; at the two extrema the level line (orange) is tangent to the
+circle, and at $(1,2)$ the gradients $\grad f = (1,2)^{\T}$ (red) and
+$\grad F = (2,4)^{\T}$ (light blue, both drawn at half length) are parallel.
+Right: the cusp $y^2 = x^3$ (blue) and the level lines $x = \text{const}$ of
+$f(x,y) = x$ (gray). The level line of the minimum, $x = 0$ (orange), meets the
+curve at the tip without being tangent to it; there $\grad f = (1,0)^{\T}$ (red)
+but $\grad F = \bm{0}$.}
+\label{fig:lagrange}
+\end{figure}
+
+\begin{warningbox}[The Full-Rank Condition Cannot Be Dropped]
+When $\rank D\bm{F}(\pt{c}) < m$, the Implicit Function Theorem does not apply,
+and multipliers can fail to exist. Minimize $f(x,y) = x$ on the curve
+$F(x,y) = y^2 - x^3 = 0$ (Figure~\ref{fig:lagrange}, right). On this curve
+$x^3 = y^2 \ge 0$, so $x \ge 0$, and the global minimum $0$ is attained at the
+tip $(0,0)$. There $\grad f(0,0) = (1,0)^{\T}$, while
+$\grad F(x,y) = (-3x^2, 2y)^{\T}$ gives $\grad F(0,0) = (0,0)^{\T}$. No
+$\lambda \in \R$ satisfies $(1,0)^{\T} = \lambda(0,0)^{\T}$.
+
+The figure shows what goes wrong. On the circle, the level line of an extremum
+is tangent to the constraint curve. The cusp is the curve
+$(\tau^2, \tau^3)$; the chord from the tip to this point has the direction
+$(1, \tau)$, which tends to $(1,0)$ as $\tau \to 0$. Hence the cusp leaves the
+tip along the $x$-axis, perpendicular to the level line $x = 0$. Both branches
+leave in the \emph{same} direction, in which $f$ increases, so the tip is a
+minimum although
+$\grad f$ is not perpendicular to the curve.
+
+In practice, the points of $S$ where the rank is less than $m$ must be examined
+separately.
+\end{warningbox}
+
+\begin{warningbox}[The Condition Is Necessary, Not Sufficient]
+A solution of~\eqref{eq:lagrange} need not be an extremum. For $f(x,y) = x^3$ on
+the line $F(x,y) = y = 0$, we have $\grad f(0,0) = \bm{0} = 0\cdot\grad F(0,0)$,
+so $\lambda = 0$ is a multiplier at $(0,0)$. But on this line $f(x,0) = x^3$ is
+negative for $x < 0$ and positive for $x > 0$; hence $(0,0)$ is not a local
+extremum.
+\end{warningbox}
+
+\subsection{Multipliers as Sensitivities}\label{sec:sensitivity}
+
+The multipliers are more than auxiliary unknowns. Replace the constraint
+$\bm{F}(\pt{p}) = \ptzero$ by $\bm{F}(\pt{p}) = \pt{b}$, where the levels
+$\pt{b} = (b_1, \dots, b_m)^{\T}$ may vary. The multiplier $\lambda_i$ is the
+rate at which the optimal value changes with the level $b_i$.
+
+\begin{proposition}[Sensitivity of the Optimal Value]\label{prop:sensitivity}
+Let $U \subseteq \R^{n+m}$ be open, let $f\colon U \to \R$ and
+$\bm{F}\colon U \to \R^m$ be $C^1$, and let $N \subseteq \R^m$ be an open
+neighborhood of $\pt{b}_0$. Let $\bm{\pi}\colon N \to U$ be a map with
+$\bm{F}\bigl(\bm{\pi}(\pt{b})\bigr) = \pt{b}$ for all $\pt{b} \in N$. Suppose
+that
+\begin{enumerate}[label=(\roman*)]
+\item $\bm{\pi}$ is differentiable at $\pt{b}_0$;
+\item the point $\pt{c} := \bm{\pi}(\pt{b}_0)$ satisfies
+$\grad f(\pt{c}) = \sum_{i=1}^m \lambda_i\grad F_i(\pt{c})$.
+\end{enumerate}
+Then the function $\nu(\pt{b}) := f\bigl(\bm{\pi}(\pt{b})\bigr)$ is
+differentiable at $\pt{b}_0$, and
+\[
+\pd{\nu}{b_i}(\pt{b}_0) = \lambda_i \qquad (i = 1, \dots, m).
+\]
+\end{proposition}
+
+In the applications, $\bm{\pi}(\pt{b})$ is the extremum of $f$ on the set
+$\{\bm{F} = \pt{b}\}$ and $\nu(\pt{b})$ is the optimal value; (ii) is then
+Theorem~\ref{thm:lagrange} for the constraint $\bm{F} - \pt{b}_0 = \bm{0}$,
+which has the same Jacobian matrix as $\bm{F}$.
+
+\begin{proof}
+With $\bm{\lambda}^{\T} = (\lambda_1, \dots, \lambda_m)$, condition (ii) reads
+$Df(\pt{c}) = \bm{\lambda}^{\T}D\bm{F}(\pt{c})$. Differentiating the identity
+$\bm{F}\bigl(\bm{\pi}(\pt{b})\bigr) = \pt{b}$ at $\pt{b}_0$ with
+Theorem~\ref{thm:chain_vector} gives
+$D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0) = I_m$. Applying the chain rule to
+$\nu = f \circ \bm{\pi}$ as well, we get
+\[
+D\nu(\pt{b}_0) = Df(\pt{c})\,D\bm{\pi}(\pt{b}_0)
+= \bm{\lambda}^{\T}\,D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0)
+= \bm{\lambda}^{\T}I_m = \bm{\lambda}^{\T}.
+\]
+The $i$-th entry of this equality is
+$\pd{\nu}{b_i}(\pt{b}_0) = \lambda_i$.
+\end{proof}
+
+\begin{keyidea}[The Economic Reading: a Shadow Price]
+Let $f$ be a revenue to be maximized, and let $F(\pt{p}) = b$ say that the
+available quantity $b$ of a resource is used up. One more small unit raises the
+best revenue by about $\lambda$. Hence $\lambda$, the \textbf{shadow price} of
+the resource, is the highest price worth paying for one more unit.
+\end{keyidea}
+
+\begin{example}[The linear function on a circle of variable radius]
+\label{ex:sensitivity}
+Maximize $f(x,y) = x + 2y$ on $x^2 + y^2 = b$ with $b > 0$; for $b = 5$ this is
+Example~\ref{ex:lagrange_circle}, where the maximum $5$ was found at $(1,2)$
+with $\lambda = \frac12$. The equations $1 = 2\lambda x$ and $2 = 2\lambda y$
+give $y = 2x$, so $x^2 + 4x^2 = b$, and the maximum is at
+\[
+\bm{\pi}(b) = \sqrt{\tfrac{b}{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad
+\nu(b) = \sqrt{\tfrac{b}{5}}\,(1 + 2\cdot 2) = \sqrt{5b}, \qquad
+\nu'(b) = \frac{5}{2\sqrt{5b}}.
+\]
+At $b = 5$ this gives $\nu'(5) = \frac{5}{2\cdot 5} = \frac12 = \lambda$. For
+the level $b = 5.1$, the multiplier predicts
+$\nu(5.1) \approx 5 + \frac12\cdot 0.1 = 5.05$; the exact value is
+$\sqrt{25.5} = 5.0498\ldots$ (Figure~\ref{fig:sensitivity}, left).
+\end{example}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=0.72cm, y=0.62cm]
+    \draw[axis] (-0.3,0) -- (9,0) node[right] {$b$};
+    \draw[axis] (0,-0.3) -- (0,7.3) node[above] {$\nu(b)$};
+    \draw[very thick, blue!70!black] plot[domain=0:2.93, samples=80, smooth]
+        ({\x*\x},{sqrt(5)*\x});
+    \draw[thick, dashed, red!75!black] (0.6,2.8) -- (8.6,6.8);
+    \draw[dotted] (5,0) node[below, slab] {$5$} -- (5,5)
+        -- (0,5) node[left, slab] {$5$};
+    \fill (5,5) circle (2.2pt);
+    \node[slab, blue!70!black, anchor=west] at (1.6,2.2)
+        {$\nu(b) = \sqrt{5b}$};
+    \node[slab, red!75!black, anchor=south east] at (7.2,6.2)
+        {slope $\lambda = \frac12$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=1.9cm, y=1.55cm]
+    \draw[axis] (-1.35,0) -- (1.5,0) node[right] {$b$};
+    \draw[axis] (0,-1.35) -- (0,1.45) node[above] {$\nu(b)$};
+    \draw[very thick, blue!70!black] plot[domain=-1.08:1.08, samples=120,
+        smooth] ({\x*\x*\x},{-\x});
+    \draw[thick, dashed, red!75!black] (0,-0.75) -- (0,0.75);
+    \fill (0,0) circle (2.2pt);
+    \node[slab, blue!70!black, anchor=south west] at (-1.3,1.08)
+        {$\nu(b) = -\sqrt[3]{b}$};
+    \node[slab, red!75!black, anchor=west] at (0.06,0.62)
+        {vertical tangent};
+\end{tikzpicture}
+\caption{Optimal values as functions of the level $b$. Left:
+Example~\ref{ex:sensitivity}; the slope of the tangent at $b = 5$ (red, dashed)
+is the multiplier. Right: the minimum of $x$ on $y^2 - x^3 = b$; at $b = 0$ the
+tangent is vertical, and there is no multiplier.}
+\label{fig:sensitivity}
+\end{figure}
+
+\begin{warningbox}[The Optimal Value at the Cusp]
+Hypothesis (i) of Proposition~\ref{prop:sensitivity} is a real restriction: the
+equality $D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0) = I_m$ in the proof shows that
+(i) can hold only if $D\bm{F}(\pt{c})$ has full rank $m$. Minimize
+$f(x,y) = x$ on $y^2 - x^3 = b$; for $b = 0$ this is the cusp of
+Figure~\ref{fig:lagrange}, where the rank is $0$. On the curve
+$x^3 = y^2 - b \ge -b$, with equality for $y = 0$. Therefore the minimum is
+$\nu(b) = \sqrt[3]{-b} = -\sqrt[3]{b}$, which is not differentiable at $b = 0$
+(Figure~\ref{fig:sensitivity}, right). Both conclusions fail together: there is
+no multiplier at the cusp, and the optimal value has no finite rate of change.
+\end{warningbox}
+
+\begin{remark}
+How can hypothesis (i) be checked? If $f$ and $\bm{F}$ have continuous second
+partial derivatives, consider the $n + 2m$ equations
+\[
+\grad f(\pt{p}) - \sum_{i=1}^m \lambda_i\grad F_i(\pt{p}) = \bm{0}, \qquad
+\bm{F}(\pt{p}) - \pt{b} = \bm{0}
+\]
+for the $n + 2m$ unknowns $(\pt{p}, \bm{\lambda})$. If their Jacobian matrix
+with respect to $(\pt{p}, \bm{\lambda})$ is invertible, then by
+Theorem~\ref{thm:implicit_fn} the solution near $(\pt{c}, \bm{\lambda})$ is a
+$C^1$ function of $\pt{b}$ near $\pt{b}_0$, and
+Proposition~\ref{prop:sensitivity} applies to its component $\bm{\pi}(\pt{b})$.
+(That $\bm{\pi}(\pt{b})$ is still the extremum for $\pt{b} \neq \pt{b}_0$ must
+be
+checked separately.) In
+Example~\ref{ex:sensitivity} the equations are $1 - 2\lambda x = 0$,
+$2 - 2\lambda y = 0$, $x^2 + y^2 - b = 0$, and at
+$(x,y,\lambda) = (1,2,\frac12)$ the determinant is
+\[
+\det\begin{pmatrix} -2\lambda & 0 & -2x \\ 0 & -2\lambda & -2y \\
+2x & 2y & 0 \end{pmatrix}
+= \det\begin{pmatrix} -1 & 0 & -2 \\ 0 & -1 & -4 \\ 2 & 4 & 0 \end{pmatrix}
+= -1\cdot 16 + (-2)\cdot 2 = -20 \neq 0.
+\]
+\end{remark}
+
+\subsection{Inequality Constraints: the Karush--Kuhn--Tucker Conditions}
+\label{sec:kkt}
+
+We now minimize $f$ on a set described by equations and inequalities. Let
+$U \subseteq \R^n$ be open, let $f$, $F_1, \dots, F_m$ and $G_1, \dots, G_k$ be
+$C^1$ functions $U \to \R$, and let
+\[
+S = \{\pt{p} \in U : F_j(\pt{p}) = 0 \text{ for } j = 1, \dots, m
+\text{ and } G_i(\pt{p}) \le 0 \text{ for } i = 1, \dots, k\}
+\]
+be the \textbf{feasible set}. In this subsection $n$ is the dimension of the
+whole space; $m = 0$ (no equation) is allowed. The constraint $G_i \le 0$ is
+\textbf{active} at $\pt{c} \in S$ if $G_i(\pt{c}) = 0$, and \textbf{inactive} if
+$G_i(\pt{c}) < 0$. An inactive constraint remains satisfied at all points close
+to $\pt{c}$, because $G_i$ is continuous: it plays no part near $\pt{c}$.
+
+\begin{theorem}[Karush--Kuhn--Tucker Conditions]\label{thm:kkt}
+Let $\pt{c} \in S$ be a local minimum of $f$ restricted to $S$. Suppose that
+the gradients at $\pt{c}$ of $F_1, \dots, F_m$ and of the active $G_i$ are
+linearly independent. Then there are unique numbers
+$\lambda_1, \dots, \lambda_m$ and $\mu_1, \dots, \mu_k$ such that
+\begin{align}
+\grad f(\pt{c}) + \sum_{i=1}^k \mu_i\grad G_i(\pt{c})
+&= \sum_{j=1}^m \lambda_j\grad F_j(\pt{c})
+&& \text{(stationarity)}, \label{eq:kkt_stat}\\
+\mu_i &\ge 0 \quad (i = 1, \dots, k)
+&& \text{(sign)}, \label{eq:kkt_sign}\\
+\mu_i\,G_i(\pt{c}) &= 0 \quad (i = 1, \dots, k)
+&& \text{(complementary slackness)}. \label{eq:kkt_slack}
+\end{align}
+\end{theorem}
+
+Complementary slackness says that $\mu_i = 0$ whenever $G_i$ is inactive. The
+idea of the proof is to use the constraint functions themselves as new
+coordinates near $\pt{c}$. In these coordinates $S$ is described by equations
+$w_j = 0$ and inequalities $w_j \le 0$, and one-variable calculus suffices.
+
+\begin{proof}
+Number the inequalities so that $G_1, \dots, G_q$ are the active ones.
+
+\emph{Step 1: new coordinates.} The $m + q$ gradients at $\pt{c}$ are linearly
+independent, so $m + q \le n$, and we can add vectors
+$\bm{a}_{m+q+1}, \dots, \bm{a}_n$ to obtain a basis of $\R^n$. Define
+$\bm{\Psi}\colon U \to \R^n$ by
+\[
+\bm{\Psi}(\pt{p}) := \bigl(F_1(\pt{p}), \dots, F_m(\pt{p}),\
+G_1(\pt{p}), \dots, G_q(\pt{p}),\
+\bm{a}_{m+q+1}\cdot(\pt{p} - \pt{c}), \dots, \bm{a}_n\cdot(\pt{p} - \pt{c})
+\bigr)^{\T}.
+\]
+Then $\bm{\Psi}(\pt{c}) = \ptzero$, and the rows of $D\bm{\Psi}(\pt{c})$ are the
+transposes of the basis vectors, so $D\bm{\Psi}(\pt{c})$ is invertible. By
+Theorem~\ref{thm:inverse_fn}, $\bm{\Psi}$ is a bijection from an open
+neighborhood $V$ of $\pt{c}$ to an open neighborhood $W$ of $\ptzero$, with a
+$C^1$ inverse. We choose $V$ so small that the inactive constraints hold on $V$
+and that $f \ge f(\pt{c})$ on $S \cap V$.
+
+\emph{Step 2: the problem in these coordinates.} Let
+$\chi(\pt{w}) := f\bigl(\bm{\Psi}^{-1}(\pt{w})\bigr)$ for $\pt{w} \in W$. The
+point $\bm{\Psi}^{-1}(\pt{w})$ belongs to $S$ if and only if
+\begin{equation}\label{eq:straight}
+w_1 = \dots = w_m = 0 \quad\text{and}\quad
+w_{m+1} \le 0, \dots, w_{m+q} \le 0.
+\end{equation}
+Hence $\chi(\pt{w}) \ge \chi(\ptzero)$ for every $\pt{w} \in W$
+satisfying~\eqref{eq:straight}.
+
+\emph{Step 3: the partial derivatives of $\chi$ at $\ptzero$.}
+\begin{itemize}
+\item Let $j > m + q$. For small $\abs{t}$, the point $\ptzero + t\bm{e}_j$
+satisfies~\eqref{eq:straight} for both signs of $t$. The function
+$t \mapsto \chi(\ptzero + t\bm{e}_j)$ has a local minimum at $t = 0$; therefore
+$\pd{\chi}{w_j}(\ptzero) = 0$.
+\item Let $1 \le i \le q$. For small $t > 0$, the point
+$\ptzero - t\bm{e}_{m+i}$
+satisfies~\eqref{eq:straight}, so
+$\chi(\ptzero - t\bm{e}_{m+i}) - \chi(\ptzero) \ge 0$. Dividing by $-t < 0$ and
+letting
+$t \to 0^+$ gives
+\[
+\pd{\chi}{w_{m+i}}(\ptzero)
+= \lim_{t \to 0^+}\frac{\chi(\ptzero - t\bm{e}_{m+i}) - \chi(\ptzero)}{-t} \le
+0.
+\]
+\end{itemize}
+
+\emph{Step 4: back to $\pt{p}$.} On $V$ we have $f = \chi \circ \bm{\Psi}$, so
+$Df(\pt{c}) = D\chi(\ptzero)\,D\bm{\Psi}(\pt{c})$ by
+Theorem~\ref{thm:chain_vector}. This is the combination of the rows of
+$D\bm{\Psi}(\pt{c})$ whose coefficients are the partial derivatives of $\chi$.
+By Step~3 the last $n - m - q$ coefficients are $0$. Set
+\[
+\lambda_j := \pd{\chi}{w_j}(\ptzero) \ (1 \le j \le m), \qquad
+\mu_i := -\pd{\chi}{w_{m+i}}(\ptzero) \ge 0 \ (1 \le i \le q), \qquad
+\mu_i := 0 \ (i > q).
+\]
+Then $\grad f(\pt{c}) = \sum_{j=1}^m\lambda_j\grad F_j(\pt{c})
+- \sum_{i=1}^q\mu_i\grad G_i(\pt{c})$, which is~\eqref{eq:kkt_stat};
+\eqref{eq:kkt_sign} holds by construction; and in~\eqref{eq:kkt_slack} one of
+the two factors is always $0$.
+
+\emph{Step 5: uniqueness.} By~\eqref{eq:kkt_slack}, $\mu_i = 0$ for each
+inactive constraint. The remaining coefficients are those of
+$\grad f(\pt{c})$ with respect to linearly independent vectors; hence they are
+unique.
+\end{proof}
+
+\begin{keyidea}[Why an Inequality Multiplier Has a Sign]
+On an equality constraint one may not leave the level $F_j = 0$ on either side,
+so $\lambda_j$ can have both signs. An inequality may be left towards
+$G_i < 0$. At a minimum, moving inwards must not decrease $f$. With one active
+constraint, $\grad f(\pt{c}) = -\mu\grad G(\pt{c})$: the direction
+$-\grad f(\pt{c})$ in which $f$ decreases fastest points out of the feasible
+set. For a \emph{maximum} of $f$, apply Theorem~\ref{thm:kkt} to $-f$.
+\end{keyidea}
+
+\begin{example}[The point of a disk closest to a given point]\label{ex:kkt}
+On the disk $G(x,y) = x^2 + y^2 - 5 \le 0$, minimize the squared distance to
+$(2,4)$, that is $f(x,y) = (x-2)^2 + (y-4)^2$. The disk is compact and $f$ is
+continuous, so a minimum exists. Where $G$ is active,
+$\grad G = (2x,2y)^{\T} \neq \bm{0}$, so Theorem~\ref{thm:kkt} applies at every
+point of the disk. Stationarity reads
+\[
+2(x-2) + 2\mu x = 0, \quad 2(y-4) + 2\mu y = 0, \qquad\text{so}\qquad
+x = \frac{2}{1+\mu}, \quad y = \frac{4}{1+\mu}.
+\]
+By complementary slackness there are two cases.
+\begin{itemize}
+\item $\mu = 0$: then $(x,y) = (2,4)$, but $G(2,4) = 4 + 16 - 5 = 15 > 0$. This
+point is not feasible.
+\item $G(x,y) = 0$: then $\frac{4 + 16}{(1+\mu)^2} = 5$, so $(1+\mu)^2 = 4$, and
+$\mu \ge 0$ leaves $\mu = 1$ only. The point is $(1,2)$.
+\end{itemize}
+Hence the minimum is $f(1,2) = 1 + 4 = 5$, at $(1,2)$
+(Figure~\ref{fig:kkt}, left). Check:
+$\grad f(1,2) = (-2,-4)^{\T} = -1\cdot(2,4)^{\T} = -\mu\grad G(1,2)$.
+
+If the given point is $(1,1)$ instead, the minimum is $0$, at $(1,1)$ itself,
+where $G(1,1) = -3 < 0$: the constraint is inactive, $\mu = 0$, and
+$\grad f(1,1) = \bm{0}$ as for a minimum without constraint
+(Figure~\ref{fig:kkt}, right).
+\end{example}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[scale=0.72]
+    \fill[blue!8] (0,0) circle (2.23607);
+    \draw[axis] (-2.7,0) -- (4.3,0) node[right] {$x$};
+    \draw[axis] (0,-2.7) -- (0,5.0) node[above] {$y$};
+    \begin{scope}
+        \clip (-2.6,-2.6) rectangle (4.2,4.9);
+        \draw[gray] (2,4) circle (0.8);
+        \draw[gray] (2,4) circle (1.5);
+        \draw[orange!90!black, thick] (2,4) circle (2.23607);
+    \end{scope}
+    \draw[very thick, blue!70!black] (0,0) circle (2.23607);
+    \draw[vect, blue!50] (1,2) -- (1.5,3);
+    \draw[vect, red!75!black] (1,2) -- (0.5,1);
+    \fill (1,2) circle (2.6pt);
+    \fill (2,4) circle (2.6pt);
+    \node[slab, anchor=south] at (2,4.02) {$(2,4)$};
+    \draw[thin, gray] (1.08,1.95) -- (2.35,1.35);
+    \node[slab, anchor=west] at (2.3,1.3) {$(1,2)$};
+    \node[slab, blue!70!black, anchor=east] at (1.25,2.95) {$\grad G$};
+    \node[slab, red!75!black, anchor=west] at (0.6,0.95) {$\grad f$};
+    \node[slab, blue!70!black] at (-1.0,-1.0) {$G \le 0$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.72]
+    \fill[blue!8] (0,0) circle (2.23607);
+    \draw[axis] (-2.7,0) -- (3.9,0) node[right] {$x$};
+    \draw[axis] (0,-2.7) -- (0,3.6) node[above] {$y$};
+    \begin{scope}
+        \clip (-2.6,-2.6) rectangle (3.8,3.5);
+        \draw[gray] (1,1) circle (0.95);
+        \draw[gray] (1,1) circle (1.7);
+    \end{scope}
+    \draw[very thick, blue!70!black] (0,0) circle (2.23607);
+    \fill (1,1) circle (2.6pt);
+    \node[slab, anchor=north] at (1,0.95) {$(1,1)$};
+    \node[slab, blue!70!black] at (-1.0,-1.0) {$G \le 0$};
+\end{tikzpicture}
+\caption{Example~\ref{ex:kkt}. The feasible disk is shaded; the thin circles are
+level lines of $f$. Left: the constraint is active at the minimum $(1,2)$; the
+level line through it (orange) touches the disk, and $\grad f$ (red) is
+opposite to $\grad G$ (light blue; both drawn at one quarter of their length).
+Right: the given point $(1,1)$ lies in the disk; the constraint is inactive and
+$\grad f = \bm{0}$ at the minimum.}
+\label{fig:kkt}
+\end{figure}
+
+The multiplier $\mu$ is again a sensitivity. On the disk
+$x^2 + y^2 \le b$ with $0 < b < 20$, the point closest to $(2,4)$ is at the
+distance $\sqrt{20} - \sqrt{b}$, so the minimum of $f$ is
+$\nu(b) = (\sqrt{20} - \sqrt{b})^2$ and
+\[
+\nu'(b) = -\frac{\sqrt{20} - \sqrt{b}}{\sqrt{b}}, \qquad
+\nu'(5) = -\frac{2\sqrt5 - \sqrt5}{\sqrt5} = -1 = -\mu.
+\]
+Enlarging the feasible set lowers the minimum, at the rate $\mu$.
+
+Like the equation of Lagrange, the conditions of Theorem~\ref{thm:kkt} are
+necessary only. They are sufficient for convex problems. We call a $C^1$
+function $G\colon \R^n \to \R$ \textbf{convex} if its graph lies above all its
+tangent planes:
+$G(\pt{p}) \ge G(\pt{c}) + \grad G(\pt{c})\cdot(\pt{p} - \pt{c})$ for all
+$\pt{p}, \pt{c} \in \R^n$. (For $C^1$ functions this is equivalent to the
+definition with chords.)
+
+\begin{proposition}[Sufficiency for Convex Problems]\label{prop:convex}
+Let $U = \R^n$, let $f$ and $G_1, \dots, G_k$ be convex, and let each $F_j$ be
+affine, that is $F_j(\pt{p}) = \bm{a}_j\cdot\pt{p} - b_j$. If $\pt{c} \in S$ and
+some numbers $\lambda_j$, $\mu_i$
+satisfy~\eqref{eq:kkt_stat}--\eqref{eq:kkt_slack}, then
+$f(\pt{p}) \ge f(\pt{c})$ for all $\pt{p} \in S$.
+\end{proposition}
+
+\begin{proof}
+Let $\pt{p} \in S$. Since $F_j$ is affine with gradient $\bm{a}_j$,
+$\grad F_j(\pt{c})\cdot(\pt{p} - \pt{c}) = F_j(\pt{p}) - F_j(\pt{c}) = 0 - 0
+= 0$. Since $G_i$ is convex and $\mu_i \ge 0$,
+\[
+\mu_i\grad G_i(\pt{c})\cdot(\pt{p} - \pt{c})
+\le \mu_i\bigl(G_i(\pt{p}) - G_i(\pt{c})\bigr)
+= \mu_iG_i(\pt{p}) \le 0,
+\]
+where we used $\mu_iG_i(\pt{c}) = 0$ and $G_i(\pt{p}) \le 0$. Now the convexity
+of $f$ and~\eqref{eq:kkt_stat} give
+\[
+f(\pt{p}) - f(\pt{c}) \ge \grad f(\pt{c})\cdot(\pt{p} - \pt{c})
+= \sum_{j=1}^m \lambda_j\grad F_j(\pt{c})\cdot(\pt{p} - \pt{c})
+- \sum_{i=1}^k \mu_i\grad G_i(\pt{c})\cdot(\pt{p} - \pt{c}) \ge 0. \qedhere
+\]
+\end{proof}
+
+\begin{warningbox}[The Cusp Again]
+The independence of the active gradients cannot be dropped. Minimize
+$f(x,y) = x$ subject to $G(x,y) = y^2 - x^3 \le 0$. Every feasible point has
+$x^3 \ge y^2 \ge 0$, so the minimum is at $(0,0)$. There
+$\grad G(0,0) = (0,0)^{\T}$, and
+$\grad f(0,0) + \mu\grad G(0,0) = (1,0)^{\T} \neq \bm{0}$ for every $\mu$: no
+multiplier exists.
+\end{warningbox}
+
+% ============================================================================
+% SECTION 7 (OPTIONAL): INFINITE DIMENSIONS
+% ============================================================================
+\section{Optional: What Changes in Infinite Dimensions}\label{sec:banach}
+
+This section uses some functional analysis and can be omitted. It asks which
+of the previous results still hold when $\R^n$ is replaced by a space of
+sequences or of functions. The chain rule and the Inverse Function Theorem
+survive. The hierarchy of Section~\ref{sec:hierarchy} does not survive
+unchanged: the chain rule along curves no longer implies differentiability.
+
+\subsection{Bounded Linear Maps, Gateaux and Fr\'echet Derivatives}
+
+A \textbf{Banach space} is a real vector space with a norm for which every
+Cauchy sequence converges. In this section $X$, $Y$, $Z$ are Banach spaces, and
+all norms are written $\norm{\cdot}$. Points and displacements are now elements
+of
+the same vector space, but we keep the two fonts according to their roles. Two
+examples suffice for us:
+\[
+\ell^1 = \Bigl\{\bm{x} = (x_1, x_2, \dots) : \sum_{k=1}^\infty\abs{x_k}
+< \infty\Bigr\}, \quad \norm{\bm{x}} = \sum_{k=1}^\infty\abs{x_k};
+\qquad
+\ell^2, \quad \norm{\bm{x}} = \Bigl(\sum_{k=1}^\infty x_k^2\Bigr)^{1/2}.
+\]
+The sequence whose $k$-th entry is $1$ and whose other entries are $0$ is again
+written $\bm{e}_k$.
+
+A linear map $L\colon X \to Y$ is \textbf{bounded} if
+$\norm{L}_{\op} := \sup\{\norm{L\bm{h}} : \norm{\bm{h}} \leq 1\} < \infty$. Then
+$\norm{L\bm{h}} \le \norm{L}_{\op}\norm{\bm{h}}$ for all $\bm{h} \in X$; hence
+$L$ is continuous. On $\R^n$ every linear map is bounded, by
+Lemma~\ref{lem:opnorm}. In infinite dimensions this is no longer automatic. On
+the space of sequences with finitely many nonzero entries, with the norm of
+$\ell^1$ (a normed space that is not complete), the linear map
+$L(\bm{x}) = \sum_k k\,x_k$ satisfies $\norm{\bm{e}_k} = 1$ and
+$L(\bm{e}_k) = k$, so it is unbounded. The definitions must therefore require
+boundedness.
+
+\begin{definition}[Gateaux and Fr\'echet Derivatives]\label{def:frechet}
+Let $U \subseteq X$ be open, $f\colon U \to Y$ and $\pt{a} \in U$.
+\begin{enumerate}[label=(\alph*)]
+\item $f$ is \textbf{Gateaux differentiable} at $\pt{a}$ if there is a bounded
+linear map $L\colon X \to Y$ such that, for every $\bm{h} \in X$,
+\[
+\lim_{t \to 0}\frac{f(\pt{a} + t\bm{h}) - f(\pt{a})}{t} = L(\bm{h}).
+\]
+\item $f$ is \textbf{Fr\'echet differentiable} at $\pt{a}$ if there is a bounded
+linear map $L\colon X \to Y$ such that
+\[
+\lim_{\bm{h} \to \bm{0}}
+\frac{\norm{f(\pt{a} + \bm{h}) - f(\pt{a}) - L(\bm{h})}}{\norm{\bm{h}}} = 0.
+\]
+\end{enumerate}
+\end{definition}
+
+In (a) the limit is taken for each direction separately; in (b) it is uniform
+over all directions. Fr\'echet differentiability implies Gateaux
+differentiability with the same $L$: for $\bm{h} \neq \bm{0}$, replace $\bm{h}$
+by $t\bm{h}$ in (b) and multiply the quotient by $\norm{\bm{h}}$. In both cases
+the limit in (a) determines $L$, which is therefore unique and is written
+$Df(\pt{a})$. On $\R^n$, Fr\'echet differentiability is the differentiability of
+Definitions~\ref{def:diff_scalar} and~\ref{def:diff_vector}.
+
+The two notions already differ on $\R^2$, as Section~\ref{sec:hierarchy} shows
+at the point $(0,0)$:
+\begin{itemize}
+\item $\fD(x,y) = x^3y/(x^4+y^2)$ is Gateaux differentiable with $L = 0$, but
+not Fr\'echet differentiable;
+\item $\fC(x,y) = x^2y/(x^4+y^2)$ has all directional derivatives, but it is not
+even Gateaux differentiable. The limit in the direction $(h_1,h_2)$ is
+$h_1^2/h_2$ for $h_2 \neq 0$, and this is not linear in $(h_1,h_2)$: the
+directions $(1,1)$ and $(1,2)$ give $1$ and $\frac12$, but their sum $(2,3)$
+gives $\frac43 \neq 1 + \frac12$.
+\end{itemize}
+
+\subsection{The Chain Rule Survives}
+
+\begin{theorem}[Chain Rule in Banach Spaces]\label{thm:chain_banach}
+Let $U \subseteq X$ and $V \subseteq Y$ be open. If $f\colon U \to V$ is
+Fr\'echet differentiable at $\pt{a}$ and $g\colon V \to Z$ is Fr\'echet
+differentiable at $\pt{b} = f(\pt{a})$, then $g \circ f$ is Fr\'echet
+differentiable at $\pt{a}$ and
+$D(g \circ f)(\pt{a}) = Dg(\pt{b})\,Df(\pt{a})$.
+\end{theorem}
+
+\begin{proof}
+We go through the proof of Theorem~\ref{thm:chain_vector} and check that it uses
+no coordinates and no compactness. Let $A := Df(\pt{a})$ and
+$B := Dg(\pt{b})$, both bounded. Then $BA$ is linear, and
+$\norm{BA\bm{h}} \le \norm{B}_{\op}\norm{A}_{\op}\norm{\bm{h}}$, so $BA$ is
+bounded. Write
+\[
+\bm{k}(\bm{h}) := f(\pt{a} + \bm{h}) - f(\pt{a})
+= A\bm{h} + \bm{\rho}_f(\bm{h}), \qquad
+g(\pt{b} + \bm{k}) - g(\pt{b}) = B\bm{k} + \norm{\bm{k}}\,\bm{\eta}(\bm{k}),
+\]
+where $\norm{\bm{\rho}_f(\bm{h})}/\norm{\bm{h}} \to 0$ as
+$\bm{h} \to \bm{0}$, and $\bm{\eta}$ is continuous at $\bm{0}$ with
+$\bm{\eta}(\bm{0}) = \bm{0}$. For $\bm{h} \neq \bm{0}$ small enough,
+$\norm{\bm{\rho}_f(\bm{h})} \le \norm{\bm{h}}$, so
+$\norm{\bm{k}(\bm{h})} \le K\norm{\bm{h}}$ with $K := \norm{A}_{\op} + 1$. This
+number is finite \emph{because $A$ is bounded}. Inserting
+$\bm{k} = \bm{k}(\bm{h})$,
+\begin{align*}
+\frac{\norm{g(f(\pt{a} + \bm{h})) - g(f(\pt{a})) - BA\bm{h}}}{\norm{\bm{h}}}
+&= \frac{\norm{B\bm{\rho}_f(\bm{h})
++ \norm{\bm{k}(\bm{h})}\,\bm{\eta}(\bm{k}(\bm{h}))}}{\norm{\bm{h}}} \\
+&\le \norm{B}_{\op}\frac{\norm{\bm{\rho}_f(\bm{h})}}{\norm{\bm{h}}}
++ K\norm{\bm{\eta}(\bm{k}(\bm{h}))}.
+\end{align*}
+As $\bm{h} \to \bm{0}$, the first term tends to $0$; also
+$\bm{k}(\bm{h}) \to \bm{0}$, so the second term tends to $0$. Therefore
+$g \circ f$ is Fr\'echet differentiable at $\pt{a}$ with derivative $BA$.
+\end{proof}
+
+\subsection{The Hierarchy Changes}
+
+By Proposition~\ref{prop:hadamard}, a function on $\R^n$ that obeys the chain
+rule along every curve is differentiable. Step~1 of its proof extracts a
+convergent subsequence from unit vectors $\bm{h}_k/\norm{\bm{h}_k}$, using the
+compactness of the unit sphere. In $\ell^1$ this is impossible in general: for
+$j \neq k$ we have $\norm{\bm{e}_j - \bm{e}_k} = 1 + 1 = 2$, so no subsequence
+of $(\bm{e}_k)$ is a Cauchy sequence. The conclusion fails too.
+
+\begin{proposition}[The Chain Rule Holds, but Not Fr\'echet Differentiability]
+\label{prop:l1}
+Let $f\colon \ell^1 \to \R$, $f(\pt{x}) = \norm{\pt{x}}$, and let
+$\pt{a} \in \ell^1$ have only nonzero entries, for example $a_k = 2^{-k}$. Put
+$L(\bm{h}) := \sum_{k=1}^\infty \operatorname{sgn}(a_k)\,h_k$. Then:
+\begin{enumerate}[label=(\alph*)]
+\item $L$ is a bounded linear map, and $f$ is Gateaux differentiable at $\pt{a}$
+with $Df(\pt{a}) = L$;
+\item for every curve $\bm{r}\colon I \to \ell^1$ that is differentiable at $0$
+with $\bm{r}(0) = \pt{a}$, the function $f \circ \bm{r}$ is differentiable at
+$0$ with derivative $L(\bm{r}'(0))$;
+\item $f$ is not Fr\'echet differentiable at $\pt{a}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) The series defining $L(\bm{h})$ converges absolutely, and
+$\abs{L(\bm{h})} \le \sum_k\abs{h_k} = \norm{\bm{h}}$, so $L$ is bounded. Let
+$\bm{h} \in \ell^1$ and $t \neq 0$. Then
+\[
+\frac{\norm{\pt{a} + t\bm{h}} - \norm{\pt{a}}}{t} - L(\bm{h})
+= \sum_{k=1}^\infty d_k(t), \qquad
+d_k(t) := \frac{\abs{a_k + th_k} - \abs{a_k}}{t}
+- \operatorname{sgn}(a_k)\,h_k.
+\]
+We use two facts. First, $\bigl|\abs{a_k + th_k} - \abs{a_k}\bigr|
+\le \abs{t}\abs{h_k}$, so $\abs{d_k(t)} \le 2\abs{h_k}$ for all $t \neq 0$.
+Second, if $\abs{t}\abs{h_k} < \abs{a_k}$, then $a_k + th_k$ has the sign of
+$a_k$, so $\abs{a_k + th_k} - \abs{a_k} = \operatorname{sgn}(a_k)\,th_k$ and
+$d_k(t) = 0$. Given $\varepsilon > 0$, choose $M$ with
+$\sum_{k > M}2\abs{h_k} < \varepsilon$. For $\abs{t}$ small enough,
+$\abs{t}\abs{h_k} < \abs{a_k}$ holds for the finitely many $k \le M$, because
+$a_k \neq 0$. For such $t$,
+\[
+\Bigl|\sum_{k=1}^\infty d_k(t)\Bigr|
+\le \sum_{k \le M}0 + \sum_{k > M}2\abs{h_k} < \varepsilon.
+\]
+Therefore the difference quotient tends to $L(\bm{h})$.
+
+(b) Let $\bm{u} := \bm{r}'(0)$ and, for $t \neq 0$, let
+$\bm{\zeta}(t) := \frac{\bm{r}(t) - \pt{a}}{t} - \bm{u}$, which tends to
+$\bm{0}$ as $t \to 0$. Then
+$\bm{r}(t) = \pt{a} + t\bm{u} + t\bm{\zeta}(t)$, and the triangle inequality
+gives
+\[
+\abs{\frac{\norm{\bm{r}(t)} - \norm{\pt{a}}}{t}
+- \frac{\norm{\pt{a} + t\bm{u}} - \norm{\pt{a}}}{t}}
+\le \frac{\norm{t\bm{\zeta}(t)}}{\abs{t}} = \norm{\bm{\zeta}(t)} \to 0.
+\]
+By (a) the second quotient tends to $L(\bm{u})$; therefore the first one does
+too.
+
+(c) If $f$ were Fr\'echet differentiable at $\pt{a}$, its derivative would be
+the Gateaux derivative $L$. Let $\bm{h}_k := -2a_k\bm{e}_k$. Adding $\bm{h}_k$
+to $\pt{a}$ changes the sign of the $k$-th entry and nothing else
+(Figure~\ref{fig:l1}), so $\norm{\pt{a} + \bm{h}_k} = \norm{\pt{a}}$. Moreover
+$\norm{\bm{h}_k} = 2\abs{a_k} \to 0$, because the terms of a convergent series
+tend to $0$, and
+$L(\bm{h}_k) = \operatorname{sgn}(a_k)\cdot(-2a_k) = -2\abs{a_k}$. Hence
+\[
+\frac{\abs{f(\pt{a} + \bm{h}_k) - f(\pt{a}) - L(\bm{h}_k)}}{\norm{\bm{h}_k}}
+= \frac{\abs{0 + 2\abs{a_k}}}{2\abs{a_k}} = 1 \qquad\text{for all } k.
+\]
+The quotient does not tend to $0$ although $\bm{h}_k \to \bm{0}$; thus $f$ is
+not Fr\'echet differentiable at $\pt{a}$.
+\end{proof}
+
+\begin{figure}[H]
+\noindent
+\begin{tikzpicture}[x=0.85cm, y=3.4cm]
+    \draw[axis] (0.2,0) -- (7.0,0) node[right] {$k$};
+    \foreach \k in {1,...,6}{
+        \draw[line width=5pt, blue!55] (\k,0) -- (\k,{2^(-\k)});
+        \node[slab, below] at (\k,-0.02) {$\k$};
+    }
+    \node[slab, above] at (1,0.5) {$\frac12$};
+    \node[slab, above] at (2,0.25) {$\frac14$};
+    \node[slab, above] at (3,0.125) {$\frac18$};
+    \node[lab] at (4.6,0.45) {entries of $\pt{a}$};
+    \path (0,-0.3);
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=0.85cm, y=3.4cm]
+    \draw[axis] (0.2,0) -- (7.0,0) node[right] {$k$};
+    \foreach \k in {1,3,4,5,6}{
+        \draw[line width=5pt, blue!55] (\k,0) -- (\k,{2^(-\k)});
+        \node[slab, below] at (\k,-0.02) {$\k$};
+    }
+    \draw[line width=5pt, red!75!black] (2,0) -- (2,-0.25);
+    \node[slab, above] at (1,0.5) {$\frac12$};
+    \node[slab, above] at (2,0.0) {$2$};
+    \node[slab, right] at (2.1,-0.22) {$-\frac14$};
+    \node[slab, above] at (3,0.125) {$\frac18$};
+    \node[lab] at (4.6,0.45) {entries of $\pt{a} + \bm{h}_2$};
+    \path (0,-0.3);
+\end{tikzpicture}
+\caption{The step $\bm{h}_2 = -2a_2\bm{e}_2$ for $a_k = 2^{-k}$ (first six
+entries). Only the second entry changes, from $\frac14$ to $-\frac14$ (red). The
+sum of the absolute values is the same on both sides, while the linear map $L$
+predicts a decrease by $2a_2 = \frac12$.}
+\label{fig:l1}
+\end{figure}
+
+Say that $f$ \textbf{obeys the chain rule along curves} at $\pt{a}$ if there is
+a bounded linear map $L$ with $(f \circ \bm{r})'(0) = L(\bm{r}'(0))$ for every
+curve $\bm{r}$ that is differentiable at $0$ with $\bm{r}(0) = \pt{a}$. This
+property is also called \emph{Hadamard differentiability}. The curves
+$\bm{r}(t) = \pt{a} + t\bm{h}$ show that it implies Gateaux differentiability.
+Between the two derivatives of Definition~\ref{def:frechet} there is thus a
+third property (Figure~\ref{fig:banach}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    prop/.style={rectangle, rounded corners=4pt, draw=blue!65!black,
+        fill=blue!5!white, thick, align=center, minimum width=3.1cm,
+        minimum height=1.1cm, font=\small\bfseries},
+    imp/.style={-{Stealth[length=2.4mm]}, very thick, draw=teal!70!black},
+    no/.style={-{Stealth[length=2.4mm]}, very thick, dashed,
+        draw=red!75!black}]
+    \node[prop] (fr) at (0,0) {Fr\'echet\\ differentiable};
+    \node[prop] (ch) at (5.6,0) {Chain rule\\ along curves};
+    \node[prop] (ga) at (11.2,0) {Gateaux\\ differentiable};
+    \draw[imp] ([yshift=6pt]fr.east) -- node[above, slab]
+        {Thm.~\ref{thm:chain_banach}} ([yshift=6pt]ch.west);
+    \draw[imp] ([yshift=6pt]ch.east) -- node[above, slab]
+        {$\bm{r}(t) = \pt{a} + t\bm{h}$} ([yshift=6pt]ga.west);
+    \draw[no] ([yshift=-6pt]ch.west) -- node[below, slab, align=center,
+        text=red!75!black] {not in $\ell^1$\\ (Prop.~\ref{prop:l1})}
+        ([yshift=-6pt]fr.east);
+    \draw[no] ([yshift=-6pt]ga.west) -- node[below, slab, align=center,
+        text=red!75!black] {not even in $\R^2$\\ ($\fD$)}
+        ([yshift=-6pt]ch.east);
+\end{tikzpicture}
+\caption{The hierarchy in Banach spaces. The green arrows are implications; the
+dashed red arrows are the converses, which fail. In $\R^n$ the first converse
+holds, by Proposition~\ref{prop:hadamard}: this is what the compactness of the
+unit sphere gives.}
+\label{fig:banach}
+\end{figure}
+
+The sufficient condition of Theorem~\ref{thm:c1_implies_diff} has a counterpart.
+Its proof cannot use partial derivatives. It uses the
+\textbf{Hahn--Banach theorem} in this form: for every $\bm{y} \in Y$ there is a
+bounded linear map $y^*\colon Y \to \R$ with $\norm{y^*}_{\op} \leq 1$ and
+$y^*(\bm{y}) = \norm{\bm{y}}$.
+
+\begin{theorem}[Continuity of the Gateaux Derivative Suffices]
+\label{thm:gateaux_c1}
+Let $U \subseteq X$ be open, let $\pt{a} \in U$, and let $f\colon U \to Y$ be
+Gateaux differentiable at every point of a ball
+$\ball{\pt{a}}{s} \subseteq U$, and suppose that
+$\norm{Df(\pt{x}) - Df(\pt{a})}_{\op} \to 0$ as $\pt{x} \to \pt{a}$. Then $f$ is
+Fr\'echet differentiable at $\pt{a}$.
+\end{theorem}
+
+\begin{proof}
+Let $0 < \norm{\bm{h}} < s$ and put
+$\bm{y} := f(\pt{a} + \bm{h}) - f(\pt{a}) - Df(\pt{a})\bm{h}$. Choose $y^*$ for
+this $\bm{y}$ by the Hahn--Banach theorem, and let
+\[
+\omega(\tau) := y^*\bigl(f(\pt{a} + \tau\bm{h})
+- \tau\,Df(\pt{a})\bm{h}\bigr), \qquad 0 \le \tau \le 1.
+\]
+Then $\omega(1) - \omega(0) = y^*(\bm{y}) = \norm{\bm{y}}$. The Gateaux
+derivative at the point $\pt{a} + \tau\bm{h}$ in the direction $\bm{h}$, and the
+linearity and continuity of $y^*$, give
+\[
+\omega'(\tau) = y^*\bigl(Df(\pt{a} + \tau\bm{h})\bm{h}
+- Df(\pt{a})\bm{h}\bigr)
+\le \norm{Df(\pt{a} + \tau\bm{h}) - Df(\pt{a})}_{\op}\norm{\bm{h}}.
+\]
+By the one-variable Mean Value Theorem,
+$\norm{\bm{y}} = \omega'(\tau)$ for some $\tau \in (0,1)$. Therefore
+\[
+\frac{\norm{f(\pt{a} + \bm{h}) - f(\pt{a}) - Df(\pt{a})\bm{h}}}
+{\norm{\bm{h}}}
+\le \sup_{0 \le \tau \le 1}
+\norm{Df(\pt{a} + \tau\bm{h}) - Df(\pt{a})}_{\op}.
+\]
+Since $\norm{\tau\bm{h}} \le \norm{\bm{h}}$, the right-hand side tends to $0$ as
+$\bm{h} \to \bm{0}$, by hypothesis.
+\end{proof}
+
+\subsection{The Inverse Function Theorem Survives, with New Tools}
+
+A map is \textbf{$C^1$} on $U \subseteq X$ if it is Fr\'echet differentiable at
+every point and $\norm{Dg(\pt{x}) - Dg(\pt{a})}_{\op} \to 0$ as
+$\pt{x} \to \pt{a}$, for each $\pt{a} \in U$. Three steps of
+Section~\ref{sec:inverse} used finite dimension:
+
+\begin{table}[H]
+\centering
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}
+>{\raggedright\arraybackslash}p{5.3cm}
+>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+\textbf{Where} & \textbf{What was used in $\R^n$} &
+\textbf{Replacement in a Banach space} \\
+\midrule
+Mean Value Inequality (Lemma~\ref{lem:mvi})
+& The dot product with $\bm{w}$. & A map $y^*$ given by the Hahn--Banach
+theorem. \\
+Step 4: $Dg(\pt{p})$ is invertible
+& A square matrix with kernel $\{\bm{0}\}$ is invertible.
+& The Neumann series (Lemma~\ref{lem:neumann}). \\
+Step 6: $\bm{g}^{-1}$ is $C^1$
+& Cramer's rule. & The identity~\eqref{eq:resolvent} for the difference of two
+inverses. \\
+\bottomrule
+\end{tabular}
+\caption{The parts of the proof of the Inverse Function Theorem that must be
+replaced.}
+\label{tab:banach}
+\end{table}
+
+The second row is a real obstacle. On $\ell^2$ the shift
+$(x_1, x_2, \dots) \mapsto (0, x_1, x_2, \dots)$ preserves the norm, so its
+kernel is $\{\bm{0}\}$, but it is not surjective: $\bm{e}_1$ is not a value.
+
+\begin{lemma}[Neumann Series]\label{lem:neumann}
+Let $E\colon X \to X$ be linear and bounded with
+$\norm{E}_{\op} \le \kappa < 1$, and let $I$ be the identity of $X$. Then
+$I - E$ is bijective, and $\norm{(I - E)^{-1}}_{\op} \le \frac{1}{1-\kappa}$.
+\end{lemma}
+
+\begin{proof}
+Let $\bm{y} \in X$. The equation $(I - E)\bm{x} = \bm{y}$ means that $\bm{x}$ is
+a fixed point of $T(\bm{x}) := \bm{y} + E\bm{x}$, and
+$\norm{T(\bm{x}_1) - T(\bm{x}_2)} = \norm{E(\bm{x}_1 - \bm{x}_2)}
+\le \kappa\norm{\bm{x}_1 - \bm{x}_2}$. The proof of
+Lemma~\ref{lem:contraction} uses only the triangle inequality and the
+convergence of Cauchy sequences, so the lemma holds in the Banach space $X$,
+here with $C = X$. Therefore there is exactly one solution $\bm{x}$, and
+$I - E$ is bijective. From $\bm{x} = \bm{y} + E\bm{x}$ we get
+$\norm{\bm{x}} \le \norm{\bm{y}} + \kappa\norm{\bm{x}}$, that is
+$\norm{\bm{x}} \le \frac{1}{1-\kappa}\norm{\bm{y}}$. (Starting the iteration at
+$\bm{0}$ gives $\bm{x} = \sum_{k=0}^\infty E^k\bm{y}$, whence the name.)
+\end{proof}
+
+\begin{theorem}[Inverse Function Theorem in Banach Spaces]
+\label{thm:inverse_banach}
+Let $U \subseteq X$ be open, let $g\colon U \to Y$ be $C^1$, and let
+$\pt{p}_0 \in U$. Suppose that $A := Dg(\pt{p}_0)$ is bijective with a bounded
+inverse. Then there are open neighborhoods $V \subseteq U$ of $\pt{p}_0$ and
+$W \subseteq Y$ of $g(\pt{p}_0)$ such that $g\colon V \to W$ is bijective, its
+inverse is $C^1$, and
+$D(g^{-1})\bigl(g(\pt{p})\bigr) = \bigl[Dg(\pt{p})\bigr]^{-1}$ for all
+$\pt{p} \in V$.
+\end{theorem}
+
+\begin{proof}
+We follow the proof of Theorem~\ref{thm:inverse_fn}, with
+$\beta := \norm{A^{-1}}_{\op}$ (we may assume $X \neq \{\bm{0}\}$, so
+$\beta > 0$) and
+$T_{\pt{q}}(\pt{p}) := \pt{p} + A^{-1}\bigl(\pt{q} - g(\pt{p})\bigr)$, which
+maps $U$ into $X$.
+
+\emph{Step 1.} Since $g$ is $C^1$, there is an $s > 0$ with
+$\cball{\pt{p}_0}{s} \subseteq U$ and
+\begin{equation}\label{eq:half_banach}
+\norm{I - A^{-1}Dg(\pt{p})}_{\op}
+\le \beta\norm{A - Dg(\pt{p})}_{\op} \le \tfrac12
+\qquad\text{for all } \pt{p} \in \cball{\pt{p}_0}{s}.
+\end{equation}
+We need $\norm{T_{\pt{q}}(\pt{p}_1) - T_{\pt{q}}(\pt{p}_2)}
+\le \frac12\norm{\pt{p}_1 - \pt{p}_2}$ on this ball. Put
+$\bm{w} := T_{\pt{q}}(\pt{p}_1) - T_{\pt{q}}(\pt{p}_2)$, choose $x^*\colon X \to
+\R$ with $\norm{x^*}_{\op} \le 1$ and $x^*(\bm{w}) = \norm{\bm{w}}$ by the
+Hahn--Banach theorem, and let
+$\omega(\tau) := x^*\bigl(T_{\pt{q}}(\pt{p}_2
++ \tau(\pt{p}_1 - \pt{p}_2))\bigr)$. By the Mean Value Theorem there is a
+$\tau \in (0,1)$ with
+$\norm{\bm{w}} = \omega(1) - \omega(0) = \omega'(\tau)$. By
+Theorem~\ref{thm:chain_banach} and~\eqref{eq:half_banach},
+$\omega'(\tau) \le \frac12\norm{\pt{p}_1 - \pt{p}_2}$.
+
+\emph{Steps 2, 3 and 5.} These steps of the proof of
+Theorem~\ref{thm:inverse_fn} use only the bound of Step~1, the triangle
+inequality, the bounds
+$\norm{A^{-1}\bm{k}} \le \beta\norm{\bm{k}}$ and
+$\norm{B^{-1}\bm{k}} \le \norm{B^{-1}}_{\op}\norm{\bm{k}}$, and
+Lemma~\ref{lem:contraction} on the closed set $\cball{\pt{p}_0}{s}$, which is
+valid in $X$ as noted in the proof of Lemma~\ref{lem:neumann}. They remain
+valid with the same constants, once $B := Dg(\pt{p})$ is known to have a bounded
+inverse. This is Step~4.
+
+\emph{Step 4.} Let $\pt{p} \in V$, $B := Dg(\pt{p})$ and
+$E := I - A^{-1}B$. By~\eqref{eq:half_banach}, $\norm{E}_{\op} \le \frac12$, so
+by Lemma~\ref{lem:neumann} the map $A^{-1}B = I - E$ is bijective with
+$\norm{(A^{-1}B)^{-1}}_{\op} \le 2$. Hence $B = A(A^{-1}B)$ is bijective and
+\[
+B^{-1} = (A^{-1}B)^{-1}A^{-1}, \qquad \norm{B^{-1}}_{\op} \le 2\beta.
+\]
+
+\emph{Step 6.} Let $\pt{p}_1, \pt{p}_2 \in V$ and $B_i := Dg(\pt{p}_i)$. Then
+\begin{equation}\label{eq:resolvent}
+B_1^{-1} - B_2^{-1} = B_1^{-1}(B_2 - B_1)B_2^{-1}, \qquad\text{so}\qquad
+\norm{B_1^{-1} - B_2^{-1}}_{\op}
+\le (2\beta)^2\norm{B_2 - B_1}_{\op}.
+\end{equation}
+As $g$ is $C^1$ and $g^{-1}$ is continuous, the right-hand side tends to $0$ as
+$g(\pt{p}_1) \to g(\pt{p}_2)$. Therefore $g^{-1}$ is $C^1$.
+\end{proof}
+
+\begin{remark}
+When $X$ and $Y$ are Banach spaces, a bijective bounded linear map always has a
+bounded inverse (the bounded inverse theorem of functional analysis). The
+hypothesis on $A^{-1}$ in Theorem~\ref{thm:inverse_banach} is therefore
+satisfied as soon as $A$ is bijective.
+\end{remark}
+
+\end{document}
