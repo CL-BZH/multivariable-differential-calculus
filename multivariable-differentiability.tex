@@ -680,28 +680,43 @@ Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
 \Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
 \]
 that is, by two climbs, one for each leg of the staircase
-(Figure~\ref{fig:tangent3d}). This rise is exactly the difference of height
-between $P_0$ and the point of the tangent plane above $R$. A plane has the same
-slopes at all its points, so the slope of the second climb, which starts above
-$Q$, is still the slope of $f$ at $P = (x_0, y_0)$. The graph is in general not
-a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
-graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
+(Figure~\ref{fig:tangent3d}, left). This rise is exactly the difference of
+height between $P_0$ and the point of the tangent plane above $R$. A plane has
+the same slopes at all its points, so the slope of the second climb, which
+starts above $Q$, is still the slope of $f$ at $P = (x_0, y_0)$. The graph is in
+general not a plane: its slope above $Q$ in the direction of $y$ is
+$\pd{f}{y}(Q)$. The graph rises by
+$\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The vertical plane
+through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
 
 \begin{figure}[H]
-\centering
+\noindent
 % Exact projection of the surface
 %   z = 2.5 + 0.30(x-1) + 0.45(y-1) + 0.09((x-1)^2 + (y-1)^2)
 % P=(1,1), Delta x = 2.6, Delta y = 2
-\begin{tikzpicture}[x={(1.35cm,-0.16cm)}, y={(0.72cm,0.50cm)}, z={(0cm,0.85cm)}]
+\begin{tikzpicture}[x={(1.08cm,-0.13cm)}, y={(0.58cm,0.40cm)},
+    z={(0cm,0.76cm)}]
+    % vertical plane through P, R and P_0
+    \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
+        (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
     \draw[axis] (0,0,0) -- (5.0,0,0) node[right] {$x$};
     \draw[axis] (0,0,0) -- (0,3.0,0) node[above right] {$y$};
     \draw[axis] (0,0,0) -- (0,0,5.0) node[above] {$z$};
     % tangent plane patch: z = 2.5 + 0.30(x-1) + 0.45(y-1)
     \filldraw[fill=blue!10, fill opacity=0.65, draw=blue!55!black, thick]
-        (0.5,0.5,2.125) -- (4.9,0.5,3.445) -- (4.9,3.4,4.75)
-        -- (0.5,3.4,3.43) -- cycle;
-    \node[blue!65!black, lab, anchor=south] at (0.95,3.4,3.58)
-        {tangent plane};
+        (0.1,0.5,2.005) -- (4.9,0.5,3.445) -- (4.9,3.4,4.75)
+        -- (0.1,3.4,3.31) -- cycle;
+    % above the blue line, the vertical plane is in front of the tangent plane;
+    % the hidden border of the tangent plane is dashed
+    \filldraw[fill=yellow!21, draw=yellow!60!black]
+        (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+    \begin{scope}
+        \clip (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+        \draw[dashed, blue!55!black!60] (0.1,0.5,2.005) -- (0.1,3.4,3.31)
+            -- (4.9,3.4,4.75);
+    \end{scope}
+    \path (0.1,0.5,2.005) -- (0.1,3.4,3.31)
+        node[pos=0.4, sloped, above, slab, blue!65!black] {tangent plane};
     % base staircase
     \draw[dashed, thick, gray] (1,1,0) -- (3.6,1,0)
         node[midway, below, slab, black] {$\Delta x$};
@@ -710,9 +725,18 @@ graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
     \fill (1,1,0) circle (1.6pt) node[below left=-1pt, slab] {$P$};
     \fill (3.6,1,0) circle (1.6pt) node[below, slab] {$Q$};
     \fill (3.6,3,0) circle (1.6pt) node[right, slab] {$R$};
+    % H = orthogonal projection of Q onto PR:
+    % P + (2.6^2/|h|^2) h = (2.6335, 2.2565)
+    \draw[thick] (3.6,1,0) -- (2.6335,2.2565,0);
+    \draw (2.3957,2.0736,0) -- (2.5786,1.8358,0) -- (2.8164,2.0187,0);
+    \fill (2.6335,2.2565,0) circle (1.6pt) node[above, slab] {$H$};
     \draw[dotted, gray] (1,1,0) -- (1,1,2.5);
     \draw[dotted, gray] (3.6,1,0) -- (3.6,1,2.5);
     \draw[dotted, gray] (3.6,3,0) -- (3.6,3,3.28);
+    \fill[red!25, fill opacity=0.7] (1,1,2.5) -- (3.6,1,2.5)
+        -- (3.6,1,3.28) -- cycle;
+    \fill[teal!30, fill opacity=0.7] (3.6,1,3.28) -- (3.6,3,3.28)
+        -- (3.6,3,4.18) -- cycle;
     % climb 1: 0.30*2.6 = 0.78 ; climb 2: 0.45*2 = 0.90
     \draw[dashed, thick, red!75!black] (1,1,2.5) -- (3.6,1,2.5);
     \draw[vect, red!75!black] (3.6,1,2.5) -- (3.6,1,3.28);
@@ -722,24 +746,70 @@ graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$.
     \draw[vect, teal!75!black] (3.6,3,3.28) -- (3.6,3,4.18);
     \node[slab, teal!75!black, anchor=west] at (3.63,3,3.65) {$\Delta z_2$};
     \draw[thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,4.18);
+    \draw[very thick, blue!70!black] (1,1,2.5) -- (3.6,3,4.18);
     % surface along the segment: remainder 0.09*(2.6^2+2^2)=0.9684
     \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
         ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x});
-    \node[lab, purple!75!black, anchor=south east] at (2.5,2.0,3.80)
+    \node[slab, purple!75!black, anchor=south east] at (2.62,2.0,3.72)
         {graph of $f$};
     \draw[vect, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
     \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
-        {remainder $\Delta f - Df(P)\,\bm{h}$};
-    \fill (1,1,2.5) circle (2pt) node[above=2pt, lab] {$P_0$};
+        {remainder};
+    \fill (1,1,2.5) circle (2pt) node[above=2pt, xshift=5pt, slab] {$P_0$};
     \fill (3.6,1,3.28) circle (2pt);
     \fill (3.6,3,4.18) circle (2pt);
     \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
 \end{tikzpicture}
-\caption{The staircase lifted to the tangent plane at $P_0$. Above the leg $PQ$
-the plane climbs by $\Delta z_1$ (red), above the leg $QR$ by $\Delta z_2$
-(green), so that $Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ above $R$. The purple
-curve is the part of the graph of $f$ above the segment $PR$; the orange arrow
-is the remainder $\Delta f - Df(P)\,\bm{h}$.}
+\hfill
+% projection onto the vertical plane: horizontal axis = distance from P,
+% |h| = sqrt(2.6^2 + 2^2) = 3.280; H is at 2.6^2/|h| = 2.061;
+% heights 2.5 + 1.68 s + 0.9684 s^2
+\begin{tikzpicture}[x=0.95cm, y=0.93cm]
+    \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
+        (0,0) rectangle (3.28,5.35);
+    \draw[dotted, thick, gray] (0,0) -- (0,2.5) (2.061,0) -- (2.061,2.5)
+        (3.28,0) -- (3.28,3.28);
+    \draw[vect] (0,0) -- (3.28,0);
+    \node[lab, anchor=south] at (1.03,0) {$\bm{h}$};
+    \fill (0,0) circle (1.6pt) node[below, slab] {$P$};
+    \fill (2.061,0) circle (1.6pt) node[below, slab] {$H$};
+    \fill (3.28,0) circle (1.6pt) node[below, slab] {$R$};
+    \fill[red!25] (0,2.5) -- (2.061,2.5) -- (2.061,3.28) -- cycle;
+    \fill[teal!30] (2.061,3.28) -- (3.28,3.28) -- (3.28,4.18) -- cycle;
+    \draw[dashed, thick, red!75!black] (0,2.5) -- (2.061,2.5);
+    \draw[thick, red!75!black] (0,2.5) -- (2.061,3.28);
+    \draw[vect, red!75!black] (2.061,2.5) -- (2.061,3.28);
+    \draw[dashed, thick, teal!75!black] (2.061,3.28) -- (3.28,3.28);
+    \draw[thick, teal!75!black] (2.061,3.28) -- (3.28,4.18);
+    \draw[vect, teal!75!black] (3.28,3.28) -- (3.28,4.18);
+    \draw[very thick, blue!70!black] (-0.4,2.2951) -- (3.7,4.3951);
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
+        ({3.28*\x},{2.5+1.68*\x+0.9684*\x*\x});
+    \draw[vect, orange!90!black] (3.28,4.18) -- (3.28,5.1484);
+    \node[slab, red!75!black, anchor=west] at (2.1,2.87) {$\Delta z_1$};
+    \node[slab, teal!75!black, anchor=west] at (3.32,3.7) {$\Delta z_2$};
+    \node[slab, orange!80!black, anchor=west] at (3.32,4.75) {remainder};
+    \draw[thin, gray] (2.15,2.5) -- (6.0,2.5) (3.75,4.18) -- (4.3,4.18)
+        (3.33,5.1484) -- (6.0,5.1484);
+    \draw[<->, blue!70!black] (4.2,2.5) -- (4.2,4.18);
+    \node[slab, blue!70!black, anchor=west] at (4.2,3.34) {$Df(P)\,\bm{h}$};
+    \draw[<->, purple!75!black] (5.9,2.5) -- (5.9,5.1484);
+    \node[slab, purple!75!black, anchor=west] at (5.9,3.8) {$\Delta f$};
+    \fill (0,2.5) circle (2pt) node[above left=-1pt, lab] {$P_0$};
+    \fill (2.061,3.28) circle (2pt);
+    \fill (3.28,4.18) circle (2pt);
+    \fill[purple!75!black] (3.28,5.1484) circle (2.2pt);
+\end{tikzpicture}
+\caption{Left: the staircase lifted to the tangent plane at $P_0$. Above the leg
+$PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
+$\Delta z_2$ (green triangle). The purple curve is the part of the graph of $f$
+above the segment $PR$, and $H$ is the orthogonal projection of $Q$ onto $PR$.
+Right: the vertical plane through $P$, $R$ and $P_0$ (yellow in both drawings)
+seen from the front. This plane meets the tangent plane in the blue line and the
+graph in the purple curve. The two triangles are projected orthogonally onto
+this plane: $Q$ goes to $H$, and the heights do not change. Above $R$, the blue
+line has climbed by $Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ and the graph by
+$\Delta f$; the orange arrow is the remainder $\Delta f - Df(P)\,\bm{h}$.}
 \label{fig:tangent3d}
 \end{figure}
 
