@@ -38,13 +38,11 @@
 \theoremstyle{definition}
 \newtheorem{definition}{Definition}[section]
 \newtheorem{example}{Example}[section]
-\newtheorem*{example*}{Example}
 \newtheorem{counterexample}{Counterexample}[section]
 
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}{Proposition}[section]
-\newtheorem*{proposition*}{Proposition}
 \newtheorem{lemma}{Lemma}[section]
 
 \theoremstyle{remark}
@@ -157,8 +155,9 @@ sans-serif: $\pt{a}, \pt{b}, \pt{p}, \pt{x}$. \textbf{Vectors}, or
 displacements, are set in bold: $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In
 plane figures, points are also called $P, Q, R$. A map is neither a
 point nor a vector; maps into $\R^m$ and curves are
-written in bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). The nature of an expression
-follows from its parts:
+written in bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). Linear and affine maps ($L$,
+$S$) and the map $T$ of Section~\ref{sec:inverse} keep plain letters. The
+nature of an expression follows from its parts:
 \begin{center}
 \small
 \begin{tabular}{@{}lccccc@{}}
@@ -224,7 +223,7 @@ and the others $0$: indeed $\bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n$. In
 another basis the coordinates of $\bm{h}$ are in general other numbers. In a
 general vector space the column of a vector depends on the choice of a basis,
 and in an affine space the column of a point depends on the choice of a frame,
-that is, of an origin and a basis (see the end of Section~\ref{sec:genchain}).
+that is, of an origin and a basis (see Proposition~\ref{prop:frames}).
 
 \paragraph{Norm, balls and derivatives.}
 The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
@@ -247,6 +246,18 @@ are continuous on $U$; a map into $\R^m$ is $C^1$ if each of its $m$ components
 is $C^1$. A curve $\bm{r} = (r_1, \dots, r_n)$ on an open interval is
 differentiable at $t$ if every $r_j$ is, and then $\bm{r}'(t)$ is the vector
 with the entries $r_j'(t)$.
+
+The letters of sets, constants and auxiliary functions, such as $V$, $W$, $N$,
+$K$ and $\omega$, are introduced again in each statement or proof that uses
+them, and keep their meaning only there.
+
+\paragraph{What the reader should know.}
+These notes assume calculus in one variable (the Mean Value Theorem), linear
+algebra (matrices, determinants, rank, linear independence), the Cauchy--Schwarz
+inequality, and convergence, continuity and compactness in $\R^n$. The optional
+Section~\ref{sec:banach} needs more: it defines Banach spaces, but it uses
+the Hahn--Banach theorem and a few other facts of functional analysis without
+proof.
 
 % ============================================================================
 % SECTION 1: GEOMETRIC INTUITION OF THE CHAIN RULE
@@ -870,7 +881,7 @@ $\frac{\sqrt2}{4} \approx 0.354$ (orange dot), not $0$.}
 \label{fig:fB}
 \end{figure}
 
-\begin{remark}
+\begin{remark}[Slope and speed]
 The derivative $z'(0) = \frac12$ and the slope $\frac{\sqrt2}{4}$ do not
 contradict each other: the curve $(t,t)$ has speed $\norm{(1,1)} = \sqrt2$,
 and $\sqrt2 \cdot \frac{\sqrt2}{4} = \frac12$.
@@ -2439,13 +2450,15 @@ $D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})$.
 Section~\ref{sec:affine}, the affine approximation of a map
 $\bm{f}\colon U \to \R^m$ that is differentiable at $\pt{a}$ is defined by
 $\mathcal{A}_{\pt{a}}\bm{f}(\pt{a} + \bm{h})
-= \bm{f}(\pt{a}) + D\bm{f}(\pt{a})\,\bm{h}$ for $\bm{h} \in \R^n$.
+= \bm{f}(\pt{a}) + D\bm{f}(\pt{a})\,\bm{h}$ for $\bm{h} \in \R^n$. The next
+result extends Proposition~\ref{prop:affine} to such maps.
 
-\begin{proposition*}[Composition of Affine Approximations]
+\begin{proposition}[Composition of Affine Approximations]
+\label{prop:affine_vector}
 Under the hypotheses of Theorem~\ref{thm:chain_vector},
 $\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})
 = \mathcal{A}_{\bm{f}(\pt{a})}\bm{g} \circ \mathcal{A}_{\pt{a}}\bm{f}$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 Let $\bm{h} \in \R^n$ and $\pt{b} = \bm{f}(\pt{a})$. The point
@@ -2470,7 +2483,7 @@ In
 the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
 invertible matrix $M_2$.
 
-\begin{proposition*}[Change of Frames]
+\begin{proposition}[Change of Frames]\label{prop:frames}
 Let $U \subseteq \R^n$ be open, let $\bm{f}\colon U \to \R^m$, and let
 $\pt{a} = \pt{x}_0 + M_1\tilde{\pt{a}} \in U$. In the new coordinates the map
 $\pt{y} = \bm{f}(\pt{x})$ is
@@ -2482,7 +2495,7 @@ defined for all $\tilde{\pt{x}} \in \R^n$ with
 $\pt{x}_0 + M_1\tilde{\pt{x}} \in U$. The map $\tilde{\bm{f}}$ is differentiable
 at $\tilde{\pt{a}}$ if and only if $\bm{f}$ is differentiable at $\pt{a}$, and
 then $D\tilde{\bm{f}}(\tilde{\pt{a}}) = M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$.
-\end{proposition*}
+\end{proposition}
 
 \begin{proof}
 The maps $S_1(\tilde{\pt{x}}) := \pt{x}_0 + M_1\tilde{\pt{x}}$ and
@@ -2503,23 +2516,22 @@ differentiable at $\tilde{\pt{a}}$, then $\bm{f}$ is differentiable at $\pt{a}$.
 
 For example, if $m = 2$ and the second
 coordinate of $\pt{y}$ is an angle in radians and $\tilde{\pt{y}}$ gives it in
-degrees, then $M_1 = I_n$, $\pt{x}_0 = \ptzero$, $\pt{y}_0 = \ptzero$ and $M_2$
-is
-the diagonal matrix with entries $1$ and $\frac{\pi}{180}$: the second row of
-the
-Jacobian matrix is multiplied by $\frac{180}{\pi}$. The origins $\pt{x}_0$ and
+degrees, then $M_1$ is the $n \times n$ identity matrix $I_n$,
+$\pt{x}_0 = \ptzero$, $\pt{y}_0 = \ptzero$ and $M_2$ is the diagonal matrix with
+entries $1$ and $\frac{\pi}{180}$: the second row of the Jacobian matrix is
+multiplied by $\frac{180}{\pi}$. The origins $\pt{x}_0$ and
 $\pt{y}_0$ have disappeared from the formula: the
 derivative acts on displacements, and a displacement does not depend on an
 origin. The norm of the column of a displacement does depend on the basis, but
-by the proposition differentiability does not. The definitions and the chain
-rule therefore make sense for maps between
+by Proposition~\ref{prop:frames} differentiability does not. The definitions
+and the chain rule therefore make sense for maps between
 finite-dimensional affine spaces, that is, spaces of points with displacements
 but without a distinguished origin. After a choice of frames one is back in
 $\R^n$ and $\R^m$.
 
 \subsection{Worked 2D-to-2D Example and Geometric Parallelogram Distortion}
 
-\begin{example}[Two-Stage Polar-to-Cartesian Composition]\label{ex:polar_comp}
+\begin{example}[A two-stage polar-to-Cartesian composition]\label{ex:polar_comp}
 Consider $\R^2 \xrightarrow{\ \bm{f}\ } \R^2 \xrightarrow{\ \bm{g}\ } \R^2$
 given by
 \[
@@ -2671,7 +2683,7 @@ $\bm{v}_0^{\T} = \bm{v}^{\T}D\bm{f}(\pt{x}_0)$.
 \begin{proof}
 Applying Theorem~\ref{thm:chain_vector} $N - 1$ times gives
 $D\bm{f}(\pt{x}_0) = J_N J_{N-1} \cdots J_1$. The matrix product is
-associative; therefore
+associative; therefore (Figure~\ref{fig:reverse})
 \[
 \bm{v}^{\T}D\bm{f}(\pt{x}_0)
 = \bigl(\cdots\bigl((\bm{v}^{\T}J_N)J_{N-1}\bigr)\cdots\bigr)J_1
@@ -2932,6 +2944,7 @@ because $C$ is closed. The hypothesis on $T$ implies that $T$ is continuous;
 therefore $T(\pt{p}) = \lim_k T(\pt{x}_k) = \lim_k \pt{x}_{k+1} = \pt{p}$.
 \end{proof}
 
+\Needspace{5.5cm} % the statement on one page
 \begin{theorem}[Inverse Function Theorem]\label{thm:inverse_fn}
 Let $U \subseteq \R^n$ be open and let $\bm{g}\colon U \to \R^n$ be $C^1$.
 Suppose that at a point $\pt{p}_0 \in U$ the Jacobian matrix
@@ -3150,7 +3163,7 @@ one solution in $V$. The set $V$ is smaller than the ball
 $\ball{p_0}{s} = (\frac12, \frac32)$: for $p = 1.4$ the value $1.96$ is not in
 $W$.
 
-\begin{example}[Inverting Polar-to-Cartesian Coordinates]\label{ex:polar_inv}
+\begin{example}[Inverting the polar-to-Cartesian map]\label{ex:polar_inv}
 For $\bm{g}(r,\theta) = (r\cos\theta, r\sin\theta)^{\T}$ we have
 $\det D\bm{g}(r,\theta) = \cos\theta\cdot r\cos\theta
 - (-r\sin\theta)\cdot\sin\theta = r(\cos^2\theta + \sin^2\theta) = r$. By
@@ -3184,8 +3197,8 @@ gives
 \begin{pmatrix} 2 \\ 10 \end{pmatrix}
 = \begin{pmatrix} 2 \\ 2 \end{pmatrix},
 \]
-the vector $D\bm{f}(1,2)\,\bm{e}_1$ of Stage~1 in
-Example~\ref{ex:polar_comp}.
+the vector $D\bm{f}(1,2)\,\bm{e}_1$ of Example~\ref{ex:polar_comp}
+(red in the middle panel of Figure~\ref{fig:parallelograms}).
 \end{example}
 
 \begin{figure}[H]
@@ -3514,7 +3527,7 @@ $\pd{F}{x}(5,0) = 10 \neq 0$, so the theorem with the roles of $x$ and $y$
 exchanged gives $x = \sqrt{25 - y^2}$ near $(5,0)$.
 \end{example}
 
-\begin{example*}[A system of two equations]
+\begin{example}[A system of two equations]\label{ex:system}
 Theorem~\ref{thm:implicit_fn} covers systems. Take $n = 1$ and $m = 2$: one
 variable $x$, two unknowns $\pt{y} = (y_1, y_2)^{\T}$, and the two equations
 \[
@@ -3555,7 +3568,7 @@ The derivative of the square root at $x = 1$ is
 $\frac{-6 + 12}{2\sqrt{1}} = 3$; hence $\phi_1'(1) = \frac12(-1 - 3) = -2$ and
 $\phi_2'(1) = \frac12(-1 + 3) = 1$, as found above
 (Figure~\ref{fig:system}).
-\end{example*}
+\end{example}
 
 \begin{figure}[H]
 \centering
@@ -3582,8 +3595,9 @@ $\phi_2'(1) = \frac12(-1 + 3) = 1$, as found above
     \node[lab, red!75!black, anchor=north] at (2.45,0.78) {$\phi_1$};
     \node[lab, blue!70!black, anchor=south] at (2.4,2.85) {$\phi_2$};
 \end{tikzpicture}
-\caption{The two unknowns of the system as functions of $x$: $y_1 = \phi_1(x)$
-(red) and $y_2 = \phi_2(x)$ (blue). The dashed lines through the points $(1,2)$
+\caption{The two unknowns of Example~\ref{ex:system} as functions of $x$:
+$y_1 = \phi_1(x)$ (red) and $y_2 = \phi_2(x)$ (blue). The dashed lines through
+the points $(1,2)$
 and $(1,3)$ have the slopes $-2$ and $1$, the two entries of $D\bm{\phi}(1)$.}
 \label{fig:system}
 \end{figure}
@@ -3712,7 +3726,7 @@ only candidates; therefore the maximum is $5$ and the minimum is $-5$
 (Figure~\ref{fig:lagrange}, left).
 \end{example}
 
-\begin{figure}[H]
+\begin{figure}[ht]
 \noindent
 \begin{tikzpicture}[scale=0.66]
     \draw[axis] (-3.1,0) -- (3.9,0) node[right] {$x$};
@@ -3736,7 +3750,7 @@ only candidates; therefore the maximum is $5$ and the minimum is $-5$
     \node[slab, blue!70!black, anchor=west] at (1.98,3.75) {$\grad F$};
     \node[slab, orange!80!black, anchor=south west] at (2.7,1.15)
         {$f = 5$};
-    \node[slab, orange!80!black, anchor=west] at (1.2,-2.95)
+    \node[slab, orange!80!black, anchor=north] at (1.45,-3.1)
         {$f = -5$};
 \end{tikzpicture}
 \hfill
@@ -3766,14 +3780,14 @@ circle, and at $(1,2)$ the gradients $\grad f = (1,2)^{\T}$ (red) and
 $\grad F = (2,4)^{\T}$ (light blue, both drawn at half length) are parallel.
 Right: the cusp $y^2 = x^3$ (blue) and the level lines $x = \text{const}$ of
 $f(x,y) = x$ (gray). The level line of the minimum, $x = 0$ (orange), meets the
-curve at the tip without being tangent to it; there $\grad f = (1,0)^{\T}$ (red)
-but $\grad F = \bm{0}$.}
+curve at the tip without being tangent to it; there $\grad f = (1,0)^{\T}$
+(red, drawn at full length) but $\grad F = \bm{0}$.}
 \label{fig:lagrange}
 \end{figure}
 
 \begin{example}[Two constraints in $\R^3$]\label{ex:two_constraints}
 Find the extrema of $f(x, y_1, y_2) = x$ on the circle in which the sphere and
-the plane of Figure~\ref{fig:system} meet:
+the plane of Example~\ref{ex:system} meet:
 \[
 F_1 = x^2 + y_1^2 + y_2^2 - 14 = 0, \qquad F_2 = x + y_1 + y_2 - 6 = 0.
 \]
@@ -3804,7 +3818,7 @@ two gradients span the plane through $\pt{c}$ perpendicular to the circle, and
 $\grad f(\pt{c})$ lies in this plane (Figure~\ref{fig:two_constraints}).
 \end{example}
 
-\begin{figure}[H]
+\begin{figure}[ht]
 \centering
 % orthographic view of R^3; circle: (2,2,2) + sqrt2 (cos s m + sin s t),
 % m = (2,-1,-1)/sqrt6, t = (0,1,-1)/sqrt2; c = (3.1547,1.4226,1.4226)
@@ -3927,7 +3941,7 @@ The $i$-th entry of this equality is
 $\pd{\nu}{b_i}(\pt{b}_0) = \lambda_i$.
 \end{proof}
 
-\begin{keyidea}[The Economic Reading: a Shadow Price]
+\begin{keyidea}[The Economic Reading: A Shadow Price]
 Let $f$ be a revenue to be maximized, and let $F(\pt{p}) = b$ say that the
 available quantity $b$ of a resource is used up. Under the hypotheses of
 Proposition~\ref{prop:sensitivity}, a small additional quantity $\Delta b$
@@ -3994,6 +4008,7 @@ tangent is vertical, and there is no multiplier.}
 \label{fig:sensitivity}
 \end{figure}
 
+\Needspace{5cm} % no page break inside this box
 \begin{warningbox}[The Optimal Value at the Cusp]
 Hypothesis (i) of Proposition~\ref{prop:sensitivity} is a real restriction: the
 equality $D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0) = I_m$ in the proof shows that
@@ -4008,15 +4023,19 @@ together: there is no multiplier at the cusp, and the optimal value has no
 finite rate of change.
 \end{warningbox}
 
-\begin{remark}
-How can hypothesis (i) be checked? If $f$ and $\bm{F}$ have continuous second
-partial derivatives, consider the $n + 2m$ equations
+\begin{remark}[Checking hypothesis (i)]
+How can hypothesis (i) of Proposition~\ref{prop:sensitivity} be checked? If $f$
+and $\bm{F}$ have continuous second partial derivatives, consider the $n + 2m$
+equations
 \[
 \grad f(\pt{p}) - \sum_{i=1}^m \lambda_i\grad F_i(\pt{p}) = \bm{0}, \qquad
 \bm{F}(\pt{p}) - \pt{b} = \bm{0}
 \]
-for the $n + 2m$ unknowns $(\pt{p}, \bm{\lambda})$. For $\pt{b} = \pt{b}_0$ they
-have a solution with $\pt{p} = \pt{c}$. If the Jacobian matrix of the left-hand
+for the $n + 2m$ unknowns $(\pt{p}, \bm{\lambda})$. In this remark the
+$\lambda_i$ are unknowns, like the coordinates of $\pt{p}$. For
+$\pt{b} = \pt{b}_0$ the equations have the solution in which $\pt{p} = \pt{c}$
+and the $\lambda_i$ are the numbers of hypothesis (ii). If the Jacobian matrix
+of the left-hand
 sides with respect to $(\pt{p}, \bm{\lambda})$ is invertible at this solution,
 then by Theorem~\ref{thm:implicit_fn} the solution near it is a
 $C^1$ function of $\pt{b}$ near $\pt{b}_0$, and
@@ -4036,7 +4055,7 @@ is
 \]
 \end{remark}
 
-\subsection{Inequality Constraints: the Karush--Kuhn--Tucker Conditions}
+\subsection{Inequality Constraints: The Karush--Kuhn--Tucker Conditions}
 \label{sec:kkt}
 
 We now minimize $f$ on a set described by equations and inequalities. Let
@@ -4163,10 +4182,11 @@ $\grad f(\pt{c})$ with respect to linearly independent vectors; hence they are
 unique.
 \end{proof}
 
+\Needspace{4.2cm} % no page break inside this box
 \begin{keyidea}[Why an Inequality Multiplier Has a Sign]
 On an equality constraint one may not leave the level $F_j = 0$ on either side,
-so $\lambda_j$ can have both signs. An inequality may be left towards
-$G_i < 0$. At a minimum, moving inwards must not decrease $f$. With one active
+so $\lambda_j$ can have both signs. An inequality may be left toward
+$G_i < 0$. At a minimum, moving inward must not decrease $f$. With one active
 constraint $G \le 0$ and no equation, $\grad f(\pt{c}) = -\mu\grad G(\pt{c})$.
 If $\mu > 0$, the direction $-\grad f(\pt{c}) = \mu\grad G(\pt{c})$, in which
 $f$ decreases fastest, points out of the feasible set; if $\mu = 0$, then
@@ -4433,8 +4453,9 @@ Cauchy sequence converges. The spaces $\R^n$ are Banach spaces. In this
 section $X$, $Y$, $Z$ are Banach spaces, and
 all norms are written $\norm{\cdot}$. Points and displacements are now elements
 of
-the same vector space, but we keep the two fonts according to their roles. Two
-examples suffice for us:
+the same vector space, but we keep the two fonts according to their roles. A map
+between Banach spaces is written with a plain letter ($f$, $g$, $T$), whatever
+its values are. Two examples of Banach spaces suffice for us:
 \[
 \ell^1 = \Bigl\{\bm{x} = (x_1, x_2, \dots) : \sum_{k=1}^\infty\abs{x_k}
 < \infty\Bigr\}, \quad \norm{\bm{x}} = \sum_{k=1}^\infty\abs{x_k};
@@ -4449,7 +4470,13 @@ The sequence whose $k$-th entry is $1$ and whose other entries are $0$ is again
 written $\bm{e}_k$.
 
 A linear map $L\colon X \to Y$ is \textbf{bounded} if
-$\norm{L}_{\op} := \sup\{\norm{L\bm{h}} : \norm{\bm{h}} \leq 1\} < \infty$. Then
+$\norm{L}_{\op} := \sup\{\norm{L\bm{h}} : \norm{\bm{h}} \leq 1\} < \infty$. For
+$\bm{h} \neq \bm{0}$ we have $\norm{L\bm{h}}
+= \norm{\bm{h}}\,\norm{L\frac{\bm{h}}{\norm{\bm{h}}}}$. For
+$\norm{\bm{h}} \le 1$ this is at most the value at the vector
+$\bm{h}/\norm{\bm{h}}$ of norm $1$; so the vectors of norm $1$ alone give the
+same supremum, and for a matrix $\norm{L}_{\op}$ is the operator norm of
+Section~\ref{sec:genchain}. The same equality gives
 $\norm{L\bm{h}} \le \norm{L}_{\op}\norm{\bm{h}}$ for all $\bm{h} \in X$; hence
 $\norm{L\bm{x} - L\bm{y}} = \norm{L(\bm{x} - \bm{y})}
 \le \norm{L}_{\op}\norm{\bm{x} - \bm{y}}$, so
@@ -4795,11 +4822,12 @@ $\bm{h} \to \bm{0}$, by hypothesis.
 
 \subsection{The Inverse Function Theorem Survives, with New Tools}
 
-A map is \textbf{$C^1$} on $U \subseteq X$ if it is Fr\'echet differentiable at
-every point and $\norm{Dg(\pt{x}) - Dg(\pt{a})}_{\op} \to 0$ as
-$\pt{x} \to \pt{a}$, for each $\pt{a} \in U$. Three steps of
+Let $U \subseteq X$ be open. A map $g\colon U \to Y$ is \textbf{$C^1$} if it is
+Fr\'echet differentiable at every point of $U$ and
+$\norm{Dg(\pt{x}) - Dg(\pt{a})}_{\op} \to 0$ as
+$\pt{x} \to \pt{a}$, for each $\pt{a} \in U$. Three arguments of
 Section~\ref{sec:inverse} used finite dimension and need a replacement
-(Table~\ref{tab:banach}). A fourth step becomes shorter: in Step~1 of the proof
+(Table~\ref{tab:banach}). A fourth one becomes shorter: in Step~1 of the proof
 of Theorem~\ref{thm:inverse_fn} we deduced
 $\norm{A - D\bm{g}(\pt{p})}_{\op} \to 0$ from the continuity of the entries,
 whereas now this limit is part of the definition of $C^1$.
@@ -4818,7 +4846,7 @@ whereas now this limit is part of the definition of $C^1$.
 Mean Value Inequality (Lemma~\ref{lem:mvi})
 & The dot product with $\bm{w}$. & A map $y^*$ given by the Hahn--Banach
 theorem. \\
-Step 4: $Dg(\pt{p})$ is invertible
+Step 4: $D\bm{g}(\pt{p})$ is invertible
 & A square matrix with kernel $\{\bm{0}\}$ is invertible.
 & The Neumann series (Lemma~\ref{lem:neumann}). \\
 Step 6: $\bm{g}^{-1}$ is $C^1$
@@ -4964,7 +4992,7 @@ $B_2^{-1} = D(g^{-1})\bigl(g(\pt{p}_2)\bigr)$ in the operator norm. Therefore
 $g^{-1}$ is $C^1$.
 \end{proof}
 
-\begin{remark}
+\begin{remark}[The hypothesis on the inverse]
 When $X$ and $Y$ are Banach spaces, a bijective bounded linear map always has a
 bounded inverse (the bounded inverse theorem of functional analysis). The
 hypothesis on $A^{-1}$ in Theorem~\ref{thm:inverse_banach} is therefore
