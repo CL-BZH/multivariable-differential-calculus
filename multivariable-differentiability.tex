@@ -748,6 +748,39 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
     \node[slab, teal!75!black, anchor=west] at (3.63,3,3.65) {$\Delta z_2$};
     \draw[thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,4.18);
     \draw[very thick, blue!70!black] (1,1,2.5) -- (3.6,3,4.18);
+    % surface z(a,b), x = 1 + 2.6a, y = 1 + 2b: part in front of the vertical
+    % plane (b <= a), then the hidden part (dashed)
+    \fill[purple!30, fill opacity=0.35]
+        plot[domain=0:1, samples=30]
+            ({1+2.6*\x},1,{2.5+0.78*\x+0.6084*\x*\x})
+        -- plot[domain=0:1, samples=30]
+            (3.6,{1+2*\x},{3.8884+0.9*\x+0.36*\x*\x})
+        -- plot[domain=1:0, samples=30]
+            ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x}) -- cycle;
+    \foreach \c in {0.2,0.4,0.6,0.8} {
+        \draw[thin, purple!45] plot[domain=0:\c, samples=20]
+            ({1+2.6*\c},{1+2*\x},
+            {2.5+0.78*\c+0.6084*\c*\c+0.9*\x+0.36*\x*\x});
+        \draw[thin, purple!45] plot[domain=\c:1, samples=20]
+            ({1+2.6*\x},{1+2*\c},
+            {2.5+0.9*\c+0.36*\c*\c+0.78*\x+0.6084*\x*\x});
+    }
+    \draw[purple!75!black] plot[domain=0:1, samples=30]
+            ({1+2.6*\x},1,{2.5+0.78*\x+0.6084*\x*\x})
+        plot[domain=0:1, samples=30]
+            (3.6,{1+2*\x},{3.8884+0.9*\x+0.36*\x*\x});
+    \foreach \c in {0.2,0.4,0.6,0.8} {
+        \draw[very thin, dashed, purple!45] plot[domain=\c:1, samples=20]
+            ({1+2.6*\c},{1+2*\x},
+            {2.5+0.78*\c+0.6084*\c*\c+0.9*\x+0.36*\x*\x});
+        \draw[very thin, dashed, purple!45] plot[domain=0:\c, samples=20]
+            ({1+2.6*\x},{1+2*\c},
+            {2.5+0.9*\c+0.36*\c*\c+0.78*\x+0.6084*\x*\x});
+    }
+    \draw[dashed, purple!60] plot[domain=0:1, samples=30]
+            (1,{1+2*\x},{2.5+0.9*\x+0.36*\x*\x})
+        plot[domain=0:1, samples=30]
+            ({1+2.6*\x},3,{3.76+0.78*\x+0.6084*\x*\x});
     % surface along the segment: remainder 0.09*(2.6^2+2^2)=0.9684
     \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
         ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x});
@@ -803,13 +836,13 @@ through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
 \end{tikzpicture}
 \caption{Left: the staircase lifted to the tangent plane at $P_0$. Above the leg
 $PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
-$\Delta z_2$ (green triangle). The graph of $f$ is a surface (not drawn); the
-purple curve is the part of this surface above the segment $PR$. The point $H$
-is the orthogonal projection of $Q$ onto $PR$. Right: the vertical plane through
-$P$, $R$ and $P_0$ (yellow in both drawings) seen from the front. This plane
-meets the tangent plane in the blue line and the graph in the purple curve. The
-two triangles are projected orthogonally onto this plane: $Q$ goes to $H$, and
-the heights do not change. Above $R$, the blue line has climbed by
+$\Delta z_2$ (green triangle). The graph of $f$ is a surface (purple mesh,
+hidden part dashed); the thick purple curve is its part above the segment $PR$.
+The point $H$ is the orthogonal projection of $Q$ onto $PR$. Right: the vertical
+plane through $P$, $R$ and $P_0$ (yellow) seen from the front. This plane meets
+the tangent plane in the blue line and the graph in the purple curve. The two
+triangles are projected orthogonally onto this plane: $Q$ goes to $H$; the
+heights do not change. Above $R$, the blue line has climbed by
 $Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ and the graph by $\Delta f$; the
 orange arrow is the remainder $\Delta f - Df(P)\,\bm{h}$.}
 \label{fig:tangent3d}
