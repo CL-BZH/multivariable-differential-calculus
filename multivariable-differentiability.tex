@@ -267,13 +267,21 @@ point $\pt{a} = (2,3)$ are the same tuple, but
 The column of $\bm{h}$ is therefore $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ in
 the new basis, whereas the column of $\pt{a}$ is
 $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ in the new frame. The drawing shows both
-sums: on the left for the vector $\bm{h}$, drawn from $\ptzero$, and on the
-right for the point $\pt{a}$, reached from $\pt{o}$.
+sums. On the left, the vector $\bm{h}$ is drawn from $\bm{0}$ in the vector
+space $\R^2$. On the right, the point $\pt{a}$ of the affine space $\R^2$ is
+reached from $\pt{o}$. The vectors $\bm{e}_1$ and $\bm{e}_2$ of the standard
+basis (gray) give the standard column $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$ in
+both cases: $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and
+$\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
 \begin{center}
 \begin{tikzpicture}[scale=1.15, >=Stealth,
     bvec/.style={->, very thick}, lab/.style={font=\small}]
-    \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$x$};
-    \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$y$};
+    \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$h_1$};
+    \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$h_2$};
+    \draw[bvec, gray!80!black] (0,0) -- (1,0);
+    \draw[bvec, gray!80!black] (0,0) -- (0,1);
+    \node[lab, gray!50!black, anchor=north] at (0.55,-0.03) {$\bm{e}_1$};
+    \node[lab, gray!50!black, anchor=east] at (-0.03,0.6) {$\bm{e}_2$};
     \draw[bvec, black] (0,0) -- (2,3);
     \draw[bvec, red!75!black] (0,0) -- (1,1);
     \draw[bvec, red!75!black] (1,1) -- (2,2);
@@ -282,13 +290,17 @@ right for the point $\pt{a}$, reached from $\pt{o}$.
     \node[lab, red!75!black, anchor=north west] at (0.5,0.55) {$\bm{b}_1$};
     \node[lab, red!75!black, anchor=north west] at (1.5,1.55) {$\bm{b}_1$};
     \node[lab, teal!75!black, anchor=west] at (2.03,2.5) {$\bm{b}_2$};
-    \fill (0,0) circle (1.6pt) node[below left, lab] {$\ptzero$};
+    \fill (0,0) circle (1.6pt) node[below left, lab] {$\bm{0}$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=1.15, >=Stealth,
     bvec/.style={->, very thick}, lab/.style={font=\small}]
     \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$x$};
     \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$y$};
+    \draw[bvec, gray!80!black] (0,0) -- (1,0);
+    \draw[bvec, gray!80!black] (0,0) -- (0,1);
+    \node[lab, gray!50!black, anchor=north] at (0.55,-0.03) {$\bm{e}_1$};
+    \node[lab, gray!50!black, anchor=east] at (-0.03,0.6) {$\bm{e}_2$};
     \draw[->, thick, black] (1,0) -- (1.96,2.88);
     \draw[bvec, red!75!black] (1,0) -- (2,1);
     \draw[bvec, teal!75!black] (2,1) -- (2,2);
@@ -2136,8 +2148,8 @@ such curve is given, and we must construct it.
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[scale=4.4]
-    \draw[axis] (-0.12,0) -- (1.27,0) node[right] {$x$};
-    \draw[axis] (0,-0.12) -- (0,1.12) node[above] {$y$};
+    \draw[axis] (-0.12,0) -- (1.27,0);
+    \draw[axis] (0,-0.12) -- (0,1.12);
     \draw[gray, thick, dashed] (1,0) arc (0:90:1);
     \foreach \q/\k in {45/1, 26.565/2, 14.036/3, 7.125/4}{
         \draw[vect, red!75!black] (0,0) -- (\q:1);
@@ -2145,9 +2157,11 @@ such curve is given, and we must construct it.
             {$\bm{h}_{\k}/\norm{\bm{h}_{\k}}$};
     }
     \draw[vect] (0,0) -- (1,0);
+    \draw[vect, gray] (0,0) -- (0,1);
+    \node[slab, anchor=east] at (-0.02,0.95) {$\bm{e}_2$};
     \node[slab, anchor=north] at (0.95,-0.015) {$\bm{u} = \bm{e}_1$};
     \fill (0,0) circle (0.45pt);
-    \node[slab, anchor=north east] at (-0.01,-0.01) {$\ptzero$};
+    \node[slab, anchor=north east] at (-0.01,-0.01) {$\bm{0}$};
 \end{tikzpicture}
 \caption{The idea for $\fD$ at the origin, where $\pt{a} = \ptzero$. Left: the
 bad points $\ptzero + \bm{h}_k$ (red dots) with $\bm{h}_k = (x, x^2)$ for
