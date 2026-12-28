@@ -160,11 +160,18 @@ $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In the affine space $\R^n$, the elements are
 \textbf{points}, or positions: the difference of two points is a vector, and a
 point plus a vector is a point. Points are set in sans-serif:
 $\pt{a}, \pt{b}, \pt{p}, \pt{x}$. In plane figures, points are also called
-$P, Q, R$. A map is neither a
-point nor a vector; maps into $\R^m$ and curves are
-written in bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). Linear and affine maps ($L$,
-$S$) and the map $T$ of Section~\ref{sec:inverse} keep plain letters. The
-nature of an expression follows from its parts:
+$P, Q, R$.
+
+A map is neither a point nor a vector. The maps $\bm{f}$ that we differentiate
+send points to points: $\bm{f}$ is defined on an open subset $U$ of the affine
+space $\R^n$, with values in the affine space $\R^m$, whatever $n$ and $m$ are.
+The derivative of $\bm{f}$ at a point $\pt{a}$ sends vectors to vectors:
+$D\bm{f}(\pt{a})$ is a linear map from the vector space $\R^n$ to the vector
+space $\R^m$. Every linear map $L$ is defined on vectors, since ``linear'' has a
+meaning only between vector spaces. Maps into $\R^m$ and curves are written in
+bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). Linear and affine maps ($L$, $S$) and
+the map $T$ of Section~\ref{sec:inverse} keep plain letters. The nature
+of an expression follows from its parts:
 \begin{center}
 \small
 \begin{tabular}{@{}lccccc@{}}
@@ -178,10 +185,9 @@ Result & point & vector & point & vector & no meaning \\
 \end{center}
 (The derivative $D\bm{f}$ is defined in Sections~\ref{sec:total}
 and~\ref{sec:vector}. The last sum would depend on the choice of an origin.) For
-a real-valued $f$, a
-``point'' of $\R$ is a value $f(\pt{a})$, and a ``vector'' of $\R$ is a
-difference
-of two values; both are numbers. The zero vector is $\bm{0}$. The origin, a
+a real-valued $f$, that is, for $m = 1$, a ``point'' of $\R$ is a value
+$f(\pt{a})$, and a ``vector'' of $\R$ is a difference of two values; both are
+numbers. The zero vector is $\bm{0}$. The origin, a
 point, is written $\ptzero$:
 sans-serif like every point, with a dot that distinguishes it from the number
 $0$. In $\R^n$ the zero vector and the origin are the same tuple
@@ -250,8 +256,13 @@ The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
 \quad\text{and}\quad
 \cball{\pt{a}}{s} = \{\pt{x} \in \R^n : \norm{\pt{x} - \pt{a}} \le s\}
 \]
-are the open and the closed ball of center $\pt{a}$ and radius $s$. A prime
-always denotes a derivative. Let $f$ be a real function on an open set
+are the open and the closed ball of center $\pt{a}$ and radius $s$. A norm is
+defined on a vector space, never on an affine space: a vector has a norm, a
+point has none. Thus $\norm{\pt{x} - \pt{a}}$ is the norm of the vector
+$\pt{x} - \pt{a}$, and this number is the \textbf{distance} between the points
+$\pt{a}$ and $\pt{x}$.
+
+A prime always denotes a derivative. Let $f$ be a real function on an open set
 $U \subseteq \R^n$. Its \textbf{partial derivative}
 \[
 \pd{f}{x_j}(\pt{a}) = \lim_{s \to 0}
@@ -1740,8 +1751,9 @@ that their directions tend to a unit vector $\bm{u}$, and we let a curve start
 at $\pt{a}$ with the velocity $\bm{u}$ and pass through them. Along this curve
 the chain rule fails. For $\fD$ at the origin, the points $(x, x^2)$ with
 $0 < x \le 1$ are bad: the gradient is $\bm{0}$, so the remainder is
-$\fD(x, x^2) = \frac{x}{2}$, and $\norm{(x, x^2)} = x\sqrt{1 + x^2}
-\le \sqrt2\,x$; their quotient is therefore at least $\frac{1}{2\sqrt2}$. The
+$\fD(x, x^2) = \frac{x}{2}$, and the displacement $\bm{h} = (x, x^2)$ from the
+origin has the norm $\norm{\bm{h}} = x\sqrt{1 + x^2} \le \sqrt2\,x$; their
+quotient is therefore at least $\frac{1}{2\sqrt2}$. The
 directions of these points tend to $\bm{e}_1$ as $x \to 0$, and the parabola is
 a curve that passes through them (Figure~\ref{fig:badpoints}). In general no
 such curve is given, and we must construct it.
@@ -4796,9 +4808,10 @@ A \textbf{Banach space} is a real vector space with a norm for which every
 Cauchy sequence converges. The spaces $\R^n$ are Banach spaces. In this section
 $X$, $Y$, $Z$ are Banach spaces, and all norms are written $\norm{\cdot}$.
 Points and displacements are now elements of the same vector space, but we keep
-the two fonts according to their roles. A map between Banach spaces is written
-with a plain letter ($f$, $g$, $T$), whatever its values are. Two examples of
-Banach spaces suffice for us:
+the two fonts according to their roles. The norm $\norm{\pt{a}}$ of a point has
+therefore a meaning here: it is the norm of the displacement from the origin to
+$\pt{a}$. A map between Banach spaces is written with a plain letter ($f$, $g$,
+$T$), whatever its values are. Two examples suffice for us:
 \[
 \ell^1 = \Bigl\{\bm{x} = (x_1, x_2, \dots) : \sum_{k=1}^\infty\abs{x_k}
 < \infty\Bigr\}, \quad \norm{\bm{x}} = \sum_{k=1}^\infty\abs{x_k};
