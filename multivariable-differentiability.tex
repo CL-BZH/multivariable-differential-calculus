@@ -198,11 +198,7 @@ The derivative $D\bm{f}$ is defined in Sections~\ref{sec:total}
 and~\ref{sec:vector}. For
 a real-valued $f$, that is, for $m = 1$, a ``point'' of $\R$ is a value
 $f(\pt{a})$, and a ``vector'' of $\R$ is a difference of two values; both are
-numbers. The zero vector is $\bm{0}$. The origin, a
-point, is written $\ptzero$:
-sans-serif like every point, with a dot that distinguishes it from the number
-$0$. In $\R^n$ the zero vector and the origin are the same tuple
-$(0, \dots, 0)$; only their roles differ.
+numbers.
 
 \paragraph{Tuples and columns.}
 An $n$-tuple is not a matrix, whereas a matrix product is defined between
@@ -234,7 +230,15 @@ $\pt{a}$} in the frame.
 
 The \textbf{standard basis} of $\R^n$ is $\bm{e}_1, \dots, \bm{e}_n$, where
 $\bm{e}_j$ has the $j$-th entry $1$ and the others $0$. The \textbf{standard
-frame} consists of the origin $\ptzero$ and of the standard basis. For
+frame} consists of the standard basis and of the origin $(0, \dots, 0)$. This
+point is written $\ptzero$: sans-serif like every point, with a dot that
+distinguishes it from the number $0$. The same tuple, as a vector, is the zero
+vector $\bm{0}$. The two roles are different: $\bm{0}$ is the only vector with
+$\bm{h} + \bm{0} = \bm{h}$ for every vector $\bm{h}$, whatever the basis is,
+whereas $\ptzero$ is only one possible origin, since every point can be the
+origin of a frame.
+
+For
 $\bm{h} = (h_1, \dots, h_n)$ and $\pt{a} = (a_1, \dots, a_n)$ we have
 \[
 \bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n
