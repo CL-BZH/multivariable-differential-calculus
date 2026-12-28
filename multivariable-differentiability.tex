@@ -223,10 +223,9 @@ numbers.
 An $n \times 1$ matrix is called a \textbf{column} (or column vector), and a
 $1 \times n$ matrix a \textbf{row} (or row vector). These names describe only
 the shape of a matrix; no basis is involved. In these notes the words ``column''
-and ``row'' always denote matrices. An $n$-tuple is not a matrix, whereas a
-matrix product is defined between matrices only. In a product with a matrix, a
-vector or a point is therefore replaced by an $n \times 1$ matrix, called its
-column, which we now define.
+and ``row'' always denote matrices. An $n$-tuple is not a matrix. Matrices
+describe vectors and linear maps only after a choice of bases, and points only
+after a choice of a basis and an origin.
 
 \paragraph{The column of a vector and the column of a point.}
 Let $\bm{b}_1, \dots, \bm{b}_n$ be a basis of the vector space $\R^n$. For every
@@ -446,36 +445,44 @@ depend on the origin of the frame.
 \end{tikzpicture}
 \end{center}
 
-\paragraph{The same letter for a vector or a point and its column.}
-Since computing with vectors and points or with their columns gives the same
-results, we use the same letter in the same font for both: the column of a
-vector $\bm{h}$ is also written $\bm{h}$, in bold, and the column of a point
-$\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix product, such as
-$A\bm{h}$, the letter denotes the column; elsewhere it denotes the vector or the
-point.
+\paragraph{Linear maps and matrices.}
+A linear map $L$ from $\R^n$ to $\R^m$ acts on vectors: its value
+$L\bm{h} = L(\bm{h})$ at the vector $\bm{h}$ is a vector of $\R^m$. No matrix is
+involved. Let $[\bm{h}]$ be the column of $\bm{h}$ in the standard basis, and
+let $[L]$ be the \textbf{matrix of $L$}, that is, the $m \times n$ matrix whose
+$j$-th column is the column $[L\bm{e}_j]$ of the vector $L\bm{e}_j$. Since
+$\bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n$, linearity gives
+\[
+[L\bm{h}] = h_1[L\bm{e}_1] + \dots + h_n[L\bm{e}_n] = [L]\,[\bm{h}]:
+\]
+the column of the value $L\bm{h}$ is the product of the matrix of $L$ and the
+column of $\bm{h}$.
 
 \Needspace{4cm} % the example on one page
-For example, let
-$L\colon \R^2 \to \R$ be the linear map $L(h_1, h_2) = 4h_1 + h_2$ and let
-$\bm{h} = (2,3)$. Then
+For example, let $L\colon \R^2 \to \R$ be the linear map
+$L(h_1, h_2) = 4h_1 + h_2$ and let $\bm{h} = (2,3)$. Then $L\bm{e}_1 = 4$,
+$L\bm{e}_2 = 1$, and
 \[
-L(\bm{h}) = 4 \cdot 2 + 3 = 11
-\qquad\text{and}\qquad
-\begin{pmatrix} 4 & 1 \end{pmatrix}\begin{pmatrix} 2 \\ 3 \end{pmatrix}
+L\bm{h} = 4 \cdot 2 + 3 = 11,
+\qquad
+[L]\,[\bm{h}]
+= \begin{pmatrix} 4 & 1 \end{pmatrix}\begin{pmatrix} 2 \\ 3 \end{pmatrix}
 = \begin{pmatrix} 11 \end{pmatrix}.
 \]
-On the left, a linear map is applied to a vector, without any matrix. On the
-right, the $1 \times 2$ matrix of $L$ is multiplied by the $2 \times 1$ matrix
-of $\bm{h}$, and the result is a $1 \times 1$ matrix, which we identify with its
-entry. In the same way, $Df(\pt{a})$ will denote a linear map from $\R^n$ to
-$\R$ and also the $1 \times n$ matrix of this map. Thus $Df(\pt{a})\,\bm{h}$ is
-the value of the map at the vector $\bm{h}$, and this value is computed as the
-product of the $1 \times n$ matrix and the column of $\bm{h}$ (an $n \times 1$
-matrix).
+On the left, the linear map acts on the vector, without any matrix. On the
+right, two matrices are multiplied, and the result is a $1 \times 1$ matrix,
+which we identify with its entry.
+
+For convenience we omit the brackets. Thus $Df(\pt{a})\,\bm{h}$ denotes the
+value of the linear map $Df(\pt{a})$ at the vector $\bm{h}$, and also the
+product of the matrix of $Df(\pt{a})$ and the column of $\bm{h}$. A linear map
+does not act on points; but in the formula of an affine map, such as
+$S(\pt{x}) = C\pt{x} + \bm{d}$ with a matrix $C$, the letter $\pt{x}$ denotes
+the column of the point $\pt{x}$ in the standard frame.
 
 The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
-of a column $\bm{u}$ is a $1 \times n$ matrix, a row,
-also written in bold. The product $\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix.
+of a column $\bm{u}$ is a $1 \times n$ matrix, a row, also written in
+bold. The product $\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix.
 The only entry of this matrix is the scalar $u_1v_1 + \dots + u_nv_n$, that is,
 the dot product $\bm{u}\cdot\bm{v}$. As above, we identify the matrix with its
 entry and write $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. To save space, the
@@ -3514,7 +3521,7 @@ $\bm{f} := \bm{f}_N \circ \dots \circ \bm{f}_1$. For $\bm{v} \in \R^{n_N}$, the
 row vector $\bm{v}^{\T}D\bm{f}(\pt{x}_0)$ is called a \textbf{vector--Jacobian
 product}. It is the transposed gradient at $\pt{x}_0$ of the real function
 $\pt{x} \mapsto \bm{v}^{\T}\bm{f}(\pt{x})$, by Theorem~\ref{thm:chain_vector},
-because the Jacobian matrix of the linear map $\pt{y} \mapsto \bm{v}^{\T}\pt{y}$
+because the Jacobian matrix of the function $\pt{y} \mapsto \bm{v}^{\T}\pt{y}$
 is the row $\bm{v}^{\T}$. If $\bm{f}$ has only one output, $n_N = 1$, then
 $\bm{v} = 1$ gives the transposed gradient of $\bm{f}$ itself.
 
