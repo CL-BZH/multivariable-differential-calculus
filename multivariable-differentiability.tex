@@ -215,16 +215,104 @@ the $n \times 1$ matrix of its entries, its \textbf{column} (or column vector):
 This map from the set $\R^n$ to the set of $n \times 1$ matrices is one-to-one
 and onto. Tuples and matrices are both added entry by entry, and multiplied by a
 number entry by entry. Therefore, if $\R^n$ is seen as a vector space, the map
-is also linear: it is an isomorphism of vector spaces. If $\R^n$ is seen as an
-affine space, the column of the point $\pt{a} + \bm{h}$ is the sum of the
-columns of $\pt{a}$ and $\bm{h}$, and the column of the vector $\pt{b} - \pt{a}$
-is the difference of the columns of $\pt{b}$ and $\pt{a}$. In both cases,
-computing with tuples or with their columns gives the same results, and we keep
-the same letter in the same font. The column of a vector
-$\bm{h} = (h_1, \dots, h_n)$ is also written $\bm{h}$, in bold, and the column
-of a point $\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix
-product, such as $A\bm{h}$, the letter denotes the column; elsewhere it denotes
-the tuple.
+is also linear: it is an isomorphism of vector spaces.
+
+\paragraph{The column of a vector and the column of a point.}
+Let $\bm{b}_1, \dots, \bm{b}_n$ be a basis of the vector space $\R^n$. For every
+vector $\bm{h}$ there is exactly one tuple $(c_1, \dots, c_n)$ with
+\[
+\bm{h} = c_1\bm{b}_1 + \dots + c_n\bm{b}_n.
+\]
+The numbers $c_1, \dots, c_n$ are the \textbf{coordinates} of $\bm{h}$ in this
+basis, and the column of the tuple $(c_1, \dots, c_n)$ is the \textbf{column of
+$\bm{h}$} in this basis. For a point, a basis is not enough: we also need an
+origin. A \textbf{frame} of the affine space $\R^n$ consists of a point
+$\pt{o}$, the origin of the frame, and of a basis of the vector space $\R^n$.
+The coordinates of a point $\pt{a}$ in the frame are the coordinates of the
+vector $\pt{a} - \pt{o}$ in the basis, and their column is the \textbf{column of
+$\pt{a}$} in the frame.
+
+The \textbf{standard basis} of $\R^n$ is $\bm{e}_1, \dots, \bm{e}_n$, where
+$\bm{e}_j$ has the $j$-th entry $1$ and the others $0$. The \textbf{standard
+frame} consists of the origin $\ptzero$ and of the standard basis. For
+$\bm{h} = (h_1, \dots, h_n)$ and $\pt{a} = (a_1, \dots, a_n)$ we have
+\[
+\bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n
+\qquad\text{and}\qquad
+\pt{a} - \ptzero = a_1\bm{e}_1 + \dots + a_n\bm{e}_n.
+\]
+Therefore the coordinates in the standard basis and in the standard frame are
+the entries of the tuple, and the column of $\bm{h}$ or of $\pt{a}$ is the
+column of this tuple. In these notes all columns are taken in the standard basis
+and in the standard frame, unless another basis or frame is named.
+
+\Needspace{9.5cm} % the example and its drawing on one page
+In another frame, a vector and a point with the same tuple can have different
+columns. For example, take $n = 2$, the origin $\pt{o} = (1,0)$ and the basis
+$\bm{b}_1 = (1,1)$, $\bm{b}_2 = (0,1)$. The vector $\bm{h} = (2,3)$ and the
+point $\pt{a} = (2,3)$ are the same tuple, but
+\[
+\bm{h} = (2,3) = 2\,\bm{b}_1 + 1\,\bm{b}_2
+\qquad\text{and}\qquad
+\pt{a} - \pt{o} = (1,3) = 1\,\bm{b}_1 + 2\,\bm{b}_2.
+\]
+The column of $\bm{h}$ is therefore $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ in
+the new basis, whereas the column of $\pt{a}$ is
+$\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ in the new frame. The drawing shows both
+sums: on the left for the vector $\bm{h}$, drawn from $\ptzero$, and on the
+right for the point $\pt{a}$, reached from $\pt{o}$.
+\begin{center}
+\begin{tikzpicture}[scale=1.15, >=Stealth,
+    bvec/.style={->, very thick}, lab/.style={font=\small}]
+    \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$x$};
+    \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$y$};
+    \draw[bvec, black] (0,0) -- (2,3);
+    \draw[bvec, red!75!black] (0,0) -- (1,1);
+    \draw[bvec, red!75!black] (1,1) -- (2,2);
+    \draw[bvec, teal!75!black] (2,2) -- (2,3);
+    \node[lab, anchor=south east] at (0.95,1.5) {$\bm{h}$};
+    \node[lab, red!75!black, anchor=north west] at (0.5,0.55) {$\bm{b}_1$};
+    \node[lab, red!75!black, anchor=north west] at (1.5,1.55) {$\bm{b}_1$};
+    \node[lab, teal!75!black, anchor=west] at (2.03,2.5) {$\bm{b}_2$};
+    \fill (0,0) circle (1.6pt) node[below left, lab] {$\ptzero$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=1.15, >=Stealth,
+    bvec/.style={->, very thick}, lab/.style={font=\small}]
+    \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$x$};
+    \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$y$};
+    \draw[->, thick, black] (1,0) -- (1.96,2.88);
+    \draw[bvec, red!75!black] (1,0) -- (2,1);
+    \draw[bvec, teal!75!black] (2,1) -- (2,2);
+    \draw[bvec, teal!75!black] (2,2) -- (2,2.95);
+    \node[lab, anchor=south east] at (1.5,1.5) {$\pt{a} - \pt{o}$};
+    \node[lab, red!75!black, anchor=north west] at (1.5,0.55) {$\bm{b}_1$};
+    \node[lab, teal!75!black, anchor=west] at (2.03,1.5) {$\bm{b}_2$};
+    \node[lab, teal!75!black, anchor=west] at (2.03,2.45) {$\bm{b}_2$};
+    \fill (0,0) circle (1.6pt) node[below left, lab] {$\ptzero$};
+    \fill (1,0) circle (1.6pt) node[below, lab] {$\pt{o}$};
+    \fill (2,3) circle (1.6pt) node[above right, lab] {$\pt{a}$};
+\end{tikzpicture}
+\end{center}
+Section~\ref{sec:vector} shows how the matrix of a derivative changes with the
+frames (Proposition~\ref{prop:frames}).
+
+\paragraph{Computing with columns.}
+In every frame with the origin $\pt{o}$ we have
+\[
+(\pt{a} + \bm{h}) - \pt{o} = (\pt{a} - \pt{o}) + \bm{h}
+\qquad\text{and}\qquad
+\pt{b} - \pt{a} = (\pt{b} - \pt{o}) - (\pt{a} - \pt{o}).
+\]
+The coordinates of a sum or a difference of vectors are the sums or the
+differences of their coordinates. Therefore the column of the point
+$\pt{a} + \bm{h}$ is the sum of the columns of $\pt{a}$ and $\bm{h}$, and the
+column of the vector $\pt{b} - \pt{a}$ is the difference of the columns of
+$\pt{b}$ and $\pt{a}$. Computing with tuples or with their columns thus gives
+the same results, and we keep the same letter in the same font: the column of a
+vector $\bm{h}$ is also written $\bm{h}$, in bold, and the column of a point
+$\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix product, such as
+$A\bm{h}$, the letter denotes the column; elsewhere it denotes the tuple.
 
 \Needspace{4cm} % the example on one page
 For example, let
@@ -252,14 +340,6 @@ The only entry of this matrix is the scalar $u_1v_1 + \dots + u_nv_n$, that is,
 the dot product $\bm{u}\cdot\bm{v}$. As above, we identify the matrix with its
 entry and write $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. To save space, the
 column of $\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$.
-
-The entries of $\bm{h}$ are its coordinates in the standard basis
-$\bm{e}_1, \dots, \bm{e}_n$ of $\R^n$, where $\bm{e}_j$ has the $j$-th entry $1$
-and the others $0$: indeed $\bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n$. In
-another basis the coordinates of $\bm{h}$ are in general other numbers. In a
-general vector space the column of a vector depends on the choice of a basis,
-and in an affine space the column of a point depends on the choice of a frame,
-that is, of an origin and a basis (see Proposition~\ref{prop:frames}).
 
 \paragraph{Norm, balls and derivatives.}
 The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
@@ -711,10 +791,6 @@ plane has the equation
 z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
   + \pd{f}{y}(x_0, y_0)(y - y_0).
 \]
-% the two climbs and Figure 4 on one page
-\pagebreak
-
-\noindent
 This plane passes through $P_0$ and has the same slopes as $f$ at the point
 $(x_0, y_0)$: $\pd{f}{x}(x_0, y_0)$ in the direction of $x$ and
 $\pd{f}{y}(x_0, y_0)$ in the direction of $y$. The displacement
@@ -724,16 +800,19 @@ Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
 \Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
 \Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
 \]
-that is, by two climbs, one for each leg of the staircase
-(Figure~\ref{fig:tangent3d}, left). This rise is exactly the difference of
-height between $P_0$ and the point of the tangent plane above $R$. In a given
-direction, a plane has the same slope at all its points. Therefore the slope of
-the second climb, which starts above $Q$, is still the slope of $f$ at
-$P = (x_0, y_0)$ in the direction of $y$, that is, $\pd{f}{y}(P)$. The graph is
-in general not a plane: its slope above $Q$ in the direction of $y$ is
-$\pd{f}{y}(Q)$. The graph rises by
-$\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The vertical plane
-through $P$, $R$ and $P_0$ shows both rises (Figure~\ref{fig:tangent3d}, right).
+that is, by two climbs, one for each leg of the staircase. This rise is exactly
+the difference of height between $P_0$ and the point of the tangent plane above
+$R$. In a given direction, a plane has the same slope at all its points.
+Therefore the slope of the second climb, which starts above $Q$, is still the
+slope of $f$ at $P = (x_0, y_0)$ in the direction of $y$, that is,
+$\pd{f}{y}(P)$.
+
+\pagebreak % this paragraph and Figure 4 on one page
+Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
+not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
+graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The
+vertical plane through $P$, $R$ and $P_0$ shows both rises
+(Figure~\ref{fig:tangent3d}, right).
 
 \begin{figure}[H]
 \noindent
@@ -930,6 +1009,7 @@ column is divided by about $10$: it tends to $0$. (Rounded values.)}
 % ============================================================================
 % SECTION 2: GRADED COUNTEREXAMPLES
 % ============================================================================
+\clearpage
 \section{A Graded Sequence of Counterexamples at the Origin}
 \label{sec:counterexamples}
 
