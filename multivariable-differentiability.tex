@@ -236,7 +236,7 @@ in this basis is the $n \times 1$ matrix of its coordinates:
 \[
 \bm{h} = c_1\bm{b}_1 + \dots + c_n\bm{b}_n
 \;\longmapsto\;
-\begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix}.
+\begin{bmatrix} c_1 \\ \vdots \\ c_n \end{bmatrix}.
 \]
 This map from the vector space $\R^n$ to the space of $n \times 1$ matrices is
 one-to-one and onto. The coordinates of $\bm{h} + \bm{k}$ are the sums of the
@@ -290,9 +290,9 @@ point $\pt{a} = (2,3)$ are the same tuple, but
 \qquad\text{and}\qquad
 \pt{a} - \pt{o} = (1,3) = 1\,\bm{b}_1 + 2\,\bm{b}_2.
 \]
-The column of $\bm{h}$ is therefore $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ in
+The column of $\bm{h}$ is therefore $\begin{bmatrix} 2 \\ 1 \end{bmatrix}$ in
 the new basis, whereas the column of $\pt{a}$ is
-$\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ in the new frame:
+$\begin{bmatrix} 1 \\ 2 \end{bmatrix}$ in the new frame:
 in another frame, a vector and a point with the same tuple can have different
 columns.
 
@@ -362,36 +362,36 @@ $\pt{b}$ and $\pt{a}$.
 
 For example, take again the frame with $\pt{o} = (1,0)$, $\bm{b}_1 = (1,1)$,
 $\bm{b}_2 = (0,1)$, the point $\pt{a} = (2,3)$ and the vector $\bm{h} = (2,3)$.
-Their columns in this frame are $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and
-$\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+Their columns in this frame are $\begin{bmatrix} 1 \\ 2 \end{bmatrix}$ and
+$\begin{bmatrix} 2 \\ 1 \end{bmatrix}$.
 \begin{itemize}
     \item \emph{Add, then take the column.} The point
     $\pt{b} = \pt{a} + \bm{h} = (4,6)$ satisfies
     $\pt{b} - \pt{o} = (3,6) = 3\,\bm{b}_1 + 3\,\bm{b}_2$. The column of
-    $\pt{b}$ is therefore $\begin{pmatrix} 3 \\ 3 \end{pmatrix}$.
+    $\pt{b}$ is therefore $\begin{bmatrix} 3 \\ 3 \end{bmatrix}$.
     \item \emph{Take the columns, then add.} We find the same column (drawing
     below, left):
     \[
-    \begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 2 \\ 1 \end{pmatrix}
-    = \begin{pmatrix} 3 \\ 3 \end{pmatrix}.
+    \begin{bmatrix} 1 \\ 2 \end{bmatrix} + \begin{bmatrix} 2 \\ 1 \end{bmatrix}
+    = \begin{bmatrix} 3 \\ 3 \end{bmatrix}.
     \]
     \item \emph{The difference of two points.} The columns of $\pt{b}$ and
     $\pt{a}$ give the column of the vector $\pt{b} - \pt{a} = \bm{h}$:
     \[
-    \begin{pmatrix} 3 \\ 3 \end{pmatrix} - \begin{pmatrix} 1 \\ 2 \end{pmatrix}
-    = \begin{pmatrix} 2 \\ 1 \end{pmatrix}.
+    \begin{bmatrix} 3 \\ 3 \end{bmatrix} - \begin{bmatrix} 1 \\ 2 \end{bmatrix}
+    = \begin{bmatrix} 2 \\ 1 \end{bmatrix}.
     \]
 \end{itemize}
 For the \emph{sum of two points} this fails. We add the columns of $\pt{a}$ and
 $\pt{b}$ in the two frames:
 \begin{align*}
 \text{standard frame:}\quad &
-\begin{pmatrix} 2 \\ 3 \end{pmatrix} + \begin{pmatrix} 4 \\ 6 \end{pmatrix}
-= \begin{pmatrix} 6 \\ 9 \end{pmatrix},
+\begin{bmatrix} 2 \\ 3 \end{bmatrix} + \begin{bmatrix} 4 \\ 6 \end{bmatrix}
+= \begin{bmatrix} 6 \\ 9 \end{bmatrix},
 &&\text{the column of } \ptzero + 6\,\bm{e}_1 + 9\,\bm{e}_2 = (6,9);\\
 \text{new frame:}\quad &
-\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ 3 \end{pmatrix}
-= \begin{pmatrix} 4 \\ 5 \end{pmatrix},
+\begin{bmatrix} 1 \\ 2 \end{bmatrix} + \begin{bmatrix} 3 \\ 3 \end{bmatrix}
+= \begin{bmatrix} 4 \\ 5 \end{bmatrix},
 &&\text{the column of } \pt{o} + 4\,\bm{b}_1 + 5\,\bm{b}_2 = (5,9).
 \end{align*}
 The two frames give two different points (drawing below, right). This is why
@@ -466,19 +466,18 @@ $L\bm{e}_2 = 1$, and
 L\bm{h} = 4 \cdot 2 + 3 = 11,
 \qquad
 [L]\,[\bm{h}]
-= \begin{pmatrix} 4 & 1 \end{pmatrix}\begin{pmatrix} 2 \\ 3 \end{pmatrix}
-= \begin{pmatrix} 11 \end{pmatrix}.
+= \begin{bmatrix} 4 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}
+= \begin{bmatrix} 11 \end{bmatrix}.
 \]
 On the left, the linear map acts on the vector, without any matrix. On the
 right, two matrices are multiplied, and the result is a $1 \times 1$ matrix,
 which we identify with its entry.
 
-For convenience we omit the brackets. Thus $Df(\pt{a})\,\bm{h}$ denotes the
-value of the linear map $Df(\pt{a})$ at the vector $\bm{h}$, and also the
-product of the matrix of $Df(\pt{a})$ and the column of $\bm{h}$. In
-the same way we write
-$\bm{h} = \left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right)$ instead of
-$[\bm{h}] = \left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right)$, and also
+For convenience we write $L$ and $\bm{h}$ also for the matrix $[L]$ and the
+column $[\bm{h}]$. Thus $Df(\pt{a})\,\bm{h}$ denotes the value of the linear map
+$Df(\pt{a})$ at the vector $\bm{h}$, and also the product of the matrix of
+$Df(\pt{a})$ and the column of $\bm{h}$. In the same way we write
+$\bm{h} = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, and also
 for points. A linear map does not act on points; but in a formula such as
 $S(\pt{x}) = C\pt{x} + \bm{d}$ with a matrix $C$, or
 $\bm{a}\cdot\pt{x} = a_1x_1 + \dots + a_nx_n$, the letter $\pt{x}$ denotes the
@@ -487,10 +486,11 @@ column of the point $\pt{x}$ in the standard frame.
 The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
 of a column $\bm{u}$ is a row, also written in bold. The product
 $\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix, whose only entry is the scalar
-$u_1v_1 + \dots + u_nv_n$, the dot product $\bm{u}\cdot\bm{v}$. As above, we
-write $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. To save space, the column of
-$\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$. Here, and on the left of a
-matrix, $(h_1, \dots, h_n)$ is a row.
+$u_1v_1 + \dots + u_nv_n$, the dot product $\bm{u}\cdot\bm{v}$.
+We write
+$\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. \textbf{Matrices have square brackets,
+and rows have no commas:} $\begin{bmatrix} 4 & 1 \end{bmatrix}$ is a matrix, and
+$(4, 1)$ is a tuple, that is, a point or a vector.
 
 \paragraph{Norm, balls and derivatives.}
 The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
@@ -679,17 +679,16 @@ z'(t) = \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
       + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t),
 \end{equation}
 which is often abbreviated to
-$\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this
-short form one must remember that both partial derivatives are taken at the
-\emph{same} point $\bigl(x(t), y(t)\bigr)$.
-In \textbf{matrix form}, the formula is the product of a row, the matrix of the linear map
-$Df(x,y)$, which contains the slopes of $f$, and a column, the velocity of the
-curve:
+$\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this short
+form one must remember that both partial derivatives are taken at the
+\emph{same} point $\bigl(x(t), y(t)\bigr)$. In \textbf{matrix form}, the formula
+is the product of a row, the matrix of the linear map $Df(x,y)$, which contains
+the slopes of $f$, and a column, the velocity of the curve:
 \[
 z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
-Df(x,y) = \begin{pmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{pmatrix},
+Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
 \qquad
-\bm{r}'(t) = \begin{pmatrix} x'(t) \\ y'(t) \end{pmatrix}.
+\bm{r}'(t) = \begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix}.
 \]
 
 Now fix a value $t_1 \in I$. The velocity $\bm{r}'(t_1)$ is a vector. In a
@@ -876,8 +875,8 @@ y'(t) &= 3, & y'(1) &= 3.
 The $x$-channel contributes $4 \cdot 2 = 8$ and the $y$-channel
 $1 \cdot 3 = 3$; therefore~\eqref{eq:chain2d} gives $z'(1) = 8 + 3 = 11$. In
 matrix
-form, $z'(1) = \begin{pmatrix} 4 & 1 \end{pmatrix}
-\left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right)
+form, $z'(1) = \begin{bmatrix} 4 & 1 \end{bmatrix}
+\left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]
 = 4\cdot 2 + 1\cdot 3 = 11$.
 A direct computation agrees: $z(t) = (t^2)^2(3t - 1) = 3t^5 - t^4$, so
 $z'(t) = 15t^4 - 4t^3$ and $z'(1) = 15 - 4 = 11$.
@@ -944,14 +943,14 @@ continuous at $t$. Therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and
 both legs lie in this disk. Adding and subtracting $f(Q)$ gives
 \[
 z(t+\Delta t) - z(t) = f(R) - f(P)
-= \bigl[f(Q) - f(P)\bigr] + \bigl[f(R) - f(Q)\bigr].
+= \bigl(f(Q) - f(P)\bigr) + \bigl(f(R) - f(Q)\bigr).
 \]
 
 \paragraph{The idea.} Only $x$ changes on the first leg, which starts at $P$.
-For a small $\Delta x$, the first bracket is therefore about
+For a small $\Delta x$, the first difference is therefore about
 $\pd{f}{x}(P)\,\Delta x$: the slope of $f$ at $P$ in the direction of $x$, times
 $\Delta x$. Only $y$ changes on the second leg. This leg starts at $Q$, not at
-$P$; the second bracket is therefore about $\pd{f}{y}(Q)\,\Delta y$, with the
+$P$; the second difference is therefore about $\pd{f}{y}(Q)\,\Delta y$, with the
 slope of $f$ at $Q$ in the direction of $y$. But the chain rule contains the
 slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 \emph{and at the other points of the second leg} tend to $\pd{f}{y}(P)$ when
@@ -982,7 +981,7 @@ from $2.42$ to $2.662$ for $\Delta t = 0.1$. The figure compares the vectors
 \bm{w} = \bigl(0,\ \Delta y,\ \pd{f}{y}(P)\,\Delta y\bigr).
 \]
 The rises of $\bm{v}_1$ and $\bm{v}_2$, that is, their third components, are the
-approximate values of the two brackets. The chain rule replaces the rise of
+approximate values of the two differences. The chain rule replaces the rise of
 $\bm{v}_2$ by the rise of $\bm{w}$.
 
 \begin{figure}[H]
@@ -1971,7 +1970,7 @@ $L$ as in Definition~\ref{def:diff_scalar}. Then:
 \item for every unit vector $\bm{u}$, the directional derivative
 $D_{\bm{u}}f(\pt{a})$ exists and equals $L(\bm{u})$;
 \item all partial derivatives of $f$ exist at $\pt{a}$, and for every
-$\bm{h} = (h_1, \dots, h_n)^{\T}$,
+$\bm{h} = (h_1, \dots, h_n)$,
 \[
 L(\bm{h}) = \sum_{j=1}^n \pd{f}{x_j}(\pt{a})\,h_j;
 \]
@@ -2016,7 +2015,7 @@ $f(\pt{a} + \bm{h}) \to f(\pt{a})$, so $f$ is continuous at $\pt{a}$.
 When all partial derivatives of $f$ exist at $\pt{a}$, the vector
 \[
 \grad f(\pt{a}) = \Bigl(\pd{f}{x_1}(\pt{a}), \dots,
-\pd{f}{x_n}(\pt{a})\Bigr)^{\T}
+\pd{f}{x_n}(\pt{a})\Bigr)
 \]
 is called the \textbf{gradient} of $f$ at $\pt{a}$. With it,
 Proposition~\ref{prop:consequences} reads
@@ -2027,8 +2026,8 @@ differentiability there is therefore only one map $L$ to try.
 The transpose of the gradient is the $1 \times n$ matrix
 \[
 Df(\pt{a}) := \grad f(\pt{a})^{\T}
-= \begin{pmatrix} \pd{f}{x_1}(\pt{a}) & \cdots & \pd{f}{x_n}(\pt{a})
-\end{pmatrix}, \qquad\text{so that}\qquad L(\bm{h}) = Df(\pt{a})\,\bm{h}.
+= \begin{bmatrix} \pd{f}{x_1}(\pt{a}) & \cdots & \pd{f}{x_n}(\pt{a})
+\end{bmatrix}, \qquad\text{so that}\qquad L(\bm{h}) = Df(\pt{a})\,\bm{h}.
 \]
 If $f$ is differentiable at $\pt{a}$, the linear map $L$ itself is called the
 \textbf{derivative} of $f$ at $\pt{a}$. As announced in the Conventions, it is
@@ -2038,9 +2037,9 @@ but
 play different roles. The row is the matrix of $L$, which is defined without any
 dot product. The gradient is the vector that represents $L$ \emph{by means of}
 the dot product; with another scalar product it would be another vector. For
-example, $L(\bm{h}) = 4h_1 + h_2$ is $(4,1)^{\T}\cdot\bm{h}$, but for the scalar
+example, $L(\bm{h}) = 4h_1 + h_2$ is $(4,1)\cdot\bm{h}$, but for the scalar
 product $\langle\bm{u}, \bm{v}\rangle = u_1v_1 + 4u_2v_2$ it is
-$\langle(4,\frac14)^{\T}, \bm{h}\rangle$.
+$\langle(4,\frac14), \bm{h}\rangle$.
 
 \begin{remark}[The case $n = 1$]\label{rem:onevar}
 For a function of one variable the word ``differentiable'' keeps its usual
@@ -2065,7 +2064,7 @@ therefore~\eqref{eq:little_o_scalar} holds.
 \Needspace{11.5cm} % the example and its figure on one page
 \begin{example}[The definition at work]\label{ex:product}
 Let $f(x,y) = xy$ and $\pt{a} = (a_1, a_2)$. The gradient is
-$\grad f(\pt{a}) = (a_2, a_1)^{\T}$, and
+$\grad f(\pt{a}) = (a_2, a_1)$, and
 \[
 \rho(\bm{h}) = (a_1 + h_1)(a_2 + h_2) - a_1a_2 - (a_2h_1 + a_1h_2) = h_1h_2.
 \]
@@ -2150,7 +2149,7 @@ With Definition~\ref{def:diff_scalar} we can prove the chain rule assuming
 even if its partial derivatives are not continuous there.
 
 \begin{theorem}[Chain Rule for Differentiable Functions]\label{thm:chain_scalar}
-Let $U \subseteq \R^n$ be open, let $\bm{r} = (r_1, \dots, r_n)^{\T}\colon I
+Let $U \subseteq \R^n$ be open, let $\bm{r} = (r_1, \dots, r_n)\colon I
 \to U$ be defined on an open interval $I$ and differentiable at $t_0 \in I$,
 with $\bm{r}(t_0) = \pt{a}$, and let $f\colon U \to \R$ be differentiable at
 $\pt{a}$. Then $z(t) = f\bigl(\bm{r}(t)\bigr)$ is differentiable at $t_0$, and
@@ -2570,14 +2569,14 @@ $\pt{a} = \bm{r}(t_0)$: it is the point where the first approximation arrives,
 and where the second one must be attached.
 
 \begin{example}[The affine approximations with numbers]\label{ex:affine}
-Take again $f(x,y) = x^2y$ and $\bm{r}(t) = (t^2,\ 3t-1)^{\T}$ from
+Take again $f(x,y) = x^2y$ and $\bm{r}(t) = (t^2,\ 3t-1)$ from
 Example~\ref{ex:chain_numbers}, at $t_0 = 1$. There $\pt{a} = \bm{r}(1) =
-(1,2)^{\T}$, $f(\pt{a}) = 2$, $\bm{r}'(1) = (2,3)^{\T}$ and
-$Df(\pt{a}) = \begin{pmatrix} 4 & 1 \end{pmatrix}$. With $\tau = t - 1$,
+(1,2)$, $f(\pt{a}) = 2$, $\bm{r}'(1) = (2,3)$ and
+$Df(\pt{a}) = \begin{bmatrix} 4 & 1 \end{bmatrix}$. With $\tau = t - 1$,
 \begin{align*}
-\mathcal{A}_1\bm{r}(t) &= \begin{pmatrix} 1 \\ 2 \end{pmatrix}
-+ (t-1)\begin{pmatrix} 2 \\ 3 \end{pmatrix}
-= \begin{pmatrix} 2t - 1 \\ 3t - 1 \end{pmatrix}, \\
+\mathcal{A}_1\bm{r}(t) &= \begin{bmatrix} 1 \\ 2 \end{bmatrix}
++ (t-1)\begin{bmatrix} 2 \\ 3 \end{bmatrix}
+= \begin{bmatrix} 2t - 1 \\ 3t - 1 \end{bmatrix}, \\
 \mathcal{A}_{\pt{a}}f(x,y) &= 2 + 4(x-1) + 1(y-2) = 4x + y - 4.
 \end{align*}
 Their composite is $4(2t-1) + (3t-1) - 4 = 11t - 9 = 2 + 11(t-1)$. This is the
@@ -2587,21 +2586,21 @@ $z'(1) = 11$ (Figure~\ref{fig:affine}).
 Affine maps have a matrix form too, if we add an entry $1$ below the
 coordinates of each point:
 \[
-\underbrace{\begin{pmatrix} 4 & 1 & -4 \\ 0 & 0 & 1 \end{pmatrix}}
+\underbrace{\begin{bmatrix} 4 & 1 & -4 \\ 0 & 0 & 1 \end{bmatrix}}
 _{\mathcal{A}_{\pt{a}}f}
-\underbrace{\begin{pmatrix} 2 & -1 \\ 3 & -1 \\ 0 & 1 \end{pmatrix}}
+\underbrace{\begin{bmatrix} 2 & -1 \\ 3 & -1 \\ 0 & 1 \end{bmatrix}}
 _{\mathcal{A}_1\bm{r}}
-= \underbrace{\begin{pmatrix} 11 & -9 \\ 0 & 1 \end{pmatrix}}
+= \underbrace{\begin{bmatrix} 11 & -9 \\ 0 & 1 \end{bmatrix}}
 _{\mathcal{A}_1(f \circ \bm{r})}, \qquad
-\begin{pmatrix} 11 & -9 \\ 0 & 1 \end{pmatrix}
-\begin{pmatrix} t \\ 1 \end{pmatrix}
-= \begin{pmatrix} 11t - 9 \\ 1 \end{pmatrix}.
+\begin{bmatrix} 11 & -9 \\ 0 & 1 \end{bmatrix}
+\begin{bmatrix} t \\ 1 \end{bmatrix}
+= \begin{bmatrix} 11t - 9 \\ 1 \end{bmatrix}.
 \]
 In each matrix the last column contains the constant terms, and the last row
 reproduces the entry $1$. The block of the linear parts is the chain rule in
 matrix form:
-$\begin{pmatrix} 4 & 1 \end{pmatrix}
-\left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right) = 11$.
+$\begin{bmatrix} 4 & 1 \end{bmatrix}
+\left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right] = 11$.
 \end{example}
 
 \begin{figure}[H]
@@ -2679,7 +2678,7 @@ point of $U$.
 The idea is the staircase of Figure~\ref{fig:staircase}, with one leg for each
 of the $n$ coordinates. Choose $s > 0$ such that the partial derivatives exist
 on $\ball{\pt{a}}{s} \subseteq U$, and let
-$\bm{h} = (h_1, \dots, h_n)^{\T}$ with $0 < \norm{\bm{h}} < s$.
+$\bm{h} = (h_1, \dots, h_n)$ with $0 < \norm{\bm{h}} < s$.
 
 \emph{Step 1: the corners.} Set $\pt{a}_0 := \pt{a}$ and
 \[
@@ -3042,14 +3041,14 @@ The subscripts recall in which space each norm is taken; we omit them when no
 confusion is possible.
 
 \begin{proposition}[Components and the Jacobian Matrix]\label{prop:jacobian}
-Write $\bm{f}(\pt{x}) = \bigl(f_1(\pt{x}), \dots, f_m(\pt{x})\bigr)^{\T}$. The
+Write $\bm{f}(\pt{x}) = \bigl(f_1(\pt{x}), \dots, f_m(\pt{x})\bigr)$. The
 map $\bm{f}$ is differentiable at $\pt{a}$ if and only if each component
 $f_i\colon U \to \R$ is differentiable at $\pt{a}$. In that case the linear map
 $L$ of~\eqref{eq:little_o_vector} is unique, and
 $L(\bm{h}) = D\bm{f}(\pt{a})\,\bm{h}$ with the $m \times n$ \textbf{Jacobian
 matrix}
 \[
-D\bm{f}(\pt{a}) = \begin{pmatrix}
+D\bm{f}(\pt{a}) = \begin{bmatrix}
 \pd{f_1}{x_1}(\pt{a}) & \pd{f_1}{x_2}(\pt{a}) & \cdots
 & \pd{f_1}{x_n}(\pt{a}) \\[1.2ex]
 \pd{f_2}{x_1}(\pt{a}) & \pd{f_2}{x_2}(\pt{a}) & \cdots
@@ -3057,14 +3056,14 @@ D\bm{f}(\pt{a}) = \begin{pmatrix}
 \vdots & \vdots & \ddots & \vdots \\
 \pd{f_m}{x_1}(\pt{a}) & \pd{f_m}{x_2}(\pt{a}) & \cdots
 & \pd{f_m}{x_n}(\pt{a})
-\end{pmatrix}
-= \begin{pmatrix} \grad f_1(\pt{a})^{\T} \\[0.4ex] \grad f_2(\pt{a})^{\T} \\
-\vdots \\ \grad f_m(\pt{a})^{\T} \end{pmatrix}.
+\end{bmatrix}
+= \begin{bmatrix} \grad f_1(\pt{a})^{\T} \\[0.4ex] \grad f_2(\pt{a})^{\T} \\
+\vdots \\ \grad f_m(\pt{a})^{\T} \end{bmatrix}.
 \]
 \end{proposition}
 
 \begin{proof}
-Every $\bm{v} = (v_1, \dots, v_m)^{\T} \in \R^m$ satisfies
+Every $\bm{v} = (v_1, \dots, v_m) \in \R^m$ satisfies
 \begin{equation}\label{eq:components}
 \abs{v_i} \le \norm{\bm{v}} \le \abs{v_1} + \dots + \abs{v_m}
 \qquad (i = 1, \dots, m),
@@ -3094,22 +3093,22 @@ $\pt{a}$ is continuous at $\pt{a}$
 differentiable at every point of $U$ (Theorem~\ref{thm:c1_implies_diff}).
 
 \begin{example}[A Jacobian matrix with three rows]\label{ex:jacobian_small}
-Let $\bm{f}\colon \R^2 \to \R^3$, $\bm{f}(x,y) = (x^2y,\ xy,\ x+y)^{\T}$. There
+Let $\bm{f}\colon \R^2 \to \R^3$, $\bm{f}(x,y) = (x^2y,\ xy,\ x+y)$. There
 are three components and two variables, so the Jacobian matrix has three rows
 and two columns:
 \[
-D\bm{f}(x,y) = \begin{pmatrix} 2xy & x^2 \\ y & x \\ 1 & 1 \end{pmatrix},
+D\bm{f}(x,y) = \begin{bmatrix} 2xy & x^2 \\ y & x \\ 1 & 1 \end{bmatrix},
 \qquad
-D\bm{f}(1,2) = \begin{pmatrix} 4 & 1 \\ 2 & 1 \\ 1 & 1 \end{pmatrix}.
+D\bm{f}(1,2) = \begin{bmatrix} 4 & 1 \\ 2 & 1 \\ 1 & 1 \end{bmatrix}.
 \]
 The first row is the row $Df(1,2)$ of $f(x,y) = x^2y$ in
-Example~\ref{ex:chain_numbers}. For $\bm{h} = (0.1, 0)^{\T}$ the linear map
-gives $D\bm{f}(1,2)\,\bm{h} = (0.4,\ 0.2,\ 0.1)^{\T}$. The true increment is
+Example~\ref{ex:chain_numbers}. For $\bm{h} = (0.1, 0)$ the linear map
+gives $D\bm{f}(1,2)\,\bm{h} = (0.4,\ 0.2,\ 0.1)$. The true increment is
 \[
-\bm{f}(1.1, 2) - \bm{f}(1,2) = (2.42,\ 2.2,\ 3.1)^{\T} - (2,\ 2,\ 3)^{\T}
-= (0.42,\ 0.2,\ 0.1)^{\T};
+\bm{f}(1.1, 2) - \bm{f}(1,2) = (2.42,\ 2.2,\ 3.1) - (2,\ 2,\ 3)
+= (0.42,\ 0.2,\ 0.1);
 \]
-the remainder is $(0.02,\ 0,\ 0)^{\T}$.
+the remainder is $(0.02,\ 0,\ 0)$.
 \end{example}
 
 \subsection{General Matrix Chain Rule via Operator Norms}\label{sec:genchain}
@@ -3152,9 +3151,9 @@ The next example shows that the vector that is stretched most need not be one of
 the $\bm{e}_j$.
 
 \begin{example}[The largest stretching]\label{ex:opnorm}
-Let $A = \left(\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right)$. The
-unit vectors of $\R^2$ are the $\bm{v} = (\cos t, \sin t)^{\T}$, and
-$A\bm{v} = (\cos t + \sin t,\ \sin t)^{\T}$. Therefore
+Let $A = \left[\begin{smallmatrix} 1 & 1 \\ 0 & 1 \end{smallmatrix}\right]$. The
+unit vectors of $\R^2$ are the $\bm{v} = (\cos t, \sin t)$, and
+$A\bm{v} = (\cos t + \sin t,\ \sin t)$. Therefore
 \[
 \norm{A\bm{v}}^2 = (\cos t + \sin t)^2 + \sin^2 t
 = 1 + 2\sin t\cos t + \sin^2 t
@@ -3397,38 +3396,38 @@ $\R^n$ and $\R^m$.
 Consider $\R^2 \xrightarrow{\ \bm{f}\ } \R^2 \xrightarrow{\ \bm{g}\ } \R^2$
 given by
 \[
-\bm{f}(u,v) = \begin{pmatrix} r(u,v) \\ \theta(u,v) \end{pmatrix}
-= \begin{pmatrix} u^2 + v^2 \\ 2u - v \end{pmatrix}, \qquad
-\bm{g}(r,\theta) = \begin{pmatrix} x(r,\theta) \\ y(r,\theta) \end{pmatrix}
-= \begin{pmatrix} r\cos\theta \\ r\sin\theta \end{pmatrix}.
+\bm{f}(u,v) = \begin{bmatrix} r(u,v) \\ \theta(u,v) \end{bmatrix}
+= \begin{bmatrix} u^2 + v^2 \\ 2u - v \end{bmatrix}, \qquad
+\bm{g}(r,\theta) = \begin{bmatrix} x(r,\theta) \\ y(r,\theta) \end{bmatrix}
+= \begin{bmatrix} r\cos\theta \\ r\sin\theta \end{bmatrix}.
 \]
 Both maps are $C^1$, and their Jacobian matrices are
 \[
-D\bm{f}(u,v) = \begin{pmatrix} 2u & 2v \\ 2 & -1 \end{pmatrix}, \qquad
-D\bm{g}(r,\theta) = \begin{pmatrix} \cos\theta & -r\sin\theta \\
-\sin\theta & r\cos\theta \end{pmatrix}.
+D\bm{f}(u,v) = \begin{bmatrix} 2u & 2v \\ 2 & -1 \end{bmatrix}, \qquad
+D\bm{g}(r,\theta) = \begin{bmatrix} \cos\theta & -r\sin\theta \\
+\sin\theta & r\cos\theta \end{bmatrix}.
 \]
 At $(u_0, v_0) = (1,2)$ we have
-$\bm{f}(1,2) = (1^2 + 2^2,\ 2\cdot 1 - 2)^{\T} = (5, 0)^{\T}$, that is
+$\bm{f}(1,2) = (1^2 + 2^2,\ 2\cdot 1 - 2) = (5, 0)$, that is
 $(r_0, \theta_0) = (5,0)$, and
 \[
-D\bm{f}(1,2) = \begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}, \qquad
-D\bm{g}(5,0) = \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}.
+D\bm{f}(1,2) = \begin{bmatrix} 2 & 4 \\ 2 & -1 \end{bmatrix}, \qquad
+D\bm{g}(5,0) = \begin{bmatrix} 1 & 0 \\ 0 & 5 \end{bmatrix}.
 \]
 By Theorem~\ref{thm:chain_vector},
 \[
 D(\bm{g} \circ \bm{f})(1,2) = D\bm{g}(5,0)\,D\bm{f}(1,2)
-= \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}
-\begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}
-= \begin{pmatrix} 2 & 4 \\ 10 & -5 \end{pmatrix}.
+= \begin{bmatrix} 1 & 0 \\ 0 & 5 \end{bmatrix}
+\begin{bmatrix} 2 & 4 \\ 2 & -1 \end{bmatrix}
+= \begin{bmatrix} 2 & 4 \\ 10 & -5 \end{bmatrix}.
 \]
-Let us test this on a small displacement $\bm{h} = (0.01, 0)^{\T}$. The linear
-map predicts the change $(2\cdot 0.01,\ 10\cdot 0.01)^{\T}
-= (0.02,\ 0.1)^{\T}$. The true values are
-$\bm{f}(1.01, 2) = (5.0201,\ 0.02)^{\T}$ and
-$(\bm{g}\circ\bm{f})(1.01,2) = (5.0201\cos 0.02,\ 5.0201\sin 0.02)^{\T}
-\approx (5.0191,\ 0.1004)^{\T}$, a change of about $(0.0191,\ 0.1004)^{\T}$
-from $(\bm{g}\circ\bm{f})(1,2) = (5,0)^{\T}$.
+Let us test this on a small displacement $\bm{h} = (0.01, 0)$. The linear
+map predicts the change $(2\cdot 0.01,\ 10\cdot 0.01)
+= (0.02,\ 0.1)$. The true values are
+$\bm{f}(1.01, 2) = (5.0201,\ 0.02)$ and
+$(\bm{g}\circ\bm{f})(1.01,2) = (5.0201\cos 0.02,\ 5.0201\sin 0.02)
+\approx (5.0191,\ 0.1004)$, a change of about $(0.0191,\ 0.1004)$
+from $(\bm{g}\circ\bm{f})(1,2) = (5,0)$.
 \end{example}
 
 The two matrices act one after the other on the unit square spanned by the
@@ -3495,7 +3494,7 @@ successive images of $\bm{e}_1$ and $\bm{e}_2$.}
 \begin{itemize}
 \item \textbf{Stage 1, $D\bm{f}(1,2)$, into the $(\Delta r, \Delta\theta)$
 plane.} The columns of the matrix are the images of the basis vectors:
-$\bm{e}_1 \mapsto (2,2)^{\T}$ and $\bm{e}_2 \mapsto (4,-1)^{\T}$. The square
+$\bm{e}_1 \mapsto (2,2)$ and $\bm{e}_2 \mapsto (4,-1)$. The square
 becomes a parallelogram of signed area
 $\det D\bm{f}(1,2) = 2\cdot(-1) - 4\cdot 2 = -10$: the area is multiplied by
 $10$, and the negative sign says that the orientation is reversed. Turning from
@@ -3503,7 +3502,7 @@ $\bm{e}_1$ to $\bm{e}_2$ is counterclockwise; turning from the image of
 $\bm{e}_1$ to the image of $\bm{e}_2$ is clockwise.
 \item \textbf{Stage 2, $D\bm{g}(5,0)$, into the $(\Delta x, \Delta y)$ plane.}
 This matrix keeps the first coordinate and multiplies the second by $r_0 = 5$:
-$(2,2)^{\T} \mapsto (2,10)^{\T}$ and $(4,-1)^{\T} \mapsto (4,-5)^{\T}$. The
+$(2,2) \mapsto (2,10)$ and $(4,-1) \mapsto (4,-5)$. The
 signed area becomes $\det D(\bm{g}\circ\bm{f})(1,2)
 = \det D\bm{g}(5,0)\cdot\det D\bm{f}(1,2) = 5\cdot(-10) = -50$.
 \end{itemize}
@@ -3583,20 +3582,25 @@ point $\pt{x}_{k-1}$.}
 \begin{example}[The polar composition from the left]\label{ex:reverse_polar}
 In Example~\ref{ex:polar_comp}, at $(u,v) = (1,2)$, we had
 \[
-D\bm{f}(1,2) = \begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}, \qquad
-D\bm{g}(5,0) = \begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix}.
+D\bm{f}(1,2) = \begin{bmatrix} 2 & 4 \\ 2 & -1 \end{bmatrix}, \qquad
+D\bm{g}(5,0) = \begin{bmatrix} 1 & 0 \\ 0 & 5 \end{bmatrix}.
 \]
-Take the row vector $(1,1)$, which selects the sum $x + y$ of the two outputs.
-From the left,
+Take the row $\begin{bmatrix} 1 & 1 \end{bmatrix}$, which selects the sum
+$x + y$ of the two outputs. From the left,
 \[
-(1,1)\begin{pmatrix} 1 & 0 \\ 0 & 5 \end{pmatrix} = (1,5), \qquad
-(1,5)\begin{pmatrix} 2 & 4 \\ 2 & -1 \end{pmatrix}
-= (1\cdot 2 + 5\cdot 2,\ 1\cdot 4 + 5\cdot(-1)) = (12,-1).
+\begin{bmatrix} 1 & 1 \end{bmatrix}
+\begin{bmatrix} 1 & 0 \\ 0 & 5 \end{bmatrix}
+= \begin{bmatrix} 1 & 5 \end{bmatrix}, \qquad
+\begin{bmatrix} 1 & 5 \end{bmatrix}
+\begin{bmatrix} 2 & 4 \\ 2 & -1 \end{bmatrix}
+= \begin{bmatrix} 1\cdot 2 + 5\cdot 2 & 1\cdot 4 + 5\cdot(-1) \end{bmatrix}
+= \begin{bmatrix} 12 & -1 \end{bmatrix}.
 \]
-Hence the gradient of $x + y$ with respect to $(u,v)$ is $(12,-1)^{\T}$. The
+Hence the gradient of $x + y$ with respect to $(u,v)$ is $(12,-1)$. The
 matrix $D\bm{g}(5,0)\,D\bm{f}(1,2)$ was not computed. Using this product gives
-the same result: $(1,1)\left(\begin{smallmatrix} 2 & 4 \\ 10 & -5
-\end{smallmatrix}\right) = (12,-1)$.
+the same result:
+$\begin{bmatrix} 1 & 1 \end{bmatrix}\left[\begin{smallmatrix} 2 & 4 \\ 10 & -5
+\end{smallmatrix}\right] = \begin{bmatrix} 12 & -1 \end{bmatrix}$.
 \end{example}
 
 \paragraph{The number of operations.}
@@ -3668,19 +3672,19 @@ $\bm{x}$.
 \begin{example}[Backpropagation through one layer]\label{ex:layer}
 Let $\sigma(s) = s^2$, chosen so that all numbers are exact, and
 \[
-C = \begin{pmatrix} 1 & 1 \\ 2 & -1 \end{pmatrix}, \quad
-\bm{d} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}, \quad
-\bm{x} = \begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad
+C = \begin{bmatrix} 1 & 1 \\ 2 & -1 \end{bmatrix}, \quad
+\bm{d} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad
+\bm{x} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad
 \mathcal{E}(\bm{y}) = \tfrac12(y_1 - 8)^2 + \tfrac12(y_2 - 3)^2.
 \]
-\emph{Forward pass.} $\bm{s} = C\bm{x} + \bm{d} = (1 + 2,\ 2 - 2 + 1)^{\T}
-= (3,1)^{\T}$ and $\bm{y} = (3^2, 1^2)^{\T} = (9,1)^{\T}$. The error is
+\emph{Forward pass.} $\bm{s} = C\bm{x} + \bm{d} = (1 + 2,\ 2 - 2 + 1)
+= (3,1)$ and $\bm{y} = (3^2, 1^2) = (9,1)$. The error is
 $\mathcal{E}(\bm{y}) = \frac12\cdot 1^2 + \frac12\cdot(-2)^2 = \frac52$.
 
 \emph{Backward pass.} Start with
-$\bm{v} = \grad\mathcal{E}(\bm{y}) = (y_1 - 8,\ y_2 - 3)^{\T}
-= (1,-2)^{\T}$. Since $\sigma'(s) = 2s$, we have
-$\bm{w} = (1\cdot 6,\ -2\cdot 2)^{\T} = (6,-4)^{\T}$. By
+$\bm{v} = \grad\mathcal{E}(\bm{y}) = (y_1 - 8,\ y_2 - 3)
+= (1,-2)$. Since $\sigma'(s) = 2s$, we have
+$\bm{w} = (1\cdot 6,\ -2\cdot 2) = (6,-4)$. By
 Theorem~\ref{thm:chain_vector}, the derivative of the error with respect to
 $x_j$ is
 \[
@@ -3688,17 +3692,17 @@ $x_j$ is
 = v_1\pd{y_1}{x_j} + v_2\pd{y_2}{x_j}.
 \]
 This is the derivative of $\bm{v}^{\T}\bm{y}$ when the vector
-$\bm{v} = (1,-2)^{\T}$ is kept fixed. The same holds for the variables $C_{ij}$
+$\bm{v} = (1,-2)$ is kept fixed. The same holds for the variables $C_{ij}$
 and $d_i$. Therefore Proposition~\ref{prop:layer} gives the derivatives of the
 error with respect to $\bm{x}$, $C$ and $\bm{d}$:
 \[
-C^{\T}\bm{w} = \begin{pmatrix} 1 & 2 \\ 1 & -1 \end{pmatrix}
-\begin{pmatrix} 6 \\ -4 \end{pmatrix}
-= \begin{pmatrix} -2 \\ 10 \end{pmatrix}, \qquad
-\bm{w}\bm{x}^{\T} = \begin{pmatrix} 6 \\ -4 \end{pmatrix}
-\begin{pmatrix} 1 & 2 \end{pmatrix}
-= \begin{pmatrix} 6 & 12 \\ -4 & -8 \end{pmatrix}, \qquad
-\bm{w} = \begin{pmatrix} 6 \\ -4 \end{pmatrix}.
+C^{\T}\bm{w} = \begin{bmatrix} 1 & 2 \\ 1 & -1 \end{bmatrix}
+\begin{bmatrix} 6 \\ -4 \end{bmatrix}
+= \begin{bmatrix} -2 \\ 10 \end{bmatrix}, \qquad
+\bm{w}\bm{x}^{\T} = \begin{bmatrix} 6 \\ -4 \end{bmatrix}
+\begin{bmatrix} 1 & 2 \end{bmatrix}
+= \begin{bmatrix} 6 & 12 \\ -4 & -8 \end{bmatrix}, \qquad
+\bm{w} = \begin{bmatrix} 6 \\ -4 \end{bmatrix}.
 \]
 In a network with several layers, the vector $C^{\T}\bm{w}$ is the starting
 vector $\bm{v}$ for the layer before.
@@ -3720,7 +3724,7 @@ proof needs two tools: a bound for increments, and a method for solving
 equations by iteration.
 
 The bound replaces the equality of the Mean Value Theorem, which fails for maps
-with values in $\R^m$, $m \ge 2$. For $\bm{\varphi}(t) = (\cos t, \sin t)^{\T}$
+with values in $\R^m$, $m \ge 2$. For $\bm{\varphi}(t) = (\cos t, \sin t)$
 we have $\bm{\varphi}(2\pi) - \bm{\varphi}(0) = \bm{0}$, but $\bm{\varphi}'(t)$
 has norm $1$ for every $t$: no intermediate point gives
 $\bm{\varphi}(2\pi) - \bm{\varphi}(0) = 2\pi\,\bm{\varphi}'(t)$. An inequality
@@ -4024,7 +4028,7 @@ $\ball{p_0}{s} = (\frac12, \frac32)$: for $p = 1.4$ the value $1.96$ is not in
 $W$.
 
 \begin{example}[Inverting the polar-to-Cartesian map]\label{ex:polar_inv}
-For $\bm{g}(r,\theta) = (r\cos\theta, r\sin\theta)^{\T}$ we have
+For $\bm{g}(r,\theta) = (r\cos\theta, r\sin\theta)$ we have
 $\det D\bm{g}(r,\theta) = \cos\theta\cdot r\cos\theta
 - (-r\sin\theta)\cdot\sin\theta = r(\cos^2\theta + \sin^2\theta) = r$. By
 Theorem~\ref{thm:inverse_fn}, $\bm{g}$ is locally invertible near every point
@@ -4032,29 +4036,29 @@ with $r > 0$ (Figure~\ref{fig:polar}), and the Jacobian matrix of the local
 inverse at the point $\bm{g}(r,\theta)$ is
 \[
 \bigl[D\bm{g}(r,\theta)\bigr]^{-1}
-= \frac{1}{r}\begin{pmatrix} r\cos\theta & r\sin\theta \\
--\sin\theta & \cos\theta \end{pmatrix}
-= \begin{pmatrix} \cos\theta & \sin\theta \\[0.6ex]
--\dfrac{\sin\theta}{r} & \dfrac{\cos\theta}{r} \end{pmatrix}
-= \begin{pmatrix} \hat{\bm{e}}_r^{\T} \\[0.8ex]
-\dfrac{1}{r}\,\hat{\bm{e}}_\theta^{\T} \end{pmatrix},
+= \frac{1}{r}\begin{bmatrix} r\cos\theta & r\sin\theta \\
+-\sin\theta & \cos\theta \end{bmatrix}
+= \begin{bmatrix} \cos\theta & \sin\theta \\[0.6ex]
+-\dfrac{\sin\theta}{r} & \dfrac{\cos\theta}{r} \end{bmatrix}
+= \begin{bmatrix} \hat{\bm{e}}_r^{\T} \\[0.8ex]
+\dfrac{1}{r}\,\hat{\bm{e}}_\theta^{\T} \end{bmatrix},
 \]
-where $\hat{\bm{e}}_r = (\cos\theta, \sin\theta)^{\T}$ and
-$\hat{\bm{e}}_\theta = (-\sin\theta, \cos\theta)^{\T}$ are the unit vectors in
+where $\hat{\bm{e}}_r = (\cos\theta, \sin\theta)$ and
+$\hat{\bm{e}}_\theta = (-\sin\theta, \cos\theta)$ are the unit vectors in
 the radial and in the tangential direction. A small displacement
-$\Delta\bm{x} = (\Delta x, \Delta y)^{\T}$ therefore changes the polar
+$\Delta\bm{x} = (\Delta x, \Delta y)$ therefore changes the polar
 coordinates by $\Delta r \approx \hat{\bm{e}}_r \cdot \Delta\bm{x}$, the radial
 component of the displacement, and
 $\Delta\theta \approx \frac{1}{r}\,\hat{\bm{e}}_\theta \cdot \Delta\bm{x}$, the
 tangential component (an arc length) divided by the radius.
 
-At $(r_0, \theta_0) = (5,0)$, applying the inverse matrix to $(2,10)^{\T}$
+At $(r_0, \theta_0) = (5,0)$, applying the inverse matrix to $(2,10)$
 gives
 \[
-\bigl[D\bm{g}(5,0)\bigr]^{-1} \begin{pmatrix} 2 \\ 10 \end{pmatrix}
-= \begin{pmatrix} 1 & 0 \\ 0 & \frac{1}{5} \end{pmatrix}
-\begin{pmatrix} 2 \\ 10 \end{pmatrix}
-= \begin{pmatrix} 2 \\ 2 \end{pmatrix},
+\bigl[D\bm{g}(5,0)\bigr]^{-1} \begin{bmatrix} 2 \\ 10 \end{bmatrix}
+= \begin{bmatrix} 1 & 0 \\ 0 & \frac{1}{5} \end{bmatrix}
+\begin{bmatrix} 2 \\ 10 \end{bmatrix}
+= \begin{bmatrix} 2 \\ 2 \end{bmatrix},
 \]
 the vector $D\bm{f}(1,2)\,\bm{e}_1$ of Example~\ref{ex:polar_comp}
 (red in the middle panel of Figure~\ref{fig:parallelograms}).
@@ -4128,18 +4132,18 @@ $D\bm{g}(\pt{p}_0)$ would be invertible.
 Theorem}
 
 When do $m$ equations $\bm{F}(\pt{x}, \pt{y}) = \ptzero$ determine $m$ unknowns
-$\pt{y}$ as functions of $\pt{x}$? Suppose first that $\bm{F}$ is given by two matrices,
-$\bm{F}(\pt{x}, \pt{y}) = M_{\pt{x}}\,\pt{x} + M_{\pt{y}}\,\pt{y}$ with an
-$m \times n$ matrix $M_{\pt{x}}$ and an $m \times m$ matrix $M_{\pt{y}}$. The
-equations read $M_{\pt{y}}\,\pt{y} = -M_{\pt{x}}\,\pt{x}$. If $M_{\pt{y}}$ is
-invertible, there is exactly one solution for each $\pt{x}$, namely
-$\pt{y} = -M_{\pt{y}}^{-1}M_{\pt{x}}\,\pt{x}$. The Implicit Function Theorem
-says that a $C^1$ map behaves in the same way near a solution.
+$\pt{y}$ as functions of $\pt{x}$? Suppose first that $\bm{F}$ is given by two
+matrices, $\bm{F}(\pt{x}, \pt{y}) = M_{\pt{x}}\,\pt{x} + M_{\pt{y}}\,\pt{y}$
+with an $m \times n$ matrix $M_{\pt{x}}$ and an $m \times m$ matrix
+$M_{\pt{y}}$. The equations read $M_{\pt{y}}\,\pt{y} = -M_{\pt{x}}\,\pt{x}$. If
+$M_{\pt{y}}$ is invertible, there is exactly one solution for each $\pt{x}$,
+namely $\pt{y} = -M_{\pt{y}}^{-1}M_{\pt{x}}\,\pt{x}$. The Implicit Function
+Theorem says that a $C^1$ map behaves in the same way near a solution.
 
 For a map $\bm{F}$ of $(\pt{x}, \pt{y}) \in \R^n \times \R^m$ with values in
 $\R^m$, we split the Jacobian matrix into two blocks,
 \[
-D\bm{F} = \begin{pmatrix} D_{\pt{x}}\bm{F} & D_{\pt{y}}\bm{F} \end{pmatrix},
+D\bm{F} = \begin{bmatrix} D_{\pt{x}}\bm{F} & D_{\pt{y}}\bm{F} \end{bmatrix},
 \qquad
 D_{\pt{x}}\bm{F} = \Bigl(\pd{F_i}{x_j}\Bigr) \text{ of size } m \times n,
 \qquad
@@ -4180,10 +4184,10 @@ $\bm{\Phi}(\pt{x}, \pt{y}) := \bigl(\pt{x}, \bm{F}(\pt{x}, \pt{y})\bigr)$. It is
 $C^1$, $\bm{\Phi}(\pt{x}_0, \pt{y}_0) = (\pt{x}_0, \ptzero)$, and its
 $(n+m)\times(n+m)$ Jacobian matrix is block lower-triangular:
 \[
-D\bm{\Phi}(\pt{x}_0, \pt{y}_0) = \begin{pmatrix}
+D\bm{\Phi}(\pt{x}_0, \pt{y}_0) = \begin{bmatrix}
 I_n & 0 \\
 D_{\pt{x}}\bm{F}(\pt{x}_0, \pt{y}_0) & D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)
-\end{pmatrix}.
+\end{bmatrix}.
 \]
 Its determinant is
 $\det I_n \cdot \det D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0) =
@@ -4303,8 +4307,8 @@ with $\pt{x} \mapsto (\pt{x}, \bm{\phi}(\pt{x}))$, whose Jacobian matrix has the
 blocks $I_n$ and $D\bm{\phi}$, one above the other. By
 Theorem~\ref{thm:chain_vector},
 \[
-0 = \begin{pmatrix} D_{\pt{x}}\bm{F} & D_{\pt{y}}\bm{F} \end{pmatrix}
-\begin{pmatrix} I_n \\ D\bm{\phi}(\pt{x}_0) \end{pmatrix}
+0 = \begin{bmatrix} D_{\pt{x}}\bm{F} & D_{\pt{y}}\bm{F} \end{bmatrix}
+\begin{bmatrix} I_n \\ D\bm{\phi}(\pt{x}_0) \end{bmatrix}
 = D_{\pt{x}}\bm{F}(\pt{x}_0, \pt{y}_0)
 + D_{\pt{y}}\bm{F}(\pt{x}_0, \pt{y}_0)\,D\bm{\phi}(\pt{x}_0).
 \]
@@ -4338,8 +4342,8 @@ in agreement with $\phi'(x) = \frac{-x}{\sqrt{25 - x^2}}$ at $x = 3$. The same
 number is the bottom-left entry of
 \[
 \bigl[D\bm{\Phi}(3,4)\bigr]^{-1}
-= \begin{pmatrix} 1 & 0 \\ 6 & 8 \end{pmatrix}^{-1}
-= \begin{pmatrix} 1 & 0 \\ -\frac{3}{4} & \frac{1}{8} \end{pmatrix},
+= \begin{bmatrix} 1 & 0 \\ 6 & 8 \end{bmatrix}^{-1}
+= \begin{bmatrix} 1 & 0 \\ -\frac{3}{4} & \frac{1}{8} \end{bmatrix},
 \]
 which is $\pd{\psi}{x}(3,0) = \phi'(3)$.
 
@@ -4388,31 +4392,31 @@ exchanged gives $x = \sqrt{25 - y^2}$ near $(5,0)$.
 
 \begin{example}[A system of two equations]\label{ex:system}
 Theorem~\ref{thm:implicit_fn} covers systems. Take $n = 1$ and $m = 2$: one
-variable $x$, two unknowns $\pt{y} = (y_1, y_2)^{\T}$, and the two equations
+variable $x$, two unknowns $\pt{y} = (y_1, y_2)$, and the two equations
 \[
-\bm{F}(x, \pt{y}) = \begin{pmatrix} x^2 + y_1^2 + y_2^2 - 14 \\
-x + y_1 + y_2 - 6 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
+\bm{F}(x, \pt{y}) = \begin{bmatrix} x^2 + y_1^2 + y_2^2 - 14 \\
+x + y_1 + y_2 - 6 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
 \]
 They describe the intersection of a sphere and a plane. The point $x_0 = 1$,
-$\pt{y}_0 = (2,3)^{\T}$ is a solution, since $1 + 4 + 9 = 14$ and
+$\pt{y}_0 = (2,3)$ is a solution, since $1 + 4 + 9 = 14$ and
 $1 + 2 + 3 = 6$. The two blocks of the Jacobian matrix there are
 \[
-D_x\bm{F} = \begin{pmatrix} 2x \\ 1 \end{pmatrix}
-= \begin{pmatrix} 2 \\ 1 \end{pmatrix}, \qquad
-D_{\pt{y}}\bm{F} = \begin{pmatrix} 2y_1 & 2y_2 \\ 1 & 1 \end{pmatrix}
-= \begin{pmatrix} 4 & 6 \\ 1 & 1 \end{pmatrix}, \qquad
+D_x\bm{F} = \begin{bmatrix} 2x \\ 1 \end{bmatrix}
+= \begin{bmatrix} 2 \\ 1 \end{bmatrix}, \qquad
+D_{\pt{y}}\bm{F} = \begin{bmatrix} 2y_1 & 2y_2 \\ 1 & 1 \end{bmatrix}
+= \begin{bmatrix} 4 & 6 \\ 1 & 1 \end{bmatrix}, \qquad
 \det D_{\pt{y}}\bm{F} = 4 - 6 = -2 \neq 0.
 \]
 Therefore, by Theorem~\ref{thm:implicit_fn}, both unknowns are $C^1$ functions
 of $x$ near $x_0 = 1$, say $\pt{y} = \bm{\phi}(x)$, and
 by~\eqref{eq:implicit_deriv}
 \[
-D\bm{\phi}(1) = -\begin{pmatrix} 4 & 6 \\ 1 & 1 \end{pmatrix}^{-1}
-\begin{pmatrix} 2 \\ 1 \end{pmatrix}
-= -\frac{1}{-2}\begin{pmatrix} 1 & -6 \\ -1 & 4 \end{pmatrix}
-\begin{pmatrix} 2 \\ 1 \end{pmatrix}
-= \frac12\begin{pmatrix} 2 - 6 \\ -2 + 4 \end{pmatrix}
-= \begin{pmatrix} -2 \\ 1 \end{pmatrix}.
+D\bm{\phi}(1) = -\begin{bmatrix} 4 & 6 \\ 1 & 1 \end{bmatrix}^{-1}
+\begin{bmatrix} 2 \\ 1 \end{bmatrix}
+= -\frac{1}{-2}\begin{bmatrix} 1 & -6 \\ -1 & 4 \end{bmatrix}
+\begin{bmatrix} 2 \\ 1 \end{bmatrix}
+= \frac12\begin{bmatrix} 2 - 6 \\ -2 + 4 \end{bmatrix}
+= \begin{bmatrix} -2 \\ 1 \end{bmatrix}.
 \]
 Here the system can also be solved by hand. The second equation gives
 $y_1 + y_2 = 6 - x$; inserting $y_2 = 6 - x - y_1$ in the first gives the
@@ -4480,7 +4484,7 @@ them. In particular $\grad f(\pt{c})$ is. The next theorem makes this precise.
 
 \begin{theorem}[Method of Lagrange Multipliers]\label{thm:lagrange}
 Let $n, m \geq 1$, let $U \subseteq \R^{n+m}$ be open, and let
-$f\colon U \to \R$ and $\bm{F} = (F_1, \dots, F_m)^{\T}\colon U \to \R^m$ be
+$f\colon U \to \R$ and $\bm{F} = (F_1, \dots, F_m)\colon U \to \R^m$ be
 $C^1$. Suppose that $\pt{c} \in U$ is a local extremum of $f$ restricted to the
 constraint set $S = \{\pt{p} \in U : \bm{F}(\pt{p}) = \ptzero\}$, and that the
 $m \times (n+m)$ matrix $D\bm{F}(\pt{c})$ has full rank $m$. Then there are
@@ -4532,7 +4536,7 @@ $D\ell(\pt{x}_0) = 0$. By Theorem~\ref{thm:chain_vector},
 
 \emph{Step 3: the multipliers.} Define the row vector
 \[
-\bm{\lambda}^{\T} = (\lambda_1, \dots, \lambda_m)
+\bm{\lambda}^{\T} = \begin{bmatrix} \lambda_1 & \cdots & \lambda_m \end{bmatrix}
 := D_{\pt{y}}f(\pt{c})\bigl[D_{\pt{y}}\bm{F}(\pt{c})\bigr]^{-1}.
 \]
 Multiplying on the right by $D_{\pt{y}}\bm{F}(\pt{c})$ gives
@@ -4567,7 +4571,7 @@ increases $f$ to first order.
 Find the extrema of $f(x,y) = x + 2y$ on the circle
 $F(x,y) = x^2 + y^2 - 5 = 0$. The circle is compact and $f$ is continuous, so a
 maximum and a minimum exist. On the circle
-$\grad F(x,y) = (2x, 2y)^{\T} \neq \bm{0}$, so the rank is $m = 1$ at every
+$\grad F(x,y) = (2x, 2y) \neq \bm{0}$, so the rank is $m = 1$ at every
 point and Theorem~\ref{thm:lagrange} applies. The equation
 $\grad f = \lambda\grad F$ reads
 \[
@@ -4636,11 +4640,11 @@ only candidates; therefore the maximum is $5$ and the minimum is $-5$
 \end{tikzpicture}
 \caption{Left: Example~\ref{ex:lagrange_circle}. The lines are level lines of
 $f(x,y) = x+2y$; at the two extrema the level line (orange) is tangent to the
-circle, and at $(1,2)$ the gradients $\grad f = (1,2)^{\T}$ (red) and
-$\grad F = (2,4)^{\T}$ (light blue, both drawn at half length) are parallel.
+circle, and at $(1,2)$ the gradients $\grad f = (1,2)$ (red) and
+$\grad F = (2,4)$ (light blue, both drawn at half length) are parallel.
 Right: the cusp $y^2 = x^3$ (blue) and the level lines $x = \text{const}$ of
 $f(x,y) = x$ (gray). The level line of the minimum, $x = 0$ (orange), meets the
-curve at the tip without being tangent to it; there $\grad f = (1,0)^{\T}$
+curve at the tip without being tangent to it; there $\grad f = (1,0)$
 (red, drawn at full length) but $\grad F = \bm{0}$.}
 \label{fig:lagrange}
 \end{figure}
@@ -4653,7 +4657,7 @@ F_1 = x^2 + y_1^2 + y_2^2 - 14 = 0, \qquad F_2 = x + y_1 + y_2 - 6 = 0.
 \]
 The circle is compact and $f$ is continuous, so a maximum and a minimum exist.
 The gradients are
-$\grad F_1 = (2x, 2y_1, 2y_2)^{\T}$ and $\grad F_2 = (1,1,1)^{\T}$. Neither is
+$\grad F_1 = (2x, 2y_1, 2y_2)$ and $\grad F_2 = (1,1,1)$. Neither is
 $\bm{0}$ on the circle. They are parallel only if $x = y_1 = y_2$; then
 $F_2 = 0$ gives $x = y_1 = y_2 = 2$, but $4 + 4 + 4 \neq 14$. Therefore
 the rank is $2$ at every point of the circle and Theorem~\ref{thm:lagrange}
@@ -4727,9 +4731,9 @@ When $\rank D\bm{F}(\pt{c}) < m$, the Implicit Function Theorem does not apply,
 and multipliers can fail to exist. Minimize $f(x,y) = x$ on the curve
 $F(x,y) = y^2 - x^3 = 0$ (Figure~\ref{fig:lagrange}, right). On this curve
 $x^3 = y^2 \ge 0$, so $x \ge 0$, and the global minimum $0$ is attained at the
-tip $(0,0)$. There $\grad f(0,0) = (1,0)^{\T}$, while
-$\grad F(x,y) = (-3x^2, 2y)^{\T}$ gives $\grad F(0,0) = (0,0)^{\T}$. No
-$\lambda \in \R$ satisfies $(1,0)^{\T} = \lambda(0,0)^{\T}$.
+tip $(0,0)$. There $\grad f(0,0) = (1,0)$, while
+$\grad F(x,y) = (-3x^2, 2y)$ gives $\grad F(0,0) = (0,0)$. No
+$\lambda \in \R$ satisfies $(1,0) = \lambda(0,0)$.
 
 The figure shows what goes wrong. On the circle, the level line of an extremum
 is tangent to the constraint curve. The cusp is the curve $(\tau^2, \tau^3)$;
@@ -4755,7 +4759,7 @@ extremum.
 
 The multipliers are more than auxiliary unknowns. Replace the constraint
 $\bm{F}(\pt{p}) = \ptzero$ by $\bm{F}(\pt{p}) = \pt{b}$, where the levels
-$\pt{b} = (b_1, \dots, b_m)^{\T}$ may vary. If the point where the optimal value
+$\pt{b} = (b_1, \dots, b_m)$ may vary. If the point where the optimal value
 is attained depends on $\pt{b}$ in a differentiable way, then the multiplier
 $\lambda_i$ is the rate at which the optimal value changes with the level
 $b_i$.
@@ -4787,10 +4791,12 @@ $D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0) = I_m$ of the next proof shows that the
 rank of $D\bm{F}(\pt{c})$ is $m$.
 
 \begin{proof}
-With $\bm{\lambda}^{\T} = (\lambda_1, \dots, \lambda_m)$, condition (ii) reads
-$Df(\pt{c}) = \bm{\lambda}^{\T}D\bm{F}(\pt{c})$. Differentiating the identity
-$\bm{F}\bigl(\bm{\pi}(\pt{b})\bigr) = \pt{b}$ at $\pt{b}_0$ with
-Theorem~\ref{thm:chain_vector} gives
+With
+$\bm{\lambda}^{\T} =
+\begin{bmatrix} \lambda_1 & \cdots & \lambda_m \end{bmatrix}$,
+condition (ii) reads $Df(\pt{c}) = \bm{\lambda}^{\T}D\bm{F}(\pt{c})$.
+Differentiating the identity $\bm{F}\bigl(\bm{\pi}(\pt{b})\bigr) = \pt{b}$ at
+$\pt{b}_0$ with Theorem~\ref{thm:chain_vector} gives
 $D\bm{F}(\pt{c})\,D\bm{\pi}(\pt{b}_0) = I_m$. Applying the chain rule to
 $\nu = f \circ \bm{\pi}$ as well, we get
 \[
@@ -4825,7 +4831,7 @@ the equations $1 = 2\lambda x$ and $2 = 2\lambda y$. These equations give
 $y = 2x$, so $x^2 + 4x^2 = b$ and $x = \pm\sqrt{b/5}$. At these two points
 $f(x,2x) = x + 4x = 5x$, which is larger for the sign $+$. The maximum is at
 \[
-\bm{\pi}(b) = \sqrt{\tfrac{b}{5}}\begin{pmatrix} 1 \\ 2 \end{pmatrix}, \qquad
+\bm{\pi}(b) = \sqrt{\tfrac{b}{5}}\begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad
 \nu(b) = \sqrt{\tfrac{b}{5}}\,(1 + 2\cdot 2) = \sqrt{5b}, \qquad
 \nu'(b) = \frac{5}{2\sqrt{5b}}.
 \]
@@ -4910,9 +4916,9 @@ $1 - 2\lambda x = 0$, $2 - 2\lambda y = 0$, $x^2 + y^2 - b = 0$, and at
 $(x,y,\lambda) = (1,2,\frac12)$ the determinant, expanded along its first row,
 is
 \[
-\det\begin{pmatrix} -2\lambda & 0 & -2x \\ 0 & -2\lambda & -2y \\
-2x & 2y & 0 \end{pmatrix}
-= \det\begin{pmatrix} -1 & 0 & -2 \\ 0 & -1 & -4 \\ 2 & 4 & 0 \end{pmatrix}
+\det\begin{bmatrix} -2\lambda & 0 & -2x \\ 0 & -2\lambda & -2y \\
+2x & 2y & 0 \end{bmatrix}
+= \det\begin{bmatrix} -1 & 0 & -2 \\ 0 & -1 & -4 \\ 2 & 4 & 0 \end{bmatrix}
 = -1\cdot 16 + (-2)\cdot 2 = -20 \neq 0.
 \]
 \end{remark}
@@ -4981,7 +4987,7 @@ $\bm{\Psi}\colon U \to \R^n$ by
 \bm{\Psi}(\pt{p}) := \bigl(F_1(\pt{p}), \dots, F_m(\pt{p}),\
 G_1(\pt{p}), \dots, G_q(\pt{p}),\
 \bm{a}_{m+q+1}\cdot(\pt{p} - \pt{c}), \dots, \bm{a}_n\cdot(\pt{p} - \pt{c})
-\bigr)^{\T}.
+\bigr).
 \]
 Then $\bm{\Psi}(\pt{c}) = \ptzero$, and the rows of $D\bm{\Psi}(\pt{c})$ are the
 transposes of the basis vectors, so $D\bm{\Psi}(\pt{c})$ is invertible. By
@@ -5058,7 +5064,7 @@ For a \emph{maximum} of $f$, apply Theorem~\ref{thm:kkt} to $-f$.
 On the disk $G(x,y) = x^2 + y^2 - 5 \le 0$, minimize the squared distance to
 $(2,4)$, that is $f(x,y) = (x-2)^2 + (y-4)^2$. The disk is compact and $f$ is
 continuous, so a minimum exists. Where $G$ is active,
-$\grad G = (2x,2y)^{\T} \neq \bm{0}$, so Theorem~\ref{thm:kkt} applies at every
+$\grad G = (2x,2y) \neq \bm{0}$, so Theorem~\ref{thm:kkt} applies at every
 point of the disk. Stationarity reads
 \[
 2(x-2) + 2\mu x = 0, \quad 2(y-4) + 2\mu y = 0, \qquad\text{so}\qquad
@@ -5073,7 +5079,7 @@ $\mu \ge 0$ leaves $\mu = 1$ only. The point is $(1,2)$.
 \end{itemize}
 Hence the minimum is $f(1,2) = 1 + 4 = 5$, at $(1,2)$
 (Figure~\ref{fig:kkt}, left). Check:
-$\grad f(1,2) = (-2,-4)^{\T} = -1\cdot(2,4)^{\T} = -\mu\grad G(1,2)$.
+$\grad f(1,2) = (-2,-4) = -1\cdot(2,4) = -\mu\grad G(1,2)$.
 
 If the given point is $(1,1)$ instead, the minimum is $0$, at $(1,1)$ itself,
 where $G(1,1) = -3 < 0$: the constraint is inactive, $\mu = 0$, and
@@ -5199,25 +5205,25 @@ f(\pt{p}) - f(\pt{c}) \ge \grad f(\pt{c})\cdot(\pt{p} - \pt{c})
 \begin{example}[Two active constraints at a corner]\label{ex:kkt_corner}
 Let $S$ be given by $G_1(x,y) = x - 2 \le 0$ and $G_2(x,y) = x + y - 3 \le 0$.
 At the corner $\pt{c} = (2,1)$ both constraints are active. Their gradients
-$(1,0)^{\T}$ and $(1,1)^{\T}$ are linearly independent. Which point of $S$ is
+$(1,0)$ and $(1,1)$ are linearly independent. Which point of $S$ is
 closest to a given point $\pt{z}$?
 \begin{itemize}
 \item Let $\pt{z} = (4,2)$ and $f(x,y) = (x-4)^2 + (y-2)^2$. Then
-$\grad f(2,1) = (-4,-2)^{\T}$, and stationarity at the corner is
+$\grad f(2,1) = (-4,-2)$, and stationarity at the corner is
 \[
-\begin{pmatrix} -4 \\ -2 \end{pmatrix}
-+ \mu_1\begin{pmatrix} 1 \\ 0 \end{pmatrix}
-+ \mu_2\begin{pmatrix} 1 \\ 1 \end{pmatrix}
-= \begin{pmatrix} 0 \\ 0 \end{pmatrix},
+\begin{bmatrix} -4 \\ -2 \end{bmatrix}
++ \mu_1\begin{bmatrix} 1 \\ 0 \end{bmatrix}
++ \mu_2\begin{bmatrix} 1 \\ 1 \end{bmatrix}
+= \begin{bmatrix} 0 \\ 0 \end{bmatrix},
 \qquad\text{so}\qquad \mu_2 = 2, \quad \mu_1 = 4 - 2 = 2.
 \]
 Both numbers are $\ge 0$, and $f$, $G_1$, $G_2$ are convex; therefore, by
 Proposition~\ref{prop:convex}, the corner is the closest point.
 \item Let $\pt{z} = (3,3)$ and $f(x,y) = (x-3)^2 + (y-3)^2$. Now
-$\grad f(2,1) = (-2,-4)^{\T}$, and stationarity gives $\mu_2 = 4$ and
+$\grad f(2,1) = (-2,-4)$, and stationarity gives $\mu_2 = 4$ and
 $\mu_1 = 2 - 4 = -2 < 0$. By Theorem~\ref{thm:kkt} the corner is not even a
 local minimum. At the point $(\frac32,\frac32)$ only $G_2$ is active, and
-$\grad f = (-3,-3)^{\T} = -3\,\grad G_2$, so $\mu_1 = 0$ and $\mu_2 = 3$
+$\grad f = (-3,-3) = -3\,\grad G_2$, so $\mu_1 = 0$ and $\mu_2 = 3$
 satisfy all the conditions; therefore, by Proposition~\ref{prop:convex}, this is
 the closest point. Its squared distance to $\pt{z}$ is $4.5$, that of the corner
 is $5$.
@@ -5291,8 +5297,8 @@ of $f$ are drawn at $0.35$ and $0.3$ of their length.)}
 The independence of the active gradients cannot be dropped. Minimize
 $f(x,y) = x$ subject to $G(x,y) = y^2 - x^3 \le 0$. Every feasible point has
 $x^3 \ge y^2 \ge 0$, so the minimum is at $(0,0)$. There
-$\grad G(0,0) = (0,0)^{\T}$, and
-$\grad f(0,0) + \mu\grad G(0,0) = (1,0)^{\T} \neq \bm{0}$ for every $\mu$: no
+$\grad G(0,0) = (0,0)$, and
+$\grad f(0,0) + \mu\grad G(0,0) = (1,0) \neq \bm{0}$ for every $\mu$: no
 multiplier exists.
 \end{warningbox}
 
@@ -5998,7 +6004,7 @@ consists of two separate pieces (Figure~\ref{fig:three_graphs}, left).
 function is not continuous at $0$, and its graph is torn there. Middle: the graph of $\abs{x}$ is a
 curve, but at the corner $(0,0)$ it has no tangent line. Right: the graph of the
 $C^1$ function $\frac{x^2}{2}$ has a tangent line at each point; the line at
-$(1,\frac12)$ (blue) has the direction $(1,1)^{\T}$ (red, drawn at $0.6$ of its
+$(1,\frac12)$ (blue) has the direction $(1,1)$ (red, drawn at $0.6$ of its
 length).}
 \label{fig:three_graphs}
 \end{figure}
@@ -6021,10 +6027,10 @@ $D\bm{F}(\pt{a}, \pt{b})$ are linearly independent.
 \begin{proof}
 The Jacobian matrices consist of two blocks:
 \begin{equation}\label{eq:graph_jacobians}
-D\bm{G}(\pt{a}) = \begin{pmatrix} I_n \\ D\bm{f}(\pt{a}) \end{pmatrix},
+D\bm{G}(\pt{a}) = \begin{bmatrix} I_n \\ D\bm{f}(\pt{a}) \end{bmatrix},
 \qquad
 D\bm{F}(\pt{a}, \pt{b})
-= \begin{pmatrix} -D\bm{f}(\pt{a}) & I_m \end{pmatrix}.
+= \begin{bmatrix} -D\bm{f}(\pt{a}) & I_m \end{bmatrix}.
 \end{equation}
 (a) If $D\bm{G}(\pt{a})\,\bm{h} = \bm{0}$, then the first $n$ entries give
 $I_n\bm{h} = \bm{h} = \bm{0}$; hence the columns of $D\bm{G}(\pt{a})$ are
@@ -6109,14 +6115,14 @@ $m = 1$ this is the tangent plane.
 \begin{example}[A surface in $\R^3$]\label{ex:graph_surface}
 Let $f(x,y) = 2 - \frac14(x^2 + y^2)$ on the open disk $U$ with center $(0,0)$
 and radius $\frac85$, and let $\pt{a} = (1,0)$. Then $f(1,0) = \frac74$ and
-$Df(x,y) = \begin{pmatrix} -\frac{x}{2} & -\frac{y}{2} \end{pmatrix}$, so
-$Df(1,0) = \begin{pmatrix} -\frac12 & 0 \end{pmatrix}$ and
+$Df(x,y) = \begin{bmatrix} -\frac{x}{2} & -\frac{y}{2} \end{bmatrix}$, so
+$Df(1,0) = \begin{bmatrix} -\frac12 & 0 \end{bmatrix}$ and
 \[
-D\bm{G}(1,0) = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ -\frac12 & 0 \end{pmatrix},
+D\bm{G}(1,0) = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ -\frac12 & 0 \end{bmatrix},
 \qquad
 F(x,y,z) = z - 2 + \tfrac14(x^2 + y^2), \qquad
 \grad F\bigl(1,0,\tfrac74\bigr)
-= \begin{pmatrix} \frac12 \\ 0 \\ 1 \end{pmatrix}.
+= \begin{bmatrix} \frac12 \\ 0 \\ 1 \end{bmatrix}.
 \]
 The two columns are a basis of the tangent vectors at
 $\pt{p} = (1, 0, \frac74)$: the dimension is $2$. Both are perpendicular to
@@ -6124,7 +6130,9 @@ $\grad F$, since $1\cdot\frac12 + 0 - \frac12\cdot 1 = 0$ and
 $0 + 1 \cdot 0 + 0 = 0$ (Figure~\ref{fig:graph}).
 
 In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y^2$ and $P = (1,1)$, the columns
-of $D\bm{G}(1,1)$ are $(1,0,2)^{\T}$ and $(0,1,2)^{\T}$. The vectors $\bm{v}_1$
+of $D\bm{G}(1,1)$ are
+$\begin{bmatrix} 1 & 0 & 2 \end{bmatrix}^{\T}$ and
+$\begin{bmatrix} 0 & 1 & 2 \end{bmatrix}^{\T}$. The vectors $\bm{v}_1$
 and $\bm{w}$ of that figure are $\Delta x$ times the first column and $\Delta y$
 times the second.
 \end{example}
@@ -6201,16 +6209,17 @@ A graph with $n = 1$ has dimension $1$: it is a curve, whatever $m$ is.
 \begin{itemize}
 \item For $n = m = 1$, let $\phi(x) = \sqrt{25 - x^2}$ as in
 Example~\ref{ex:circle_implicit}. The tangent vectors of the circle at $(3,4)$
-are the multiples of $(1, \phi'(3))^{\T} = (1, -\frac34)^{\T}$. For
-$F(x,y) = y - \phi(x)$ we have $\grad F(3,4) = (\frac34, 1)^{\T}$, and
+are the multiples of $(1, \phi'(3)) = (1, -\frac34)$. For
+$F(x,y) = y - \phi(x)$ we have $\grad F(3,4) = (\frac34, 1)$, and
 $1\cdot\frac34 - \frac34\cdot 1 = 0$.
 \item For $n = 1$ and $m = 2$, the curve of Example~\ref{ex:system} in $\R^3$ is
-near $(1,2,3)$ the graph of $\bm{\phi} = (\phi_1, \phi_2)^{\T}$, with
-$D\bm{\phi}(1) = (-2, 1)^{\T}$. Its tangent vectors at $(1,2,3)$ are the
-multiples of $(1,-2,1)^{\T}$. This curve is the intersection of the sphere and
+near $(1,2,3)$ the graph of $\bm{\phi} = (\phi_1, \phi_2)$, with
+$D\bm{\phi}(1) = \left[\begin{smallmatrix} -2 \\ 1
+\end{smallmatrix}\right]$. Its tangent vectors at $(1,2,3)$ are the
+multiples of $(1,-2,1)$. This curve is the intersection of the sphere and
 the plane of that example. The gradients of the two equations are
-$(2,4,6)^{\T}$ and $(1,1,1)^{\T}$ at $(1,2,3)$, and both are perpendicular to
-$(1,-2,1)^{\T}$: $2 - 8 + 6 = 0$ and $1 - 2 + 1 = 0$.
+$(2,4,6)$ and $(1,1,1)$ at $(1,2,3)$, and both are perpendicular to
+$(1,-2,1)$: $2 - 8 + 6 = 0$ and $1 - 2 + 1 = 0$.
 \end{itemize}
 \end{example}
 
