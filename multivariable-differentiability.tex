@@ -173,18 +173,29 @@ bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). Linear and affine maps ($L$, $S$) and
 the map $T$ of Section~\ref{sec:inverse} keep plain letters. The nature
 of an expression follows from its parts:
 \begin{center}
-\small
-\begin{tabular}{@{}lccccc@{}}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Expression & $\text{point} + \text{vector}$ & $\text{point} - \text{point}$ &
-$\bm{f}(\text{point})$ & $D\bm{f}(\text{point})\,\text{vector}$ &
-$\text{point} + \text{point}$ \\
-Result & point & vector & point & vector & no meaning \\
+Expression & Operation & Result & Meaning \\
+\midrule
+$\pt{a} + \bm{h}$ & point $+$ vector & \textbf{point} &
+the end of the displacement $\bm{h}$ from $\pt{a}$ \\
+$\pt{b} - \pt{a}$ & point $-$ point & \textbf{vector} &
+the displacement from $\pt{a}$ to $\pt{b}$ \\
+$\bm{h} + \bm{k}$ & vector $+$ vector & \textbf{vector} &
+the displacement $\bm{h}$ followed by $\bm{k}$ \\
+$\bm{f}(\pt{a})$ & map at a point & \textbf{point} &
+the value of $\bm{f}$ at $\pt{a}$ \\
+$D\bm{f}(\pt{a})\,\bm{h}$ & linear map at a vector & \textbf{vector} &
+the value of $D\bm{f}(\pt{a})$ at $\bm{h}$ \\
+\midrule
+$\pt{a} + \pt{b}$ & point $+$ point & no meaning &
+the sum would depend on the origin \\
 \bottomrule
 \end{tabular}
 \end{center}
-(The derivative $D\bm{f}$ is defined in Sections~\ref{sec:total}
-and~\ref{sec:vector}. The last sum would depend on the choice of an origin.) For
+The derivative $D\bm{f}$ is defined in Sections~\ref{sec:total}
+and~\ref{sec:vector}. For
 a real-valued $f$, that is, for $m = 1$, a ``point'' of $\R$ is a value
 $f(\pt{a})$, and a ``vector'' of $\R$ is a difference of two values; both are
 numbers. The zero vector is $\bm{0}$. The origin, a
@@ -215,6 +226,7 @@ of a point $\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix
 product, such as $A\bm{h}$, the letter denotes the column; elsewhere it denotes
 the tuple.
 
+\Needspace{4cm} % the example on one page
 For example, let
 $L\colon \R^2 \to \R$ be the linear map $L(h_1, h_2) = 4h_1 + h_2$ and let
 $\bm{h} = (2,3)$. Then
