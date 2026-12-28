@@ -229,9 +229,11 @@ matrix).
 
 The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
 of a column $\bm{u}$ is a $1 \times n$ matrix, a \textbf{row} (or row vector),
-also written in bold, and the product $\bm{u}^{\T}\bm{v}$ is the dot product
-$\bm{u}\cdot\bm{v}$. To save space, the column of $\bm{h}$ is also written
-$(h_1, \dots, h_n)^{\T}$.
+also written in bold. The product $\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix.
+The only entry of this matrix is the scalar $u_1v_1 + \dots + u_nv_n$, that is,
+the dot product $\bm{u}\cdot\bm{v}$. As above, we identify the matrix with its
+entry and write $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. To save space, the
+column of $\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$.
 
 The entries of $\bm{h}$ are its coordinates in the standard basis
 $\bm{e}_1, \dots, \bm{e}_n$ of $\R^n$, where $\bm{e}_j$ has the $j$-th entry $1$
@@ -277,6 +279,7 @@ proof, and says where the proofs can be found.
 % ============================================================================
 % SECTION 1: GEOMETRIC INTUITION OF THE CHAIN RULE
 % ============================================================================
+\clearpage
 \section{Geometric Intuition for the Multivariable Chain Rule}
 
 Let $f\colon U \to \R$ be a $C^1$ function on an open set $U \subseteq \R^2$,
@@ -319,7 +322,6 @@ proof of Theorem~\ref{thm:chain_scalar} does not use it.
 
 A small change $\Delta t$ of the parameter $t$ acts on the output through two
 channels, $x(t)$ and $y(t)$. Figure~\ref{fig:dependency} summarizes this flow.
-\pagebreak
 
 \begin{figure}[H]
 \centering
@@ -445,6 +447,8 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 \emph{and at the other points of the second leg} tend to $\pd{f}{y}(P)$ when
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
+% the definition of the graph and Figure 3 on one page
+\pagebreak
 
 The \textbf{graph} of a function $f\colon U \to \R$ is the set of points
 \[
@@ -684,6 +688,10 @@ plane has the equation
 z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
   + \pd{f}{y}(x_0, y_0)(y - y_0).
 \]
+% the two climbs and Figure 4 on one page
+\pagebreak
+
+\noindent
 This plane passes through $P_0$ and has the same slopes as $f$ at the point
 $(x_0, y_0)$: $\pd{f}{x}(x_0, y_0)$ in the direction of $x$ and
 $\pd{f}{y}(x_0, y_0)$ in the direction of $y$. The displacement
