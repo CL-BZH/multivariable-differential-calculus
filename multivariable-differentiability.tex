@@ -395,8 +395,132 @@ defined on an open interval $I \subseteq \R$. Consider the composite function
 \[
 z(t) = f\bigl(x(t), y(t)\bigr), \qquad t \in I.
 \]
-Our goal is to understand why its derivative is given by the multivariable chain
-rule
+Figure~\ref{fig:three_functions} shows how the functions $f$, $\bm{r}$ and $z$
+fit together. The \emph{graph} of $f$ is the set of the points
+$\bigl(x, y, f(x,y)\bigr)$ with $(x,y) \in U$. The curve $\bm{r}$ runs in $U$.
+Above the point $\bm{r}(t)$, the height of the graph is
+$z(t) = f\bigl(\bm{r}(t)\bigr)$. When $t$ varies, the point
+$\bigl(x(t), y(t), z(t)\bigr)$ draws a curve on the graph; the vertical
+projection of this point onto the $xy$-plane is $\bm{r}(t)$. The function $z$
+keeps only the heights: it is a function of the single variable $t$, and $z'(t)$
+is the slope of its graph.
+
+\begin{figure}[H]
+\centering
+% f(x,y) = x^2 y above U = (0,1.5) x (0,2.7); r(t) = (t^2, 3t-1) for t in
+% I = (0.5,1.2); the marked value is t_1 = 1, with r(1) = (1,2) and z(1) = 2
+\begin{tikzpicture}[x={(2.05cm,-0.22cm)}, y={(0.74cm,0.54cm)},
+    z={(0cm,0.4cm)}]
+    \draw[axis] (0,0,0) -- (1.95,0,0) node[right, slab] {$x$};
+    \draw[axis] (0,0,0) -- (0,3.35,0) node[above, slab] {$y$};
+    \draw[axis] (0,0,0) -- (0,0,6.3) node[above, slab] {$z$};
+    \filldraw[fill=gray!20, draw=gray, dashed]
+        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
+    \fill (1,2,0) circle (1.6pt);
+    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,2);
+    \fill[purple!30, fill opacity=0.35]
+        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,6.075)
+        -- plot[domain=1.5:0, samples=30] (\x,2.7,{2.7*\x*\x}) -- cycle;
+    \foreach \c in {0.3,0.6,0.9,1.2,1.5}
+        \draw[thin, purple!45] (\c,0,0) -- (\c,2.7,{2.7*\c*\c});
+    \foreach \c in {0.54,1.08,1.62,2.16,2.7}
+        \draw[thin, purple!45] plot[domain=0:1.5, samples=30]
+            (\x,\c,{\c*\x*\x});
+    \fill (1,2,2) circle (1.6pt);
+    \node[slab, anchor=north] at (1,2,0) {$(x,y)$};
+    \draw[thin, teal!75!black] (1,2,1) -- ++(1.75cm,0)
+        node[right=-1pt, slab] {$f(x,y)$};
+    \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
+    \node[slab, purple!75!black, anchor=south east] at (1.1,2.7,3.9)
+        {graph of $f$};
+    \node[lab] at (1.3,0,-2.0) {(a) the function $f$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+    \draw[axis] (-3.1,1.3) -- (-0.8,1.3) node[right, slab] {$\R$};
+    \draw[line width=2pt] (-2.7,1.3) -- (-1.4,1.3);
+    \draw[thick, fill=white] (-2.7,1.3) circle (1.5pt)
+        (-1.4,1.3) circle (1.5pt);
+    \node[slab, anchor=south] at (-2.4,1.35) {$I$};
+    \fill (-1.77,1.3) circle (1.6pt) node[below, slab] {$t_1$};
+    \draw[axis] (0,0) -- (2.8,0) node[right, slab] {$x$};
+    \draw[axis] (0,0) -- (0,3.6) node[above, slab] {$y$};
+    \begin{scope}[x=1.55cm, y=1.1cm]
+        \filldraw[fill=gray!20, draw=gray, dashed] (0,0) rectangle (1.5,2.7);
+        \draw[very thick, blue!70!black] plot[domain=0.5:1.2, samples=40]
+            ({\x*\x},{3*\x-1});
+        \draw[vect, blue!70!black] plot[domain=0.72:0.8, samples=5]
+            ({\x*\x},{3*\x-1});
+        \fill (1,2) circle (1.6pt);
+        \node[slab, anchor=north west] at (0.97,2.02) {$\bm{r}(t_1)$};
+        \node[slab, gray!60!black, anchor=south east] at (1.48,0.02) {$U$};
+    \end{scope}
+    \draw[->, thick, gray!60!black] (-1.77,1.45) to[bend left=35]
+        node[above left=-2pt, lab] {$\bm{r}$} (1.46,2.27);
+    \node[lab] at (-0.2,-0.75) {(b) the curve $\bm{r}$};
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[x={(2.05cm,-0.22cm)}, y={(0.74cm,0.54cm)},
+    z={(0cm,0.4cm)}]
+    \draw[axis] (0,0,0) -- (1.95,0,0) node[right, slab] {$x$};
+    \draw[axis] (0,0,0) -- (0,3.35,0) node[above, slab] {$y$};
+    \draw[axis] (0,0,0) -- (0,0,6.3) node[above, slab] {$z$};
+    \filldraw[fill=gray!20, draw=gray, dashed]
+        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
+    \draw[very thick, blue!70!black] plot[domain=0.5:1.2, samples=40]
+        ({\x*\x},{3*\x-1},0);
+    \fill (1,2,0) circle (1.6pt);
+    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,2);
+    \fill[purple!30, fill opacity=0.35]
+        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,6.075)
+        -- plot[domain=1.5:0, samples=30] (\x,2.7,{2.7*\x*\x}) -- cycle;
+    \foreach \c in {0.3,0.6,0.9,1.2,1.5}
+        \draw[thin, purple!45] (\c,0,0) -- (\c,2.7,{2.7*\c*\c});
+    \foreach \c in {0.54,1.08,1.62,2.16,2.7}
+        \draw[thin, purple!45] plot[domain=0:1.5, samples=30]
+            (\x,\c,{\c*\x*\x});
+    \draw[very thick, red!75!black] plot[domain=0.5:1.2, samples=40]
+        ({\x*\x},{3*\x-1},{\x*\x*\x*\x*(3*\x-1)});
+    \fill (1,2,2) circle (1.6pt);
+    \node[slab, anchor=north west] at (1,2,0) {$\bm{r}(t_1)$};
+    \draw[thin, teal!75!black] (1,2,1) -- ++(1.75cm,0)
+        node[right=-1pt, slab] {$z(t_1)$};
+    \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
+    \node[lab] at (1.3,0,-2.0) {(c) the curve on the graph of $f$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x=3.6cm, y=0.55cm]
+    \draw[axis] (0,0) -- (1.5,0) node[right, slab] {$t$};
+    \draw[axis] (0,0) -- (0,6.3) node[above, slab] {$z$};
+    \draw[very thick, red!75!black] plot[domain=0.5:1.2, samples=50]
+        (\x,{\x*\x*\x*\x*(3*\x-1)});
+    \draw[thick, orange!90!black] (0.86,0.46) -- (1.2,4.2);
+    \draw[very thick, teal!75!black] (1,0) -- (1,2);
+    \fill (1,2) circle (1.6pt);
+    \draw[line width=2pt] (0.5,0) -- (1.2,0);
+    \draw[thick, fill=white] (0.5,0) circle (1.5pt) (1.2,0) circle (1.5pt);
+    \fill (1,0) circle (1.6pt) node[below, slab] {$t_1$};
+    \node[slab, anchor=north] at (0.65,-0.05) {$I$};
+    \node[slab, teal!75!black, anchor=west] at (1.01,0.9) {$z(t_1)$};
+    \node[slab, orange!80!black, anchor=west] at (1.19,3.7) {slope $z'(t_1)$};
+    \node[slab, red!75!black, anchor=east] at (1.13,5.0) {graph of $z$};
+    \node[lab] at (0.75,-1.75) {(d) the function $z$};
+\end{tikzpicture}
+\caption{The functions of Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y$ and
+$\bm{r}(t) = (t^2, 3t-1)$, for $t \in I = (0.5, 1.2)$, with
+$U = (0, 1.5) \times (0, 2.7)$; the marked value is $t_1 = 1$. (a)~The number
+$f(x,y)$ is the height of the graph of $f$ (purple) above the point $(x,y)$ of
+$U$. (b)~The map $\bm{r}$ sends $t \in I$ to the point $\bm{r}(t)$ of $U$; the
+arrow on the curve (blue) shows the direction of motion. (c)~The curve $\bm{r}$
+in $U$ (blue) and the curve above it on the graph of $f$ (red). The height at
+$t_1$ is $z(t_1)$ (green). (d)~The same heights drawn above $I$: the graph of
+$z$ (red), with its tangent line at $t_1$ (orange).}
+\label{fig:three_functions}
+\end{figure}
+
+Our goal is to understand why the derivative of $z$ is given by the
+multivariable chain rule
 \begin{equation}\label{eq:chain2d}
 z'(t) = \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
       + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t),
@@ -413,6 +537,94 @@ Df(x,y) := \begin{pmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{pmatrix},
 \qquad
 \bm{r}'(t) = \begin{pmatrix} x'(t) \\ y'(t) \end{pmatrix}.
 \]
+
+Now fix a value $t_1 \in I$. The velocity $\bm{r}'(t_1)$ is a vector. In a
+drawing we attach this vector to the point $\bm{r}(t_1)$; it is then tangent to
+the curve (Figure~\ref{fig:velocity}(a)). The derivative
+$Df\bigl(\bm{r}(t_1)\bigr)$ is a \textbf{linear form} on $\R^2$, that is, a
+linear map from the vector space $\R^2$ to $\R$: it sends every vector
+$\bm{h} = (h_1, h_2)$ to the number
+\[
+Df\bigl(\bm{r}(t_1)\bigr)\,\bm{h}
+= \pd{f}{x}\bigl(\bm{r}(t_1)\bigr)\,h_1
++ \pd{f}{y}\bigl(\bm{r}(t_1)\bigr)\,h_2.
+\]
+The chain rule says that the value of this linear form at the vector
+$\bm{r}'(t_1)$ is $z'(t_1)$ (Figure~\ref{fig:velocity}(b)). The linear form
+depends on the point: $Df$ attaches to every point $\pt{a}$ of $U$ the linear
+form $Df(\pt{a})$. The curve chooses the point: the composite map
+$t \mapsto Df\bigl(\bm{r}(t)\bigr)$ attaches to every $t \in I$ the linear form
+at $\bm{r}(t)$. This is why both partial derivatives are taken at $\bm{r}(t)$.
+Finally, the curve on the graph of $f$ has at $t_1$ the velocity
+$\bigl(x'(t_1), y'(t_1), z'(t_1)\bigr)$: its horizontal part is $\bm{r}'(t_1)$,
+and its rise is $z'(t_1)$ (Figure~\ref{fig:velocity}(c)).
+
+\begin{figure}[H]
+\centering
+% Example: t_1 = 1, r(1) = (1,2), r'(1) = (2,3), Df(1,2) = (4 1), z'(1) = 11;
+% in (a) and (c) the velocities are drawn at one quarter of their length
+\begin{tikzpicture}[x=1.7cm, y=1.1cm]
+    \draw[axis] (0,0) -- (1.85,0) node[right, slab] {$x$};
+    \draw[axis] (0,0) -- (0,3.2) node[above, slab] {$y$};
+    \filldraw[fill=gray!20, draw=gray, dashed] (0,0) rectangle (1.5,2.7);
+    \draw[thick, blue!45] plot[domain=0.5:1.2, samples=40]
+        ({\x*\x},{3*\x-1});
+    \draw[vect, blue!70!black] (1,2) -- (1.5,2.75);
+    \fill (1,2) circle (1.6pt);
+    \node[slab, anchor=north west] at (0.97,2.02) {$\bm{r}(t_1)$};
+    \node[slab, blue!70!black, anchor=west] at (1.5,2.8) {$\bm{r}'(t_1)$};
+    \node[slab, gray!60!black, anchor=south east] at (1.48,0.02) {$U$};
+    \node[lab] at (0.9,-1.0) {(a) the velocity $\bm{r}'(t_1)$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.85]
+    \draw[axis] (-0.6,0) -- (3.7,0) node[right, slab] {$h_1$};
+    \draw[axis] (0,-0.6) -- (0,3.9) node[above, slab] {$h_2$};
+    \foreach \c in {0,4,8}
+        \draw[thin, gray] ({(\c+0.6)/4},-0.6) node[below, slab] {$\c$}
+            -- ({(\c-3.7)/4},3.7);
+    \draw[thick, orange!90!black] (2.9,-0.6) node[below, slab] {$11$}
+        -- (1.825,3.7);
+    \draw[vect, blue!70!black] (0,0) -- (2,3);
+    \fill (0,0) circle (1.4pt);
+    \node[slab, anchor=north east, inner sep=2pt] at (0,0) {$\bm{0}$};
+    \node[slab, blue!70!black, anchor=west] at (2.08,3.05) {$\bm{r}'(t_1)$};
+    \node[lab] at (1.5,-1.65) {(b) $Df\bigl(\bm{r}(t_1)\bigr)$ on vectors};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x={(1.75cm,-0.2cm)}, y={(0.63cm,0.48cm)}, z={(0cm,0.4cm)}]
+    \draw[axis] (0,0,0) -- (1.9,0,0) node[right, slab] {$x$};
+    \draw[axis] (0,0,0) -- (0,3.3,0) node[above, slab] {$y$};
+    \draw[axis] (0,0,0) -- (0,0,6.0) node[above, slab] {$z$};
+    \filldraw[fill=gray!20, draw=gray, dashed]
+        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
+    \draw[thick, blue!45] plot[domain=0.5:1.2, samples=40]
+        ({\x*\x},{3*\x-1},0);
+    \draw[dotted, thick, gray] (1,2,0) -- (1,2,2) (1.5,2.75,0) -- (1.5,2.75,2);
+    \draw[vect, blue!70!black] (1,2,0) -- (1.5,2.75,0);
+    \fill (1,2,0) circle (1.6pt);
+    \draw[thick, red!45] plot[domain=0.5:1.2, samples=40]
+        ({\x*\x},{3*\x-1},{\x*\x*\x*\x*(3*\x-1)});
+    \draw[dashed, thick, blue!70!black] (1,2,2) -- (1.5,2.75,2);
+    \draw[vect, orange!90!black] (1.5,2.75,2) -- (1.5,2.75,4.75);
+    \draw[vect, red!75!black] (1,2,2) -- (1.5,2.75,4.75);
+    \fill (1,2,2) circle (1.6pt);
+    \node[slab, blue!70!black, anchor=west] at (1.52,2.75,0) {$\bm{r}'(t_1)$};
+    \node[slab, orange!80!black, anchor=west] at (1.52,2.75,3.3) {$z'(t_1)$};
+    \node[lab] at (1.4,0,-2.6) {(c) the velocity on the graph};
+\end{tikzpicture}
+\caption{The chain rule for vectors, with the functions of
+Example~\ref{ex:chain_numbers} at $t_1 = 1$. (a)~The velocity
+$\bm{r}'(t_1) = (2, 3)$ (blue), attached to the point $\bm{r}(t_1) = (1, 2)$.
+(b)~The same vector in the vector space $\R^2$, drawn from $\bm{0}$. On each
+line the linear form $Df\bigl(\bm{r}(t_1)\bigr)\,\bm{h} = 4h_1 + h_2$ has the
+constant value written below the line. The vector $\bm{r}'(t_1)$ ends on the
+line of value $z'(t_1) = 11$ (orange). (c)~The velocity $(2, 3, 11)$ of the
+curve on the graph of $f$ (red): its horizontal part is $\bm{r}'(t_1)$ (blue),
+its rise is $z'(t_1)$ (orange). In (a) and (c) the velocities are drawn at one
+quarter of their length.}
+\label{fig:velocity}
+\end{figure}
 
 \paragraph{Why $C^1$, and not only differentiable?} The chain rule needs less
 than $C^1$: it holds whenever $f$ is \emph{differentiable} at the point
@@ -554,8 +766,6 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 \emph{and at the other points of the second leg} tend to $\pd{f}{y}(P)$ when
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
-% the definition of the graph and Figure 3 on one page
-\pagebreak
 
 The \textbf{graph} of a function $f\colon U \to \R$ is the set of points
 \[
@@ -565,6 +775,7 @@ The \textbf{graph} of a function $f\colon U \to \R$ is the set of points
 If $f$ is continuous, this set is a surface: it lies in $\R^3$, but two numbers,
 $x$ and $y$, determine each of its points, which vary continuously with $x$ and
 $y$ (Appendix~\ref{sec:graph}). Its equation is $z = f(x,y)$.
+
 Figure~\ref{fig:slopes} shows the two
 legs for $f(x,y) = x^2y^2$ and the curve $\bm{r}(t) = (t,t)$ at $t = 1$. Here
 $\Delta x = \Delta y = \Delta t$, $P = (1,1)$, $Q = (1 + \Delta t, 1)$ and
@@ -811,7 +1022,6 @@ Therefore the slope of the second climb, which starts above $Q$, is still the
 slope of $f$ at $P = (x_0, y_0)$ in the direction of $y$, that is,
 $\pd{f}{y}(P)$.
 
-\pagebreak % this paragraph and Figure 4 on one page
 Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
 not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
 graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The
@@ -824,7 +1034,7 @@ vertical plane through $P$, $R$ and $P_0$ shows both rises
 %   z = 2.5 + 0.30(x-1) + 0.45(y-1) + 0.09((x-1)^2 + (y-1)^2)
 % P=(1,1), Delta x = 2.6, Delta y = 2
 \begin{tikzpicture}[x={(1.08cm,-0.13cm)}, y={(0.58cm,0.40cm)},
-    z={(0cm,0.73cm)}]
+    z={(0cm,0.68cm)}]
     % vertical plane through P, R and P_0
     \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
         (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
@@ -924,7 +1134,7 @@ vertical plane through $P$, $R$ and $P_0$ shows both rises
 % projection onto the vertical plane: horizontal axis = distance from P,
 % |h| = sqrt(2.6^2 + 2^2) = 3.280; H is at 2.6^2/|h| = 2.061;
 % heights 2.5 + 1.68 s + 0.9684 s^2
-\begin{tikzpicture}[x=0.95cm, y=0.90cm]
+\begin{tikzpicture}[x=0.95cm, y=0.83cm]
     \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
         (0,0) rectangle (3.28,5.35);
     \draw[dotted, thick, gray] (0,0) -- (0,2.5) (2.061,0) -- (2.061,2.5)
