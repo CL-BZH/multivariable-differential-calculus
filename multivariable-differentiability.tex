@@ -222,7 +222,8 @@ numbers.
 \paragraph{Tuples and columns.}
 An $n \times 1$ matrix is called a \textbf{column} (or column vector), and a
 $1 \times n$ matrix a \textbf{row} (or row vector). These names describe only
-the shape of a matrix; no basis is involved. An $n$-tuple is not a matrix,
+the shape of a matrix; no basis is involved. In these notes the words ``column''
+and ``row'' always denote matrices. An $n$-tuple is not a matrix,
 whereas a matrix product is defined between matrices only. In a product with a
 matrix, an $n$-tuple is therefore replaced by
 the $n \times 1$ matrix of its entries, the \textbf{column of the tuple}:
@@ -248,7 +249,8 @@ origin. A \textbf{frame} of the affine space $\R^n$ consists of a point
 $\pt{o}$, the origin of the frame, and of a basis of the vector space $\R^n$.
 The coordinates of a point $\pt{a}$ in the frame are the coordinates of the
 vector $\pt{a} - \pt{o}$ in the basis, and their column is the \textbf{column of
-$\pt{a}$} in the frame.
+$\pt{a}$} in the frame. A vector or a point is not a column: it \emph{has} a
+column, once a basis or a frame is chosen.
 
 The \textbf{standard basis} of $\R^n$ is $\bm{e}_1, \dots, \bm{e}_n$, where
 $\bm{e}_j$ has the $j$-th entry $1$ and the others $0$. The \textbf{standard
@@ -267,14 +269,18 @@ $\bm{h} = (h_1, \dots, h_n)$ and $\pt{a} = (a_1, \dots, a_n)$ we have
 \qquad\text{and}\qquad
 \pt{a} - \ptzero = a_1\bm{e}_1 + \dots + a_n\bm{e}_n.
 \]
-Therefore the coordinates in the standard basis and in the standard frame are
-the entries of the tuple, and the column of $\bm{h}$ or of $\pt{a}$ is the
-column of this tuple. In these notes all columns are taken in the standard basis
-and in the standard frame, unless another basis or frame is named.
+Therefore the coordinates of $\bm{h}$ in the standard basis are the entries of
+the tuple $(h_1, \dots, h_n)$, and the column of $\bm{h}$ in the standard basis
+is the same $n \times 1$ matrix as the column of this tuple. In the same way,
+the column of $\pt{a}$ in the standard frame is the column of the tuple
+$(a_1, \dots, a_n)$. In another basis or frame this is false in general: the
+column of the tuple stays the same, whereas the column of the vector or of the
+point changes. In these notes the columns of vectors and points are taken in the
+standard basis and in the standard frame, unless another basis or frame is
+named.
 
 \Needspace{9.5cm} % the example and its drawing on one page
-In another frame, a vector and a point with the same tuple can have different
-columns. For example, take $n = 2$, the origin $\pt{o} = (1,0)$ and the basis
+For example, take $n = 2$, the origin $\pt{o} = (1,0)$ and the basis
 $\bm{b}_1 = (1,1)$, $\bm{b}_2 = (0,1)$. The vector $\bm{h} = (2,3)$ and the
 point $\pt{a} = (2,3)$ are the same tuple, but
 \[
@@ -284,13 +290,14 @@ point $\pt{a} = (2,3)$ are the same tuple, but
 \]
 The column of $\bm{h}$ is therefore $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ in
 the new basis, whereas the column of $\pt{a}$ is
-$\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ in the new frame. The drawing shows both
-sums. On the left, the vector $\bm{h}$ is drawn from $\bm{0}$ in the vector
-space $\R^2$. On the right, the point $\pt{a}$ of the affine space $\R^2$ is
-reached from $\pt{o}$. The vectors $\bm{e}_1$ and $\bm{e}_2$ of the standard
-basis (gray) give the standard column $\begin{pmatrix} 2 \\ 3 \end{pmatrix}$ in
-both cases: $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and
-$\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
+$\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ in the new frame:
+in another frame, a vector and a point with the same tuple can have different
+columns. The drawing shows both sums. On the left, the vector $\bm{h}$ is drawn
+from $\bm{0}$ in the vector space $\R^2$. On the right, the point $\pt{a}$ of
+the affine space $\R^2$ is reached from $\pt{o}$. The vectors $\bm{e}_1$ and
+$\bm{e}_2$ of the standard basis (gray) give the standard column
+$\begin{pmatrix} 2 \\ 3 \end{pmatrix}$ in both cases:
+$\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
 \begin{center}
 \begin{tikzpicture}[scale=1.15, >=Stealth,
     bvec/.style={->, very thick}, lab/.style={font=\small}]
