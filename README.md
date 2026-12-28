@@ -2,9 +2,10 @@
 
 Lecture notes on the derivative of a function of several variables: what it is,
 why the partial derivatives alone are not enough, and what it is used for.
-Every result of Sections 1 to 6 comes with a complete proof; the optional
-Section 7 quotes a few theorems of functional analysis, with references. The
-notions are introduced with figures, counterexamples and examples with numbers.
+Every result of Sections 1 to 6 and of the appendix comes with a complete proof;
+the optional Section 7 quotes a few theorems of functional analysis, with
+references. The notions are introduced with figures, counterexamples and examples
+with numbers.
 
 - **Read it:** [multivariable-differentiability.pdf](https://github.com/CL-BZH/multivariable-differential-calculus/releases/download/latest/multivariable-differentiability.pdf)
 - **Source:** [multivariable-differentiability.tex](multivariable-differentiability.tex)

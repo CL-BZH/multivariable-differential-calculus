@@ -475,18 +475,22 @@ which we identify with its entry.
 
 For convenience we omit the brackets. Thus $Df(\pt{a})\,\bm{h}$ denotes the
 value of the linear map $Df(\pt{a})$ at the vector $\bm{h}$, and also the
-product of the matrix of $Df(\pt{a})$ and the column of $\bm{h}$. A linear map
-does not act on points; but in the formula of an affine map, such as
-$S(\pt{x}) = C\pt{x} + \bm{d}$ with a matrix $C$, the letter $\pt{x}$ denotes
-the column of the point $\pt{x}$ in the standard frame.
+product of the matrix of $Df(\pt{a})$ and the column of $\bm{h}$. In
+the same way we write
+$\bm{h} = \left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right)$ instead of
+$[\bm{h}] = \left(\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right)$, and also
+for points. A linear map does not act on points; but in a formula such as
+$S(\pt{x}) = C\pt{x} + \bm{d}$ with a matrix $C$, or
+$\bm{a}\cdot\pt{x} = a_1x_1 + \dots + a_nx_n$, the letter $\pt{x}$ denotes the
+column of the point $\pt{x}$ in the standard frame.
 
 The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
-of a column $\bm{u}$ is a $1 \times n$ matrix, a row, also written in
-bold. The product $\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix.
-The only entry of this matrix is the scalar $u_1v_1 + \dots + u_nv_n$, that is,
-the dot product $\bm{u}\cdot\bm{v}$. As above, we identify the matrix with its
-entry and write $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. To save space, the
-column of $\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$.
+of a column $\bm{u}$ is a row, also written in bold. The product
+$\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix, whose only entry is the scalar
+$u_1v_1 + \dots + u_nv_n$, the dot product $\bm{u}\cdot\bm{v}$. As above, we
+write $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. To save space, the column of
+$\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$. Here, and on the left of a
+matrix, $(h_1, \dots, h_n)$ is a row.
 
 \paragraph{Norm, balls and derivatives.}
 The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
@@ -545,7 +549,7 @@ defined on an open interval $I \subseteq \R$. Consider the composite function
 z(t) = f\bigl(x(t), y(t)\bigr), \qquad t \in I.
 \]
 Figure~\ref{fig:three_functions} shows how the functions $f$, $\bm{r}$ and $z$
-fit together. The \emph{graph} of $f$ is the set of the points
+fit together. The \textbf{graph} of $f$ is the set of the points
 $\bigl(x, y, f(x,y)\bigr)$ with $(x,y) \in U$. The curve $\bm{r}$ runs in $U$.
 Above the point $\bm{r}(t)$, the height of the graph is
 $z(t) = f\bigl(\bm{r}(t)\bigr)$. When $t$ varies, the point
@@ -592,9 +596,9 @@ is the slope of its graph.
         (-1.4,1.3) circle (1.5pt);
     \node[slab, anchor=south] at (-2.4,1.35) {$I$};
     \fill (-1.77,1.3) circle (1.6pt) node[below, slab] {$t_1$};
-    \draw[axis] (0,0) -- (2.8,0) node[right, slab] {$x$};
+    \draw[axis] (0,0) -- (3.2,0) node[right, slab] {$x$};
     \draw[axis] (0,0) -- (0,3.6) node[above, slab] {$y$};
-    \begin{scope}[x=1.55cm, y=1.1cm]
+    \begin{scope}[x=1.8cm, y=1.1cm]
         \filldraw[fill=gray!20, draw=gray, dashed] (0,0) rectangle (1.5,2.7);
         \draw[very thick, blue!70!black] plot[domain=0.5:1.2, samples=40]
             ({\x*\x},{3*\x-1});
@@ -605,7 +609,7 @@ is the slope of its graph.
         \node[slab, gray!60!black, anchor=south east] at (1.48,0.02) {$U$};
     \end{scope}
     \draw[map, gray!60!black] (-1.77,1.45) to[bend left=35]
-        node[above left=-2pt, lab] {$\bm{r}$} (1.46,2.27);
+        node[above left=-2pt, lab] {$\bm{r}$} (1.71,2.27);
     \node[lab] at (-0.2,-0.75) {(b) the curve $\bm{r}$};
 \end{tikzpicture}
 
@@ -678,11 +682,12 @@ which is often abbreviated to
 $\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this
 short form one must remember that both partial derivatives are taken at the
 \emph{same} point $\bigl(x(t), y(t)\bigr)$.
-In \textbf{matrix form}, the formula is the product of a row, which contains the
-slopes of $f$, and a column, the velocity of the curve:
+In \textbf{matrix form}, the formula is the product of a row, the matrix of the linear map
+$Df(x,y)$, which contains the slopes of $f$, and a column, the velocity of the
+curve:
 \[
 z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
-Df(x,y) := \begin{pmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{pmatrix},
+Df(x,y) = \begin{pmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{pmatrix},
 \qquad
 \bm{r}'(t) = \begin{pmatrix} x'(t) \\ y'(t) \end{pmatrix}.
 \]
@@ -953,14 +958,15 @@ slope $\pd{f}{y}(P)$. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 $\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ guarantees this.
 
-The \textbf{graph} of a function $f\colon U \to \R$ is the set of points
+To see the slopes we look at the graph of $f$, that is, at the set of points
 \[
-\{(x,y,z) \in \R^3 : (x,y) \in U,\ z = f(x,y)\}
-= \{(x,y,f(x,y)) : (x,y) \in U\}.
+\{(x,y,f(x,y)) : (x,y) \in U\}
+= \{(x,y,z) \in \R^3 : (x,y) \in U,\ z = f(x,y)\}.
 \]
-If $f$ is continuous, this set is a surface: it lies in $\R^3$, but two numbers,
-$x$ and $y$, determine each of its points, which vary continuously with $x$ and
-$y$ (Appendix~\ref{sec:graph}). Its equation is $z = f(x,y)$.
+Since $f$ is continuous, this set is a surface: it lies in $\R^3$, but two
+numbers, $x$ and $y$, determine each of its points, and the point varies
+continuously with $x$ and $y$ (Appendix~\ref{sec:graph}). Its equation is
+$z = f(x,y)$.
 
 \pagebreak % the two legs and their figure on one page
 Figure~\ref{fig:slopes} shows the two
@@ -1102,8 +1108,8 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \node[slab, anchor=west] at (-0.12,0,9.5) {$\Delta t = 0.1$};
 \end{tikzpicture}
 \caption{The graph of $f(x,y) = x^2y^2$ above the staircase from $P$ to $R$,
-which lies in the $xy$-plane (gray). The purple curves are the parts of the
-graph above the two legs. The horizontal part of each vector is the displacement
+which lies in the $xy$-plane (gray; its distance from the graph is not drawn to
+scale). The purple curves are the parts of the graph above the two legs. The horizontal part of each vector is the displacement
 along a leg; the vertical segments between bars show the rise of each vector, a
 slope times $\Delta x$ or $\Delta y$. Above the second leg, $\bm{v}_2$ (green)
 follows the graph, whereas the chain rule uses $\bm{w}$ (orange, dashed), the
@@ -1193,8 +1199,9 @@ z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
 \]
 This plane passes through $P_0$ and has the same slopes as $f$ at the point
 $(x_0, y_0)$: $\pd{f}{x}(x_0, y_0)$ in the direction of $x$ and
-$\pd{f}{y}(x_0, y_0)$ in the direction of $y$. The displacement
-$\bm{h} = (\Delta x, \Delta y)$ makes this plane rise by
+$\pd{f}{y}(x_0, y_0)$ in the direction of $y$. Let $P = (x_0, y_0)$, and let $Q$
+and $R$ be the corner and the end of the staircase for the displacement
+$\bm{h} = (\Delta x, \Delta y)$. This displacement makes the plane rise by
 \[
 Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
 \Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
@@ -1204,8 +1211,7 @@ that is, by two climbs, one for each leg of the staircase. This rise is exactly
 the difference of height between $P_0$ and the point of the tangent plane above
 $R$. In a given direction, a plane has the same slope at all its points.
 Therefore the slope of the second climb, which starts above $Q$, is still the
-slope of $f$ at $P = (x_0, y_0)$ in the direction of $y$, that is,
-$\pd{f}{y}(P)$.
+slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$.
 
 \pagebreak % this paragraph and the figure on one page
 Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
@@ -1311,7 +1317,7 @@ vertical plane through $P$, $R$ and $P_0$ shows both rises
     \draw[very thick, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
     \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
         {remainder};
-    \fill (1,1,2.5) circle (2pt) node[above=2pt, xshift=5pt, slab] {$P_0$};
+    \fill (1,1,2.5) circle (2pt) node[left=1pt, yshift=2pt, slab] {$P_0$};
     \fill (3.6,1,3.28) circle (2pt);
     \fill (3.6,3,4.18) circle (2pt);
     \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
@@ -2024,6 +2030,9 @@ Df(\pt{a}) := \grad f(\pt{a})^{\T}
 = \begin{pmatrix} \pd{f}{x_1}(\pt{a}) & \cdots & \pd{f}{x_n}(\pt{a})
 \end{pmatrix}, \qquad\text{so that}\qquad L(\bm{h}) = Df(\pt{a})\,\bm{h}.
 \]
+If $f$ is differentiable at $\pt{a}$, the linear map $L$ itself is called the
+\textbf{derivative} of $f$ at $\pt{a}$. As announced in the Conventions, it is
+written $Df(\pt{a})$ too: the same letters denote the linear map and its matrix.
 The row $Df(\pt{a})$ and the column $\grad f(\pt{a})$ contain the same numbers
 but
 play different roles. The row is the matrix of $L$, which is defined without any
@@ -3329,8 +3338,10 @@ is $\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})(\pt{a} + \bm{h})$.
 
 \paragraph{Changing the frames.} Nothing in this theory depends on the choice of
 the origins. A new frame in $\R^n$ consists of a new origin $\pt{x}_0$ and of a
-basis, the columns of an invertible matrix $M_1$: a point $\pt{x}$ has the new
-coordinates $\tilde{\pt{x}}$ given by $\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
+new basis. Let $M_1$ be the matrix whose columns are the columns of the new
+basis vectors in the standard basis; $M_1$ is invertible. The column
+$\tilde{\pt{x}}$ of a point $\pt{x}$ in the new frame is given by
+$\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
 In the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
 invertible matrix $M_2$.
 
@@ -4117,7 +4128,7 @@ $D\bm{g}(\pt{p}_0)$ would be invertible.
 Theorem}
 
 When do $m$ equations $\bm{F}(\pt{x}, \pt{y}) = \ptzero$ determine $m$ unknowns
-$\pt{y}$ as functions of $\pt{x}$? Suppose first that $\bm{F}$ is linear,
+$\pt{y}$ as functions of $\pt{x}$? Suppose first that $\bm{F}$ is given by two matrices,
 $\bm{F}(\pt{x}, \pt{y}) = M_{\pt{x}}\,\pt{x} + M_{\pt{y}}\,\pt{y}$ with an
 $m \times n$ matrix $M_{\pt{x}}$ and an $m \times m$ matrix $M_{\pt{y}}$. The
 equations read $M_{\pt{y}}\,\pt{y} = -M_{\pt{x}}\,\pt{x}$. If $M_{\pt{y}}$ is
@@ -5892,12 +5903,13 @@ This set can be described in two ways.
 \begin{itemize}
 \item \emph{By an equation.} A point $(\pt{x}, \pt{y})$ of $U \times \R^m$
 belongs to $\Gamma$ if and only if $\pt{y} = \bm{f}(\pt{x})$, that is, if and
-only if
-$\bm{F}(\pt{x}, \pt{y}) = \bm{0}$ for the map
+only if $\bm{F}(\pt{x}, \pt{y}) = \ptzero$ for the map
 \[
 \bm{F}\colon U \times \R^m \to \R^m, \qquad
-\bm{F}(\pt{x}, \pt{y}) := \pt{y} - \bm{f}(\pt{x}).
+\bm{F}(\pt{x}, \pt{y}) := \bigl(y_1 - f_1(\pt{x}), \dots,
+y_m - f_m(\pt{x})\bigr),
 \]
+where $f_1, \dots, f_m$ are the components of $\bm{f}$.
 \item \emph{By listing its points.} When $\pt{x}$ takes all values in $U$,
 $\bm{G}(\pt{x})$ takes all values in $\Gamma$ for the map
 \[
@@ -5982,8 +5994,8 @@ consists of two separate pieces (Figure~\ref{fig:three_graphs}, left).
         {$y = \frac{x^2}{2}$};
     \node[slab, anchor=north] at (0.1,-0.5) {$C^1$};
 \end{tikzpicture}
-\caption{What each hypothesis gives, for $n = m = 1$. Left: the graph of a
-function that is not continuous is torn. Middle: the graph of $\abs{x}$ is a
+\caption{What each hypothesis gives, for $n = m = 1$. Left: this
+function is not continuous at $0$, and its graph is torn there. Middle: the graph of $\abs{x}$ is a
 curve, but at the corner $(0,0)$ it has no tangent line. Right: the graph of the
 $C^1$ function $\frac{x^2}{2}$ has a tangent line at each point; the line at
 $(1,\frac12)$ (blue) has the direction $(1,1)^{\T}$ (red, drawn at $0.6$ of its
@@ -6075,9 +6087,13 @@ if and only if $\bm{k} = D\bm{f}(\pt{a})\,\bm{h}$.
 \emph{The dimension.} The vectors $D\bm{G}(\pt{a})\,\bm{h}$ are the linear
 combinations of the $n$ columns of $D\bm{G}(\pt{a})$. By
 Proposition~\ref{prop:graph_jacobians}(a) these columns are linearly
-independent;
-hence they are a basis of $T_{\pt{p}}\Gamma$, and the dimension is $n$.
+independent; hence they are a basis of $T_{\pt{p}}\Gamma$, and the dimension is
+$n$.
 \end{proof}
+
+The proof uses only that $\bm{f}$ is differentiable at $\pt{a}$. The continuity
+of the partial derivatives is needed for the sets given by equations, at the end
+of this appendix.
 
 The number $n$ can be read in both descriptions. For $\bm{G}$, it is the number
 of free coordinates $x_1, \dots, x_n$. For $\bm{F}$, it is the number of
@@ -6179,6 +6195,7 @@ length.}
 \label{fig:graph}
 \end{figure}
 
+\Needspace{4cm} % the title with the first item
 \begin{example}[Curves]\label{ex:graph_curves}
 A graph with $n = 1$ has dimension $1$: it is a curve, whatever $m$ is.
 \begin{itemize}
@@ -6209,7 +6226,10 @@ $\frac{\abs{x(t)}}{t} = \frac{\abs{t}}{t}\,\abs{\frac{x(t)}{t}}$. As $t \to 0$
 it tends to $\abs{c}$ from the right and to $-\abs{c}$ from the left. Since the
 limit exists, $\abs{c} = -\abs{c}$; therefore $c = 0$ and $\bm{r}'(0) = \bm{0}$.
 A curve can pass through the corner only by stopping there, and the graph has no
-tangent line at $(0,0)$.
+tangent line at $(0,0)$. The space $\{\bm{0}\}$ has the dimension $0$: at this
+corner the number of Definition~\ref{def:tangent_graph} is not the $1$ that we
+expect of a curve. Proposition~\ref{prop:graph_dim} excludes this
+case by its hypothesis on $f$.
 \end{warningbox}
 
 \paragraph{Sets given by equations.} Let $\bm{F}\colon N \to \R^m$ be any $C^1$
