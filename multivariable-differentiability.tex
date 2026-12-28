@@ -161,13 +161,13 @@ They play two roles, depending on the structure that we use on this set, that
 is, on the operations that we define.
 \begin{itemize}
     \item In the \textbf{vector space} $\R^n$, the elements are
-    \textbf{vectors}, or displacements. Two vectors can be added, and a vector
-    can be multiplied by a number $s$, entry by entry:
+    \textbf{vectors}, or displacements. Vectors are set in bold:
+    $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. Two vectors can be added, and a vector can
+    be multiplied by a number $s$, entry by entry:
     \begin{align*}
     (h_1, \dots, h_n) + (k_1, \dots, k_n) &= (h_1 + k_1, \dots, h_n + k_n),\\
     s\,(h_1, \dots, h_n) &= (s h_1, \dots, s h_n).
     \end{align*}
-    Vectors are set in bold: $\bm{h}, \bm{k}, \bm{u}, \bm{v}$.
     \item In the \textbf{affine space} $\R^n$, the elements are \textbf{points},
     or positions. Points are set in sans-serif:
     $\pt{a}, \pt{b}, \pt{p}, \pt{x}$; in plane figures they are also called
@@ -219,38 +219,44 @@ a real-valued $f$, that is, for $m = 1$, a ``point'' of $\R$ is a value
 $f(\pt{a})$, and a ``vector'' of $\R$ is a difference of two values; both are
 numbers.
 
-\paragraph{Tuples and columns.}
+\paragraph{Columns and rows.}
 An $n \times 1$ matrix is called a \textbf{column} (or column vector), and a
 $1 \times n$ matrix a \textbf{row} (or row vector). These names describe only
 the shape of a matrix; no basis is involved. In these notes the words ``column''
-and ``row'' always denote matrices. An $n$-tuple is not a matrix,
-whereas a matrix product is defined between matrices only. In a product with a
-matrix, an $n$-tuple is therefore replaced by
-the $n \times 1$ matrix of its entries, the \textbf{column of the tuple}:
-\[
-(x_1, \dots, x_n) \;\longmapsto\;
-\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}.
-\]
-This map from the set $\R^n$ to the set of $n \times 1$ matrices is one-to-one
-and onto. Tuples and matrices are both added entry by entry, and multiplied by a
-number entry by entry. Therefore, if $\R^n$ is seen as a vector space, the map
-is also linear: it is an isomorphism of vector spaces.
+and ``row'' always denote matrices. An $n$-tuple is not a matrix, whereas a
+matrix product is defined between matrices only. In a product with a matrix, a
+vector or a point is therefore replaced by an $n \times 1$ matrix, called its
+column, which we now define.
 
 \paragraph{The column of a vector and the column of a point.}
 Let $\bm{b}_1, \dots, \bm{b}_n$ be a basis of the vector space $\R^n$. For every
-vector $\bm{h}$ there is exactly one tuple $(c_1, \dots, c_n)$ with
+vector $\bm{h}$ there are unique numbers $c_1, \dots, c_n$ with
+$\bm{h} = c_1\bm{b}_1 + \dots + c_n\bm{b}_n$. These numbers are the
+\textbf{coordinates} of $\bm{h}$ in this basis. The \textbf{column of $\bm{h}$}
+in this basis is the $n \times 1$ matrix of its coordinates:
 \[
-\bm{h} = c_1\bm{b}_1 + \dots + c_n\bm{b}_n.
+\bm{h} = c_1\bm{b}_1 + \dots + c_n\bm{b}_n
+\;\longmapsto\;
+\begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix}.
 \]
-The numbers $c_1, \dots, c_n$ are the \textbf{coordinates} of $\bm{h}$ in this
-basis, and the column of the tuple $(c_1, \dots, c_n)$ is the \textbf{column of
-$\bm{h}$} in this basis. For a point, a basis is not enough: we also need an
-origin. A \textbf{frame} of the affine space $\R^n$ consists of a point
-$\pt{o}$, the origin of the frame, and of a basis of the vector space $\R^n$.
-The coordinates of a point $\pt{a}$ in the frame are the coordinates of the
-vector $\pt{a} - \pt{o}$ in the basis, and their column is the \textbf{column of
-$\pt{a}$} in the frame. A vector or a point is not a column: it \emph{has} a
-column, once a basis or a frame is chosen.
+This map from the vector space $\R^n$ to the space of $n \times 1$ matrices is
+one-to-one and onto. The coordinates of $\bm{h} + \bm{k}$ are the sums of the
+coordinates of $\bm{h}$ and $\bm{k}$, and the coordinates of $s\bm{h}$ are those
+of $\bm{h}$ multiplied by $s$. Therefore the map is also linear: it is an
+isomorphism of vector spaces. There is one such isomorphism for each basis.
+
+For a point, a basis is not enough: we also need an origin. A \textbf{frame} of
+the affine space $\R^n$ consists of a point $\pt{o}$, the origin of the frame,
+and of a basis of the vector space $\R^n$. The origin replaces the point
+$\pt{a}$ by the vector $\pt{a} - \pt{o}$, and the basis gives the column of
+this vector:
+\[
+\pt{a} \;\longmapsto\; \pt{a} - \pt{o} \;\longmapsto\;
+\text{column of } \pt{a} - \pt{o} \text{ in the basis}.
+\]
+This is the \textbf{column of $\pt{a}$} in the frame, and its entries are the
+\textbf{coordinates of $\pt{a}$} in the frame. A vector or a point is not a
+column: it \emph{has} a column, once a basis or a frame is chosen.
 
 The \textbf{standard basis} of $\R^n$ is $\bm{e}_1, \dots, \bm{e}_n$, where
 $\bm{e}_j$ has the $j$-th entry $1$ and the others $0$. The \textbf{standard
@@ -269,17 +275,14 @@ $\bm{h} = (h_1, \dots, h_n)$ and $\pt{a} = (a_1, \dots, a_n)$ we have
 \qquad\text{and}\qquad
 \pt{a} - \ptzero = a_1\bm{e}_1 + \dots + a_n\bm{e}_n.
 \]
-Therefore the coordinates of $\bm{h}$ in the standard basis are the entries of
-the tuple $(h_1, \dots, h_n)$, and the column of $\bm{h}$ in the standard basis
-is the same $n \times 1$ matrix as the column of this tuple. In the same way,
-the column of $\pt{a}$ in the standard frame is the column of the tuple
-$(a_1, \dots, a_n)$. In another basis or frame this is false in general: the
-column of the tuple stays the same, whereas the column of the vector or of the
-point changes. In these notes the columns of vectors and points are taken in the
-standard basis and in the standard frame, unless another basis or frame is
-named.
+Therefore the column of $\bm{h}$ in the standard basis has the entries
+$h_1, \dots, h_n$, and the column of $\pt{a}$ in the standard frame has the
+entries $a_1, \dots, a_n$. In another basis or frame, the entries of the column
+are in general not the entries of the tuple. In these notes the columns of
+vectors and points are taken in the standard basis and in the standard frame,
+unless another basis or frame is named; Proposition~\ref{prop:frames} shows how
+the matrix of a derivative changes with the frames.
 
-\Needspace{9.5cm} % the example and its drawing on one page
 For example, take $n = 2$, the origin $\pt{o} = (1,0)$ and the basis
 $\bm{b}_1 = (1,1)$, $\bm{b}_2 = (0,1)$. The vector $\bm{h} = (2,3)$ and the
 point $\pt{a} = (2,3)$ are the same tuple, but
@@ -292,14 +295,16 @@ The column of $\bm{h}$ is therefore $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$ in
 the new basis, whereas the column of $\pt{a}$ is
 $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ in the new frame:
 in another frame, a vector and a point with the same tuple can have different
-columns. The drawing shows both sums. On the left, the vector $\bm{h}$ is drawn
-from $\bm{0}$ in the vector space $\R^2$. On the right, the point $\pt{a}$ of
-the affine space $\R^2$ is reached from $\pt{o}$. The vectors $\bm{e}_1$ and
-$\bm{e}_2$ of the standard basis (gray) give the standard column
-$\begin{pmatrix} 2 \\ 3 \end{pmatrix}$ in both cases:
-$\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
+columns.
+
+\Needspace{4.7cm} % the drawing and its description on one page
+The drawing shows both sums: on the left for the vector $\bm{h}$, drawn from
+$\bm{0}$, and on the right for the point $\pt{a}$, reached from $\pt{o}$. In the
+standard basis (gray) and the standard frame, both columns have the entries $2$
+and $3$: $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and
+$\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
 \begin{center}
-\begin{tikzpicture}[scale=1.15, >=Stealth,
+\begin{tikzpicture}[scale=0.85, >=Stealth,
     bvec/.style={->, very thick}, lab/.style={font=\small}]
     \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$h_1$};
     \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$h_2$};
@@ -312,13 +317,13 @@ $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
     \draw[bvec, red!75!black] (1,1) -- (2,2);
     \draw[bvec, teal!75!black] (2,2) -- (2,3);
     \node[lab, anchor=south east] at (0.95,1.5) {$\bm{h}$};
-    \node[lab, red!75!black, anchor=north west] at (0.5,0.55) {$\bm{b}_1$};
+    \node[lab, red!75!black, anchor=west] at (0.6,0.45) {$\bm{b}_1$};
     \node[lab, red!75!black, anchor=north west] at (1.5,1.55) {$\bm{b}_1$};
     \node[lab, teal!75!black, anchor=west] at (2.03,2.5) {$\bm{b}_2$};
     \fill (0,0) circle (1.6pt) node[below left, lab] {$\bm{0}$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=1.15, >=Stealth,
+\begin{tikzpicture}[scale=0.85, >=Stealth,
     bvec/.style={->, very thick}, lab/.style={font=\small}]
     \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$x$};
     \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$y$};
@@ -339,8 +344,6 @@ $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
     \fill (2,3) circle (1.6pt) node[above right, lab] {$\pt{a}$};
 \end{tikzpicture}
 \end{center}
-Section~\ref{sec:vector} shows how the matrix of a derivative changes with the
-frames (Proposition~\ref{prop:frames}).
 
 \paragraph{Computing with columns.}
 To find the column of the point $\pt{a} + \bm{h}$ in a frame, we can add first
@@ -443,12 +446,13 @@ depend on the origin of the frame.
 \end{tikzpicture}
 \end{center}
 
-\paragraph{The same letter for a tuple and its column.}
-Since computing with tuples or with their columns gives the same results, we use
-the same letter in the same font for both: the column of a vector $\bm{h}$ is
-also written $\bm{h}$, in bold, and the column of a point $\pt{a}$ is also
-written $\pt{a}$, in sans-serif. In a matrix product, such as $A\bm{h}$, the
-letter denotes the column; elsewhere it denotes the tuple.
+\paragraph{The same letter for a vector or a point and its column.}
+Since computing with vectors and points or with their columns gives the same
+results, we use the same letter in the same font for both: the column of a
+vector $\bm{h}$ is also written $\bm{h}$, in bold, and the column of a point
+$\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix product, such as
+$A\bm{h}$, the letter denotes the column; elsewhere it denotes the vector or the
+point.
 
 \Needspace{4cm} % the example on one page
 For example, let
