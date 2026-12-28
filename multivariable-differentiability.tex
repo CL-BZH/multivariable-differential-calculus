@@ -318,21 +318,110 @@ Section~\ref{sec:vector} shows how the matrix of a derivative changes with the
 frames (Proposition~\ref{prop:frames}).
 
 \paragraph{Computing with columns.}
-In every frame with the origin $\pt{o}$ we have
+To find the column of the point $\pt{a} + \bm{h}$ in a frame, we can add first
+and then take the column of the result, or take the two columns first and then
+add them. Both ways give the same column. Indeed, for the origin $\pt{o}$ of the
+frame we have
 \[
 (\pt{a} + \bm{h}) - \pt{o} = (\pt{a} - \pt{o}) + \bm{h}
 \qquad\text{and}\qquad
-\pt{b} - \pt{a} = (\pt{b} - \pt{o}) - (\pt{a} - \pt{o}).
+\pt{b} - \pt{a} = (\pt{b} - \pt{o}) - (\pt{a} - \pt{o}),
 \]
-The coordinates of a sum or a difference of vectors are the sums or the
-differences of their coordinates. Therefore the column of the point
-$\pt{a} + \bm{h}$ is the sum of the columns of $\pt{a}$ and $\bm{h}$, and the
-column of the vector $\pt{b} - \pt{a}$ is the difference of the columns of
-$\pt{b}$ and $\pt{a}$. Computing with tuples or with their columns thus gives
-the same results, and we keep the same letter in the same font: the column of a
-vector $\bm{h}$ is also written $\bm{h}$, in bold, and the column of a point
-$\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix product, such as
-$A\bm{h}$, the letter denotes the column; elsewhere it denotes the tuple.
+and the coordinates of a sum or a difference of vectors are the sums or the
+differences of their coordinates. Therefore, in every frame, the column of the
+point $\pt{a} + \bm{h}$ is the sum of the columns of $\pt{a}$ and $\bm{h}$, and
+the column of the vector $\pt{b} - \pt{a}$ is the difference of the columns of
+$\pt{b}$ and $\pt{a}$.
+
+For example, take again the frame with $\pt{o} = (1,0)$, $\bm{b}_1 = (1,1)$,
+$\bm{b}_2 = (0,1)$, the point $\pt{a} = (2,3)$ and the vector $\bm{h} = (2,3)$.
+Their columns in this frame are $\begin{pmatrix} 1 \\ 2 \end{pmatrix}$ and
+$\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+\begin{itemize}
+    \item \emph{Add, then take the column.} The point
+    $\pt{b} = \pt{a} + \bm{h} = (4,6)$ satisfies
+    $\pt{b} - \pt{o} = (3,6) = 3\,\bm{b}_1 + 3\,\bm{b}_2$. The column of
+    $\pt{b}$ is therefore $\begin{pmatrix} 3 \\ 3 \end{pmatrix}$.
+    \item \emph{Take the columns, then add.} We find the same column (drawing
+    below, left):
+    \[
+    \begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 2 \\ 1 \end{pmatrix}
+    = \begin{pmatrix} 3 \\ 3 \end{pmatrix}.
+    \]
+    \item \emph{The difference of two points.} The columns of $\pt{b}$ and
+    $\pt{a}$ give the column of the vector $\pt{b} - \pt{a} = \bm{h}$:
+    \[
+    \begin{pmatrix} 3 \\ 3 \end{pmatrix} - \begin{pmatrix} 1 \\ 2 \end{pmatrix}
+    = \begin{pmatrix} 2 \\ 1 \end{pmatrix}.
+    \]
+\end{itemize}
+For the \emph{sum of two points} this fails. We add the columns of $\pt{a}$ and
+$\pt{b}$ in the two frames:
+\begin{align*}
+\text{standard frame:}\quad &
+\begin{pmatrix} 2 \\ 3 \end{pmatrix} + \begin{pmatrix} 4 \\ 6 \end{pmatrix}
+= \begin{pmatrix} 6 \\ 9 \end{pmatrix},
+&&\text{the column of } \ptzero + 6\,\bm{e}_1 + 9\,\bm{e}_2 = (6,9);\\
+\text{new frame:}\quad &
+\begin{pmatrix} 1 \\ 2 \end{pmatrix} + \begin{pmatrix} 3 \\ 3 \end{pmatrix}
+= \begin{pmatrix} 4 \\ 5 \end{pmatrix},
+&&\text{the column of } \pt{o} + 4\,\bm{b}_1 + 5\,\bm{b}_2 = (5,9).
+\end{align*}
+The two frames give two different points (drawing below, right). This is why
+$\pt{a} + \pt{b}$ has no meaning.
+\begin{center}
+\begin{tikzpicture}[scale=0.68, >=Stealth,
+    bvec/.style={->, very thick}, lab/.style={font=\small}]
+    \draw[->, gray] (-0.6,0) -- (5.6,0) node[right, lab] {$x$};
+    \draw[->, gray] (0,-0.6) -- (0,7) node[above, lab] {$y$};
+    \draw[bvec, red!75!black] (1,0) -- (2,1);
+    \draw[bvec, teal!75!black] (2,1) -- (2,2);
+    \draw[bvec, teal!75!black] (2,2) -- (2,3);
+    \draw[bvec, red!75!black] (2,3) -- (3,4);
+    \draw[bvec, red!75!black] (3,4) -- (4,5);
+    \draw[bvec, teal!75!black] (4,5) -- (4,6);
+    \draw[bvec, black] (2,3) -- (4,6);
+    \node[lab, red!75!black, anchor=north west] at (1.5,0.6) {$\bm{b}_1$};
+    \node[lab, teal!75!black, anchor=west] at (2.05,2) {$2\,\bm{b}_2$};
+    \node[lab, red!75!black, anchor=north west] at (3,4.05) {$2\,\bm{b}_1$};
+    \node[lab, teal!75!black, anchor=west] at (4.05,5.4) {$\bm{b}_2$};
+    \node[lab, anchor=south east] at (3,4.5) {$\bm{h}$};
+    \fill (0,0) circle (2.6pt) node[below left, lab] {$\ptzero$};
+    \fill (1,0) circle (2.6pt) node[below, lab] {$\pt{o}$};
+    \fill (2,3) circle (2.6pt) node[left, lab] {$\pt{a}$};
+    \fill (4,6) circle (2.6pt) node[above, lab] {$\pt{b} = \pt{a} + \bm{h}$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[scale=0.5, >=Stealth,
+    bvec/.style={->, very thick}, lab/.style={font=\small}]
+    \draw[->, gray] (-0.8,0) -- (8.2,0) node[right, lab] {$x$};
+    \draw[->, gray] (0,-0.8) -- (0,9.8) node[above, lab] {$y$};
+    \draw[bvec, blue!70!black] (0,0) -- (2,3);
+    \draw[bvec, blue!70!black] (2,3) -- (6,9);
+    \draw[bvec, orange!90!black] (1,0) -- (2,3);
+    \draw[bvec, orange!90!black] (2,3) -- (5,9);
+    \node[lab, blue!70!black, anchor=south east] at (1.05,1.4)
+        {$\pt{a} - \ptzero$};
+    \node[lab, blue!70!black, anchor=north west] at (4.6,7)
+        {$\pt{b} - \ptzero$};
+    \node[lab, orange!80!black, anchor=west] at (1.6,1.4) {$\pt{a} - \pt{o}$};
+    \node[lab, orange!80!black, anchor=south east] at (3.7,6.2)
+        {$\pt{b} - \pt{o}$};
+    \fill (0,0) circle (3.4pt) node[below left, lab] {$\ptzero$};
+    \fill (1,0) circle (3.4pt) node[below, lab] {$\pt{o}$};
+    \fill (2,3) circle (3.4pt) node[left=2pt, lab] {$\pt{a}$};
+    \fill (4,6) circle (3.4pt) node[below right, lab] {$\pt{b}$};
+    \fill[blue!70!black] (6,9) circle (3.4pt) node[right, lab] {$(6,9)$};
+    \fill[orange!80!black] (5,9) circle (3.4pt) node[above left, lab] {$(5,9)$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{The same letter for a tuple and its column.}
+Since computing with tuples or with their columns gives the same results, we use
+the same letter in the same font for both: the column of a vector $\bm{h}$ is
+also written $\bm{h}$, in bold, and the column of a point $\pt{a}$ is also
+written $\pt{a}$, in sans-serif. In a matrix product, such as $A\bm{h}$, the
+letter denotes the column; elsewhere it denotes the tuple.
 
 \Needspace{4cm} % the example on one page
 For example, let
