@@ -152,10 +152,15 @@ a map and its dimension.
 }
 
 \subsection*{Conventions}
-The elements of $\R^n$ ($n \ge 1$) play two roles. \textbf{Points} are set in
-sans-serif: $\pt{a}, \pt{b}, \pt{p}, \pt{x}$. \textbf{Vectors}, or
-displacements, are set in bold: $\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In
-plane figures, points are also called $P, Q, R$. A map is neither a
+The elements of the set $\R^n$ ($n \ge 1$) are the $n$-tuples of real numbers.
+They play two roles, depending on the structure that we use on this set. In the
+vector space $\R^n$, the elements are \textbf{vectors}, or displacements: they
+can be added and multiplied by numbers. Vectors are set in bold:
+$\bm{h}, \bm{k}, \bm{u}, \bm{v}$. In the affine space $\R^n$, the elements are
+\textbf{points}, or positions: the difference of two points is a vector, and a
+point plus a vector is a point. Points are set in sans-serif:
+$\pt{a}, \pt{b}, \pt{p}, \pt{x}$. In plane figures, points are also called
+$P, Q, R$. A map is neither a
 point nor a vector; maps into $\R^m$ and curves are
 written in bold too ($\bm{f}$, $\bm{g}$, $\bm{r}$). Linear and affine maps ($L$,
 $S$) and the map $T$ of Section~\ref{sec:inverse} keep plain letters. The
@@ -183,18 +188,28 @@ $0$. In $\R^n$ the zero vector and the origin are the same tuple
 $(0, \dots, 0)$; only their roles differ.
 
 \paragraph{Tuples and columns.}
-An element of $\R^n$ is an $n$-tuple, whereas a matrix product is defined
-between matrices only. In a product with a matrix, a tuple is therefore replaced
-by the $n \times 1$ matrix of its entries, its \textbf{column} (or column
-vector):
+An $n$-tuple is not a matrix, whereas a matrix product is defined between
+matrices only. In a product with a matrix, an $n$-tuple is therefore replaced by
+the $n \times 1$ matrix of its entries, its \textbf{column} (or column vector):
 \[
-\bm{h} = (h_1, \dots, h_n) \;\longmapsto\;
-\begin{pmatrix} h_1 \\ \vdots \\ h_n \end{pmatrix}.
+(x_1, \dots, x_n) \;\longmapsto\;
+\begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix}.
 \]
-This map from $\R^n$ to the space of $n \times 1$ matrices is one-to-one, onto
-and linear: it is an isomorphism. Computing with tuples or with their columns
-therefore gives the same results, and we use the same letter for both. Points
-are replaced by columns in the same way. For example, let
+This map from the set $\R^n$ to the set of $n \times 1$ matrices is one-to-one
+and onto. Tuples and matrices are both added entry by entry, and multiplied by a
+number entry by entry. Therefore, if $\R^n$ is seen as a vector space, the map
+is also linear: it is an isomorphism of vector spaces. If $\R^n$ is seen as an
+affine space, the column of the point $\pt{a} + \bm{h}$ is the sum of the
+columns of $\pt{a}$ and $\bm{h}$, and the column of the vector $\pt{b} - \pt{a}$
+is the difference of the columns of $\pt{b}$ and $\pt{a}$. In both cases,
+computing with tuples or with their columns gives the same results, and we keep
+the same letter in the same font. The column of a vector
+$\bm{h} = (h_1, \dots, h_n)$ is also written $\bm{h}$, in bold, and the column
+of a point $\pt{a}$ is also written $\pt{a}$, in sans-serif. In a matrix
+product, such as $A\bm{h}$, the letter denotes the column; elsewhere it denotes
+the tuple.
+
+For example, let
 $L\colon \R^2 \to \R$ be the linear map $L(h_1, h_2) = 4h_1 + h_2$ and let
 $\bm{h} = (2,3)$. Then
 \[
@@ -213,11 +228,10 @@ product of the $1 \times n$ matrix and the column of $\bm{h}$ (an $n \times 1$
 matrix).
 
 The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
-of
-a column is a $1 \times n$ matrix, a \textbf{row} (or row vector), and the
-product $\bm{u}^{\T}\bm{v}$ is the dot product $\bm{u}\cdot\bm{v}$. To save
-space,
-the column of $\bm{h}$ is also written $(h_1, \dots, h_n)^{\T}$.
+of a column $\bm{u}$ is a $1 \times n$ matrix, a \textbf{row} (or row vector),
+also written in bold, and the product $\bm{u}^{\T}\bm{v}$ is the dot product
+$\bm{u}\cdot\bm{v}$. To save space, the column of $\bm{h}$ is also written
+$(h_1, \dots, h_n)^{\T}$.
 
 The entries of $\bm{h}$ are its coordinates in the standard basis
 $\bm{e}_1, \dots, \bm{e}_n$ of $\R^n$, where $\bm{e}_j$ has the $j$-th entry $1$
@@ -243,11 +257,10 @@ $U \subseteq \R^n$. Its \textbf{partial derivative}
 \]
 is an ordinary derivative: only the $j$-th coordinate varies, and the others
 keep their values at $\pt{a}$. The function $f$ is \textbf{of class $C^1$} (or
-\textbf{$C^1$}) if all its partial derivatives exist at every point of $U$ and
-are continuous on $U$; a map into $\R^m$ is $C^1$ if each of its $m$ components
-is $C^1$. A curve $\bm{r} = (r_1, \dots, r_n)$ on an open interval is
-differentiable at $t$ if every $r_j$ is, and then $\bm{r}'(t)$ is the vector
-with the entries $r_j'(t)$.
+\textbf{$C^1$}) if all its partial derivatives exist and are continuous on $U$;
+a map into $\R^m$ is $C^1$ if each of its $m$ components is $C^1$. A curve
+$\bm{r} = (r_1, \dots, r_n)$ on an open interval is differentiable at $t$ if
+every $r_j$ is, and then $\bm{r}'(t)$ is the vector with the entries $r_j'(t)$.
 
 The letters of sets, constants and auxiliary functions, such as $V$, $W$, $N$,
 $K$ and $\omega$, are introduced again in each statement or proof that uses
@@ -272,8 +285,8 @@ defined on an open interval $I \subseteq \R$. Consider the composite function
 \[
 z(t) = f\bigl(x(t), y(t)\bigr), \qquad t \in I.
 \]
-Our goal is to understand, by computation and by geometry, why its derivative
-is given by the multivariable chain rule
+Our goal is to understand why its derivative is given by the multivariable chain
+rule
 \begin{equation}\label{eq:chain2d}
 z'(t) = \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
       + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t),
@@ -306,6 +319,7 @@ proof of Theorem~\ref{thm:chain_scalar} does not use it.
 
 A small change $\Delta t$ of the parameter $t$ acts on the output through two
 channels, $x(t)$ and $y(t)$. Figure~\ref{fig:dependency} summarizes this flow.
+\pagebreak
 
 \begin{figure}[H]
 \centering
