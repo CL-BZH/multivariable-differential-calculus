@@ -892,10 +892,10 @@ and where the \textbf{continuity of the partial derivatives} is used in the
 elementary proof.
 
 Fix $t \in I$ and let $\Delta t \neq 0$ be small. The point moves along the
-curve from $P\bigl(x(t), y(t)\bigr)$ to
-$R\bigl(x(t+\Delta t), y(t+\Delta t)\bigr)$. Instead of going directly from $P$
-to $R$, go through the corner $Q\bigl(x(t+\Delta t), y(t)\bigr)$, as shown in
-Figure~\ref{fig:staircase}. Write
+curve from $P = \bigl(x(t), y(t)\bigr)$ to
+$R = \bigl(x(t+\Delta t), y(t+\Delta t)\bigr)$. Instead of going directly from
+$P$ to $R$, go through the corner $Q = \bigl(x(t+\Delta t), y(t)\bigr)$, as
+shown in Figure~\ref{fig:staircase}. Write
 \[
 \Delta x = x(t+\Delta t) - x(t), \qquad \Delta y = y(t+\Delta t) - y(t).
 \]
@@ -2023,7 +2023,7 @@ $L(\bm{h}) = \grad f(\pt{a}) \cdot \bm{h}$ and
 $D_{\bm{u}}f(\pt{a}) = \grad f(\pt{a}) \cdot \bm{u}$. To test
 differentiability there is therefore only one map $L$ to try.
 
-The transpose of the gradient is the $1 \times n$ matrix
+The transpose of the column of the gradient is the $1 \times n$ matrix
 \[
 Df(\pt{a}) := \grad f(\pt{a})^{\T}
 = \begin{bmatrix} \pd{f}{x_1}(\pt{a}) & \cdots & \pd{f}{x_n}(\pt{a})
@@ -2496,10 +2496,12 @@ there is a linear map $L\colon \R^n \to \R^m$, its \textbf{linear part}, with
 S(\pt{p} + \bm{h}) = S(\pt{p}) + L(\bm{h})
 \qquad\text{for all points } \pt{p} \text{ and all displacements } \bm{h}.
 \]
-For example, $S(\pt{x}) = C\pt{x} + \bm{d}$, with a matrix $C$ and a vector
-$\bm{d}$, satisfies $S(\pt{p} + \bm{h}) = C\pt{p} + C\bm{h} + \bm{d}
-= S(\pt{p}) + C\bm{h}$: it is affine, and its linear part is
-$\bm{h} \mapsto C\bm{h}$.
+For example, let $S(\pt{x}) = C\pt{x} + \bm{d}$ with an $m \times n$ matrix $C$
+and an $m \times 1$ column $\bm{d}$. In this formula $\pt{x}$ and $S(\pt{x})$
+stand for the columns of these points in the standard frames. Since the column
+of $\ptzero$ is zero, $\bm{d}$ is the column of the point $S(\ptzero)$. We have
+$S(\pt{p} + \bm{h}) = C\pt{p} + C\bm{h} + \bm{d} = S(\pt{p}) + C\bm{h}$;
+therefore $S$ is affine, and its linear part is $\bm{h} \mapsto C\bm{h}$.
 
 It is enough to know the formula at one point $\pt{a}$. If
 $S(\pt{a} + \bm{h}) = S(\pt{a}) + L(\bm{h})$ for all $\bm{h}$, with $L$ linear,
@@ -3338,8 +3340,10 @@ is $\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})(\pt{a} + \bm{h})$.
 \paragraph{Changing the frames.} Nothing in this theory depends on the choice of
 the origins. A new frame in $\R^n$ consists of a new origin $\pt{x}_0$ and of a
 new basis. Let $M_1$ be the matrix whose columns are the columns of the new
-basis vectors in the standard basis; $M_1$ is invertible. The column
-$\tilde{\pt{x}}$ of a point $\pt{x}$ in the new frame is given by
+basis vectors in the standard basis; $M_1$ is invertible. The coordinates of
+a point $\pt{x}$ in the new frame form an $n$-tuple $\tilde{\pt{x}} \in \R^n$,
+which we treat as a point too. As $\pt{x} - \pt{x}_0$ has the column
+$M_1\tilde{\pt{x}}$ in the standard basis, we have
 $\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
 In the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
 invertible matrix $M_2$.
@@ -3396,10 +3400,10 @@ $\R^n$ and $\R^m$.
 Consider $\R^2 \xrightarrow{\ \bm{f}\ } \R^2 \xrightarrow{\ \bm{g}\ } \R^2$
 given by
 \[
-\bm{f}(u,v) = \begin{bmatrix} r(u,v) \\ \theta(u,v) \end{bmatrix}
-= \begin{bmatrix} u^2 + v^2 \\ 2u - v \end{bmatrix}, \qquad
-\bm{g}(r,\theta) = \begin{bmatrix} x(r,\theta) \\ y(r,\theta) \end{bmatrix}
-= \begin{bmatrix} r\cos\theta \\ r\sin\theta \end{bmatrix}.
+\bm{f}(u,v) = \bigl(r(u,v),\ \theta(u,v)\bigr)
+= (u^2 + v^2,\ 2u - v), \qquad
+\bm{g}(r,\theta) = \bigl(x(r,\theta),\ y(r,\theta)\bigr)
+= (r\cos\theta,\ r\sin\theta).
 \]
 Both maps are $C^1$, and their Jacobian matrices are
 \[
@@ -4394,8 +4398,7 @@ exchanged gives $x = \sqrt{25 - y^2}$ near $(5,0)$.
 Theorem~\ref{thm:implicit_fn} covers systems. Take $n = 1$ and $m = 2$: one
 variable $x$, two unknowns $\pt{y} = (y_1, y_2)$, and the two equations
 \[
-\bm{F}(x, \pt{y}) = \begin{bmatrix} x^2 + y_1^2 + y_2^2 - 14 \\
-x + y_1 + y_2 - 6 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
+\bm{F}(x, \pt{y}) = (x^2 + y_1^2 + y_2^2 - 14,\ x + y_1 + y_2 - 6) = (0,0).
 \]
 They describe the intersection of a sphere and a plane. The point $x_0 = 1$,
 $\pt{y}_0 = (2,3)$ is a solution, since $1 + 4 + 9 = 14$ and
@@ -4831,7 +4834,7 @@ the equations $1 = 2\lambda x$ and $2 = 2\lambda y$. These equations give
 $y = 2x$, so $x^2 + 4x^2 = b$ and $x = \pm\sqrt{b/5}$. At these two points
 $f(x,2x) = x + 4x = 5x$, which is larger for the sign $+$. The maximum is at
 \[
-\bm{\pi}(b) = \sqrt{\tfrac{b}{5}}\begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad
+\bm{\pi}(b) = \Bigl(\sqrt{\tfrac{b}{5}},\ 2\sqrt{\tfrac{b}{5}}\Bigr), \qquad
 \nu(b) = \sqrt{\tfrac{b}{5}}\,(1 + 2\cdot 2) = \sqrt{5b}, \qquad
 \nu'(b) = \frac{5}{2\sqrt{5b}}.
 \]
@@ -5144,9 +5147,9 @@ every point $\pt{p}$ of the disk, the triangle inequality gives
 \norm{\pt{p} - \pt{z}} \ge \norm{\pt{z} - \ptzero} - \norm{\pt{p} - \ptzero}
 \ge \sqrt{20} - \sqrt{b} > 0,
 \]
-with equality at the point $\bm{\pi}(b) = \sqrt{\frac{b}{20}}\,(2,4)$ of the
-circle $x^2 + y^2 = b$. Therefore the minimum of $f$ on the disk is
-$\nu(b) = (\sqrt{20} - \sqrt{b})^2$, and
+with equality at the point
+$\bm{\pi}(b) = \ptzero + \sqrt{\frac{b}{20}}\,(\pt{z} - \ptzero)$ of the circle
+$x^2 + y^2 = b$. Therefore the minimum of $f$ on the disk is $\nu(b) = (\sqrt{20} - \sqrt{b})^2$, and
 \[
 \nu'(b) = -\frac{\sqrt{20} - \sqrt{b}}{\sqrt{b}}, \qquad
 \nu'(5) = -\frac{2\sqrt5 - \sqrt5}{\sqrt5} = -1 = -\mu.
