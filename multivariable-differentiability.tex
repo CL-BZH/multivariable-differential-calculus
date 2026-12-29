@@ -2032,9 +2032,8 @@ Df(\pt{a}) := \grad f(\pt{a})^{\T}
 If $f$ is differentiable at $\pt{a}$, the linear map $L$ itself is called the
 \textbf{derivative} of $f$ at $\pt{a}$. As announced in the Conventions, it is
 written $Df(\pt{a})$ too: the same letters denote the linear map and its matrix.
-The row $Df(\pt{a})$ and the column $\grad f(\pt{a})$ contain the same numbers
-but
-play different roles. The row is the matrix of $L$, which is defined without any
+The row $Df(\pt{a})$ and the gradient $\grad f(\pt{a})$ contain the same numbers
+but play different roles. The row is the matrix of $L$, which is defined without any
 dot product. The gradient is the vector that represents $L$ \emph{by means of}
 the dot product; with another scalar product it would be another vector. For
 example, $L(\bm{h}) = 4h_1 + h_2$ is $(4,1)\cdot\bm{h}$, but for the scalar
@@ -2576,9 +2575,7 @@ Example~\ref{ex:chain_numbers}, at $t_0 = 1$. There $\pt{a} = \bm{r}(1) =
 (1,2)$, $f(\pt{a}) = 2$, $\bm{r}'(1) = (2,3)$ and
 $Df(\pt{a}) = \begin{bmatrix} 4 & 1 \end{bmatrix}$. With $\tau = t - 1$,
 \begin{align*}
-\mathcal{A}_1\bm{r}(t) &= \begin{bmatrix} 1 \\ 2 \end{bmatrix}
-+ (t-1)\begin{bmatrix} 2 \\ 3 \end{bmatrix}
-= \begin{bmatrix} 2t - 1 \\ 3t - 1 \end{bmatrix}, \\
+\mathcal{A}_1\bm{r}(t) &= (1,2) + (t-1)(2,3) = (2t-1,\ 3t-1), \\
 \mathcal{A}_{\pt{a}}f(x,y) &= 2 + 4(x-1) + 1(y-2) = 4x + y - 4.
 \end{align*}
 Their composite is $4(2t-1) + (3t-1) - 4 = 11t - 9 = 2 + 11(t-1)$. This is the
@@ -5214,10 +5211,7 @@ closest to a given point $\pt{z}$?
 \item Let $\pt{z} = (4,2)$ and $f(x,y) = (x-4)^2 + (y-2)^2$. Then
 $\grad f(2,1) = (-4,-2)$, and stationarity at the corner is
 \[
-\begin{bmatrix} -4 \\ -2 \end{bmatrix}
-+ \mu_1\begin{bmatrix} 1 \\ 0 \end{bmatrix}
-+ \mu_2\begin{bmatrix} 1 \\ 1 \end{bmatrix}
-= \begin{bmatrix} 0 \\ 0 \end{bmatrix},
+(-4,-2) + \mu_1\,(1,0) + \mu_2\,(1,1) = (0,0),
 \qquad\text{so}\qquad \mu_2 = 2, \quad \mu_1 = 4 - 2 = 2.
 \]
 Both numbers are $\ge 0$, and $f$, $G_1$, $G_2$ are convex; therefore, by
@@ -6125,9 +6119,9 @@ D\bm{G}(1,0) = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ -\frac12 & 0 \end{bmatrix},
 \qquad
 F(x,y,z) = z - 2 + \tfrac14(x^2 + y^2), \qquad
 \grad F\bigl(1,0,\tfrac74\bigr)
-= \begin{bmatrix} \frac12 \\ 0 \\ 1 \end{bmatrix}.
+= \bigl(\tfrac12, 0, 1\bigr).
 \]
-The two columns are a basis of the tangent vectors at
+The two columns of $D\bm{G}(1,0)$ are a basis of the tangent vectors at
 $\pt{p} = (1, 0, \frac74)$: the dimension is $2$. Both are perpendicular to
 $\grad F$, since $1\cdot\frac12 + 0 - \frac12\cdot 1 = 0$ and
 $0 + 1 \cdot 0 + 0 = 0$ (Figure~\ref{fig:graph}).
