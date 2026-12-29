@@ -3399,9 +3399,14 @@ have
 \begin{bmatrix} 4 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}
 = \begin{bmatrix} 11 \end{bmatrix}.
 \]
-To pass from the linear map $D\bm{r}(t)$ to the vector $\bm{r}'(t)$ we need only
-the number $1$; to pass from the linear form $Df(\pt{a})$ to the vector
-$\grad f(\pt{a})$ we need the dot product.
+The matrix of $D\bm{r}(t)$ has one column, because $\bm{r}$ is defined on a part
+of $\R$: it is the column of the vector $\bm{r}'(t) = D\bm{r}(t)\,1$. The matrix
+of $Df(\pt{a})$ has one row, because the values of $f$ are in $\R$: it is the row
+$\grad f(\pt{a})^{\T}$, and $Df(\pt{a})\,\bm{h} = \grad f(\pt{a})\cdot\bm{h}$. For a
+function $f\colon \R \to \R$ the matrix has one column and one row. Its only entry
+is $f'(\pt{a})$, and both vectors are this number:
+$Df(\pt{a})\,1 = f'(\pt{a}) = \grad f(\pt{a})$. The dot product of two numbers is
+then their ordinary product: $Df(\pt{a})\,h = f'(\pt{a})\,h$.
 
 \paragraph{In terms of affine approximations.} As in
 Section~\ref{sec:affine}, the affine approximation of a map
