@@ -486,19 +486,6 @@ $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. \textbf{Matrices have square brackets,
 and rows have no commas:} $\begin{bmatrix} 4 & 1 \end{bmatrix}$ is a matrix, and
 $(4, 1)$ is a tuple, that is, a point or a vector.
 
-\begin{keyidea}[A Point in a Product Stands for a Vector]
-A linear map does not act on points, and the dot product is defined only for two
-vectors. When a point $\pt{x}$ is written in such a place, it stands for the
-vector $\pt{x} - \ptzero$:
-\begin{itemize}
-    \item $\bm{a}\cdot\pt{x}$ is short for
-    $\bm{a}\cdot(\pt{x} - \ptzero) = a_1x_1 + \dots + a_nx_n$;
-    \item $C\pt{x}$, with a matrix $C$, is the product of $C$ and the column of
-    $\pt{x} - \ptzero$, that is, the column of the point $\pt{x}$ in the standard
-    frame.
-\end{itemize}
-\end{keyidea}
-
 \paragraph{Norm, balls and derivatives.}
 The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
 \[
@@ -510,6 +497,21 @@ are the open and the closed ball of center $\pt{a}$ and radius $s$. A vector
 has a norm, a point has none: $\norm{\pt{x} - \pt{a}}$ is the norm of the vector
 $\pt{x} - \pt{a}$, and this number is the \textbf{distance} between the points
 $\pt{a}$ and $\pt{x}$.
+
+\begin{keyidea}[A Point in the Place of a Vector]
+A linear map does not act on points, and the dot product and the norm are defined
+only for vectors. When a point $\pt{x}$ is written in such a place, it stands for
+the vector $\pt{x} - \ptzero$:
+\begin{itemize}
+    \item $\bm{a}\cdot\pt{x}$ is short for
+    $\bm{a}\cdot(\pt{x} - \ptzero) = a_1x_1 + \dots + a_nx_n$;
+    \item $C\pt{x}$, with a matrix $C$, is the product of $C$ and the column of
+    $\pt{x} - \ptzero$, that is, the column of the point $\pt{x}$ in the standard
+    frame;
+    \item $\norm{\pt{x}}$ is short for $\norm{\pt{x} - \ptzero}$, the distance
+    between $\pt{x}$ and the origin (used only in Section~\ref{sec:banach}).
+\end{itemize}
+\end{keyidea}
 
 A prime always denotes a derivative. Let $f$ be a real function on an open set
 $U \subseteq \R^n$. Its \textbf{partial derivative}
@@ -579,9 +581,10 @@ $[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$ &
     \item Linear maps, the norm and the dot product apply to vectors only. The
     distance between $\pt{a}$ and $\pt{b}$ is
     $\norm{\pt{b} - \pt{a}} = \norm{\bm{h}} = \sqrt{2^2 + 3^2} = \sqrt{13}$.
-    \item A point in a product stands for a vector: for $\bm{u} = (4,1)$ we have
-    $\bm{u}\cdot\pt{a} = \bm{u}\cdot(\pt{a} - \ptzero)
-    = 4\cdot 1 + 1\cdot 2 = 6$.
+    \item A point $\pt{a}$ in the place of a vector stands for $\pt{a} - \ptzero$:
+    for $\bm{u} = (4,1)$ we have $\bm{u}\cdot\pt{a}
+    = \bm{u}\cdot(\pt{a} - \ptzero) = 4\cdot 1 + 1\cdot 2 = 6$, and
+    $\norm{\pt{a}} = \norm{\pt{a} - \ptzero} = \sqrt{1^2 + 2^2} = \sqrt5$.
     \item $L\bm{h}$ is the value of $L$ at $\bm{h}$, and also the product
     $[L]\,[\bm{h}]$ of two matrices, written without the brackets.
     \item A prime always denotes a derivative.
@@ -5373,9 +5376,9 @@ A \textbf{Banach space} is a real vector space with a norm for which every
 Cauchy sequence converges. The spaces $\R^n$ are Banach spaces. In this section
 $X$, $Y$, $Z$ are Banach spaces, and all norms are written $\norm{\cdot}$.
 Points and displacements are now elements of the same vector space, but we keep
-the two fonts according to their roles. The norm $\norm{\pt{a}}$ of a point has
-therefore a meaning here: it is the norm of the displacement from the origin to
-$\pt{a}$. A map between Banach spaces is written with a plain letter ($f$, $g$,
+the two fonts according to their roles. For a point $\pt{a}$,
+$\norm{\pt{a}}$ is short for $\norm{\pt{a} - \ptzero}$, where the origin
+$\ptzero$ is the zero element of the space, regarded as a point. A map between Banach spaces is written with a plain letter ($f$, $g$,
 $T$), whatever its values are. Two examples suffice for us:
 \[
 \ell^1 = \Bigl\{\bm{x} = (x_1, x_2, \dots) : \sum_{k=1}^\infty\abs{x_k}
