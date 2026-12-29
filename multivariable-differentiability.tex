@@ -868,7 +868,15 @@ in this plane.}
 
 \pagebreak
 The linear form depends on the point: $Df$ attaches to every point $\pt{a}$ of
-$U$ the linear form $Df(\pt{a})$. The curve chooses the point: the composite map
+$U$ the linear form $Df(\pt{a})$.\footnote{$Df$ is therefore a map too, from the set
+$U$ of points to the vector space of the linear forms on $\R^2$ (the \emph{dual
+space} of $\R^2$). The map $Df$ is defined on points; each value
+$Df(\pt{a})$ is a linear map, defined on vectors. For example, if
+$f(x,y) = x^2y$, then the matrix of $Df(x,y)$ is
+$\begin{bmatrix} 2xy & x^2 \end{bmatrix}$. At the point $(1,2)$ this matrix is
+$\begin{bmatrix} 4 & 1 \end{bmatrix}$: the value $Df(1,2)$ is the linear form
+$\bm{h} \mapsto 4h_1 + h_2$.} The
+curve chooses the point: the composite map
 $t \mapsto Df\bigl(\bm{r}(t)\bigr)$ attaches to every $t \in I$ the linear form
 at $\bm{r}(t)$. This is why both partial derivatives are taken at $\bm{r}(t)$.
 
