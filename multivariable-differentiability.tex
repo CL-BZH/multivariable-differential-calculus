@@ -2599,7 +2599,10 @@ $\mathcal{A}_{t_0}\bm{r}\colon \R \to \R^n$ given by
 
 Both maps are affine: these formulas describe them from the one point $\pt{a}$
 and from the one number $t_0$. Their linear parts are
-$\bm{h} \mapsto Df(\pt{a})\,\bm{h}$ and $\tau \mapsto \tau\,\bm{r}'(t_0)$.
+$\bm{h} \mapsto Df(\pt{a})\,\bm{h}$ and
+$\tau \mapsto \tau\,\bm{r}'(t_0)$.\footnote{This linear map from $\R$ to $\R^n$ is
+the derivative of $\bm{r}$ at $t_0$. The vector $\bm{r}'(t_0)$ is its value at
+$\tau = 1$ (Section~\ref{sec:genchain}).}
 
 The graph of $\mathcal{A}_{\pt{a}}f$ is the tangent plane (for $n = 2$). If
 $\bm{r}'(t_0) \neq \bm{0}$, then $\mathcal{A}_{t_0}\bm{r}$ runs along the
@@ -3375,6 +3378,30 @@ $\bm{h} \mapsto D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})\,\bm{h}$, and by
 Proposition~\ref{prop:jacobian} its Jacobian matrix is
 $D\bm{g}(\pt{b})\,D\bm{f}(\pt{a})$.
 \end{proof}
+
+\paragraph{The case of a curve.} A curve $\bm{r}\colon I \to \R^n$ is a map too.
+If $\bm{r}$ is differentiable at $t$, its derivative is the linear map
+$D\bm{r}(t)\colon \R \to \R^n$, $\tau \mapsto \tau\,\bm{r}'(t)$. The velocity is
+the value of this linear map at the number $1$, the standard basis vector of $\R$:
+\[
+\bm{r}'(t) = D\bm{r}(t)\,1.
+\]
+The $n \times 1$ Jacobian matrix of $\bm{r}$ at $t$ is therefore the column of
+$\bm{r}'(t)$. For $z = f \circ \bm{r}$, Theorem~\ref{thm:chain_vector} gives
+\[
+Dz(t) = Df\bigl(\bm{r}(t)\bigr)\,D\bm{r}(t):
+\]
+the product of a $1 \times n$ matrix and an $n \times 1$ matrix is the
+$1 \times 1$ matrix $\begin{bmatrix} z'(t) \end{bmatrix}$. For $n = 2$ this is the
+chain rule~\eqref{eq:chain2d}. In Example~\ref{ex:chain_numbers}, at $t = 1$, we
+have
+\[
+\begin{bmatrix} 4 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}
+= \begin{bmatrix} 11 \end{bmatrix}.
+\]
+To pass from the linear map $D\bm{r}(t)$ to the vector $\bm{r}'(t)$ we need only
+the number $1$; to pass from the linear form $Df(\pt{a})$ to the vector
+$\grad f(\pt{a})$ we need the dot product.
 
 \paragraph{In terms of affine approximations.} As in
 Section~\ref{sec:affine}, the affine approximation of a map
