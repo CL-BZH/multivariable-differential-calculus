@@ -455,8 +455,8 @@ $\bm{h} = h_1\bm{e}_1 + \dots + h_n\bm{e}_n$, linearity gives
 \[
 [L\bm{h}] = h_1[L\bm{e}_1] + \dots + h_n[L\bm{e}_n] = [L]\,[\bm{h}]:
 \]
-the column of the vector $L\bm{h}$ is the product of the matrix of $L$ and the
-column of $\bm{h}$.
+the $m \times 1$ column of the vector $L\bm{h}$ is the product of the
+$m \times n$ matrix of $L$ and the $n \times 1$ column of $\bm{h}$.
 
 \Needspace{4cm} % the example on one page
 For example, let $L\colon \R^2 \to \R$ be the linear map
@@ -474,7 +474,8 @@ we identify the resulting $1 \times 1$ matrix with its entry. For
 convenience we omit the brackets \emph{in a product of matrices}: there $L$
 stands for $[L]$ and $\bm{h}$ for $[\bm{h}]$. Thus $Df(\pt{a})\,\bm{h}$ denotes
 the value of the linear map $Df(\pt{a})$ at the vector $\bm{h}$, and also the
-product of its matrix and the column of $\bm{h}$. Everywhere else a vector or a
+product of the $1 \times n$ matrix of the linear map $Df(\pt{a})$ and the
+$n \times 1$ column of $\bm{h}$. Everywhere else a vector or a
 point given by numbers is a tuple, never a column: we write $\bm{h} = (2,3)$ or
 $[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$.
 
@@ -498,16 +499,16 @@ has a norm, a point has none: $\norm{\pt{x} - \pt{a}}$ is the norm of the vector
 $\pt{x} - \pt{a}$, and this number is the \textbf{distance} between the points
 $\pt{a}$ and $\pt{x}$.
 
-\begin{keyidea}[A Point in the Place of a Vector]
+\begin{keyidea}[A Point in the Place of a Vector]\label{box:place}
 A linear map does not act on points, and the dot product and the norm are defined
 only for vectors. When a point $\pt{x}$ is written in such a place, it stands for
 the vector $\pt{x} - \ptzero$:
 \begin{itemize}
     \item $\bm{a}\cdot\pt{x}$ is short for
     $\bm{a}\cdot(\pt{x} - \ptzero) = a_1x_1 + \dots + a_nx_n$;
-    \item $C\pt{x}$, with a matrix $C$, is the product of $C$ and the column of
-    $\pt{x} - \ptzero$, that is, the column of the point $\pt{x}$ in the standard
-    frame;
+    \item $C\pt{x}$, with an $m \times n$ matrix $C$, is the product of $C$ and the
+    $n \times 1$ column of $\pt{x} - \ptzero$, that is, the column of the point
+    $\pt{x}$ in the standard frame;
     \item $\norm{\pt{x}}$ is short for $\norm{\pt{x} - \ptzero}$, the distance
     between $\pt{x}$ and the origin (used only in Section~\ref{sec:banach}).
 \end{itemize}
@@ -540,7 +541,7 @@ algebra (matrices, determinants, rank, linear independence), the Cauchy--Schwarz
 inequality, and convergence, continuity and compactness in $\R^n$. The optional
 Section~\ref{sec:banach} also quotes a few facts of functional analysis.
 
-\paragraph{Recap.} The examples use the points $\pt{a} = (1,2)$ and
+\paragraph{Recap.}\label{par:recap} The examples use the points $\pt{a} = (1,2)$ and
 $\pt{b} = (3,5)$, the vector $\bm{h} = (2,3)$ and the linear map
 $L(h_1,h_2) = 4h_1 + h_2$.
 \begin{center}
@@ -563,10 +564,10 @@ $\bm{r}(t) = (t^2,\ 3t-1)$ & arrow, open head \\
 linear map & $L$, $D\bm{f}(\pt{a})$ & $L\bm{h} = 4\cdot 2 + 3 = 11$ &
 arrow, open head \\
 \midrule
-matrix & square brackets & $[L] = \begin{bmatrix} 4 & 1 \end{bmatrix}$, a row &
+matrix & square brackets & $[L] = \begin{bmatrix} 4 & 1 \end{bmatrix}$, size $1 \times 2$ &
 --- \\
 column of a vector & $[\bm{h}]$ &
-$[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$ &
+$[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, size $2 \times 1$ &
 --- \\
 \bottomrule
 \end{tabular}
@@ -737,8 +738,9 @@ which is often abbreviated to
 $\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this short
 form one must remember that both partial derivatives are taken at the
 \emph{same} point $\bigl(x(t), y(t)\bigr)$. In \textbf{matrix form}, the formula
-is the product of a row, the matrix of the linear map $Df(x,y)$, which contains
-the slopes of $f$, and the column of the velocity of the curve:
+is the product of a $1 \times 2$ matrix, the row of the slopes of $f$, which is
+the matrix of the linear map $Df(x,y)$, and a $2 \times 1$ matrix, the column of
+the velocity of the curve:
 \[
 z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
 Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
@@ -929,8 +931,10 @@ y'(t) &= 3, & y'(1) &= 3.
 \end{align*}
 The $x$-channel contributes $4 \cdot 2 = 8$ and the $y$-channel
 $1 \cdot 3 = 3$; therefore~\eqref{eq:chain2d} gives $z'(1) = 8 + 3 = 11$. In
-matrix
-form, $z'(1) = \begin{bmatrix} 4 & 1 \end{bmatrix}
+matrix form,\footnote{The row is the matrix of the linear map $Df(1,2)$; the
+column is the column of the vector $\bm{r}'(1) = (2,3)$ in the standard basis. The
+conventions are summarized on page~\pageref{par:recap}.}
+$z'(1) = \begin{bmatrix} 4 & 1 \end{bmatrix}
 \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]
 = 4\cdot 2 + 1\cdot 3 = 11$.
 A direct computation agrees: $z(t) = (t^2)^2(3t - 1) = 3t^5 - t^4$, so
@@ -2078,7 +2082,9 @@ $L(\bm{h}) = \grad f(\pt{a}) \cdot \bm{h}$ and
 $D_{\bm{u}}f(\pt{a}) = \grad f(\pt{a}) \cdot \bm{u}$. To test
 differentiability there is therefore only one map $L$ to try.
 
-The transpose of the column of the gradient is the $1 \times n$ matrix
+The transpose of the column of the gradient\footnote{The gradient is a vector,
+that is, a tuple: only its column, an $n \times 1$ matrix, has a transpose, and
+this transpose is a row.} is the $1 \times n$ matrix
 \[
 Df(\pt{a}) := \grad f(\pt{a})^{\T}
 = \begin{bmatrix} \pd{f}{x_1}(\pt{a}) & \cdots & \pd{f}{x_n}(\pt{a})
@@ -3091,8 +3097,10 @@ $\norm{\bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a}) - L(\bm{h})}_{\R^m}
 < \varepsilon \norm{\bm{h}}_{\R^n}$.
 \end{definition}
 
-The subscripts recall in which space each norm is taken; we omit them when no
-confusion is possible.
+The subscripts recall in which space each norm is taken;\footnote{Both norms are
+norms of vectors: $\bm{f}(\pt{a} + \bm{h}) - \bm{f}(\pt{a})$ is a difference of
+two points of $\R^m$, hence a vector, and $L(\bm{h})$ is a vector of $\R^m$.} we
+omit them when no confusion is possible.
 
 \begin{proposition}[Components and the Jacobian Matrix]\label{prop:jacobian}
 Write $\bm{f}(\pt{x}) = \bigl(f_1(\pt{x}), \dots, f_m(\pt{x})\bigr)$. The
@@ -3389,16 +3397,61 @@ where the last equality is Theorem~\ref{thm:chain_vector}. The right-hand side
 is $\mathcal{A}_{\pt{a}}(\bm{g} \circ \bm{f})(\pt{a} + \bm{h})$.
 \end{proof}
 
-\paragraph{Changing the frames.} Nothing in this theory depends on the choice of
-the origins. A new frame in $\R^n$ consists of a new origin $\pt{x}_0$ and of a
-new basis. Let $M_1$ be the matrix whose columns are the columns of the new
-basis vectors in the standard basis; $M_1$ is invertible. The coordinates of
-a point $\pt{x}$ in the new frame form an $n$-tuple $\tilde{\pt{x}} \in \R^n$,
-which we treat as a point too. As $\pt{x} - \pt{x}_0$ has the column
-$M_1\tilde{\pt{x}}$ in the standard basis, we have
-$\pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}$.
-In the same way let $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$ in $\R^m$, with an
-invertible matrix $M_2$.
+\paragraph{Changing the frames.}
+Up to now, points and vectors were described by their columns in the standard
+frame. What is the Jacobian matrix in other frames? There are four steps.
+\begin{enumerate}
+    \item \emph{The new frame.} A new frame in $\R^n$ consists of a new origin
+    $\pt{x}_0$ and a new basis $\bm{b}_1, \dots, \bm{b}_n$. Let $M_1$ be the
+    $n \times n$ matrix whose $j$-th column is $[\bm{b}_j]$, the column of the
+    vector $\bm{b}_j$ in the standard basis. Thus $M_1$ is the matrix of the
+    linear map that sends every $\bm{e}_j$ to $\bm{b}_j$. This map sends a basis to
+    a basis; therefore it is an isomorphism, and $M_1$ is invertible.
+    \item \emph{The new coordinates of a point.} The coordinates of a point
+    $\pt{x}$ in the new frame are the numbers $\tilde{x}_1, \dots, \tilde{x}_n$
+    with
+    \[
+    \pt{x} - \pt{x}_0 = \tilde{x}_1\bm{b}_1 + \dots + \tilde{x}_n\bm{b}_n.
+    \]
+    They form a tuple $\tilde{\pt{x}} = (\tilde{x}_1, \dots, \tilde{x}_n)$,
+    which we treat as a point of $\R^n$ too. Both sides of the equality above are
+    vectors. The column of the right-hand side in the standard basis is
+    $\tilde{x}_1[\bm{b}_1] + \dots + \tilde{x}_n[\bm{b}_n]$, that is, the product
+    $M_1\tilde{\pt{x}}$ of the $n \times n$ matrix of this isomorphism and the
+    $n \times 1$ column of $\tilde{\pt{x}}$.\footnote{In a product with a matrix, the point $\tilde{\pt{x}}$ stands
+    for its column, with the entries
+    $\tilde{x}_1, \dots, \tilde{x}_n$ (box on page~\pageref{box:place}).}
+    We write this in the short form\footnote{Here $M_1\tilde{\pt{x}}$ denotes the vector
+    $\pt{x} - \pt{x}_0$ itself, the value of the isomorphism at
+    $\tilde{\pt{x}} - \ptzero$. Point $+$ vector is a point.}
+    \[
+    \pt{x} = \pt{x}_0 + M_1\tilde{\pt{x}}.
+    \]
+    \item \emph{The same in $\R^m$.} With a new origin $\pt{y}_0$, a new basis of
+    $\R^m$ and the invertible $m \times m$ matrix $M_2$ of this basis, we have
+    $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$. We solve for the new coordinates:
+    $\tilde{\pt{y}} = M_2^{-1}(\pt{y} - \pt{y}_0)$.
+    \item \emph{The map in the new coordinates.} Let $\pt{y} = \bm{f}(\pt{x})$.
+    The map $\tilde{\bm{f}}$ sends the new coordinates $\tilde{\pt{x}}$ of
+    $\pt{x}$ to the new coordinates $\tilde{\pt{y}}$ of $\pt{y}$. We compute
+    $\tilde{\bm{f}}(\tilde{\pt{x}})$ by going through $\pt{x}$ and $\pt{y}$:
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}
+    \node (xt) at (0,1.7) {$\tilde{\pt{x}}$};
+    \node (yt) at (6,1.7) {$\tilde{\pt{y}}$};
+    \node (x) at (0,0) {$\pt{x}$};
+    \node (y) at (6,0) {$\pt{y}$};
+    \draw[map, red!75!black] (xt) -- node[above, lab] {$\tilde{\bm{f}}$} (yt);
+    \draw[map] (xt) -- node[left, lab]
+        {$S_1(\tilde{\pt{x}}) := \pt{x}_0 + M_1\tilde{\pt{x}}$} (x);
+    \draw[map, blue!70!black] (x) -- node[below, lab] {$\bm{f}$} (y);
+    \draw[map] (y) -- node[right, lab]
+        {$S_2(\pt{y}) := M_2^{-1}(\pt{y} - \pt{y}_0)$} (yt);
+    \node[lab, gray!50!black] at (3,1.28) {new coordinates};
+    \node[lab, gray!50!black] at (3,0.4) {standard coordinates};
+\end{tikzpicture}
+\end{center}
 
 \begin{proposition}[Change of Frames]\label{prop:frames}
 Let $U \subseteq \R^n$ be open, let $\bm{f}\colon U \to \R^m$, and let
@@ -3415,29 +3468,73 @@ then $D\tilde{\bm{f}}(\tilde{\pt{a}}) = M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$.
 \end{proposition}
 
 \begin{proof}
-The maps $S_1(\tilde{\pt{x}}) := \pt{x}_0 + M_1\tilde{\pt{x}}$ and
-$S_2(\pt{y}) := M_2^{-1}(\pt{y} - \pt{y}_0)$ are affine, so their remainders
-in~\eqref{eq:little_o_vector} are $\bm{0}$: they are differentiable at every
-point, with the Jacobian matrices $M_1$ and $M_2^{-1}$. If $\bm{f}$ is
-differentiable at $\pt{a} = S_1(\tilde{\pt{a}})$, then
-Theorem~\ref{thm:chain_vector}, applied twice to
-$\tilde{\bm{f}} = S_2 \circ \bm{f} \circ S_1$, shows that $\tilde{\bm{f}}$ is
-differentiable at $\tilde{\pt{a}}$ with the Jacobian matrix
-$M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$. Conversely,
+The drawing says that $\tilde{\bm{f}} = S_2 \circ \bm{f} \circ S_1$; this is the
+formula for $\tilde{\bm{f}}$. The maps $S_1$ and $S_2$ are affine, so their
+remainders in~\eqref{eq:little_o_vector} are $\bm{0}$: they are differentiable at every point,
+with the Jacobian matrices $M_1$ and $M_2^{-1}$.
+
+Let $\bm{f}$ be differentiable at $\pt{a} = S_1(\tilde{\pt{a}})$. By
+Theorem~\ref{thm:chain_vector}, applied twice, $\tilde{\bm{f}}$ is differentiable
+at $\tilde{\pt{a}}$ with the Jacobian matrix $M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$.
+
+Conversely, let $\tilde{\bm{f}}$ be differentiable at $\tilde{\pt{a}}$. We have
 $\bm{f} = S_2^{-1} \circ \tilde{\bm{f}} \circ S_1^{-1}$, and the maps
 $S_1^{-1}(\pt{x}) = M_1^{-1}(\pt{x} - \pt{x}_0)$ and
 $S_2^{-1}(\tilde{\pt{y}}) = \pt{y}_0 + M_2\tilde{\pt{y}}$ are affine too;
-therefore, by Theorem~\ref{thm:chain_vector}, if $\tilde{\bm{f}}$ is
-differentiable at $\tilde{\pt{a}}$, then $\bm{f}$ is differentiable at $\pt{a}$.
+therefore, by Theorem~\ref{thm:chain_vector}, $\bm{f}$ is differentiable at
+$\pt{a}$.
 \end{proof}
 
-For example, if $m = 2$ and the second
-coordinate of $\pt{y}$ is an angle in radians and $\tilde{\pt{y}}$ gives it in
-degrees, then $M_1$ is the $n \times n$ identity matrix $I_n$,
-$\pt{x}_0 = \ptzero$, $\pt{y}_0 = \ptzero$ and $M_2$ is the diagonal matrix with
-entries $1$ and $\frac{\pi}{180}$: the second row of the Jacobian matrix is
-multiplied by $\frac{180}{\pi}$. The origins $\pt{x}_0$ and
-$\pt{y}_0$ have disappeared from the formula: the
+The product $M_2^{-1}\,D\bm{f}(\pt{a})\,M_1$ is read from right to left. Let
+$\bm{h} \in \R^n$ be a displacement, and let
+$\bm{k} := D\bm{f}(\pt{a})\,\bm{h} \in \R^m$ be its image under the linear map
+$D\bm{f}(\pt{a})$. The three matrices act one after the other:
+\begin{center}
+\begin{tikzpicture}[col/.style={lab, align=center, inner sep=3pt}]
+    \node[col] (a) at (0,0) {column of $\bm{h}$\\ in the new basis};
+    \node[col] (b) at (4.05,0) {column of $\bm{h}$\\ in the standard basis};
+    \node[col] (c) at (8.6,0) {column of $\bm{k}$\\ in the standard basis};
+    \node[col] (d) at (12.65,0) {column of $\bm{k}$\\ in the new basis};
+    \draw[map] (a) -- node[above, lab] {$M_1$} (b);
+    \draw[map] (b) -- node[above, lab] {$D\bm{f}(\pt{a})$} (c);
+    \draw[map] (c) -- node[above, lab] {$M_2^{-1}$} (d);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{An example with numbers.} Let $f(x,y) = x^2y$ and $\pt{a} = (1,2)$, as
+in Example~\ref{ex:chain_numbers}; then
+$Df(\pt{a}) = \begin{bmatrix} 4 & 1 \end{bmatrix}$. We take the new frame of the
+Conventions: $\pt{x}_0 = (1,0)$, $\bm{b}_1 = (1,1)$, $\bm{b}_2 = (0,1)$. In $\R$
+we keep the standard frame: $\pt{y}_0 = 0$ and
+$M_2 = \begin{bmatrix} 1 \end{bmatrix}$.
+We have $\pt{a} - \pt{x}_0 = (0,2) = 0\,\bm{b}_1 + 2\,\bm{b}_2$, so
+$\tilde{\pt{a}} = (0,2)$, and Proposition~\ref{prop:frames} gives
+\[
+M_1 = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}, \qquad
+D\tilde{f}(0,2) = \begin{bmatrix} 4 & 1 \end{bmatrix}
+\begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}
+= \begin{bmatrix} 5 & 1 \end{bmatrix}.
+\]
+The entries are the values of the linear map $Df(\pt{a})$ at $\bm{b}_1$ and $\bm{b}_2$: $Df(\pt{a})\,\bm{b}_1 = 4\cdot 1 + 1\cdot 1 = 5$ and
+$Df(\pt{a})\,\bm{b}_2 = 4\cdot 0 + 1\cdot 1 = 1$. We check directly: $\pt{x} = \pt{x}_0 + \tilde{x}_1\bm{b}_1 + \tilde{x}_2\bm{b}_2
+= (1 + \tilde{x}_1,\ \tilde{x}_1 + \tilde{x}_2)$, hence
+\[
+\tilde{f}(\tilde{x}_1, \tilde{x}_2)
+= (1 + \tilde{x}_1)^2(\tilde{x}_1 + \tilde{x}_2),
+\]
+and the partial derivatives at $(0,2)$ are
+$2(1 + \tilde{x}_1)(\tilde{x}_1 + \tilde{x}_2) + (1 + \tilde{x}_1)^2
+= 2\cdot 1\cdot 2 + 1 = 5$ and $(1 + \tilde{x}_1)^2 = 1$.
+
+\paragraph{A change of units.} Let $m = 2$, let the second coordinate of $\pt{y}$
+be an angle in radians, and let $\tilde{\pt{y}}$ give this angle in degrees. Then
+$\pt{x}_0 = \ptzero$, $M_1$ is the $n \times n$ identity matrix $I_n$,
+$\pt{y}_0 = \ptzero$, and $M_2$ is the diagonal matrix with the entries $1$ and
+$\frac{\pi}{180}$. The second row of the Jacobian matrix is multiplied by
+$\frac{180}{\pi}$.
+
+\paragraph{What does not depend on the frames.} The origins $\pt{x}_0$ and
+$\pt{y}_0$ do not occur in the formula for $D\tilde{\bm{f}}(\tilde{\pt{a}})$: the
 derivative acts on displacements, and a displacement does not depend on an
 origin. The norm of the column of a displacement does depend on the basis, but
 by Proposition~\ref{prop:frames} differentiability does not. The definitions
@@ -3449,8 +3546,8 @@ $\R^n$ and $\R^m$.
 \subsection{Worked 2D-to-2D Example and Geometric Parallelogram Distortion}
 
 \begin{example}[A two-stage polar-to-Cartesian composition]\label{ex:polar_comp}
-Consider $\R^2 \xrightarrow{\ \bm{f}\ } \R^2 \xrightarrow{\ \bm{g}\ } \R^2$
-given by
+Consider the maps
+$\bm{f}\colon \R^2 \to \R^2$ and $\bm{g}\colon \R^2 \to \R^2$ with
 \[
 \bm{f}(u,v) = \bigl(r(u,v),\ \theta(u,v)\bigr)
 = (u^2 + v^2,\ 2u - v), \qquad
@@ -3573,8 +3670,7 @@ parallelogram, reduced by the factor $s$.
 In machine learning one needs the gradient of a real function that is a long
 composition of maps, with very many variables. \textbf{Reverse-mode automatic
 differentiation}, also called \textbf{backpropagation}, obtains it from
-Theorem~\ref{thm:chain_vector} by choosing the order of the matrix products
-well.
+Theorem~\ref{thm:chain_vector} by choosing the order of the products well.
 
 Let $\bm{f}_k$, for $k = 1, \dots, N$, be a $C^1$ map from $\R^{n_{k-1}}$ to
 $\R^{n_k}$. From an input $\pt{x}_0 \in \R^{n_0}$ compute, one after the other,
@@ -3586,7 +3682,9 @@ J_k := D\bm{f}_k(\pt{x}_{k-1}), \text{ a matrix of size } n_k \times n_{k-1}
 Then $\pt{x}_N = \bm{f}(\pt{x}_0)$ with
 $\bm{f} := \bm{f}_N \circ \dots \circ \bm{f}_1$. For $\bm{v} \in \R^{n_N}$, the
 row vector $\bm{v}^{\T}D\bm{f}(\pt{x}_0)$ is called a \textbf{vector--Jacobian
-product}. It is the transposed gradient at $\pt{x}_0$ of the real function
+product}.\footnote{$\bm{v}$ is a vector, and $\bm{v}^{\T}$ is the transpose of its
+column: a $1 \times n_N$ row. The product of this row and the $n_N \times n_0$ matrix
+$D\bm{f}(\pt{x}_0)$ is a $1 \times n_0$ row.} It is the transposed gradient at $\pt{x}_0$ of the real function
 $\pt{x} \mapsto \bm{v}^{\T}\bm{f}(\pt{x})$, by Theorem~\ref{thm:chain_vector},
 because the Jacobian matrix of the function $\pt{y} \mapsto \bm{v}^{\T}\pt{y}$
 is the row $\bm{v}^{\T}$. If $\bm{f}$ has only one output, $n_N = 1$, then
@@ -3666,7 +3764,8 @@ numbers. A row vector with $n_k$ entries times $J_k$ costs $n_kn_{k-1}$, so the
 backward pass costs $\sum_{k=1}^N n_kn_{k-1}$. Multiplying from the right
 instead, the product of $J_k$ with the $n_{k-1} \times n_0$ matrix
 $J_{k-1}\cdots J_1$ costs $n_kn_{k-1}n_0$, for $k = 2, \dots, N$. For $N = 3$,
-$n_0 = n_1 = n_2 = 1000$ and one output, $n_3 = 1$:
+$n_0 = n_1 = n_2 = 1000$ and one output,
+$n_3 = 1$:
 \begin{align*}
 \text{from the left:}\quad & 1\cdot 1000 + 1000\cdot 1000 + 1000\cdot 1000
 = 2\,001\,000, \\
@@ -3689,8 +3788,7 @@ stored, or computed again.
 \paragraph{No Jacobian matrix has to be formed.} The backward pass needs the
 products $\bm{v}_k^{\T}J_k$, not the matrices $J_k$. For a layer of a neural
 network, there is a formula for these products. In this formula we do not
-distinguish points from vectors: $\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are
-tuples of numbers, all written in bold.
+distinguish points from vectors: $\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are tuples, all written in bold.
 
 \begin{proposition}[Vector--Jacobian Products of One Layer]\label{prop:layer}
 Let $\sigma\colon \R \to \R$ be $C^1$, applied to a vector entry by entry. Let
@@ -3742,8 +3840,7 @@ $\mathcal{E}(\bm{y}) = \frac12\cdot 1^2 + \frac12\cdot(-2)^2 = \frac52$.
 $\bm{v} = \grad\mathcal{E}(\bm{y}) = (y_1 - 8,\ y_2 - 3)
 = (1,-2)$. Since $\sigma'(s) = 2s$, we have
 $\bm{w} = (1\cdot 6,\ -2\cdot 2) = (6,-4)$. By
-Theorem~\ref{thm:chain_vector}, the derivative of the error with respect to
-$x_j$ is
+Theorem~\ref{thm:chain_vector}, the derivative of $\mathcal{E}$ with respect to $x_j$ is
 \[
 \pd{\mathcal{E}}{y_1}\pd{y_1}{x_j} + \pd{\mathcal{E}}{y_2}\pd{y_2}{x_j}
 = v_1\pd{y_1}{x_j} + v_2\pd{y_2}{x_j}.
@@ -3887,10 +3984,11 @@ D(\bm{g}^{-1})(\pt{q}) = \bigl[D\bm{g}(\pt{p})\bigr]^{-1}.
 
 How can one solve $\bm{g}(\pt{p}) = \pt{q}$ for $\pt{p}$, when $\pt{q}$ is close
 to $\pt{q}_0$? Let $A := D\bm{g}(\pt{p}_0)$. If $\pt{p}$ is an approximate
-solution, its error is $\pt{q} - \bm{g}(\pt{p})$. Near $\pt{p}_0$ a displacement
+solution, its error is the vector $\pt{q} - \bm{g}(\pt{p})$, a difference of two
+points. Near $\pt{p}_0$ a displacement
 $\bm{h}$ changes the value of $\bm{g}$ by about $A\bm{h}$. To correct the error
 we therefore move $\pt{p}$ by $\bm{h} = A^{-1}(\pt{q} - \bm{g}(\pt{p}))$, and
-start again from the new point.
+start again from the new point $\pt{p} + \bm{h}$.
 
 \begin{example}[The iteration with numbers]\label{ex:iteration}
 Let $n = 1$, $g(x) = x^2$ and $p_0 = 1$, so $q_0 = 1$ and $A = g'(1) = 2$. We
@@ -3910,7 +4008,8 @@ $T(p) = p$ means $1.2 - p^2 = 0$.
 \begin{proof}[Proof of Theorem~\ref{thm:inverse_fn}]
 Let $A := D\bm{g}(\pt{p}_0)$ and $\beta := \norm{A^{-1}}_{\op}$; then
 $\beta > 0$. For a given $\pt{q}$, solving
-$\bm{g}(\pt{p}) = \pt{q}$ is the same as finding a fixed point of
+$\bm{g}(\pt{p}) = \pt{q}$ is the same as finding a fixed
+point of
 \[
 T_{\pt{q}}(\pt{p}) := \pt{p} + A^{-1}\bigl(\pt{q} - \bm{g}(\pt{p})\bigr),
 \qquad \pt{p} \in U,
@@ -4111,8 +4210,8 @@ component of the displacement, and
 $\Delta\theta \approx \frac{1}{r}\,\hat{\bm{e}}_\theta \cdot \Delta\bm{x}$, the
 tangential component (an arc length) divided by the radius.
 
-At $(r_0, \theta_0) = (5,0)$, the product of the inverse matrix and the
-column of $(2,10)$ is
+At $(r_0, \theta_0) = (5,0)$, the product of the $2 \times 2$
+inverse matrix and the $2 \times 1$ column of $(2,10)$ is
 \[
 \bigl[D\bm{g}(5,0)\bigr]^{-1} \begin{bmatrix} 2 \\ 10 \end{bmatrix}
 = \begin{bmatrix} 1 & 0 \\ 0 & \frac{1}{5} \end{bmatrix}
@@ -4592,7 +4691,10 @@ $D\ell(\pt{x}_0) = 0$. By Theorem~\ref{thm:chain_vector},
 \bigl[D_{\pt{y}}\bm{F}(\pt{c})\bigr]^{-1} D_{\pt{x}}\bm{F}(\pt{c}).
 \end{equation}
 
-\emph{Step 3: the multipliers.} Define the row vector
+\emph{Step 3: the multipliers.} Define the row
+vector\footnote{$\bm{\lambda} = (\lambda_1, \dots, \lambda_m)$ is a vector, and the
+row $\bm{\lambda}^{\T}$ is the transpose of its column. On the right, a
+$1 \times m$ row is multiplied by an $m \times m$ matrix.}
 \[
 \bm{\lambda}^{\T} = \begin{bmatrix} \lambda_1 & \cdots & \lambda_m \end{bmatrix}
 := D_{\pt{y}}f(\pt{c})\bigl[D_{\pt{y}}\bm{F}(\pt{c})\bigr]^{-1}.
@@ -5243,7 +5345,11 @@ $f(\pt{p}) \ge f(\pt{c})$ for all $\pt{p} \in S$.
 \end{proposition}
 
 \begin{proof}
-Let $\pt{p} \in S$. Since $F_j$ is affine with gradient $\bm{a}_j$,
+Let $\pt{p} \in S$. Since $F_j$ is affine\footnote{$\bm{a}_j\cdot\pt{p}$ is short
+for $\bm{a}_j\cdot(\pt{p} - \ptzero)$. Therefore
+$F_j(\pt{p}) - F_j(\pt{c}) = \bm{a}_j\cdot(\pt{p} - \ptzero)
+- \bm{a}_j\cdot(\pt{c} - \ptzero) = \bm{a}_j\cdot(\pt{p} - \pt{c})$.} with gradient
+$\bm{a}_j$,
 $\grad F_j(\pt{c})\cdot(\pt{p} - \pt{c}) = F_j(\pt{p}) - F_j(\pt{c}) = 0 - 0
 = 0$. Since $G_i$ is convex and $\mu_i \ge 0$,
 \[
