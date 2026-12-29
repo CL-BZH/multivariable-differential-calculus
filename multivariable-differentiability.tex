@@ -557,7 +557,7 @@ arrow, filled head \\
 origin (a point) & $\ptzero$ & $\ptzero + \bm{h} = (2,3)$, a point & dot \\
 zero vector & $\bm{0}$ & $\bm{h} + \bm{0} = \bm{h}$ & --- \\
 \midrule
-map into $\R$ & plain letter: $f$ & $f(x,y) = x^2y$ &
+map into $\R$ & plain letter: $f$ & $f(x,y) = x^2y^2$ &
 arrow, open head \\
 map into $\R^m$, curve & bold: $\bm{f}$, $\bm{r}$ &
 $\bm{r}(t) = (t^2,\ 3t-1)$ & arrow, open head \\
@@ -616,33 +616,35 @@ is the slope of its graph.
 
 \begin{figure}[H]
 \centering
-% f(x,y) = x^2 y above U = (0,1.5) x (0,2.7); r(t) = (t^2, 3t-1) for t in
-% I = (0.5,1.2); the marked value is t_1 = 1, with r(1) = (1,2) and z(1) = 2
+% f(x,y) = x^2 y^2 above U = (0,1.5) x (0,2.7); r(t) = (t^2, 3t-1) for t in
+% I = (0.5,1.2); the marked value is t_1 = 1, with r(1) = (1,2) and z(1) = 4
 \begin{tikzpicture}[x={(2.05cm,-0.22cm)}, y={(0.74cm,0.54cm)},
-    z={(0cm,0.4cm)}]
+    z={(0cm,0.16cm)}]
     \draw[axis] (0,0,0) -- (1.95,0,0) node[right, slab] {$x$};
     \draw[axis] (0,0,0) -- (0,3.35,0) node[above, slab] {$y$};
-    \draw[axis] (0,0,0) -- (0,0,6.3) node[above, slab] {$z$};
+    \draw[axis] (0,0,0) -- (0,0,16) node[above, slab] {$z$};
     \filldraw[fill=gray!20, draw=gray, dashed]
         (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
     \fill (1,2,0) circle (1.6pt);
-    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,2);
+    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,4);
     \fill[purple!30, fill opacity=0.35]
-        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,6.075)
-        -- plot[domain=1.5:0, samples=30] (\x,2.7,{2.7*\x*\x}) -- cycle;
+        (0,0,0) -- (1.5,0,0) 
+        -- plot[domain=0:2.7, samples=30] (1.5,\x,{2.25*\x*\x})
+        -- plot[domain=1.5:0, samples=30] (\x,2.7,{7.29*\x*\x}) -- cycle;
     \foreach \c in {0.3,0.6,0.9,1.2,1.5}
-        \draw[thin, purple!45] (\c,0,0) -- (\c,2.7,{2.7*\c*\c});
+        \draw[thin, purple!45] plot[domain=0:2.7, samples=30]
+            (\c,\x,{\c*\c*\x*\x});
     \foreach \c in {0.54,1.08,1.62,2.16,2.7}
         \draw[thin, purple!45] plot[domain=0:1.5, samples=30]
-            (\x,\c,{\c*\x*\x});
-    \fill (1,2,2) circle (1.6pt);
+            (\x,\c,{\c*\c*\x*\x});
+    \fill (1,2,4) circle (1.6pt);
     \node[slab, anchor=north] at (1,2,0) {$(x,y)$};
-    \draw[thin, teal!75!black] (1,2,1) -- ++(1.75cm,0)
+    \draw[thin, teal!75!black] (1,2,2) -- ++(1.75cm,0)
         node[right=-1pt, slab] {$f(x,y)$};
     \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
-    \node[slab, purple!75!black, anchor=south east] at (1.1,2.7,3.9)
+    \node[slab, purple!75!black, anchor=south east] at (1.1,2.7,10.4)
         {graph of $f$};
-    \node[lab] at (1.3,0,-2.0) {(a) the function $f$};
+    \node[lab] at (1.3,0,-5.0) {(a) the function $f$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}
@@ -671,52 +673,54 @@ is the slope of its graph.
 
 \medskip
 \begin{tikzpicture}[x={(2.05cm,-0.22cm)}, y={(0.74cm,0.54cm)},
-    z={(0cm,0.4cm)}]
+    z={(0cm,0.16cm)}]
     \draw[axis] (0,0,0) -- (1.95,0,0) node[right, slab] {$x$};
     \draw[axis] (0,0,0) -- (0,3.35,0) node[above, slab] {$y$};
-    \draw[axis] (0,0,0) -- (0,0,6.3) node[above, slab] {$z$};
+    \draw[axis] (0,0,0) -- (0,0,16) node[above, slab] {$z$};
     \filldraw[fill=gray!20, draw=gray, dashed]
         (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
     \draw[very thick, blue!70!black] plot[domain=0.5:1.2, samples=40]
         ({\x*\x},{3*\x-1},0);
     \fill (1,2,0) circle (1.6pt);
-    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,2);
+    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,4);
     \fill[purple!30, fill opacity=0.35]
-        (0,0,0) -- (1.5,0,0) -- (1.5,2.7,6.075)
-        -- plot[domain=1.5:0, samples=30] (\x,2.7,{2.7*\x*\x}) -- cycle;
+        (0,0,0) -- (1.5,0,0) 
+        -- plot[domain=0:2.7, samples=30] (1.5,\x,{2.25*\x*\x})
+        -- plot[domain=1.5:0, samples=30] (\x,2.7,{7.29*\x*\x}) -- cycle;
     \foreach \c in {0.3,0.6,0.9,1.2,1.5}
-        \draw[thin, purple!45] (\c,0,0) -- (\c,2.7,{2.7*\c*\c});
+        \draw[thin, purple!45] plot[domain=0:2.7, samples=30]
+            (\c,\x,{\c*\c*\x*\x});
     \foreach \c in {0.54,1.08,1.62,2.16,2.7}
         \draw[thin, purple!45] plot[domain=0:1.5, samples=30]
-            (\x,\c,{\c*\x*\x});
+            (\x,\c,{\c*\c*\x*\x});
     \draw[very thick, red!75!black] plot[domain=0.5:1.2, samples=40]
-        ({\x*\x},{3*\x-1},{\x*\x*\x*\x*(3*\x-1)});
-    \fill (1,2,2) circle (1.6pt);
+        ({\x*\x},{3*\x-1},{\x^4*(3*\x-1)^2});
+    \fill (1,2,4) circle (1.6pt);
     \node[slab, anchor=north west] at (1,2,0) {$\bm{r}(t_1)$};
-    \draw[thin, teal!75!black] (1,2,1) -- ++(1.75cm,0)
+    \draw[thin, teal!75!black] (1,2,2) -- ++(1.75cm,0)
         node[right=-1pt, slab] {$z(t_1)$};
     \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
-    \node[lab] at (1.3,0,-2.0) {(c) the curve on the graph of $f$};
+    \node[lab] at (1.3,0,-5.0) {(c) the curve on the graph of $f$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[x=3.6cm, y=0.55cm]
+\begin{tikzpicture}[x=3.6cm, y=0.21cm]
     \draw[axis] (0,0) -- (1.5,0) node[right, slab] {$t$};
-    \draw[axis] (0,0) -- (0,6.3) node[above, slab] {$z$};
+    \draw[axis] (0,0) -- (0,16.4) node[above, slab] {$z$};
     \draw[very thick, red!75!black] plot[domain=0.5:1.2, samples=50]
-        (\x,{\x*\x*\x*\x*(3*\x-1)});
-    \draw[thick, orange!90!black] (0.86,0.46) -- (1.2,4.2);
-    \draw[very thick, teal!75!black] (1,0) -- (1,2);
-    \fill (1,2) circle (1.6pt);
+        (\x,{\x^4*(3*\x-1)^2});
+    \draw[thick, orange!90!black] (0.86,0.08) -- (1.2,9.6);
+    \draw[very thick, teal!75!black] (1,0) -- (1,4);
+    \fill (1,4) circle (1.6pt);
     \draw[line width=2pt] (0.5,0) -- (1.2,0);
     \draw[thick, fill=white] (0.5,0) circle (1.5pt) (1.2,0) circle (1.5pt);
     \fill (1,0) circle (1.6pt) node[below, slab] {$t_1$};
-    \node[slab, anchor=north] at (0.65,-0.05) {$I$};
-    \node[slab, teal!75!black, anchor=west] at (1.01,0.9) {$z(t_1)$};
-    \node[slab, orange!80!black, anchor=west] at (1.19,3.7) {slope $z'(t_1)$};
-    \node[slab, red!75!black, anchor=east] at (1.13,5.0) {graph of $z$};
-    \node[lab] at (0.75,-1.75) {(d) the function $z$};
+    \node[slab, anchor=north] at (0.65,-0.13) {$I$};
+    \node[slab, teal!75!black, anchor=west] at (1.01,1.9) {$z(t_1)$};
+    \node[slab, orange!80!black, anchor=west] at (1.19,8.6) {slope $z'(t_1)$};
+    \node[slab, red!75!black, anchor=east] at (1.13,12.8) {graph of $z$};
+    \node[lab] at (0.75,-4.58) {(d) the function $z$};
 \end{tikzpicture}
-\caption{The functions of Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y$ and
+\caption{The functions of Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y^2$ and
 $\bm{r}(t) = (t^2, 3t-1)$, for $t \in I = (0.5, 1.2)$, with
 $U = (0, 1.5) \times (0, 2.7)$; the marked value is $t_1 = 1$. (a)~The number
 $f(x,y)$ is the height of the graph of $f$ (purple) above the point $(x,y)$ of
@@ -767,7 +771,7 @@ Df\bigl(\bm{r}(t_1)\bigr)\,\bm{h}
 \end{align*}
 because the values at $\bm{e}_1$ and $\bm{e}_2$ are the two entries of the
 matrix of $Df\bigl(\bm{r}(t_1)\bigr)$. In Example~\ref{ex:chain_numbers}, at
-$t_1 = 1$, this number is $h_1 \cdot 4 + h_2 \cdot 1$. A vector $\bm{h}$ is an
+$t_1 = 1$, this number is $h_1 \cdot 8 + h_2 \cdot 4$. A vector $\bm{h}$ is an
 element of the $(h_1,h_2)$-plane, and the graph of the linear form is a plane
 through the origin: the height of this plane above $\bm{h}$ is the number
 $Df\bigl(\bm{r}(t_1)\bigr)\,\bm{h}$ (Figure~\ref{fig:velocity}(c)). The chain
@@ -777,7 +781,7 @@ Section~\ref{sec:tangent}.
 
 \begin{figure}[H]
 \centering
-% Example: t_1 = 1, r(1) = (1,2), r'(1) = (2,3), Df(1,2) = (4 1), z'(1) = 11;
+% Example: t_1 = 1, r(1) = (1,2), r'(1) = (2,3), Df(1,2) = (8 4), z'(1) = 28;
 % in (a) and (b) the velocities are drawn at one quarter of their length
 \begin{tikzpicture}[x=2.0cm, y=1.1cm]
     \draw[axis] (0,0) -- (1.85,0) node[right, slab] {$x$};
@@ -794,74 +798,74 @@ Section~\ref{sec:tangent}.
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[x={(2.15cm,-0.24cm)}, y={(0.75cm,0.55cm)},
-    z={(0cm,0.46cm)}]
+    z={(0cm,0.177cm)}]
     \draw[axis] (0,0,0) -- (1.9,0,0) node[right, slab] {$x$};
     \draw[axis] (0,0,0) -- (0,3.3,0) node[above, slab] {$y$};
-    \draw[axis] (0,0,0) -- (0,0,6.0) node[above, slab] {$z$};
+    \draw[axis] (0,0,0) -- (0,0,15.6) node[above, slab] {$z$};
     \filldraw[fill=gray!20, draw=gray, dashed]
         (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
     \draw[thick, blue!45] plot[domain=0.5:1.2, samples=40]
         ({\x*\x},{3*\x-1},0);
-    \draw[dotted, thick, gray] (1,2,0) -- (1,2,2) (1.5,2.75,0) -- (1.5,2.75,2);
+    \draw[dotted, thick, gray] (1,2,0) -- (1,2,4) (1.5,2.75,0) -- (1.5,2.75,4);
     \draw[vect, blue!70!black] (1,2,0) -- (1.5,2.75,0);
     \fill (1,2,0) circle (1.6pt);
     \draw[thick, red!45] plot[domain=0.5:1.2, samples=40]
-        ({\x*\x},{3*\x-1},{\x*\x*\x*\x*(3*\x-1)});
-    \draw[dashed, thick, blue!70!black] (1,2,2) -- (1.5,2.75,2);
-    \draw[very thick, orange!90!black] (1.5,2.75,2) -- (1.5,2.75,4.75);
-    \draw[vect, red!75!black] (1,2,2) -- (1.5,2.75,4.75);
-    \fill (1,2,2) circle (1.6pt);
+        ({\x*\x},{3*\x-1},{\x^4*(3*\x-1)^2});
+    \draw[dashed, thick, blue!70!black] (1,2,4) -- (1.5,2.75,4);
+    \draw[very thick, orange!90!black] (1.5,2.75,4) -- (1.5,2.75,11);
+    \draw[vect, red!75!black] (1,2,4) -- (1.5,2.75,11);
+    \fill (1,2,4) circle (1.6pt);
     \node[slab, blue!70!black, anchor=west] at (1.52,2.75,0) {$\bm{r}'(t_1)$};
-    \node[slab, orange!80!black, anchor=west] at (1.52,2.75,3.3) {$z'(t_1)$};
-    \node[lab] at (1.4,0,-2.2) {(b) the velocity on the graph};
+    \node[slab, orange!80!black, anchor=west] at (1.52,2.75,7.3) {$z'(t_1)$};
+    \node[lab] at (1.4,0,-5.7) {(b) the velocity on the graph};
 \end{tikzpicture}
 
 \medskip
-\begin{tikzpicture}[x={(1.75cm,-0.2cm)}, y={(0.55cm,0.6cm)}, z={(0cm,0.215cm)}]
+\begin{tikzpicture}[x={(1.75cm,-0.2cm)}, y={(0.55cm,0.5cm)}, z={(0cm,0.094cm)}]
     \draw[axis] (0,0,0) -- (2.9,0,0) node[right, slab] {$h_1$};
     \draw[axis] (0,0,0) -- (0,4.2,0);
     \fill[gray!20] (0,0,0) -- (2.2,0,0) -- (2.2,3.3,0) -- (0,3.3,0) -- cycle;
-    \draw[very thick, orange!90!black] (1,0,0) -- (1,0,4) (0,1,0) -- (0,1,1);
+    \draw[very thick, orange!90!black] (1,0,0) -- (1,0,8) (0,1,0) -- (0,1,4);
     \draw[vect] (0,0,0) -- (1,0,0) node[below=1pt, slab] {$\bm{e}_1$};
     \draw[vect, blue!70!black] (0,0,0) -- (2,3,0);
-    \draw[very thick, orange!90!black] (2,3,0) -- (2,3,11);
-    % the graph of the linear form: height 4 h_1 + h_2
+    \draw[very thick, orange!90!black] (2,3,0) -- (2,3,28);
+    % the graph of the linear form: height 8 h_1 + 4 h_2
     \filldraw[fill=orange!30, fill opacity=0.35, draw=orange!60]
-        (0,0,0) -- (2.2,0,8.8) -- (2.2,3.3,12.1) -- (0,3.3,3.3) -- cycle;
+        (0,0,0) -- (2.2,0,17.6) -- (2.2,3.3,30.8) -- (0,3.3,13.2) -- cycle;
     \foreach \c in {0.55,1.1,1.65}
-        \draw[very thin, orange!60] (\c,0,{4*\c}) -- (\c,3.3,{4*\c+3.3});
+        \draw[very thin, orange!60] (\c,0,{8*\c}) -- (\c,3.3,{8*\c+13.2});
     \foreach \c in {1.1,2.2}
-        \draw[very thin, orange!60] (0,\c,\c) -- (2.2,\c,{8.8+\c});
-    \draw[axis] (0,0,0) -- (0,0,16);
+        \draw[very thin, orange!60] (0,\c,{4*\c}) -- (2.2,\c,{17.6+4*\c});
+    \draw[axis] (0,0,0) -- (0,0,36);
     \node[slab, anchor=west, inner sep=2pt] at (0,4.25,0) {$h_2$};
     \draw[vect] (0,0,0) -- (0,1,0);
-    \node[slab, anchor=south east, inner sep=1pt] at (0,0.95,0.9) {$\bm{e}_2$};
-    \draw[vect, red!75!black] (0,0,0) -- (2,3,11);
-    \node[slab, orange!80!black, anchor=west, inner sep=2pt] at (1,0,1.3) {$4$};
-    \node[slab, orange!80!black, anchor=west, inner sep=2pt] at (0,1,0.9) {$1$};
+    \node[slab, anchor=south east, inner sep=1pt] at (0,0.95,3.6) {$\bm{e}_2$};
+    \draw[vect, red!75!black] (0,0,0) -- (2,3,28);
+    \node[slab, orange!80!black, anchor=west, inner sep=2pt] at (1,0,3.3) {$8$};
+    \node[slab, orange!80!black, anchor=west, inner sep=2pt] at (0,1,1.9) {$4$};
     \fill (0,0,0) circle (1.4pt);
     \node[slab, anchor=north east, inner sep=2pt] at (0,0,0) {$\bm{0}$};
     \node[slab, blue!70!black, anchor=north west, inner sep=1pt] at (2.02,2.9,0)
         {$\bm{r}'(t_1)$};
-    \node[slab, orange!80!black, anchor=west] at (2,3,5) {$z'(t_1)$};
-    \node[slab, anchor=south, inner sep=2pt] at (0,0,16)
+    \node[slab, orange!80!black, anchor=west] at (2,3,12.7) {$z'(t_1)$};
+    \node[slab, anchor=south, inner sep=2pt] at (0,0,36)
         {$Df\bigl(\bm{r}(t_1)\bigr)\,\bm{h}$};
-    \path (0,3.3,3.3) -- (2.2,3.3,12.1) node[midway, sloped, above, slab,
-        orange!80!black, inner sep=2pt] {plane of height $4h_1 + h_2$};
-    \node[lab] at (1.45,0,-5.4) {(c) the linear form $Df\bigl(\bm{r}(t_1)\bigr)$};
+    \path (0,3.3,13.2) -- (2.2,3.3,30.8) node[midway, sloped, above, slab,
+        orange!80!black, inner sep=2pt] {plane of height $8h_1 + 4h_2$};
+    \node[lab] at (1.45,0,-12.3) {(c) the linear form $Df\bigl(\bm{r}(t_1)\bigr)$};
 \end{tikzpicture}
 \caption{The chain rule for vectors, with the functions of
 Example~\ref{ex:chain_numbers} at $t_1 = 1$. (a)~The velocity
 $\bm{r}'(t_1) = (2, 3)$ (blue), attached to the point $\bm{r}(t_1) = (1, 2)$.
-(b)~The velocity $(2, 3, 11)$ of the curve on the graph of $f$ (red): its
+(b)~The velocity $(2, 3, 28)$ of the curve on the graph of $f$ (red): its
 horizontal part is $\bm{r}'(t_1)$ (blue), its rise is $z'(t_1)$ (orange). In (a)
 and (b) the velocities are drawn at one quarter of their length. (c)~The vector
 $\bm{r}'(t_1)$ in the vector space $\R^2$, the $(h_1,h_2)$-plane, drawn from
-$\bm{0}$. The graph of the linear form is the plane of height $4h_1 + h_2$
+$\bm{0}$. The graph of the linear form is the plane of height $8h_1 + 4h_2$
 (light orange; only a part with $h_1, h_2 \ge 0$ is drawn). Its heights (orange
-segments) are $4$ above $\bm{e}_1$, $1$ above $\bm{e}_2$, and therefore
-$z'(t_1) = 2 \cdot 4 + 3 \cdot 1 = 11$ above
-$\bm{r}'(t_1) = 2\bm{e}_1 + 3\bm{e}_2$; the red vector $(2, 3, 11)$ of (b) lies
+segments) are $8$ above $\bm{e}_1$, $4$ above $\bm{e}_2$, and therefore
+$z'(t_1) = 2 \cdot 8 + 3 \cdot 4 = 28$ above
+$\bm{r}'(t_1) = 2\bm{e}_1 + 3\bm{e}_2$; the red vector $(2, 3, 28)$ of (b) lies
 in this plane.}
 \label{fig:velocity}
 \end{figure}
@@ -872,10 +876,10 @@ $U$ the linear form $Df(\pt{a})$.\footnote{$Df$ is therefore a map too, from the
 $U$ of points to the vector space of the linear forms on $\R^2$ (the \emph{dual
 space} of $\R^2$). The map $Df$ is defined on points; each value
 $Df(\pt{a})$ is a linear map, defined on vectors. For example, if
-$f(x,y) = x^2y$, then the matrix of $Df(x,y)$ is
-$\begin{bmatrix} 2xy & x^2 \end{bmatrix}$. At the point $(1,2)$ this matrix is
-$\begin{bmatrix} 4 & 1 \end{bmatrix}$: the value $Df(1,2)$ is the linear form
-$\bm{h} \mapsto 4h_1 + h_2$.} The
+$f(x,y) = x^2y^2$, then the matrix of $Df(x,y)$ is
+$\begin{bmatrix} 2xy^2 & 2x^2y \end{bmatrix}$. At the point $(1,2)$ this matrix is
+$\begin{bmatrix} 8 & 4 \end{bmatrix}$: the value $Df(1,2)$ is the linear form
+$\bm{h} \mapsto 8h_1 + 4h_2$.} The
 curve chooses the point: the composite map
 $t \mapsto Df\bigl(\bm{r}(t)\bigr)$ attaches to every $t \in I$ the linear form
 at $\bm{r}(t)$. This is why both partial derivatives are taken at $\bm{r}(t)$.
@@ -929,24 +933,24 @@ $x$-channel and the contribution $\pd{f}{y}\frac{dy}{dt}$ of the $y$-channel.
 \end{keyidea}
 
 \begin{example}[The two channels with numbers]\label{ex:chain_numbers}
-Let $f(x,y) = x^2 y$ with $x(t) = t^2$ and $y(t) = 3t - 1$, and let us compute
+Let $f(x,y) = x^2y^2$ with $x(t) = t^2$ and $y(t) = 3t - 1$, and let us compute
 $z'(1)$. At $t = 1$ the point is $\bigl(x(1), y(1)\bigr) = (1, 2)$, and
 \begin{align*}
-\pd{f}{x}(x,y) &= 2xy, & \pd{f}{x}(1,2) &= 2\cdot 1\cdot 2 = 4, &
+\pd{f}{x}(x,y) &= 2xy^2, & \pd{f}{x}(1,2) &= 2\cdot 1\cdot 2^2 = 8, &
 x'(t) &= 2t, & x'(1) &= 2,\\
-\pd{f}{y}(x,y) &= x^2, & \pd{f}{y}(1,2) &= 1^2 = 1, &
+\pd{f}{y}(x,y) &= 2x^2y, & \pd{f}{y}(1,2) &= 2\cdot 1^2\cdot 2 = 4, &
 y'(t) &= 3, & y'(1) &= 3.
 \end{align*}
-The $x$-channel contributes $4 \cdot 2 = 8$ and the $y$-channel
-$1 \cdot 3 = 3$; therefore~\eqref{eq:chain2d} gives $z'(1) = 8 + 3 = 11$. In
+The $x$-channel contributes $8 \cdot 2 = 16$ and the $y$-channel
+$4 \cdot 3 = 12$; therefore~\eqref{eq:chain2d} gives $z'(1) = 16 + 12 = 28$. In
 matrix form,\footnote{The row is the matrix of the linear map $Df(1,2)$; the
 column is the column of the vector $\bm{r}'(1) = (2,3)$ in the standard basis. The
 conventions are summarized on page~\pageref{par:recap}.}
-$z'(1) = \begin{bmatrix} 4 & 1 \end{bmatrix}
+$z'(1) = \begin{bmatrix} 8 & 4 \end{bmatrix}
 \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]
-= 4\cdot 2 + 1\cdot 3 = 11$.
-A direct computation agrees: $z(t) = (t^2)^2(3t - 1) = 3t^5 - t^4$, so
-$z'(t) = 15t^4 - 4t^3$ and $z'(1) = 15 - 4 = 11$.
+= 8\cdot 2 + 4\cdot 3 = 28$.
+A direct computation agrees: $z(t) = (t^2)^2(3t - 1)^2 = 9t^6 - 6t^5 + t^4$, so
+$z'(t) = 54t^5 - 30t^4 + 4t^3$ and $z'(1) = 54 - 30 + 4 = 28$.
 \end{example}
 
 \pagebreak % the staircase and its figure on one page
@@ -1055,14 +1059,14 @@ and $f(R)$.
 
 \begin{figure}[H]
 \centering
-% Example 1.1: f = x^2 y above P = (1,2), Q = (2.25,2), R = (2.25,3.5);
-% coordinates X = (x-1)/1.25, Y = (y-2)/1.5, Z = 0.51690(f-2)
+% f = x^2 y^2 above P = (1,2), Q = (2.25,2), R = (2.25,3.5);
+% coordinates X = (x-1)/1.25, Y = (y-2)/1.5, Z = 0.14005(f-4)
 \begin{tikzpicture}[x={(2.5cm,-0.40cm)}, y={(1.95cm,1.05cm)}, z={(0cm,0.32cm)},
     mesh/.style={thin, purple!35},
     declare function={
         cx(\u) = (\u*\u - 1)/1.25;
         cy(\u) = 2*(\u - 1);
-        cz(\u) = (\u^4*(3*\u - 1) - 2)*0.51690;}]
+        cz(\u) = (\u^4*(3*\u - 1)^2 - 4)*0.14005;}]
     \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-4.9)
         -- (1.14,-0.12,-4.9) -- (1.14,1.14,-4.9) -- (-0.12,1.14,-4.9) -- cycle;
     \draw[dashed, very thick, red!75!black] (0,0,-4.9) -- (1,0,-4.9);
@@ -1071,7 +1075,7 @@ and $f(R)$.
     \node[slab, teal!75!black, anchor=north west] at (1.06,0.5,-4.9)
         {$\Delta y$};
     \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,0)
-        (1,1,-4.9) -- (1,1,4.1998);
+        (1,1,-4.9) -- (1,1,2.2758);
     \draw[very thick, blue!70!black] plot[domain=1:1.5, samples=30]
         ({cx(\x)},{cy(\x)},-4.9);
     \node[slab, blue!70!black, anchor=south east, inner sep=1pt]
@@ -1081,49 +1085,52 @@ and $f(R)$.
         \node[slab, anchor=\pos, outer sep=2pt] at (\q,\w,-4.9) {$\n$};
     }
     \fill[purple!12, fill opacity=0.8]
-        plot[domain=0:1, samples=20] (\x,0,{((1+1.25*\x)^2*(2+1.5*0)-2)*0.51690})
-        -- plot[domain=1:0, samples=20] (\x,1,{((1+1.25*\x)^2*(2+1.5*1)-2)*0.51690}) -- cycle;
+        plot[domain=0:1, samples=20] (\x,0,{((1+1.25*\x)^2*(2+1.5*0)^2-4)*0.14005})
+        -- plot[domain=0:1, samples=20] (1,\x,{((1+1.25*1)^2*(2+1.5*\x)^2-4)*0.14005})
+        -- plot[domain=1:0, samples=20] (\x,1,{((1+1.25*\x)^2*(2+1.5*1)^2-4)*0.14005})
+        -- plot[domain=1:0, samples=20] (0,\x,{((1+1.25*0)^2*(2+1.5*\x)^2-4)*0.14005}) -- cycle;
     \foreach \q in {0,0.25,0.5,0.75}
-        \draw[mesh] (\q,0,{((1+1.25*\q)^2*(2+1.5*0)-2)*0.51690})
-            -- (\q,1,{((1+1.25*\q)^2*(2+1.5*1)-2)*0.51690});
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\q,\x,{((1+1.25*\q)^2*(2+1.5*\x)^2-4)*0.14005});
     \foreach \q in {0.25,0.5,0.75,1}
         \draw[mesh] plot[domain=0:1, samples=20]
-            (\x,\q,{((1+1.25*\x)^2*(2+1.5*\q)-2)*0.51690});
+            (\x,\q,{((1+1.25*\x)^2*(2+1.5*\q)^2-4)*0.14005});
     \draw[very thick, purple!75!black] plot[domain=0:1, samples=30]
-        (\x,0,{((1+1.25*\x)^2*(2+1.5*0)-2)*0.51690}) -- (1,1,8.1250);
+        (\x,0,{((1+1.25*\x)^2*(2+1.5*0)^2-4)*0.14005})
+        plot[domain=0:1, samples=30] (1,\x,{((1+1.25*1)^2*(2+1.5*\x)^2-4)*0.14005});
     % the curve on the graph above r
     \draw[very thick, blue!70!black] plot[domain=1:1.5, samples=40]
         ({cx(\x)},{cy(\x)},{cz(\x)});
     % the levels f(P) and f(Q), and the changes of the height
     \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) -- (1,1,0)
-        (1,0,4.1998) -- (1,1,4.1998);
+        (1,0,2.2758) -- (1,1,2.2758);
     \draw[thin, gray] (1,1,0) -- ([xshift=78pt]1,1,0)
-        (1,1,4.1998) -- ([xshift=8pt]1,1,4.1998)
+        (1,1,2.2758) -- ([xshift=8pt]1,1,2.2758)
         (1,1,8.1250) -- ([xshift=78pt]1,1,8.1250);
-    \draw[dim, red!75!black] (1,0,0) -- (1,0,4.1998);
-    \draw[dim, teal!75!black] ([xshift=6pt]1,1,4.1998)
+    \draw[dim, red!75!black] (1,0,0) -- (1,0,2.2758);
+    \draw[dim, teal!75!black] ([xshift=6pt]1,1,2.2758)
         -- ([xshift=6pt]1,1,8.1250);
     \draw[dim] ([xshift=77pt]1,1,0) -- ([xshift=77pt]1,1,8.1250);
-    \node[slab, red!75!black, rotate=28.3] at (1,0.47,2.0999)
+    \node[slab, red!75!black, rotate=28.3] at (1,0.47,1.1379)
         {$f(Q) - f(P)$};
-    \node[slab, teal!75!black, anchor=west] at ([xshift=7pt]1,1,6.1)
+    \node[slab, teal!75!black, anchor=west] at ([xshift=7pt]1,1,5.2)
         {$f(R) - f(Q)$};
     \node[slab, anchor=west] at ([xshift=78pt]1,1,4.1)
         {$f(R) - f(P)$};
-    \fill (0,0,0) circle (1.6pt) (1,0,4.1998) circle (1.6pt)
+    \fill (0,0,0) circle (1.6pt) (1,0,2.2758) circle (1.6pt)
         (1,1,8.1250) circle (1.6pt);
     \node[slab, anchor=east] at (0,0,0) {$z(t) = f(P)$};
-    \node[slab, anchor=north east, inner sep=2pt] at (0.98,0,2.9) {$f(Q)$};
+    \node[slab, anchor=north east, inner sep=2pt] at (0.98,0,1.6) {$f(Q)$};
     \node[slab, anchor=south] at (1,1,8.2) {$f(R) = z(t + \Delta t)$};
     \node[slab, purple!75!black, anchor=south east] at (0.45,1,3.7)
         {graph of $f$};
 \end{tikzpicture}
-\caption{The heights above the staircase of Figure~\ref{fig:staircase}(a), for
-$f(x,y) = x^2y$, with $P = (1,2)$, $Q = (2.25, 2)$ and $R = (2.25, 3.5)$. (The gray
+\caption{The heights above the staircase of Figure~\ref{fig:staircase}(a), for the
+function $f(x,y) = x^2y^2$ of Example~\ref{ex:chain_numbers}, with $P = (1,2)$, $Q = (2.25, 2)$ and $R = (2.25, 3.5)$. (The gray
 $xy$-plane is not at its true distance from the graph.) Above $\bm{r}$ runs a curve on the graph (blue), above the two legs run
 the purple curves. On the first leg the height changes by $f(Q) - f(P)$ (red), on
 the second leg by $f(R) - f(Q)$ (green). Together this is the change $f(R) - f(P)$
-along $\bm{r}$ (black): $8.125 + 7.59375 = 15.71875$.}
+along $\bm{r}$ (black): $16.25 + 41.765625 = 58.015625$.}
 \label{fig:heights}
 \end{figure}
 
@@ -1160,27 +1167,27 @@ numbers, $x$ and $y$, determine each of its points, and the point varies
 continuously with $x$ and $y$ (Appendix~\ref{sec:graph}). Its equation is
 $z = f(x,y)$.
 
-Figure~\ref{fig:slopes} shows the two legs for Example~\ref{ex:chain_numbers} at
-$t = 1$: $f(x,y) = x^2y$ and $\bm{r}(t) = (t^2, 3t-1)$. Here $P = (1,2)$,
+Figure~\ref{fig:slopes} shows the two legs for the functions of
+Example~\ref{ex:chain_numbers}, $f(x,y) = x^2y^2$ and
+$\bm{r}(t) = (t^2, 3t-1)$, at $t = 1$. Here $P = (1,2)$,
 $Q = \bigl((1+\Delta t)^2, 2\bigr)$ and
 $R = \bigl((1+\Delta t)^2, 2 + 3\Delta t\bigr)$. The slope
-$\pd{f}{y}(x,y) = x^2$ is $1$ at $P$. On the second leg $x$ is fixed, so this slope
-is $(1 + \Delta t)^4$ at every point of the leg: $5.0625$ for $\Delta t = 0.5$, but
-only $1.4641$ for $\Delta t = 0.1$. The figure compares the vectors
+$\pd{f}{y}(x,y) = 2x^2y$ is $4$ at $P$. On the second leg this slope increases from
+$Q$ to $R$: from $20.25$ to $35.4375$ for $\Delta t = 0.5$, but only from $5.8564$
+to $6.7349$ for $\Delta t = 0.1$. The figure compares the vectors
 \[
 \bm{v}_1 = \bigl(\Delta x,\ 0,\ \pd{f}{x}(P)\,\Delta x\bigr), \qquad
 \bm{v}_2 = \bigl(0,\ \Delta y,\ \pd{f}{y}(Q)\,\Delta y\bigr), \qquad
 \bm{w} = \bigl(0,\ \Delta y,\ \pd{f}{y}(P)\,\Delta y\bigr).
 \]
 The rise of a vector is its third component. The rise of $\bm{v}_1$ is about
-$f(Q) - f(P)$, and the rise of $\bm{v}_2$ is about $f(R) - f(Q)$; here it is exactly
-this difference, because $x^2y$ is linear in $y$. The chain rule replaces the rise of
+$f(Q) - f(P)$, and the rise of $\bm{v}_2$ is about $f(R) - f(Q)$. The chain rule replaces the rise of
 $\bm{v}_2$ by the rise of $\bm{w}$.
 
 \begin{figure}[H]
 \noindent
-% Example 1.1: f = x^2 y above P = (1,2), Q = ((1+D)^2, 2), R = ((1+D)^2, 2+3D),
-% D = Delta t; X and Y run from 0 to 1 on the legs, Z is proportional to f - 2
+% f = x^2 y^2 above P = (1,2), Q = ((1+D)^2, 2), R = ((1+D)^2, 2+3D),
+% D = Delta t; X and Y run from 0 to 1 on the legs, Z is proportional to f - 4
 \begin{tikzpicture}[x={(2.5cm,-0.40cm)}, y={(1.95cm,1.05cm)}, z={(0cm,0.32cm)},
     mesh/.style={thin, purple!35}]
     \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-4.9)
@@ -1190,52 +1197,55 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \node[slab, red!75!black, anchor=north] at (0.5,-0.05,-4.9) {$\Delta x$};
     \node[slab, teal!75!black, anchor=north west] at (1.06,0.5,-4.9)
         {$\Delta y$};
-    \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,4.1998)
+    \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,2.2758)
         (1,1,-4.9) -- (1,1,8.1250);
     \foreach \q/\w/\n/\pos in {0/0/P/north, 1/0/Q/north, 1/1/R/west}{
         \fill (\q,\w,-4.9) circle (1.6pt);
         \node[slab, anchor=\pos, outer sep=2pt] at (\q,\w,-4.9) {$\n$};
     }
     \fill[purple!12, fill opacity=0.8]
-        plot[domain=0:1, samples=20] (\x,0,{((1+1.25*\x)^2*(2+1.5*0)-2)*0.51690})
-        -- plot[domain=1:0, samples=20] (\x,1,{((1+1.25*\x)^2*(2+1.5*1)-2)*0.51690}) -- cycle;
+        plot[domain=0:1, samples=20] (\x,0,{((1+1.25*\x)^2*(2+1.5*0)^2-4)*0.14005})
+        -- plot[domain=0:1, samples=20] (1,\x,{((1+1.25*1)^2*(2+1.5*\x)^2-4)*0.14005})
+        -- plot[domain=1:0, samples=20] (\x,1,{((1+1.25*\x)^2*(2+1.5*1)^2-4)*0.14005})
+        -- plot[domain=1:0, samples=20] (0,\x,{((1+1.25*0)^2*(2+1.5*\x)^2-4)*0.14005}) -- cycle;
     \foreach \q in {0,0.25,0.5,0.75}
-        \draw[mesh] (\q,0,{((1+1.25*\q)^2*(2+1.5*0)-2)*0.51690})
-            -- (\q,1,{((1+1.25*\q)^2*(2+1.5*1)-2)*0.51690});
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\q,\x,{((1+1.25*\q)^2*(2+1.5*\x)^2-4)*0.14005});
     \foreach \q in {0.25,0.5,0.75,1}
         \draw[mesh] plot[domain=0:1, samples=20]
-            (\x,\q,{((1+1.25*\x)^2*(2+1.5*\q)-2)*0.51690});
+            (\x,\q,{((1+1.25*\x)^2*(2+1.5*\q)^2-4)*0.14005});
     \draw[very thick, purple!75!black] plot[domain=0:1, samples=30]
-        (\x,0,{((1+1.25*\x)^2*(2+1.5*0)-2)*0.51690}) -- (1,1,8.1250);
-    \draw[vect, red!75!black] (0,0,0) -- (1,0,2.5845);
-    \draw[vect, orange!90!black] (0,0,0) -- (0,1,0.7753);
-    \draw[vect, dashed, orange!90!black] (1,0,4.1998) -- (1,1,4.9751);
-    \draw[vect, teal!75!black] (1,0,4.1998) -- (1,1,8.1250);
+        (\x,0,{((1+1.25*\x)^2*(2+1.5*0)^2-4)*0.14005})
+        plot[domain=0:1, samples=30] (1,\x,{((1+1.25*1)^2*(2+1.5*\x)^2-4)*0.14005});
+    \draw[vect, red!75!black] (0,0,0) -- (1,0,1.4005);
+    \draw[vect, orange!90!black] (0,0,0) -- (0,1,0.8403);
+    \draw[vect, dashed, orange!90!black] (1,0,2.2758) -- (1,1,3.1161);
+    \draw[vect, teal!75!black] (1,0,2.2758) -- (1,1,6.5298);
     % the rises, measured from the starting point of each vector
-    \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,4.1998) -- (1,1,4.1998);
+    \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.2758) -- (1,1,2.2758);
     \draw[thin, gray] (1,0,0) -- ([xshift=6pt]1,0,0)
-        (1,0,2.5845) -- ([xshift=6pt]1,0,2.5845)
-        (1,1,4.1998) -- ([xshift=17pt]1,1,4.1998)
-        (1,1,4.9751) -- ([xshift=8pt]1,1,4.9751)
-        (1,1,8.1250) -- ([xshift=17pt]1,1,8.1250);
-    \draw[dim, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,2.5845);
-    \draw[dim, orange!90!black] ([xshift=7pt]1,1,4.1998)
-        -- ([xshift=7pt]1,1,4.9751);
-    \draw[dim, teal!75!black] ([xshift=16pt]1,1,4.1998)
-        -- ([xshift=16pt]1,1,8.1250);
-    \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,1.2922)
+        (1,0,1.4005) -- ([xshift=6pt]1,0,1.4005)
+        (1,1,2.2758) -- ([xshift=17pt]1,1,2.2758)
+        (1,1,3.1161) -- ([xshift=8pt]1,1,3.1161)
+        (1,1,6.5298) -- ([xshift=17pt]1,1,6.5298);
+    \draw[dim, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,1.4005);
+    \draw[dim, orange!90!black] ([xshift=7pt]1,1,2.2758)
+        -- ([xshift=7pt]1,1,3.1161);
+    \draw[dim, teal!75!black] ([xshift=16pt]1,1,2.2758)
+        -- ([xshift=16pt]1,1,6.5298);
+    \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,0.7002)
         {$\pd{f}{x}(P)\,\Delta x$};
-    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,6.4)
+    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,5.2)
         {$\pd{f}{y}(Q)\,\Delta y$};
-    \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,4.4)
+    \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,3.0)
         {$\pd{f}{y}(P)\,\Delta y$};
-    \node[slab, red!75!black, anchor=north, inner sep=2pt]
-        at (0.72,0,1.561) {$\bm{v}_1$};
-    \node[slab, orange!80!black, anchor=south east] at (0,0.6,0.465) {$\bm{w}$};
-    \node[slab, teal!75!black, anchor=south east] at (1,0.55,6.359)
+    \node[slab, red!75!black, anchor=north, inner sep=1.5pt]
+        at (0.87,0,1.018) {$\bm{v}_1$};
+    \node[slab, orange!80!black, anchor=south east] at (0,0.6,0.504) {$\bm{w}$};
+    \node[slab, teal!75!black, anchor=south east] at (1,0.55,4.765)
         {$\bm{v}_2$};
-    \node[slab, orange!80!black] at (1,0.72,5.650) {$\bm{w}$};
-    \fill (0,0,0) circle (1.6pt) (1,0,4.1998) circle (1.6pt);
+    \node[slab, orange!80!black, anchor=north west, inner sep=1pt] at (1,0.55,2.276) {$\bm{w}$};
+    \fill (0,0,0) circle (1.6pt) (1,0,2.2758) circle (1.6pt);
     \node[slab, purple!75!black, anchor=south east] at (0.45,1,3.7)
         {graph of $f$};
     \node[slab, anchor=west] at (-0.12,0,10.4) {$\Delta t = 0.5$};
@@ -1250,64 +1260,66 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \node[slab, red!75!black, anchor=north] at (0.5,-0.05,-4.9) {$\Delta x$};
     \node[slab, teal!75!black, anchor=north west] at (1.06,0.5,-4.9)
         {$\Delta y$};
-    \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,2.8559)
-        (1,1,-4.9) -- (1,1,4.2073);
+    \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,2.3205)
+        (1,1,-4.9) -- (1,1,4.6814);
     \foreach \q/\w/\n/\pos in {0/0/P/north, 1/0/Q/north, 1/1/R/west}{
         \fill (\q,\w,-4.9) circle (1.6pt);
         \node[slab, anchor=\pos, outer sep=2pt] at (\q,\w,-4.9) {$\n$};
     }
     \fill[purple!12, fill opacity=0.8]
-        plot[domain=0:1, samples=20] (\x,0,{((1+0.21*\x)^2*(2+0.3*0)-2)*3.07678})
-        -- plot[domain=1:0, samples=20] (\x,1,{((1+0.21*\x)^2*(2+0.3*1)-2)*3.07678}) -- cycle;
+        plot[domain=0:1, samples=20] (\x,0,{((1+0.21*\x)^2*(2+0.3*0)^2-4)*1.25000})
+        -- plot[domain=0:1, samples=20] (1,\x,{((1+0.21*1)^2*(2+0.3*\x)^2-4)*1.25000})
+        -- plot[domain=1:0, samples=20] (\x,1,{((1+0.21*\x)^2*(2+0.3*1)^2-4)*1.25000})
+        -- plot[domain=1:0, samples=20] (0,\x,{((1+0.21*0)^2*(2+0.3*\x)^2-4)*1.25000}) -- cycle;
     \foreach \q in {0,0.25,0.5,0.75}
-        \draw[mesh] (\q,0,{((1+0.21*\q)^2*(2+0.3*0)-2)*3.07678})
-            -- (\q,1,{((1+0.21*\q)^2*(2+0.3*1)-2)*3.07678});
+        \draw[mesh] plot[domain=0:1, samples=20]
+            (\q,\x,{((1+0.21*\q)^2*(2+0.3*\x)^2-4)*1.25000});
     \foreach \q in {0.25,0.5,0.75,1}
         \draw[mesh] plot[domain=0:1, samples=20]
-            (\x,\q,{((1+0.21*\x)^2*(2+0.3*\q)-2)*3.07678});
+            (\x,\q,{((1+0.21*\x)^2*(2+0.3*\q)^2-4)*1.25000});
     \draw[very thick, purple!75!black] plot[domain=0:1, samples=30]
-        (\x,0,{((1+0.21*\x)^2*(2+0.3*0)-2)*3.07678}) -- (1,1,4.2073);
-    \draw[vect, red!75!black] (0,0,0) -- (1,0,2.5845);
-    \draw[vect, orange!90!black] (0,0,0) -- (0,1,0.9230);
-    \draw[vect, dashed, orange!90!black] (1,0,2.8559) -- (1,1,3.7789);
-    \draw[vect, teal!75!black] (1,0,2.8559) -- (1,1,4.2073);
+        (\x,0,{((1+0.21*\x)^2*(2+0.3*0)^2-4)*1.25000})
+        plot[domain=0:1, samples=30] (1,\x,{((1+0.21*1)^2*(2+0.3*\x)^2-4)*1.25000});
+    \draw[vect, red!75!black] (0,0,0) -- (1,0,2.1000);
+    \draw[vect, orange!90!black] (0,0,0) -- (0,1,1.5000);
+    \draw[vect, dashed, orange!90!black] (1,0,2.3205) -- (1,1,3.8205);
+    \draw[vect, teal!75!black] (1,0,2.3205) -- (1,1,4.5166);
     % the rises, measured from the starting point of each vector
-    \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.8559) -- (1,1,2.8559);
+    \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.3205) -- (1,1,2.3205);
     \draw[thin, gray] (1,0,0) -- ([xshift=6pt]1,0,0)
-        (1,0,2.5845) -- ([xshift=6pt]1,0,2.5845)
-        (1,1,2.8559) -- ([xshift=17pt]1,1,2.8559)
-        (1,1,3.7789) -- ([xshift=8pt]1,1,3.7789)
-        (1,1,4.2073) -- ([xshift=17pt]1,1,4.2073);
-    \draw[dim, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,2.5845);
-    \draw[dim, orange!90!black] ([xshift=7pt]1,1,2.8559)
-        -- ([xshift=7pt]1,1,3.7789);
-    \draw[dim, teal!75!black] ([xshift=16pt]1,1,2.8559)
-        -- ([xshift=16pt]1,1,4.2073);
-    \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,1.2922)
+        (1,0,2.1000) -- ([xshift=6pt]1,0,2.1000)
+        (1,1,2.3205) -- ([xshift=17pt]1,1,2.3205)
+        (1,1,3.8205) -- ([xshift=8pt]1,1,3.8205)
+        (1,1,4.5166) -- ([xshift=17pt]1,1,4.5166);
+    \draw[dim, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,2.1000);
+    \draw[dim, orange!90!black] ([xshift=7pt]1,1,2.3205)
+        -- ([xshift=7pt]1,1,3.8205);
+    \draw[dim, teal!75!black] ([xshift=16pt]1,1,2.3205)
+        -- ([xshift=16pt]1,1,4.5166);
+    \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,1.0500)
         {$\pd{f}{x}(P)\,\Delta x$};
-    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,4.9)
+    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,4.75)
         {$\pd{f}{y}(Q)\,\Delta y$};
-    \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,2.95)
+    \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,2.75)
         {$\pd{f}{y}(P)\,\Delta y$};
-    \node[slab, red!75!black, anchor=north, inner sep=2pt]
-        at (0.72,0,1.561) {$\bm{v}_1$};
-    \node[slab, orange!80!black, anchor=south east] at (0,0.6,0.554) {$\bm{w}$};
-    \node[slab, teal!75!black, anchor=south east] at (1,0.55,3.599)
+    \node[slab, red!75!black, anchor=north, inner sep=1.5pt]
+        at (0.87,0,1.627) {$\bm{v}_1$};
+    \node[slab, orange!80!black, anchor=south east] at (0,0.6,0.900) {$\bm{w}$};
+    \node[slab, teal!75!black, anchor=south east] at (1,0.55,3.678)
         {$\bm{v}_2$};
-    \node[slab, orange!80!black, anchor=north west, inner sep=1pt] at (1,0.6,2.756) {$\bm{w}$};
-    \fill (0,0,0) circle (1.6pt) (1,0,2.8559) circle (1.6pt);
+    \node[slab, orange!80!black, anchor=north west, inner sep=1pt] at (1,0.6,2.421) {$\bm{w}$};
+    \fill (0,0,0) circle (1.6pt) (1,0,2.3205) circle (1.6pt);
     \node[slab, anchor=west] at (-0.12,0,10.4) {$\Delta t = 0.1$};
 \end{tikzpicture}
-\caption{The graph of $f(x,y) = x^2y$ above the staircase from $P$ to $R$,
+\caption{The graph of $f(x,y) = x^2y^2$ above the staircase from $P$ to $R$,
 which lies in the $xy$-plane (gray; its distance from the graph is not drawn to
-scale). The purple curves are the parts of the graph above the two legs. The
-horizontal part of each vector is the displacement along a leg; the vertical
-segments between bars show the rise of each vector, a slope times $\Delta x$ or
-$\Delta y$. Above the second leg, $\bm{v}_2$ (green) follows the graph, whereas
-the chain rule uses $\bm{w}$ (orange, dashed), the vector that starts above $P$,
-moved to $Q$. The rise of $\bm{w}$ is $\Delta y$; the rise of $\bm{v}_2$ is
-$5.0625\,\Delta y$ on the left and only $1.4641\,\Delta y$ on the right. (The right
-drawing is enlarged; it is the first row of Table~\ref{tab:remainder}.)}
+scale). The purple curves are the parts of the graph above the two legs. The vectors
+$\bm{v}_1$ (red) and $\bm{w}$ (orange) are tangent to the graph above $P$, and
+$\bm{v}_2$ (green) is tangent above $Q$; the graph is curved and leaves these
+vectors. The chain rule uses $\bm{w}$, moved to $Q$ (dashed), instead of $\bm{v}_2$.
+The segments between bars show the rises. For $\bm{w}$ the rise is $4\,\Delta y$; for
+$\bm{v}_2$ it is $20.25\,\Delta y$ on the left, but only $5.8564\,\Delta y$ on the
+right (enlarged).}
 \label{fig:slopes}
 \end{figure}
 
@@ -1581,9 +1593,10 @@ By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
 hence $\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t} \to 0$. This is written
 $\Delta f - Df(P)\,\bm{h} = o(\Delta t)$: the remainder shrinks \emph{faster}
 than $\Delta t$. Table~\ref{tab:remainder} shows it for
-Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y$, $(x_0, y_0) = (1,2)$ at
-$t = 1$, and $Df(P)\,\bm{h} = 4\,\Delta x + 1\,\Delta y$ with
-$\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$.
+Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y^2$, $(x_0, y_0) = (1,2)$ at
+$t = 1$, and $Df(P)\,\bm{h} = 8\,\Delta x + 4\,\Delta y$ with
+$\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$. The first row is the case
+$\Delta t = 0.1$ of Figure~\ref{fig:slopes}.
 
 \begin{table}[H]
 \centering
@@ -1592,12 +1605,12 @@ $\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$.
 $\Delta t$ & $\Delta f$ & $Df(P)\,\bm{h}$ & $\Delta f - Df(P)\,\bm{h}$ &
 $(\Delta f - Df(P)\,\bm{h})/\Delta t$ \\
 \midrule
-$0.1$   & $1.367430$ & $1.140000$ & $0.227430$ & $2.2743$ \\
-$0.01$  & $0.112426$ & $0.110400$ & $0.002026$ & $0.2026$ \\
-$0.001$ & $0.011024$ & $0.011004$ & $0.000020$ & $0.0200$ \\
+$0.1$   & $3.745089$ & $2.880000$ & $0.865089$ & $8.6509$ \\
+$0.01$  & $0.288225$ & $0.280800$ & $0.007425$ & $0.7425$ \\
+$0.001$ & $0.028081$ & $0.028008$ & $0.000073$ & $0.0731$ \\
 \bottomrule
 \end{tabular}
-\caption{The remainder for $f(x,y) = x^2y$ along $x(t) = t^2$,
+\caption{The remainder for $f(x,y) = x^2y^2$ along $x(t) = t^2$,
 $y(t) = 3t-1$, at $t = 1$. Each time $\Delta t$ is divided by $10$, the last
 column is divided by about $10$: it tends to $0$. (Rounded values.)}
 \label{tab:remainder}
@@ -2682,7 +2695,7 @@ linear map $L$ of Definition~\ref{def:diff_scalar} acts on the displacement
 only; what approximates $f$ near $\pt{a}$ is the map
 $\pt{a} + \bm{h} \mapsto f(\pt{a}) + L(\bm{h})$, which acts on points. Such a
 map is in general not linear, because it need not send the origin to $0$ (in
-Example~\ref{ex:affine} it sends the origin to $-4$); it is affine. A map
+Example~\ref{ex:affine} it sends the origin to $-12$); it is affine. A map
 $S\colon \R^n \to \R^m$ is \textbf{affine} if
 there is a linear map $L\colon \R^n \to \R^m$, its \textbf{linear part}, with
 \[
@@ -2767,36 +2780,36 @@ $\pt{a} = \bm{r}(t_0)$: it is the point where the first approximation arrives,
 and where the second one must be attached.
 
 \begin{example}[The affine approximations with numbers]\label{ex:affine}
-Take again $f(x,y) = x^2y$ and $\bm{r}(t) = (t^2,\ 3t-1)$ from
+Take again $f(x,y) = x^2y^2$ and $\bm{r}(t) = (t^2,\ 3t-1)$ from
 Example~\ref{ex:chain_numbers}, at $t_0 = 1$. There $\pt{a} = \bm{r}(1) =
-(1,2)$, $f(\pt{a}) = 2$, $\bm{r}'(1) = (2,3)$ and
-$Df(\pt{a}) = \begin{bmatrix} 4 & 1 \end{bmatrix}$. With $\tau = t - 1$,
+(1,2)$, $f(\pt{a}) = 4$, $\bm{r}'(1) = (2,3)$ and
+$Df(\pt{a}) = \begin{bmatrix} 8 & 4 \end{bmatrix}$. With $\tau = t - 1$,
 \begin{align*}
 \mathcal{A}_1\bm{r}(t) &= (1,2) + (t-1)(2,3) = (2t-1,\ 3t-1), \\
-\mathcal{A}_{\pt{a}}f(x,y) &= 2 + 4(x-1) + 1(y-2) = 4x + y - 4.
+\mathcal{A}_{\pt{a}}f(x,y) &= 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12.
 \end{align*}
-Their composite is $4(2t-1) + (3t-1) - 4 = 11t - 9 = 2 + 11(t-1)$. This is the
-tangent line of $z(t) = 3t^5 - t^4$ at $t = 1$, since $z(1) = 2$ and
-$z'(1) = 11$ (Figure~\ref{fig:affine}).
+Their composite is $8(2t-1) + 4(3t-1) - 12 = 28t - 24 = 4 + 28(t-1)$. This is the
+tangent line of $z(t) = 9t^6 - 6t^5 + t^4$ at $t = 1$, since $z(1) = 4$ and
+$z'(1) = 28$ (Figure~\ref{fig:affine}).
 
 Affine maps have a matrix form too, if we add an entry $1$ below the
 coordinates of each point:
 \[
-\underbrace{\begin{bmatrix} 4 & 1 & -4 \\ 0 & 0 & 1 \end{bmatrix}}
+\underbrace{\begin{bmatrix} 8 & 4 & -12 \\ 0 & 0 & 1 \end{bmatrix}}
 _{\mathcal{A}_{\pt{a}}f}
 \underbrace{\begin{bmatrix} 2 & -1 \\ 3 & -1 \\ 0 & 1 \end{bmatrix}}
 _{\mathcal{A}_1\bm{r}}
-= \underbrace{\begin{bmatrix} 11 & -9 \\ 0 & 1 \end{bmatrix}}
+= \underbrace{\begin{bmatrix} 28 & -24 \\ 0 & 1 \end{bmatrix}}
 _{\mathcal{A}_1(f \circ \bm{r})}, \qquad
-\begin{bmatrix} 11 & -9 \\ 0 & 1 \end{bmatrix}
+\begin{bmatrix} 28 & -24 \\ 0 & 1 \end{bmatrix}
 \begin{bmatrix} t \\ 1 \end{bmatrix}
-= \begin{bmatrix} 11t - 9 \\ 1 \end{bmatrix}.
+= \begin{bmatrix} 28t - 24 \\ 1 \end{bmatrix}.
 \]
 In each matrix the last column contains the constant terms, and the last row
 reproduces the entry $1$. The block of the linear parts is the chain rule in
 matrix form:
-$\begin{bmatrix} 4 & 1 \end{bmatrix}
-\left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right] = 11$.
+$\begin{bmatrix} 8 & 4 \end{bmatrix}
+\left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right] = 28$.
 \end{example}
 
 \begin{figure}[H]
@@ -2804,11 +2817,11 @@ $\begin{bmatrix} 4 & 1 \end{bmatrix}
 \begin{tikzpicture}[x=1.75cm, y=1.05cm]
     \draw[axis] (-0.35,0) -- (2.95,0) node[right] {$x$};
     \draw[axis] (0,-0.3) -- (0,4.4) node[above] {$y$};
-    % level lines of 4x+y-4 through the three dots
+    % level lines of 8x+4y-12 through the three dots
     \begin{scope}
         \clip (-0.35,-0.3) rectangle (2.85,4.3);
-        \foreach \q in {-3.5,2,7.5}
-            \draw[gray, dashed] ({(\q+4-5)/4},5) -- ({(\q+4+1)/4},-1);
+        \foreach \q in {-10,4,18}
+            \draw[gray, dashed] ({(\q+12-20)/8},5) -- ({(\q+12+4)/8},-1);
     \end{scope}
     \draw[very thick, blue!70!black] plot[domain=0.36:1.62, samples=60,
         smooth] ({\x*\x},{3*\x-1});
@@ -2816,39 +2829,39 @@ $\begin{bmatrix} 4 & 1 \end{bmatrix}
     \foreach \q/\p in {0/0.5, 1/2, 2/3.5}
         \fill[orange!90!black] (\q,\p) circle (2.6pt);
     \node[lab, anchor=west] at (1.1,1.92) {$\pt{a}$};
-    \node[slab, anchor=north] at (0.24,-0.32) {$-3.5$};
-    \node[slab, anchor=west] at (1.5,0.35) {$2$};
-    \node[slab, anchor=west] at (2.36,2.45) {$7.5$};
+    \node[slab, anchor=north] at (0.42,-0.32) {$-10$};
+    \node[slab, anchor=west] at (1.9,0.35) {$4$};
+    \node[slab, anchor=west] at (2.6,2.45) {$18$};
     \node[lab, blue!70!black, anchor=west] at (2.66,3.86) {$\bm{r}$};
     \node[lab, red!75!black, anchor=east] at (1.5,3.3)
         {$\mathcal{A}_1\bm{r}$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[x=3.1cm, y=0.27cm]
+\begin{tikzpicture}[x=3.1cm, y=0.106cm]
     \draw[axis] (-0.08,0) -- (1.85,0) node[right] {$t$};
-    \draw[axis] (0,-4.6) -- (0,14) node[above] {$z$};
-    \draw[very thick, blue!70!black] plot[domain=0:1.42, samples=80,
-        smooth] (\x,{3*\x^5-\x^4});
-    \draw[thick, red!75!black] (0.44,-4.16) -- (1.64,9.04);
-    \foreach \q/\p in {0.5/-3.5, 1/2, 1.5/7.5}{
+    \draw[axis] (0,-11.7) -- (0,35.7) node[above] {$z$};
+    \draw[very thick, blue!70!black] plot[domain=0:1.37, samples=80,
+        smooth] (\x,{\x^4*(3*\x-1)^2});
+    \draw[thick, red!75!black] (0.44,-11.68) -- (1.64,21.92);
+    \foreach \q/\p in {0.5/-10, 1/4, 1.5/18}{
         \draw[dotted] (\q,0) -- (\q,\p);
         \fill[orange!90!black] (\q,\p) circle (2.6pt);
     }
-    \node[slab, above] at (0.5,0.1) {$0.5$};
-    \node[slab, below] at (1,-0.1) {$1$};
-    \node[slab, below] at (1.5,-0.1) {$1.5$};
-    \node[slab, anchor=west] at (0.54,-3.6) {$-3.5$};
-    \node[slab, anchor=south east] at (1.0,2.2) {$2$};
-    \node[slab, anchor=north west] at (1.5,7.4) {$7.5$};
-    \node[lab, blue!70!black, anchor=east] at (1.36,11.6) {$f \circ \bm{r}$};
-    \node[lab, red!75!black, anchor=west] at (1.52,10.6)
+    \node[slab, above] at (0.5,0.25) {$0.5$};
+    \node[slab, below] at (1,-0.25) {$1$};
+    \node[slab, below] at (1.5,-0.25) {$1.5$};
+    \node[slab, anchor=west] at (0.54,-10.3) {$-10$};
+    \node[slab, anchor=south east] at (1.0,4.5) {$4$};
+    \node[slab, anchor=north west] at (1.51,17.7) {$18$};
+    \node[lab, blue!70!black, anchor=east] at (1.31,30) {$f \circ \bm{r}$};
+    \node[lab, red!75!black, anchor=west] at (1.52,27)
         {$\mathcal{A}_1(f \circ \bm{r})$};
 \end{tikzpicture}
 \caption{Example~\ref{ex:affine}. Left: the curve $\bm{r}$ (blue) and its affine
 approximation $\mathcal{A}_1\bm{r}$ (red), with the points for $t = 0.5$, $1$,
 $1.5$ (orange). The dashed lines are the level lines of
-$\mathcal{A}_{\pt{a}}f$ through these points, with its values $-3.5$, $2$,
-$7.5$.
+$\mathcal{A}_{\pt{a}}f$ through these points, with its values $-10$, $4$,
+$18$.
 Right: these three values lie on the tangent line (red) of $f \circ \bm{r}$
 (blue) at $t = 1$.}
 \label{fig:affine}
@@ -2922,7 +2935,7 @@ $L(\bm{h}) = \grad f(\pt{a})\cdot\bm{h}$, and $f$ is differentiable at
 $\pt{a}$.
 \end{proof}
 
-For example, $f(x,y) = x^2y$ has the partial derivatives $2xy$ and $x^2$, which
+For example, $f(x,y) = x^2y^2$ has the partial derivatives $2xy^2$ and $2x^2y$, which
 are continuous on $\R^2$; therefore, by Theorem~\ref{thm:c1_implies_diff}, $f$
 is differentiable at every point, and no remainder had to be estimated.
 
@@ -3291,22 +3304,22 @@ $\pt{a}$ is continuous at $\pt{a}$
 differentiable at every point of $U$ (Theorem~\ref{thm:c1_implies_diff}).
 
 \begin{example}[A Jacobian matrix with three rows]\label{ex:jacobian_small}
-Let $\bm{f}\colon \R^2 \to \R^3$, $\bm{f}(x,y) = (x^2y,\ xy,\ x+y)$. There
+Let $\bm{f}\colon \R^2 \to \R^3$, $\bm{f}(x,y) = (x^2y^2,\ xy,\ x+y)$. There
 are three components and two variables, so the Jacobian matrix has three rows
 and two columns:
 \[
-D\bm{f}(x,y) = \begin{bmatrix} 2xy & x^2 \\ y & x \\ 1 & 1 \end{bmatrix},
+D\bm{f}(x,y) = \begin{bmatrix} 2xy^2 & 2x^2y \\ y & x \\ 1 & 1 \end{bmatrix},
 \qquad
-D\bm{f}(1,2) = \begin{bmatrix} 4 & 1 \\ 2 & 1 \\ 1 & 1 \end{bmatrix}.
+D\bm{f}(1,2) = \begin{bmatrix} 8 & 4 \\ 2 & 1 \\ 1 & 1 \end{bmatrix}.
 \]
-The first row is the row $Df(1,2)$ of $f(x,y) = x^2y$ in
+The first row is the row $Df(1,2)$ of $f(x,y) = x^2y^2$ in
 Example~\ref{ex:chain_numbers}. For $\bm{h} = (0.1, 0)$ the linear map
-gives $D\bm{f}(1,2)\,\bm{h} = (0.4,\ 0.2,\ 0.1)$. The true increment is
+gives $D\bm{f}(1,2)\,\bm{h} = (0.8,\ 0.2,\ 0.1)$. The true increment is
 \[
-\bm{f}(1.1, 2) - \bm{f}(1,2) = (2.42,\ 2.2,\ 3.1) - (2,\ 2,\ 3)
-= (0.42,\ 0.2,\ 0.1);
+\bm{f}(1.1, 2) - \bm{f}(1,2) = (4.84,\ 2.2,\ 3.1) - (4,\ 2,\ 3)
+= (0.84,\ 0.2,\ 0.1);
 \]
-the remainder is $(0.02,\ 0,\ 0)$.
+the remainder is $(0.04,\ 0,\ 0)$.
 \end{example}
 
 \subsection{General Matrix Chain Rule via Operator Norms}\label{sec:genchain}
@@ -3521,8 +3534,8 @@ $1 \times 1$ matrix $\begin{bmatrix} z'(t) \end{bmatrix}$. For $n = 2$ this is t
 chain rule~\eqref{eq:chain2d}. In Example~\ref{ex:chain_numbers}, at $t = 1$, we
 have
 \[
-\begin{bmatrix} 4 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}
-= \begin{bmatrix} 11 \end{bmatrix}.
+\begin{bmatrix} 8 & 4 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}
+= \begin{bmatrix} 28 \end{bmatrix}.
 \]
 The matrix of $D\bm{r}(t)$ has one column, because $\bm{r}$ is defined on a part
 of $\R$: it is the column of the vector $\bm{r}'(t) = D\bm{r}(t)\,1$. The matrix
@@ -3666,9 +3679,9 @@ $D\bm{f}(\pt{a})$. The three matrices act one after the other:
 \end{tikzpicture}
 \end{center}
 
-\paragraph{An example with numbers.} Let $f(x,y) = x^2y$ and $\pt{a} = (1,2)$, as
+\paragraph{An example with numbers.} Let $f(x,y) = x^2y^2$ and $\pt{a} = (1,2)$, as
 in Example~\ref{ex:chain_numbers}; then
-$Df(\pt{a}) = \begin{bmatrix} 4 & 1 \end{bmatrix}$. We take the new frame of the
+$Df(\pt{a}) = \begin{bmatrix} 8 & 4 \end{bmatrix}$. We take the new frame of the
 Conventions: $\pt{x}_0 = (1,0)$, $\bm{b}_1 = (1,1)$, $\bm{b}_2 = (0,1)$. In $\R$
 we keep the standard frame: $\pt{y}_0 = 0$ and
 $M_2 = \begin{bmatrix} 1 \end{bmatrix}$.
@@ -3676,20 +3689,22 @@ We have $\pt{a} - \pt{x}_0 = (0,2) = 0\,\bm{b}_1 + 2\,\bm{b}_2$, so
 $\tilde{\pt{a}} = (0,2)$, and Proposition~\ref{prop:frames} gives
 \[
 M_1 = \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}, \qquad
-D\tilde{f}(0,2) = \begin{bmatrix} 4 & 1 \end{bmatrix}
+D\tilde{f}(0,2) = \begin{bmatrix} 8 & 4 \end{bmatrix}
 \begin{bmatrix} 1 & 0 \\ 1 & 1 \end{bmatrix}
-= \begin{bmatrix} 5 & 1 \end{bmatrix}.
+= \begin{bmatrix} 12 & 4 \end{bmatrix}.
 \]
-The entries are the values of the linear map $Df(\pt{a})$ at $\bm{b}_1$ and $\bm{b}_2$: $Df(\pt{a})\,\bm{b}_1 = 4\cdot 1 + 1\cdot 1 = 5$ and
-$Df(\pt{a})\,\bm{b}_2 = 4\cdot 0 + 1\cdot 1 = 1$. We check directly: $\pt{x} = \pt{x}_0 + \tilde{x}_1\bm{b}_1 + \tilde{x}_2\bm{b}_2
+The entries are the values of the linear map $Df(\pt{a})$ at $\bm{b}_1$ and $\bm{b}_2$: $Df(\pt{a})\,\bm{b}_1 = 8\cdot 1 + 4\cdot 1 = 12$ and
+$Df(\pt{a})\,\bm{b}_2 = 8\cdot 0 + 4\cdot 1 = 4$. We check directly: $\pt{x} = \pt{x}_0 + \tilde{x}_1\bm{b}_1 + \tilde{x}_2\bm{b}_2
 = (1 + \tilde{x}_1,\ \tilde{x}_1 + \tilde{x}_2)$, hence
 \[
 \tilde{f}(\tilde{x}_1, \tilde{x}_2)
-= (1 + \tilde{x}_1)^2(\tilde{x}_1 + \tilde{x}_2),
+= (1 + \tilde{x}_1)^2(\tilde{x}_1 + \tilde{x}_2)^2,
 \]
 and the partial derivatives at $(0,2)$ are
-$2(1 + \tilde{x}_1)(\tilde{x}_1 + \tilde{x}_2) + (1 + \tilde{x}_1)^2
-= 2\cdot 1\cdot 2 + 1 = 5$ and $(1 + \tilde{x}_1)^2 = 1$.
+$2(1 + \tilde{x}_1)(\tilde{x}_1 + \tilde{x}_2)^2
++ 2(1 + \tilde{x}_1)^2(\tilde{x}_1 + \tilde{x}_2)
+= 2\cdot 1\cdot 4 + 2\cdot 1\cdot 2 = 12$ and
+$2(1 + \tilde{x}_1)^2(\tilde{x}_1 + \tilde{x}_2) = 2\cdot 1\cdot 2 = 4$.
 
 \paragraph{A change of units.} Let $m = 2$, let the second coordinate of $\pt{y}$
 be an angle in radians, and let $\tilde{\pt{y}}$ give this angle in degrees. Then
@@ -6460,8 +6475,8 @@ $\pt{p} = (1, 0, \frac74)$: the dimension is $2$. Both are perpendicular to
 $\grad F$, since $1\cdot\frac12 + 0 - \frac12\cdot 1 = 0$ and
 $0 + 1 \cdot 0 + 0 = 0$ (Figure~\ref{fig:graph}).
 
-In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y$ and $P = (1,2)$, we have
-$D\bm{G}(1,2)\,\bm{e}_1 = (1,0,4)$ and $D\bm{G}(1,2)\,\bm{e}_2 = (0,1,1)$. The
+In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y^2$ and $P = (1,2)$, we have
+$D\bm{G}(1,2)\,\bm{e}_1 = (1,0,8)$ and $D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$. The
 vectors $\bm{v}_1$ and $\bm{w}$ of that figure are $\Delta x$ times the first
 vector and $\Delta y$ times the second.
 \end{example}
