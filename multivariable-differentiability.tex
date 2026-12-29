@@ -469,25 +469,21 @@ L\bm{h} = 4 \cdot 2 + 3 = 11,
 = \begin{bmatrix} 4 & 1 \end{bmatrix}\begin{bmatrix} 2 \\ 3 \end{bmatrix}
 = \begin{bmatrix} 11 \end{bmatrix}.
 \]
-On the left, the linear map acts on the vector, without any matrix. On the
-right, two matrices are multiplied, and the result is a $1 \times 1$ matrix,
-which we identify with its entry.
-
-For convenience we write $L$ and $\bm{h}$ also for the matrix $[L]$ and the
-column $[\bm{h}]$. Thus $Df(\pt{a})\,\bm{h}$ denotes the value of the linear map
-$Df(\pt{a})$ at the vector $\bm{h}$, and also the product of the matrix of
-$Df(\pt{a})$ and the column of $\bm{h}$. In the same way we write
-$\bm{h} = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, and also
-for points. A linear map does not act on points; but in a formula such as
+On the left, no matrix is involved. On the right, two matrices are multiplied;
+we identify the resulting $1 \times 1$ matrix with its entry. For convenience we omit the brackets \emph{in a product of matrices}: there $L$
+stands for $[L]$ and $\bm{h}$ for $[\bm{h}]$. Thus $Df(\pt{a})\,\bm{h}$ denotes
+the value of the linear map $Df(\pt{a})$ at the vector $\bm{h}$, and also the
+product of its matrix and the column of $\bm{h}$. Everywhere else a vector or a
+point given by numbers is a tuple, never a column: we write $\bm{h} = (2,3)$ or
+$[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$. A linear map does not act on points; but in a formula such as
 $S(\pt{x}) = C\pt{x} + \bm{d}$ with a matrix $C$, or
 $\bm{a}\cdot\pt{x} = a_1x_1 + \dots + a_nx_n$, the letter $\pt{x}$ denotes the
 column of the point $\pt{x}$ in the standard frame.
 
-The transpose of a matrix $A$ is written $A^{\T}$. The transpose $\bm{u}^{\T}$
-of a column $\bm{u}$ is a row, also written in bold. The product
-$\bm{u}^{\T}\bm{v}$ is a $1 \times 1$ matrix, whose only entry is the scalar
-$u_1v_1 + \dots + u_nv_n$, the dot product $\bm{u}\cdot\bm{v}$.
-We write
+The transpose of a matrix $A$ is written $A^{\T}$. Only matrices have a
+transpose: for a vector $\bm{u}$, the row $\bm{u}^{\T}$ is the transpose of the
+column of $\bm{u}$. The only entry of the matrix $\bm{u}^{\T}\bm{v}$ is the dot
+product $\bm{u}\cdot\bm{v} = u_1v_1 + \dots + u_nv_n$, and we write
 $\bm{u}^{\T}\bm{v} = \bm{u}\cdot\bm{v}$. \textbf{Matrices have square brackets,
 and rows have no commas:} $\begin{bmatrix} 4 & 1 \end{bmatrix}$ is a matrix, and
 $(4, 1)$ is a tuple, that is, a point or a vector.
@@ -499,9 +495,8 @@ The Euclidean norm is $\norm{\bm{u}} = \sqrt{\bm{u}\cdot\bm{u}}$. For $s > 0$,
 \quad\text{and}\quad
 \cball{\pt{a}}{s} = \{\pt{x} \in \R^n : \norm{\pt{x} - \pt{a}} \le s\}
 \]
-are the open and the closed ball of center $\pt{a}$ and radius $s$. A norm is
-defined on a vector space, never on an affine space: a vector has a norm, a
-point has none. Thus $\norm{\pt{x} - \pt{a}}$ is the norm of the vector
+are the open and the closed ball of center $\pt{a}$ and radius $s$. A vector
+has a norm, a point has none: $\norm{\pt{x} - \pt{a}}$ is the norm of the vector
 $\pt{x} - \pt{a}$, and this number is the \textbf{distance} between the points
 $\pt{a}$ and $\pt{x}$.
 
@@ -511,16 +506,14 @@ $U \subseteq \R^n$. Its \textbf{partial derivative}
 \pd{f}{x_j}(\pt{a}) = \lim_{s \to 0}
 \frac{f(\pt{a} + s\bm{e}_j) - f(\pt{a})}{s}
 \]
-is an ordinary derivative: only the $j$-th coordinate varies, and the others
-keep their values at $\pt{a}$. The function $f$ is \textbf{of class $C^1$} (or
-\textbf{$C^1$}) if all its partial derivatives exist and are continuous on $U$;
+is an ordinary derivative in the $j$-th coordinate, the others being fixed. The
+function $f$ is \textbf{of class $C^1$} (or \textbf{$C^1$}) if all its partial derivatives exist and are continuous on $U$;
 a map into $\R^m$ is $C^1$ if each of its $m$ components is $C^1$. A curve
 $\bm{r} = (r_1, \dots, r_n)$ on an open interval is differentiable at $t$ if
 every $r_j$ is, and then $\bm{r}'(t)$ is the vector with the entries $r_j'(t)$.
 
-The letters of sets, constants and auxiliary functions, such as $V$, $W$, $N$,
-$K$ and $\omega$, are introduced again in each statement or proof that uses
-them, and keep their meaning only there.
+Letters such as $V$, $W$, $N$, $K$ and $\omega$ are introduced again in each
+statement or proof that uses them.
 
 \paragraph{Figures.} In the figures a point is a dot, and a vector is an arrow
 with a filled head, like the coordinate axes. A number, such as a height or a
@@ -532,9 +525,7 @@ with boxes the arrows stand for dependencies or implications.
 These notes assume calculus in one variable (the Mean Value Theorem), linear
 algebra (matrices, determinants, rank, linear independence), the Cauchy--Schwarz
 inequality, and convergence, continuity and compactness in $\R^n$. The optional
-Section~\ref{sec:banach} needs more: it defines Banach spaces, but it uses
-the Hahn--Banach theorem and a few other facts of functional analysis without
-proof, and says where the proofs can be found.
+Section~\ref{sec:banach} also quotes a few facts of functional analysis.
 
 % ============================================================================
 % SECTION 1: GEOMETRIC INTUITION OF THE CHAIN RULE
@@ -683,12 +674,12 @@ $\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this short
 form one must remember that both partial derivatives are taken at the
 \emph{same} point $\bigl(x(t), y(t)\bigr)$. In \textbf{matrix form}, the formula
 is the product of a row, the matrix of the linear map $Df(x,y)$, which contains
-the slopes of $f$, and a column, the velocity of the curve:
+the slopes of $f$, and the column of the velocity of the curve:
 \[
 z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
 Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
 \qquad
-\bm{r}'(t) = \begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix}.
+[\bm{r}'(t)] = \begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix}.
 \]
 
 Now fix a value $t_1 \in I$. The velocity $\bm{r}'(t_1)$ is a vector. In a
@@ -2033,8 +2024,8 @@ If $f$ is differentiable at $\pt{a}$, the linear map $L$ itself is called the
 \textbf{derivative} of $f$ at $\pt{a}$. As announced in the Conventions, it is
 written $Df(\pt{a})$ too: the same letters denote the linear map and its matrix.
 The row $Df(\pt{a})$ and the gradient $\grad f(\pt{a})$ contain the same numbers
-but play different roles. The row is the matrix of $L$, which is defined without any
-dot product. The gradient is the vector that represents $L$ \emph{by means of}
+but play different roles. The row is the matrix of $L$, which is defined without
+any dot product. The gradient is the vector that represents $L$ \emph{by means of}
 the dot product; with another scalar product it would be another vector. For
 example, $L(\bm{h}) = 4h_1 + h_2$ is $(4,1)\cdot\bm{h}$, but for the scalar
 product $\langle\bm{u}, \bm{v}\rangle = u_1v_1 + 4u_2v_2$ it is
@@ -3166,8 +3157,8 @@ $2t \approx 116.6^\circ$, $t \approx 58.3^\circ$. Hence
 \[
 \norm{A}_{\op} = \sqrt{\tfrac32 + \tfrac{\sqrt5}{2}} \approx 1.618.
 \]
-The images of $\bm{e}_1$ and $\bm{e}_2$, the columns of $A$, have the norms $1$
-and $\sqrt2 \approx 1.414$ only (Figure~\ref{fig:opnorm}). The bound of
+The images $A\bm{e}_1 = (1,0)$ and $A\bm{e}_2 = (1,1)$ have the norms $1$ and
+$\sqrt2 \approx 1.414$ only (Figure~\ref{fig:opnorm}). The bound of
 Lemma~\ref{lem:opnorm} is $\sqrt{1 + 1 + 0 + 1} \approx 1.732$: it is larger
 than $\norm{A}_{\op}$, but it needs no maximization.
 \end{example}
@@ -3434,9 +3425,10 @@ from $(\bm{g}\circ\bm{f})(1,2) = (5,0)$.
 The two matrices act one after the other on the unit square spanned by the
 displacement vectors $\bm{e}_1$ and $\bm{e}_2$ at $(1,2)$, as shown in
 Figure~\ref{fig:parallelograms}. Recall that the determinant of a $2 \times 2$
-matrix is the \textbf{signed area} of the parallelogram spanned by its columns:
-its area, with the sign $+$ if the shortest turn from the first column to the
-second is counterclockwise, and $-$ if it is clockwise.
+matrix is the \textbf{signed area} of the parallelogram spanned by the images of
+$\bm{e}_1$ and $\bm{e}_2$, the two vectors whose columns are the columns of the
+matrix: its area, with the sign $+$ if the shortest turn from the first vector to
+the second is counterclockwise, and $-$ if it is clockwise.
 
 \begin{figure}[H]
 \centering
@@ -3494,7 +3486,7 @@ successive images of $\bm{e}_1$ and $\bm{e}_2$.}
 
 \begin{itemize}
 \item \textbf{Stage 1, $D\bm{f}(1,2)$, into the $(\Delta r, \Delta\theta)$
-plane.} The columns of the matrix are the images of the basis vectors:
+plane.} The columns of the matrix are those of the images of the basis vectors:
 $\bm{e}_1 \mapsto (2,2)$ and $\bm{e}_2 \mapsto (4,-1)$. The square
 becomes a parallelogram of signed area
 $\det D\bm{f}(1,2) = 2\cdot(-1) - 4\cdot 2 = -10$: the area is multiplied by
@@ -3632,9 +3624,9 @@ stored, or computed again.
 
 \paragraph{No Jacobian matrix has to be formed.} The backward pass needs the
 products $\bm{v}_k^{\T}J_k$, not the matrices $J_k$. For a layer of a neural
-network, there is a formula for these products. In this formula
-$\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are treated as columns of numbers, and
-all are written in bold.
+network, there is a formula for these products. In this formula we do not
+distinguish points from vectors: $\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are
+tuples of numbers, all written in bold.
 
 \begin{proposition}[Vector--Jacobian Products of One Layer]\label{prop:layer}
 Let $\sigma\colon \R \to \R$ be $C^1$, applied to a vector entry by entry. Let
@@ -3674,11 +3666,11 @@ $\bm{x}$.
 Let $\sigma(s) = s^2$, chosen so that all numbers are exact, and
 \[
 C = \begin{bmatrix} 1 & 1 \\ 2 & -1 \end{bmatrix}, \quad
-\bm{d} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}, \quad
-\bm{x} = \begin{bmatrix} 1 \\ 2 \end{bmatrix}, \qquad
+\bm{d} = (0,1), \quad
+\bm{x} = (1,2), \qquad
 \mathcal{E}(\bm{y}) = \tfrac12(y_1 - 8)^2 + \tfrac12(y_2 - 3)^2.
 \]
-\emph{Forward pass.} $\bm{s} = C\bm{x} + \bm{d} = (1 + 2,\ 2 - 2 + 1)
+\emph{Forward pass.} $\bm{s} = C\bm{x} + \bm{d} = (1 + 2,\ 2 - 2) + (0,1)
 = (3,1)$ and $\bm{y} = (3^2, 1^2) = (9,1)$. The error is
 $\mathcal{E}(\bm{y}) = \frac12\cdot 1^2 + \frac12\cdot(-2)^2 = \frac52$.
 
@@ -3695,17 +3687,19 @@ $x_j$ is
 This is the derivative of $\bm{v}^{\T}\bm{y}$ when the vector
 $\bm{v} = (1,-2)$ is kept fixed. The same holds for the variables $C_{ij}$
 and $d_i$. Therefore Proposition~\ref{prop:layer} gives the derivatives of the
-error with respect to $\bm{x}$, $C$ and $\bm{d}$:
+error. The products of matrices are
 \[
-C^{\T}\bm{w} = \begin{bmatrix} 1 & 2 \\ 1 & -1 \end{bmatrix}
+\begin{bmatrix} 1 & 2 \\ 1 & -1 \end{bmatrix}
 \begin{bmatrix} 6 \\ -4 \end{bmatrix}
 = \begin{bmatrix} -2 \\ 10 \end{bmatrix}, \qquad
 \bm{w}\bm{x}^{\T} = \begin{bmatrix} 6 \\ -4 \end{bmatrix}
 \begin{bmatrix} 1 & 2 \end{bmatrix}
-= \begin{bmatrix} 6 & 12 \\ -4 & -8 \end{bmatrix}, \qquad
-\bm{w} = \begin{bmatrix} 6 \\ -4 \end{bmatrix}.
+= \begin{bmatrix} 6 & 12 \\ -4 & -8 \end{bmatrix}.
 \]
-In a network with several layers, the vector $C^{\T}\bm{w}$ is the starting
+The derivatives with respect to $x_1, x_2$ are therefore the entries of
+$C^{\T}\bm{w} = (-2,10)$, those with respect to the $C_{ij}$ the entries of the
+matrix $\bm{w}\bm{x}^{\T}$, and those with respect to $d_1, d_2$ the entries of
+$\bm{w} = (6,-4)$. In a network with several layers, the vector $C^{\T}\bm{w}$ is the starting
 vector $\bm{v}$ for the layer before.
 \end{example}
 
@@ -4061,7 +4055,7 @@ gives
 \begin{bmatrix} 2 \\ 10 \end{bmatrix}
 = \begin{bmatrix} 2 \\ 2 \end{bmatrix},
 \]
-the vector $D\bm{f}(1,2)\,\bm{e}_1$ of Example~\ref{ex:polar_comp}
+the column of the vector $(2,2) = D\bm{f}(1,2)\,\bm{e}_1$ of Example~\ref{ex:polar_comp}
 (red in the middle panel of Figure~\ref{fig:parallelograms}).
 \end{example}
 
@@ -4553,9 +4547,9 @@ is~\eqref{eq:lagrange}.
 
 \emph{Step 4: uniqueness.} If $\lambda_1, \dots, \lambda_m$ and
 $\mu_1, \dots, \mu_m$ both satisfy~\eqref{eq:lagrange}, then
-$\sum_i (\lambda_i - \mu_i)\grad F_i(\pt{c}) = \bm{0}$. The vectors
-$\grad F_i(\pt{c})$ are the $m$ rows of a matrix of rank $m$, so they are
-linearly independent; therefore $\lambda_i = \mu_i$ for all $i$.
+$\sum_i (\lambda_i - \mu_i)\grad F_i(\pt{c}) = \bm{0}$. The rows
+$\grad F_i(\pt{c})^{\T}$ are the $m$ rows of a matrix of rank $m$, so the vectors
+$\grad F_i(\pt{c})$ are linearly independent; therefore $\lambda_i = \mu_i$ for all $i$.
 \end{proof}
 
 \begin{keyidea}[What the Multiplier Equation Says]
@@ -6062,8 +6056,8 @@ T_{\pt{p}}\Gamma
 = \{D\bm{G}(\pt{a})\,\bm{h} : \bm{h} \in \R^n\}
 = \{\bm{v} \in \R^{n+m} : D\bm{F}(\pt{p})\,\bm{v} = \bm{0}\}.
 \]
-This is a vector space of dimension $n$, and the columns of $D\bm{G}(\pt{a})$
-are a basis.
+This is a vector space of dimension $n$, and the vectors
+$D\bm{G}(\pt{a})\,\bm{e}_1, \dots, D\bm{G}(\pt{a})\,\bm{e}_n$ are a basis.
 \end{proposition}
 
 \begin{proof}
@@ -6087,11 +6081,13 @@ $\bm{v} = (\bm{h}, \bm{k})$ with $\bm{h} \in \R^n$ and $\bm{k} \in \R^m$,
 $D\bm{F}(\pt{p})\,\bm{v} = \bm{k} - D\bm{f}(\pt{a})\,\bm{h}$, which is $\bm{0}$
 if and only if $\bm{k} = D\bm{f}(\pt{a})\,\bm{h}$.
 
-\emph{The dimension.} The vectors $D\bm{G}(\pt{a})\,\bm{h}$ are the linear
-combinations of the $n$ columns of $D\bm{G}(\pt{a})$. By
-Proposition~\ref{prop:graph_jacobians}(a) these columns are linearly
-independent; hence they are a basis of $T_{\pt{p}}\Gamma$, and the dimension is
-$n$.
+\emph{The dimension.} Since $D\bm{G}(\pt{a})\,\bm{h}
+= \sum_{j=1}^n h_j\,D\bm{G}(\pt{a})\,\bm{e}_j$, the vectors
+$D\bm{G}(\pt{a})\,\bm{h}$ are the linear combinations of the $n$ vectors
+$D\bm{G}(\pt{a})\,\bm{e}_j$. The columns of these $n$ vectors are the columns of
+$D\bm{G}(\pt{a})$, which are linearly independent by
+Proposition~\ref{prop:graph_jacobians}(a); hence the $n$ vectors are a basis of
+$T_{\pt{p}}\Gamma$, and the dimension is $n$.
 \end{proof}
 
 The proof uses only that $\bm{f}$ is differentiable at $\pt{a}$. The continuity
@@ -6121,17 +6117,16 @@ F(x,y,z) = z - 2 + \tfrac14(x^2 + y^2), \qquad
 \grad F\bigl(1,0,\tfrac74\bigr)
 = \bigl(\tfrac12, 0, 1\bigr).
 \]
-The two columns of $D\bm{G}(1,0)$ are a basis of the tangent vectors at
+The vectors $D\bm{G}(1,0)\,\bm{e}_1 = (1, 0, -\frac12)$ and
+$D\bm{G}(1,0)\,\bm{e}_2 = (0,1,0)$ are a basis of the tangent vectors at
 $\pt{p} = (1, 0, \frac74)$: the dimension is $2$. Both are perpendicular to
 $\grad F$, since $1\cdot\frac12 + 0 - \frac12\cdot 1 = 0$ and
 $0 + 1 \cdot 0 + 0 = 0$ (Figure~\ref{fig:graph}).
 
-In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y^2$ and $P = (1,1)$, the columns
-of $D\bm{G}(1,1)$ are
-$\begin{bmatrix} 1 & 0 & 2 \end{bmatrix}^{\T}$ and
-$\begin{bmatrix} 0 & 1 & 2 \end{bmatrix}^{\T}$. The vectors $\bm{v}_1$
-and $\bm{w}$ of that figure are $\Delta x$ times the first column and $\Delta y$
-times the second.
+In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y^2$ and $P = (1,1)$, we have
+$D\bm{G}(1,1)\,\bm{e}_1 = (1,0,2)$ and $D\bm{G}(1,1)\,\bm{e}_2 = (0,1,2)$. The
+vectors $\bm{v}_1$ and $\bm{w}$ of that figure are $\Delta x$ times the first
+vector and $\Delta y$ times the second.
 \end{example}
 
 \begin{figure}[H]
@@ -6179,10 +6174,10 @@ times the second.
     \node[slab, anchor=north east] at (1,0,1.75) {$\pt{p}$};
     \draw[thin, gray] (1.62,0.05,1.45) -- (2.05,0.25,1.45);
     \node[slab, red!75!black, anchor=west] at (2.05,0.25,1.45)
-        {first column of $D\bm{G}(\pt{a})$};
+        {$D\bm{G}(\pt{a})\,\bm{e}_1$};
     \draw[thin, gray] (1.03,0.62,1.76) -- (1.85,0.9,1.95);
     \node[slab, teal!75!black, anchor=west] at (1.85,0.9,1.95)
-        {second column of $D\bm{G}(\pt{a})$};
+        {$D\bm{G}(\pt{a})\,\bm{e}_2$};
     \node[slab, orange!80!black, anchor=west] at (1.33,0,2.38)
         {$\grad F(\pt{p})$};
     \node[lab, purple!75!black, anchor=south east] at (-1.05,0.6,1.75)
@@ -6192,8 +6187,8 @@ times the second.
 \end{tikzpicture}
 \caption{Example~\ref{ex:graph_surface}. The map $\bm{G}$ lifts the disk $U$
 (gray) to the graph $\Gamma$ (purple): each point keeps its coordinates $x$ and
-$y$, and the lines of the grid become curves. The columns of $D\bm{G}(\pt{a})$
-(red and green) lie above the displacements $\bm{e}_1$ and $\bm{e}_2$ and span
+$y$, and the lines of the grid become curves. The vectors $D\bm{G}(\pt{a})\,\bm{e}_1$
+(red) and $D\bm{G}(\pt{a})\,\bm{e}_2$ (green) lie above the displacements $\bm{e}_1$ and $\bm{e}_2$ and span
 the tangent plane at $\pt{p}$ (blue); $\grad F(\pt{p})$ (orange) is
 perpendicular to this plane. All five vectors are drawn at $0.6$ of their
 length.}
