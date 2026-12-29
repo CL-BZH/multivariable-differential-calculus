@@ -4047,8 +4047,8 @@ component of the displacement, and
 $\Delta\theta \approx \frac{1}{r}\,\hat{\bm{e}}_\theta \cdot \Delta\bm{x}$, the
 tangential component (an arc length) divided by the radius.
 
-At $(r_0, \theta_0) = (5,0)$, the product of the inverse matrix and of
-the column of the vector $(2,10)$ is
+At $(r_0, \theta_0) = (5,0)$, the product of the inverse matrix and the
+column of $(2,10)$ is
 \[
 \bigl[D\bm{g}(5,0)\bigr]^{-1} \begin{bmatrix} 2 \\ 10 \end{bmatrix}
 = \begin{bmatrix} 1 & 0 \\ 0 & \frac{1}{5} \end{bmatrix}
@@ -6096,8 +6096,9 @@ of this appendix.
 
 The number $n$ can be read in both descriptions. For $\bm{G}$, it is the number
 of free coordinates $x_1, \dots, x_n$. For $\bm{F}$, it is the number of
-unknowns minus the number of equations: $(n + m) - m = n$. The rows of
-$D\bm{F}(\pt{p})$ are perpendicular to all tangent vectors, because
+unknowns minus the number of equations: $(n + m) - m = n$. The gradients
+$\grad F_1(\pt{p}), \dots, \grad F_m(\pt{p})$ are perpendicular to all
+tangent vectors $\bm{v}$, because
 $D\bm{F}(\pt{p})\,\bm{v} = \bm{0}$.
 
 The points $\pt{p} + \bm{v}$ with $\bm{v} \in T_{\pt{p}}\Gamma$ are the points
@@ -6190,8 +6191,8 @@ vector and $\Delta y$ times the second.
 $y$, and the lines of the grid become curves. The vectors $D\bm{G}(\pt{a})\,\bm{e}_1$
 (red) and $D\bm{G}(\pt{a})\,\bm{e}_2$ (green) lie above the displacements $\bm{e}_1$ and $\bm{e}_2$ and span
 the tangent plane at $\pt{p}$ (blue); $\grad F(\pt{p})$ (orange) is
-perpendicular to this plane. All five vectors are drawn at $0.6$ of their
-length.}
+perpendicular to this plane. All five
+vectors are drawn at scale $0.6$.}
 \label{fig:graph}
 \end{figure}
 
