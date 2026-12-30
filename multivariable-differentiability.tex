@@ -1497,30 +1497,55 @@ are the directions of the plane.}
 \label{fig:tangent_vectors}
 \end{figure}
 
-\paragraph{The other curves on the graph.} We used only two curves. The plane is
-tangent to the others too. Let $\bm{r}$ be a differentiable curve in $U$ with
-$\bm{r}(t_1) = P$. By the chain rule~\eqref{eq:chain2d}, the curve above $\bm{r}$ on
-the graph has at $t_1$ the velocity
+\pagebreak
+\paragraph{The other curves on the graph.} We used only two curves. What about the
+others? Take any differentiable curve on the graph,
+$t \mapsto \bigl(x(t), y(t), z(t)\bigr)$, that passes through $G_0$ at $t = t_1$. Then
+$\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is a differentiable curve in $U$ with
+$\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because the curve is on the
+graph. Since $f$ is $C^1$ in this section, the chain rule~\eqref{eq:chain2d} gives
+$z'(t_1)$, and the velocity at $G_0$ is
 \[
 \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)
-= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2,
+= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
 \]
-which is a direction of the plane. In Figure~\ref{fig:velocity}(b) this is
-$(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$.
+The velocity is thus a linear combination of $\bm{u}_1$ and $\bm{u}_2$. In
+Figure~\ref{fig:velocity}(b) it is $(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$. If the
+velocity is not $\bm{0}$, the tangent line of the curve at $G_0$ lies in the tangent
+plane.
 
-\pagebreak
-\paragraph{Why we say \emph{the} tangent plane.} We built the plane from two
-special curves, but another choice gives the same plane. Take two curves on the
-graph that are differentiable and pass through $G_0$, and suppose that their
-velocities at $G_0$ are linearly independent. We have just seen that both velocities
-are linear combinations of $\bm{u}_1$ and $\bm{u}_2$. They are therefore two linearly
-independent vectors in the vector space spanned by $\bm{u}_1$ and $\bm{u}_2$, which has
-dimension $2$; hence they span the same space, and the plane through $G_0$ with
-these two directions is the same plane (Figure~\ref{fig:the_plane}, left). The tangent
-plane thus depends only on the graph and on $G_0$, not on the curves.
+\medskip
+Conversely, every linear combination $\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ is the
+velocity at $G_0$ of such a curve. Take the line
+$\bm{r}(t) = P + t\,(\alpha, \beta) = (x_0 + t\alpha,\ y_0 + t\beta)$; for $t$ close to
+$0$ the point $\bm{r}(t)$ is in $U$, because $U$ is open. Here $x'(0) = \alpha$ and $y'(0) = \beta$. The
+curve above this line is $\bigl(x_0 + t\alpha,\ y_0 + t\beta,\ f(x_0 + t\alpha,\, y_0 +
+t\beta)\bigr)$, and by the formula above, with $t_1 = 0$, its velocity at $G_0$ is
+\[
+\Bigl(\alpha,\ \beta,\ \pd{f}{x}(P)\,\alpha + \pd{f}{y}(P)\,\beta\Bigr)
+= \alpha\,\Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) + \beta\,\Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr)
+= \alpha\,\bm{u}_1 + \beta\,\bm{u}_2.
+\]
 
-\paragraph{A graph without a tangent plane.} This argument uses the chain rule. It
-fails for the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
+\paragraph{Why we say \emph{the} tangent plane.} We built the plane from two special
+curves. We now show that any two differentiable curves on the graph through $G_0$ give
+the same plane, if their velocities at $G_0$ are linearly independent.
+
+First, $\bm{u}_1$ and $\bm{u}_2$ are linearly independent: the first two entries of
+$\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ are $\alpha$ and $\beta$, so this vector is
+$\bm{0}$ only if $\alpha = \beta = 0$. The space spanned by $\bm{u}_1$ and $\bm{u}_2$
+therefore has dimension $2$. Now take the velocities of the two other curves. By the
+previous paragraph they belong to this space. Two linearly independent vectors of a
+space of dimension $2$ form a basis of this space; therefore the two velocities span
+the same space as $\bm{u}_1$ and $\bm{u}_2$, and the plane through $G_0$ with these two
+directions is the same plane (Figure~\ref{fig:the_plane}, left).
+
+The tangent plane thus depends only on the graph and on $G_0$, not on the chosen
+curves. Its points are the points $G_0 + \bm{v}$, where $\bm{v}$ is the velocity at
+$G_0$ of a differentiable curve on the graph.
+
+\paragraph{A graph without a tangent plane.} The argument above uses the chain
+rule. The argument fails for the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
 Section~\ref{sec:counterexamples}. Since $\fB(x,0) = 0$ and $\fB(0,y) = 0$ for
 all $x$ and $y$, both partial derivatives are $0$ at $P = (0,0)$. The two special
 curves have the velocities $\bm{u}_1 = (1,0,0)$ and $\bm{u}_2 = (0,1,0)$, and they
@@ -1593,19 +1618,23 @@ $\bm{u}_1$ and $\bm{u}_2$.}
 \label{fig:the_plane}
 \end{figure}
 
+\pagebreak
 \paragraph{What the tangent plane says about $f$.} The existence of a tangent plane
 is thus a property of $f$ at the point $P$. This property is the
-\textbf{differentiability} of $f$ at $P$:
+\textbf{differentiability} of $f$ at $P$. To state it, we call a vector
+\textbf{parallel} to a plane if it is the difference of two points of the plane; the
+vector $\bm{0}$ is parallel to every plane.
 \begin{keyidea}[Differentiability at a Point, Seen on the Graph]
 $f$ is differentiable at $P$ if and only if there is a non-vertical plane
 through $G_0$ such that, for every curve $\bm{r}$ in $U$ that passes through $P$ and
 is differentiable there, the curve above $\bm{r}$ on the graph has a velocity at
-$G_0$, and this velocity is a direction of the plane.
+$G_0$, and this velocity is parallel to the plane.
 \end{keyidea}
 
 Let us check that this is the chain rule. Let $z = f(P) + A(x - x_0) + B(y - y_0)$ be
 the plane, and let $\bm{r}(t_1) = P$. The curve above $\bm{r}$ has the velocity
-$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$. This vector is a direction of the
+$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$. The difference of two points of
+the plane has the form $(a, b, Aa + Bb)$. The velocity is therefore parallel to the
 plane if and only if
 \[
 (f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1).
@@ -1616,12 +1645,60 @@ differentiable at $P$ if and only if the chain rule holds at $P$ along \emph{eve
 curve.
 
 \medskip
-The word ``every'' is essential: for the function $\fD$ of
-Counterexample~\ref{ex:parabolic_ridge}, all straight lines through $P$ agree with the
-plane $z = 0$, but a parabola does not. Section~\ref{sec:total} defines
-differentiability with the remainder $f(P + \bm{h}) - f(P) - Df(P)\,\bm{h}$;
-Theorem~\ref{thm:chain_scalar} and Proposition~\ref{prop:hadamard} prove that the two
-descriptions are equivalent.
+The word ``every'' is essential. Take the function
+$\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
+Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. We show there that all its
+directional derivatives at the origin are $0$. The curves above the straight lines
+$\bm{r}(t) = P + t\,(\alpha,\beta)$ therefore have the velocities $(\alpha, \beta, 0)$ at
+$G_0 = (0,0,0)$: all these velocities are parallel to the plane $z = 0$. But for
+$t \neq 0$ we have $\fD(t,t^2) = \frac{t^5}{2t^4} = \frac{t}{2}$. The curve
+$\bigl(t, t^2, \frac{t}{2}\bigr)$ above the parabola $y = x^2$ has at $G_0$ the velocity
+$\bigl(1, 0, \frac12\bigr)$, which is not parallel to this plane
+(Figure~\ref{fig:every_curve}). Hence $\fD$ is not differentiable at $(0,0)$.
+
+\begin{figure}[H]
+\centering
+% f_D at the origin; curves above y = 0, y = -x and y = x^2
+\begin{tikzpicture}[x={(3.7cm,-0.55cm)}, y={(1.9cm,1.15cm)}, z={(0cm,2.6cm)}]
+    \filldraw[fill=blue!12, draw=blue!50]
+        (-1,-1,0) -- (1.1,-1,0) -- (1.1,1.1,0) -- (-1,1.1,0) -- cycle;
+    \draw[dashed, gray] plot[domain=-1:1, samples=40] (\x,{\x*\x},0);
+    \draw[dashed, gray] (0.95,-0.95,0) -- (-0.95,0.95,0);
+    \draw[thick, purple!75!black] (-1,0,0) -- (1.1,0,0);
+    \draw[thick, dashed, purple!75!black] plot[domain=-0.6:0.6, samples=40]
+        (\x,{-\x},{-\x*\x/(\x*\x+1)});
+    \draw[thick, dashed, purple!75!black] plot[domain=-0.8:0, samples=40]
+        (\x,{\x*\x},{\x/2});
+    \draw[thick, purple!75!black] plot[domain=0:1, samples=40]
+        (\x,{\x*\x},{\x/2});
+    \draw[dotted, thick, gray] (0.7,0,0) -- (0.7,0,0.35) (1,1,0) -- (1,1,0.5);
+    \draw[vect, red!75!black] (0,0,0) -- (0.7,0,0);
+    \draw[vect, teal!75!black] (0,0,0) -- (-0.6,0.6,0);
+    \draw[vect, orange!90!black] (0,0,0) -- (0.7,0,0.35);
+    \fill (0,0,0) circle (1.8pt);
+    \node[slab, anchor=north, inner sep=4pt] at (0,0,0) {$G_0$};
+    \node[slab, red!75!black, anchor=north, inner sep=4pt] at (0.55,0,0) {$(1,0,0)$};
+    \node[slab, teal!75!black, anchor=south west, inner sep=2pt] at (-0.45,0.45,0)
+        {$(-1,1,0)$};
+    \node[slab, orange!90!black, anchor=west, inner sep=2pt] at (0.72,0,0.38)
+        {$\bigl(1,0,\frac12\bigr)$};
+    \node[slab, purple!75!black, anchor=west, inner sep=3pt] at (1,1,0.5)
+        {$\bigl(t,t^2,\frac{t}{2}\bigr)$};
+    \node[slab, gray, anchor=north west, inner sep=3pt] at (0.72,0.52,0) {$y = x^2$};
+    \node[slab, blue!65!black, anchor=north, inner sep=3pt] at (-0.1,-1.02,0)
+        {plane $z = 0$};
+\end{tikzpicture}
+\caption{Three curves (purple) on the graph of $\fD$, above the lines $y = 0$ and
+$y = -x$ and above the parabola $y = x^2$ (dashed, gray). The velocities above the lines
+(red and green) are parallel to the plane $z = 0$. The velocity above the parabola
+(orange) is not. The velocities are drawn at a reduced scale; the purple curves are
+dashed where they are below the plane.}
+\label{fig:every_curve}
+\end{figure}
+
+Section~\ref{sec:total} defines differentiability in another way, with the remainder
+$f(P + \bm{h}) - f(P) - Df(P)\,\bm{h}$. Theorem~\ref{thm:chain_scalar} and
+Proposition~\ref{prop:hadamard} prove that the two descriptions are equivalent.
 
 \pagebreak
 \paragraph{The staircase on the tangent plane.} Let us lift the staircase from the
