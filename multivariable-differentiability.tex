@@ -1989,7 +1989,12 @@ However, for all $t \neq 0$,
 \[
 z(t) = \fB(t,t) = \frac{t^3}{2t^2} = \frac{1}{2}\,t,
 \]
-and $z(0) = 0$ as well; thus $z'(0) = \frac{1}{2} \neq 0$.
+and $z(0) = \fB(0,0) = 0$. Therefore
+\[
+z'(0) = \lim_{t \to 0} \frac{z(t) - z(0)}{t}
+= \lim_{t \to 0} \frac{\frac{1}{2}\,t}{t} = \lim_{t \to 0} \frac{1}{2}
+= \frac{1}{2} \neq 0.
+\]
 \item \textbf{Where the staircase proof breaks.} The corner between $P = (0,0)$
 and $R = (t,t)$ is $Q = (t,0)$. On the first leg $\fB$ stays equal to $0$, so
 this leg contributes $0$, as the formula says. On the second leg $\fB$ takes the
@@ -2268,9 +2273,11 @@ In particular both partial derivatives are $0$, so the chain rule would give
 the derivative $0$ along every differentiable curve through the origin. Yet
 along the smooth curve $\bm{r}(t) = (t, t^2)$,
 \[
-\fD(t,t^2) = \frac{t^5}{2t^4} = \frac{1}{2}\,t \qquad (t \neq 0),
+z(t) = \fD(t,t^2) = \frac{t^5}{2t^4} = \frac{1}{2}\,t \qquad (t \neq 0),
 \]
-whose derivative at $0$ is $\frac{1}{2}$. The chain rule fails for $\fD$, even
+and $z(0) = \fD(0,0) = 0$. Therefore
+$z'(0) = \lim_{t \to 0} \frac{z(t) - z(0)}{t} = \lim_{t \to 0} \frac{1}{2}
+= \frac{1}{2} \neq 0$. The chain rule fails for $\fD$, even
 though $\fD$ is continuous and all its slopes at the origin are equal to $0$.
 \end{enumerate}
 \end{counterexample}
