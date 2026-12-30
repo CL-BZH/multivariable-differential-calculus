@@ -1616,9 +1616,19 @@ through $P$ (orange), are all in one plane.}
 \end{figure}
 
 \pagebreak
-\paragraph{A graph without a tangent plane.} The argument above uses the chain rule. The
-argument fails for the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
-Section~\ref{sec:counterexamples}. Let us first look at the graph of $\fB$. Take a point
+\paragraph{A graph without a tangent plane.} So far $f$ was of class $C^1$. This
+hypothesis was sufficient for the existence of the tangent plane: the chain
+rule~\eqref{eq:chain2d} holds for $C^1$ functions, and we used the chain rule to show
+that the velocities at $G_0$ of all the curves on the graph lie in one plane. If $f$ is
+not $C^1$, the tangent plane may not exist. (The hypothesis is sufficient but not
+necessary: Counterexample~\ref{ex:oscillating} gives a function that is not $C^1$, but
+whose graph has a tangent plane above $(0,0)$.)
+
+\medskip
+Take the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
+Section~\ref{sec:counterexamples}. Its partial derivatives exist everywhere, but they are
+not continuous at $(0,0)$ (Counterexample~\ref{ex:continuous_pinched}); thus $\fB$ is not
+$C^1$. Let us first look at the graph of $\fB$. Take a point
 $(a,b) \neq (0,0)$ of the $xy$-plane. For $t \neq 0$,
 \[
 \fB(ta, tb) = \frac{(ta)^2\,(tb)}{(ta)^2 + (tb)^2} = \frac{t^3\,a^2b}{t^2\,(a^2+b^2)}
