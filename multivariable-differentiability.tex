@@ -1516,7 +1516,6 @@ are the directions of the plane.}
 \label{fig:tangent_vectors}
 \end{figure}
 
-\pagebreak
 \paragraph{The other curves on the graph.} We used only two curves. What about the
 others? Take any differentiable curve on the graph,
 $t \mapsto \bigl(x(t), y(t), z(t)\bigr)$, that passes through $G_0$ at $t = t_1$. Then
@@ -1550,6 +1549,7 @@ t\beta)\bigr)$, and by the formula above, with $t_1 = 0$, its velocity at $G_0$ 
 curves. We now show that any two differentiable curves on the graph through $G_0$ give
 the same plane, if their velocities at $G_0$ are linearly independent.
 
+\medskip
 First, $\bm{u}_1$ and $\bm{u}_2$ are linearly independent: the first two entries of
 $\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ are $\alpha$ and $\beta$, so this vector is
 $\bm{0}$ only if $\alpha = \beta = 0$. The space spanned by $\bm{u}_1$ and $\bm{u}_2$
@@ -1558,26 +1558,16 @@ previous paragraph they belong to this space, and by hypothesis they are linearl
 independent. Two linearly independent vectors of a
 space of dimension $2$ form a basis of this space; therefore the two velocities span
 the same space as $\bm{u}_1$ and $\bm{u}_2$, and the plane through $G_0$ with these two
-directions is the same plane (Figure~\ref{fig:the_plane}, left).
+directions is the same plane (Figure~\ref{fig:the_plane}).
 
+\medskip
 The tangent plane thus depends only on the graph and on $G_0$, not on the chosen
 curves. Its points are the points $G_0 + \bm{v}$, where $\bm{v}$ is the velocity at
 $G_0$ of a differentiable curve on the graph.
 
-\paragraph{A graph without a tangent plane.} The argument above uses the chain
-rule. The argument fails for the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
-Section~\ref{sec:counterexamples}. Since $\fB(x,0) = 0$ and $\fB(0,y) = 0$ for
-all $x$ and $y$, both partial derivatives are $0$ at $P = (0,0)$. The two special
-curves have the velocities $\bm{u}_1 = (1,0,0)$ and $\bm{u}_2 = (0,1,0)$, and they
-give the plane $z = 0$. For $t \neq 0$, however, $\fB(t,t) = \frac{t^3}{2t^2} =
-\frac{t}{2}$: the curve $\bigl(t, t, \frac{t}{2}\bigr)$ lies on the graph, and its
-velocity $\bigl(1,1,\frac12\bigr)$ is not in the plane $z = 0$
-(Figure~\ref{fig:the_plane}, right). Here the plane depends on the chosen curves, and
-there is no tangent plane.
-
 \begin{figure}[H]
-\noindent
-% left: f = x^2 y^2 at (1,2), plane z = 8x + 4y - 12
+\centering
+% f = x^2 y^2 at (1,2), plane z = 8x + 4y - 12
 \begin{tikzpicture}[x={(3.8cm,-0.5cm)}, y={(2.1cm,1.05cm)}, z={(0cm,0.19cm)},
     baseline=(current bounding box.south)]
     \filldraw[fill=blue!12, draw=blue!50]
@@ -1604,39 +1594,114 @@ there is no tangent plane.
     \node[slab, blue!65!black, anchor=north west, inner sep=1pt] at (1.35,1.36,3.4)
         {tangent plane};
 \end{tikzpicture}
-\hfill
-% right: f_B at the origin; the plane z = 0 is not to be confused with a tangent plane
-\begin{tikzpicture}[x={(2.1cm,-0.45cm)}, y={(1.2cm,1.05cm)}, z={(0cm,2.4cm)},
-    baseline=(current bounding box.south)]
-    \filldraw[fill=blue!12, fill opacity=0.8, draw=blue!50]
-        (-1,-1,0) -- (1,-1,0) -- (1,1,0) -- (-1,1,0) -- cycle;
-    \draw[thick, dashed, purple!75!black] (-0.9,-0.9,-0.45) -- (0,0,0);
-    \draw[thick, purple!75!black] (-1,0,0) -- (1,0,0) (0,-1,0) -- (0,1,0);
-    \draw[thick, purple!75!black] (0,0,0) -- (1.05,1.05,0.525);
-    \draw[dashed, gray] (0,0,0) -- (0.8,0.8,0);
-    \draw[dotted, thick, gray] (0.8,0.8,0) -- (0.8,0.8,0.4);
-    \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
-    \draw[vect, teal!75!black] (0,0,0) -- (0,0.8,0);
-    \draw[vect, orange!90!black] (0,0,0) -- (0.8,0.8,0.4);
-    \fill (0,0,0) circle (1.8pt);
-    \node[slab, anchor=north, inner sep=4pt] at (0,0,0) {$G_0$};
-    \node[slab, red!75!black, anchor=north, inner sep=4pt] at (0.55,0,0)
-        {$\bm{u}_1$};
-    \node[slab, teal!75!black, anchor=south east, inner sep=2pt] at (0,0.5,0)
-        {$\bm{u}_2$};
-    \node[slab, orange!90!black, anchor=south east, inner sep=2pt]
-        at (0.75,0.75,0.39) {$\bigl(1,1,\frac12\bigr)$};
-    \node[slab, blue!65!black, anchor=north, inner sep=3pt] at (0.9,-1.05,0)
-        {plane $z = 0$};
-\end{tikzpicture}
-\caption{Curves on the graph through $G_0$ (purple, dashed where they are below the
-plane) and their velocities, drawn at a reduced scale. Left: $f(x,y) = x^2y^2$ at
-$G_0 = (1,2,4)$. The velocities $\bm{u}_1$ and $\bm{u}_2$, and those of the curves above
-two other lines through $P$ (orange), are all in the plane. Right: $\fB$ at
-$G_0 = (0,0,0)$. The velocity $\bigl(1,1,\frac12\bigr)$ (orange) leaves the plane of
-$\bm{u}_1$ and $\bm{u}_2$.}
+\caption{Curves on the graph of $f(x,y) = x^2y^2$ through $G_0 = (1,2,4)$ (purple,
+dashed where they are below the plane) and their velocities, drawn at a reduced scale.
+The velocities $\bm{u}_1$ and $\bm{u}_2$, and those of the curves above two other lines
+through $P$ (orange), are all in one plane.}
 \label{fig:the_plane}
 \end{figure}
+
+\pagebreak
+\paragraph{A graph without a tangent plane.} The argument above uses the chain
+rule. The argument fails for the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
+Section~\ref{sec:counterexamples}. At $P = (0,0)$ we
+have $x_0 = y_0 = 0$, and the two special curves $\bigl(x, y_0, f(x,y_0)\bigr)$ and $\bigl(x_0, y, f(x_0,y)\bigr)$ are
+\[
+\bigl(x,\ 0,\ \fB(x,0)\bigr) = (x, 0, 0) \qquad\text{and}\qquad
+\bigl(0,\ y,\ \fB(0,y)\bigr) = (0, y, 0),
+\]
+that is, the $x$-axis and the $y$-axis. Their velocities are $\bm{u}_1 = (1,0,0)$ and
+$\bm{u}_2 = (0,1,0)$, and they give the plane $z = 0$.
+
+\medskip
+But other curves give another plane. For $t \neq 0$ we have
+$\fB(t,t) = \frac{t^3}{2t^2} = \frac{t}{2}$; therefore the curve
+$\bigl(t, t, \frac{t}{2}\bigr)$ lies on the graph. Its velocity
+$\bigl(1,1,\frac12\bigr)$ is not in the plane $z = 0$. This velocity and
+$\bm{u}_1 = (1,0,0)$ are linearly independent, and
+\[
+\alpha\,(1,0,0) + \beta\,\bigl(1,1,\tfrac12\bigr)
+= \bigl(\alpha + \beta,\ \beta,\ \tfrac{\beta}{2}\bigr);
+\]
+thus the $x$-axis and the curve $\bigl(t, t, \frac{t}{2}\bigr)$ give the plane
+$z = \frac{y}{2}$ (Figure~\ref{fig:fB_planes}). Here the plane depends on the chosen
+curves, and there is no tangent plane.
+
+\begin{figure}[H]
+\noindent
+% the graph z = r cos^2(a) sin(a), 0 <= r <= 1, by sectors of 7.5 degrees; first the
+% sectors below the plane, then the plane, then the sectors above, from back to front
+\begin{tikzpicture}[x={(1.197cm,1.022cm)}, y={(-2.252cm,0.543cm)}, z={(0cm,2.726cm)},
+    baseline=(current bounding box.south)]
+    \foreach \a in {352.5,345,337.5,330,322.5,315,307.5,300,292.5,285,277.5,270,262.5,255,247.5,240,232.5,225,217.5,210,202.5,195,187.5,180}
+        \filldraw[fill=purple!30, fill opacity=0.8, draw=purple!55, line width=0.2pt, line join=round]
+            (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
+            -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
+            -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
+    \filldraw[fill=blue!12, fill opacity=0.8, draw=blue!50]
+        (-1.1,-1.1,0) -- (1.1,-1.1,0) -- (1.1,1.1,0) -- (-1.1,1.1,0) -- cycle;
+    \foreach \a in {0,7.5,15,22.5,30,37.5,45,52.5,60,67.5,75,82.5,90,97.5,105,112.5,120,127.5,135,142.5,150,157.5,165,172.5}
+        \filldraw[fill=purple!30, fill opacity=0.8, draw=purple!55, line width=0.2pt, line join=round]
+            (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
+            -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
+            -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
+    \draw[thick, dashed, purple!75!black] (0,0,0) -- (-0.707,-0.707,-0.354);
+    \draw[thick, purple!75!black] (0,0,0) -- (0.707,0.707,0.354);
+    \draw[thick, purple!75!black] (-1.1,0,0) -- (1.1,0,0) node[slab, black, anchor=south west, inner sep=1pt] {$x$};
+    \draw[thick, purple!75!black] (0,-1.1,0) -- (0,1.1,0) node[slab, black, anchor=south east, inner sep=1pt] {$y$};
+    \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
+    \draw[vect, teal!75!black] (0,0,0) -- (0,0.8,0);
+    \draw[vect, orange!90!black] (0,0,0) -- (0.6,0.6,0.3);
+    \fill (0,0,0) circle (1.8pt);
+    \node[slab, anchor=west, inner sep=6pt, yshift=2pt] at (0,0,0) {$G_0$};
+    \node[slab, red!75!black, anchor=north west, inner sep=2pt] at (0.55,0,0) {$\bm{u}_1$};
+    \node[slab, teal!75!black, anchor=north, inner sep=4pt] at (0,0.66,0)
+        {$\bm{u}_2$};
+    \node[slab, orange!90!black, anchor=south east, inner sep=2pt] at (0.72,0.72,0.36)
+        {$\bigl(1,1,\frac12\bigr)$};
+    \node[slab, blue!65!black, anchor=north, inner sep=7pt] at (-1.1,0.6,0)
+        {plane $z = 0$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x={(1.197cm,1.022cm)}, y={(-2.252cm,0.543cm)}, z={(0cm,2.726cm)},
+    baseline=(current bounding box.south)]
+    \foreach \a in {352.5,345,337.5,45,52.5,60,330,67.5,322.5,75,82.5,315,90,97.5,105,112.5,120,127.5,217.5,210,202.5,195,187.5,180}
+        \filldraw[fill=purple!30, fill opacity=0.8, draw=purple!55, line width=0.2pt, line join=round]
+            (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
+            -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
+            -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
+    \filldraw[fill=yellow!28, fill opacity=0.8, draw=yellow!55!black]
+        (-1.1,-1.1,-0.55) -- (1.1,-1.1,-0.55) -- (1.1,1.1,0.55) -- (-1.1,1.1,0.55)
+        -- cycle;
+    \foreach \a in {0,7.5,15,22.5,30,37.5,307.5,300,292.5,285,277.5,270,135,262.5,255,142.5,247.5,150,240,232.5,225,157.5,165,172.5}
+        \filldraw[fill=purple!30, fill opacity=0.8, draw=purple!55, line width=0.2pt, line join=round]
+            (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
+            -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
+            -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
+    \draw[thick, purple!75!black] (-0.707,-0.707,-0.354) -- (0.707,0.707,0.354);
+    \draw[thick, purple!75!black] (-1.1,0,0) -- (1.1,0,0) node[slab, black, anchor=south west, inner sep=1pt] {$x$};
+    \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
+    \draw[vect, orange!90!black] (0,0,0) -- (0.6,0.6,0.3);
+    \fill (0,0,0) circle (1.8pt);
+    \node[slab, anchor=west, inner sep=6pt, yshift=2pt] at (0,0,0) {$G_0$};
+    \node[slab, red!75!black, anchor=north west, inner sep=2pt] at (0.55,0,0) {$\bm{u}_1$};
+    \node[slab, orange!90!black, anchor=east, inner sep=6pt] at (0.64,0.64,0.32)
+        {$\bigl(1,1,\frac12\bigr)$};
+    \node[slab, yellow!40!black, anchor=north east, inner sep=3pt] at (-1.1,0.1,0.05)
+        {plane $z = \frac{y}{2}$};
+\end{tikzpicture}
+\caption{The graph of $\fB$ (pink) above the disk $x^2 + y^2 \le 1$, and two
+planes through $G_0 = (0,0,0)$. The graph is made of straight half-lines from $G_0$.
+Left: the curves above the axes (purple) give the plane $z = 0$ (blue), with $\bm{u}_1$
+(red) and $\bm{u}_2$ (green). The curve $\bigl(t,t,\frac{t}{2}\bigr)$ leaves this plane
+(dashed where it is below). Right: the $x$-axis and the curve
+$\bigl(t,t,\frac{t}{2}\bigr)$ give the plane $z = \frac{y}{2}$ (yellow), with $\bm{u}_1$
+and $\bigl(1,1,\frac12\bigr)$ (orange). In both drawings other half-lines of the graph
+leave the plane at an angle: neither plane is tangent to the graph. The vectors are drawn
+at a reduced scale.}
+\label{fig:fB_planes}
+\end{figure}
+
 
 \pagebreak
 \paragraph{What the tangent plane says about $f$.} The existence of a tangent plane
@@ -2165,7 +2230,8 @@ $t$.}
 \[
 \fB(sx, sy) = \frac{s^3 x^2 y}{s^2(x^2+y^2)} = s\,\fB(x,y),
 \]
-so the graph is made of straight lines through the origin of $\R^3$. In polar
+so the graph is made of straight lines through the origin of $\R^3$
+    (Figure~\ref{fig:fB_planes}). In polar
 coordinates $\fB(r\cos\theta, r\sin\theta) = r\cos^2\theta\sin\theta$: the
 half-line in direction $\theta$ has slope
 $m(\theta) = \cos^2\theta\sin\theta$ per unit of length. A non-vertical plane
