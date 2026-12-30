@@ -1352,7 +1352,10 @@ intermediate points:
 The Mean Value Theorem needs two different end points, but $\Delta x$ can be $0$
 although $\Delta t \neq 0$, for example if $x$ is constant. In this case
 $Q = P$, both sides of the first equality are $0$ for any $c_1$, and we take
-$c_1 = x(t)$. In the same way, if $\Delta y = 0$, we take $c_2 = y(t)$. Dividing
+$c_1 = x(t)$. In the same way, if $\Delta y = 0$, we take $c_2 = y(t)$.
+
+\medskip
+Dividing
 the sum by $\Delta t$ yields
 \[
 \frac{z(t+\Delta t) - z(t)}{\Delta t}
@@ -1361,7 +1364,10 @@ the sum by $\Delta t$ yields
 + \pd{f}{y}\bigl(x(t+\Delta t), c_2\bigr)\frac{\Delta y}{\Delta t}.
 \]
 Neither partial derivative is evaluated at $P$ itself: the first is taken at
-$\bigl(c_1, y(t)\bigr)$, the second at $\bigl(x(t+\Delta t), c_2\bigr)$. Let
+$\bigl(c_1, y(t)\bigr)$, the second at $\bigl(x(t+\Delta t), c_2\bigr)$.
+
+\medskip
+Let
 $\Delta t \to 0$. Since $x$ and $y$ are continuous at $t$, we have
 $x(t+\Delta t) \to x(t)$ and $y(t+\Delta t) \to y(t)$. The number $c_1$ lies
 between $x(t)$ and $x(t+\Delta t)$, and $c_2$ between $y(t)$ and
@@ -1377,6 +1383,7 @@ slopes at other points by slopes at $P$. The chain rule itself does not need
 this continuity: the proof of Theorem~\ref{thm:chain_scalar} uses the
 differentiability of $f$ at $P$ and nothing else about $f$.
 
+\medskip
 \begin{remark}[One continuous partial derivative is enough]\label{rem:one}
 The proof used less than announced: the partial derivatives exist near $P$ and
 are continuous at $P$, and the curve is differentiable at $t$. Even less is
@@ -1390,6 +1397,7 @@ $\pd{f}{y}$ exists near $P$ and is continuous at $P$. If we go through the other
 corner $\bigl(x(t), y(t+\Delta t)\bigr)$, the roles of $x$ and $y$ are
 exchanged.
 
+\medskip
 Hence the chain rule holds at $P$ as soon as both partial derivatives exist near
 $P$ and \emph{one} of them is continuous at $P$. Consequently, if both exist
 near $P$ and the chain rule fails at $P$, then neither of them is continuous at
@@ -1397,19 +1405,103 @@ $P$. All the counterexamples of Section~\ref{sec:counterexamples} are of this
 kind.
 \end{remark}
 
+\pagebreak
 \subsection{The Tangent Plane}\label{sec:tangent}
 
-Let us lift the staircase from the $xy$-plane to the tangent plane of the graph
-of $f$. At the point $P_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ of the graph, this
-plane has the equation
+Let $P = (x_0, y_0)$ be a point of $U$, and let
+$P_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ be the point of the graph of $f$ above
+$P$. We look for the plane that is tangent to the graph at $P_0$.
+
+\paragraph{Two tangent vectors.} If only $x$ varies, the point
+$\bigl(x, y_0, f(x, y_0)\bigr)$ runs along a curve on the graph. If only $y$
+varies, the point $\bigl(x_0, y, f(x_0, y)\bigr)$ runs along another one. Both
+curves pass through $P_0$. We differentiate the first one with respect to $x$ at
+$x_0$ and the second one with respect to $y$ at $y_0$, entry by entry. This gives
+their velocities at $P_0$:
+\[
+\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr), \qquad
+\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
+\]
+In Figure~\ref{fig:slopes}, $\bm{v}_1 = \Delta x\,\bm{u}_1$ and
+$\bm{w} = \Delta y\,\bm{u}_2$.
+
+\paragraph{The equation of the plane.} The \textbf{tangent plane} at $P_0$ is the
+plane through $P_0$ with the directions $\bm{u}_1$ and $\bm{u}_2$
+(Figure~\ref{fig:tangent_vectors}). Its points are
+\[
+P_0 + \alpha\,\bm{u}_1 + \beta\,\bm{u}_2
+= \Bigl(x_0 + \alpha,\ y_0 + \beta,\
+f(P) + \alpha\,\pd{f}{x}(P) + \beta\,\pd{f}{y}(P)\Bigr),
+\qquad \alpha, \beta \in \R.
+\]
+A point $(x,y,z)$ is of this form if and only if $\alpha = x - x_0$,
+$\beta = y - y_0$ and
 \[
 z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
   + \pd{f}{y}(x_0, y_0)(y - y_0).
 \]
-This plane passes through $P_0$ and has the same slopes as $f$ at the point
-$(x_0, y_0)$: $\pd{f}{x}(x_0, y_0)$ in the direction of $x$ and
-$\pd{f}{y}(x_0, y_0)$ in the direction of $y$. Let $P = (x_0, y_0)$, and let $Q$
-and $R$ be the corner and the end of the staircase for the displacement
+This is the equation of the tangent plane. The plane has the same slopes as $f$ at
+$P$: $\pd{f}{x}(P)$ in the direction of $x$ and $\pd{f}{y}(P)$ in the direction of
+$y$. In Example~\ref{ex:chain_numbers}, at $P = (1,2)$, we have $P_0 = (1,2,4)$,
+$\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$, and the equation is
+$z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
+
+\begin{figure}[H]
+\centering
+% f = x^2 y^2 at P = (1,2); plane z = 8x + 4y - 12; u_1, u_2 at half length;
+% the xy-plane is drawn at the height -11
+\begin{tikzpicture}[x={(4.7cm,-0.5cm)}, y={(2.1cm,0.95cm)}, z={(0cm,0.13cm)}]
+    \filldraw[fill=gray!10, draw=gray!50] (0.5,1.4,-11) -- (1.65,1.4,-11)
+        -- (1.65,2.65,-11) -- (0.5,2.65,-11) -- cycle;
+    \draw[dashed, thick, red!75!black] (0.5,2,-11) -- (1.65,2,-11);
+    \draw[dashed, thick, teal!75!black] (1,1.4,-11) -- (1,2.65,-11);
+    \draw[dotted, thick, gray] (1,2,-11) -- (1,2,4);
+    \filldraw[fill=blue!12, fill opacity=0.8, draw=blue!50]
+        (0.5,1.4,-2.4) -- (1.65,1.4,6.8) -- (1.65,2.65,11.8)
+        -- (0.5,2.65,2.6) -- cycle;
+    \draw[very thick, purple!75!black] plot[domain=0.5:1.65, samples=40]
+        (\x,2,{4*\x*\x});
+    \draw[very thick, purple!75!black] plot[domain=1.4:2.65, samples=40]
+        (1,\x,{\x*\x});
+    \draw[vect, red!75!black] (1,2,4) -- (1.5,2,8);
+    \draw[vect, teal!75!black] (1,2,4) -- (1,2.5,6);
+    \fill (1,2,4) circle (1.8pt) (1,2,-11) circle (1.8pt);
+    \node[slab, anchor=north west, inner sep=2pt] at (1,2,4) {$P_0$};
+    \node[slab, anchor=north west, inner sep=2pt] at (1,2,-11) {$P$};
+    \node[slab, red!75!black, anchor=north west, inner sep=1pt] at (1.4,2,7.0)
+        {$\bm{u}_1$};
+    \node[slab, teal!75!black, anchor=north west, inner sep=2pt] at (1,2.33,5.32)
+        {$\bm{u}_2$};
+    \node[slab, red!75!black, anchor=west] at (1.67,2,-11) {$y = y_0$};
+    \node[slab, teal!75!black, anchor=south west, inner sep=1pt]
+        at (1,2.67,-11) {$x = x_0$};
+    \node[slab, blue!65!black, anchor=west] at (1.67,1.6,7.0) {tangent plane};
+    \node[slab, purple!75!black, anchor=west, inner sep=2pt] at ([xshift=5mm]1.66,2,11.0)
+        {$\bigl(x, y_0, f(x,y_0)\bigr)$};
+    \node[slab, purple!75!black, anchor=south, inner sep=2pt] at (1,2.65,7.2)
+        {$\bigl(x_0, y, f(x_0,y)\bigr)$};
+\end{tikzpicture}
+\caption{The tangent plane (blue) of $f(x,y) = x^2y^2$ at $P_0 = (1,2,4)$. The two
+curves on the graph (purple) lie above the lines $y = y_0$ and $x = x_0$ of the
+$xy$-plane (gray; its distance from the graph is not drawn to scale). Their
+velocities $\bm{u}_1$ (red) and $\bm{u}_2$ (green), drawn at half of their length,
+are the directions of the plane.}
+\label{fig:tangent_vectors}
+\end{figure}
+
+\paragraph{The other curves on the graph.} We used only two curves. The plane is
+tangent to the others too. Let $\bm{r}$ be a differentiable curve in $U$ with
+$\bm{r}(t_1) = P$. By the chain rule~\eqref{eq:chain2d}, the curve above $\bm{r}$ on
+the graph has at $t_1$ the velocity
+\[
+\Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)
+= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2,
+\]
+which is a direction of the plane. In Figure~\ref{fig:velocity}(b) this is
+$(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$.
+
+\paragraph{The staircase on the tangent plane.} Let us lift the staircase from the
+$xy$-plane to the tangent plane. Let $Q$ and $R$ be the corner and the end of the staircase for the displacement
 $\bm{h} = (\Delta x, \Delta y)$. The plane then rises by
 \[
 Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
