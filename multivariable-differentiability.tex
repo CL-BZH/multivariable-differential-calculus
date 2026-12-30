@@ -1502,6 +1502,122 @@ the graph has at $t_1$ the velocity
 which is a direction of the plane. In Figure~\ref{fig:velocity}(b) this is
 $(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$.
 
+\pagebreak
+\paragraph{Why we say \emph{the} tangent plane.} We built the plane from two
+special curves, but another choice gives the same plane. Take two curves on the
+graph that are differentiable and pass through $G_0$, and suppose that their
+velocities at $G_0$ are linearly independent. We have just seen that both velocities
+are linear combinations of $\bm{u}_1$ and $\bm{u}_2$. They are therefore two linearly
+independent vectors in the vector space spanned by $\bm{u}_1$ and $\bm{u}_2$, which has
+dimension $2$; hence they span the same space, and the plane through $G_0$ with
+these two directions is the same plane (Figure~\ref{fig:the_plane}, left). The tangent
+plane thus depends only on the graph and on $G_0$, not on the curves.
+
+\paragraph{A graph without a tangent plane.} This argument uses the chain rule. It
+fails for the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
+Section~\ref{sec:counterexamples}. Since $\fB(x,0) = 0$ and $\fB(0,y) = 0$ for
+all $x$ and $y$, both partial derivatives are $0$ at $P = (0,0)$. The two special
+curves have the velocities $\bm{u}_1 = (1,0,0)$ and $\bm{u}_2 = (0,1,0)$, and they
+give the plane $z = 0$. For $t \neq 0$, however, $\fB(t,t) = \frac{t^3}{2t^2} =
+\frac{t}{2}$: the curve $\bigl(t, t, \frac{t}{2}\bigr)$ lies on the graph, and its
+velocity $\bigl(1,1,\frac12\bigr)$ is not in the plane $z = 0$
+(Figure~\ref{fig:the_plane}, right). Here the plane depends on the chosen curves, and
+there is no tangent plane.
+
+\begin{figure}[H]
+\noindent
+% left: f = x^2 y^2 at (1,2), plane z = 8x + 4y - 12
+\begin{tikzpicture}[x={(3.8cm,-0.5cm)}, y={(2.1cm,1.05cm)}, z={(0cm,0.19cm)},
+    baseline=(current bounding box.south)]
+    \filldraw[fill=blue!12, draw=blue!50]
+        (0.5,1.4,-2.4) -- (1.65,1.4,6.8) -- (1.65,2.65,11.8)
+        -- (0.5,2.65,2.6) -- cycle;
+    \draw[thick, purple!75!black] plot[domain=0.5:1.6, samples=40]
+        (\x,2,{4*\x*\x});
+    \draw[thick, purple!75!black] plot[domain=1.4:2.6, samples=40]
+        (1,\x,{\x*\x});
+    \draw[thick, purple!75!black] plot[domain=-0.42:0.45, samples=40]
+        ({1+\x},{2+\x},{(1+\x)^2*(2+\x)^2});
+    \draw[thick, dashed, purple!75!black] plot[domain=-0.5:0.47, samples=40]
+        ({1-\x},{2+\x},{(1-\x)^2*(2+\x)^2});
+    \draw[vect, red!75!black] (1,2,4) -- (1.5,2,8);
+    \draw[vect, teal!75!black] (1,2,4) -- (1,2.5,6);
+    \draw[vect, orange!90!black] (1,2,4) -- (1.4,2.4,8.8);
+    \draw[vect, orange!90!black] (1,2,4) -- (0.6,2.4,2.4);
+    \fill (1,2,4) circle (1.8pt);
+    \node[slab, anchor=north, inner sep=4pt] at (1,2,4) {$G_0$};
+    \node[slab, red!75!black, anchor=north, inner sep=3pt] at (1.42,2,7.3)
+        {$\bm{u}_1$};
+    \node[slab, teal!75!black, anchor=south east, inner sep=2pt] at (1,2.27,5.1)
+        {$\bm{u}_2$};
+    \node[slab, blue!65!black, anchor=north west, inner sep=1pt] at (1.35,1.36,3.4)
+        {tangent plane};
+\end{tikzpicture}
+\hfill
+% right: f_B at the origin; the plane z = 0 is not to be confused with a tangent plane
+\begin{tikzpicture}[x={(2.1cm,-0.45cm)}, y={(1.2cm,1.05cm)}, z={(0cm,2.4cm)},
+    baseline=(current bounding box.south)]
+    \filldraw[fill=blue!12, fill opacity=0.8, draw=blue!50]
+        (-1,-1,0) -- (1,-1,0) -- (1,1,0) -- (-1,1,0) -- cycle;
+    \draw[thick, dashed, purple!75!black] (-0.9,-0.9,-0.45) -- (0,0,0);
+    \draw[thick, purple!75!black] (-1,0,0) -- (1,0,0) (0,-1,0) -- (0,1,0);
+    \draw[thick, purple!75!black] (0,0,0) -- (1.05,1.05,0.525);
+    \draw[dashed, gray] (0,0,0) -- (0.8,0.8,0);
+    \draw[dotted, thick, gray] (0.8,0.8,0) -- (0.8,0.8,0.4);
+    \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
+    \draw[vect, teal!75!black] (0,0,0) -- (0,0.8,0);
+    \draw[vect, orange!90!black] (0,0,0) -- (0.8,0.8,0.4);
+    \fill (0,0,0) circle (1.8pt);
+    \node[slab, anchor=north, inner sep=4pt] at (0,0,0) {$G_0$};
+    \node[slab, red!75!black, anchor=north, inner sep=4pt] at (0.55,0,0)
+        {$\bm{u}_1$};
+    \node[slab, teal!75!black, anchor=south east, inner sep=2pt] at (0,0.5,0)
+        {$\bm{u}_2$};
+    \node[slab, orange!90!black, anchor=south east, inner sep=2pt]
+        at (0.75,0.75,0.39) {$\bigl(1,1,\frac12\bigr)$};
+    \node[slab, blue!65!black, anchor=north, inner sep=3pt] at (0.9,-1.05,0)
+        {plane $z = 0$};
+\end{tikzpicture}
+\caption{Curves on the graph through $G_0$ (purple, dashed where they are below the
+plane) and their velocities, drawn at a reduced scale. Left: $f(x,y) = x^2y^2$ at
+$G_0 = (1,2,4)$. The velocities $\bm{u}_1$ and $\bm{u}_2$, and those of the curves above
+two other lines through $P$ (orange), are all in the plane. Right: $\fB$ at
+$G_0 = (0,0,0)$. The velocity $\bigl(1,1,\frac12\bigr)$ (orange) leaves the plane of
+$\bm{u}_1$ and $\bm{u}_2$.}
+\label{fig:the_plane}
+\end{figure}
+
+\paragraph{What the tangent plane says about $f$.} The existence of a tangent plane
+is thus a property of $f$ at the point $P$. This property is the
+\textbf{differentiability} of $f$ at $P$:
+\begin{keyidea}[Differentiability at a Point, Seen on the Graph]
+$f$ is differentiable at $P$ if and only if there is a non-vertical plane
+through $G_0$ such that, for every curve $\bm{r}$ in $U$ that passes through $P$ and
+is differentiable there, the curve above $\bm{r}$ on the graph has a velocity at
+$G_0$, and this velocity is a direction of the plane.
+\end{keyidea}
+
+Let us check that this is the chain rule. Let $z = f(P) + A(x - x_0) + B(y - y_0)$ be
+the plane, and let $\bm{r}(t_1) = P$. The curve above $\bm{r}$ has the velocity
+$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$. This vector is a direction of the
+plane if and only if
+\[
+(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1).
+\]
+The curve $(x_0 + t,\ y_0)$ at $t_1 = 0$ gives $A = \pd{f}{x}(P)$, and the curve
+$(x_0,\ y_0 + t)$ gives $B = \pd{f}{y}(P)$. The box therefore says: $f$ is
+differentiable at $P$ if and only if the chain rule holds at $P$ along \emph{every} such
+curve.
+
+\medskip
+The word ``every'' is essential: for the function $\fD$ of
+Counterexample~\ref{ex:parabolic_ridge}, all straight lines through $P$ agree with the
+plane $z = 0$, but a parabola does not. Section~\ref{sec:total} defines
+differentiability with the remainder $f(P + \bm{h}) - f(P) - Df(P)\,\bm{h}$;
+Theorem~\ref{thm:chain_scalar} and Proposition~\ref{prop:hadamard} prove that the two
+descriptions are equivalent.
+
+\pagebreak
 \paragraph{The staircase on the tangent plane.} Let us lift the staircase from the
 $xy$-plane to the tangent plane. Let $Q$ and $R$ be the corner and the end of the staircase for the displacement
 $\bm{h} = (\Delta x, \Delta y)$. The plane then rises by
