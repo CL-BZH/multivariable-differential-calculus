@@ -1664,22 +1664,23 @@ the $y$-axis.
             (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
             -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
             -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;}
-    \draw[thick, purple!75!black!55] plot[domain=180:360, samples=73]
+    \draw[thick, dashed, purple!75!black!70] plot[domain=180:360, samples=73]
         ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
     \draw[thick, purple!75!black] plot[domain=0:180, samples=73]
         ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
-    \draw[very thick, orange!90!black!65] (-0.707,-0.707,-0.354) -- (0,0,0); % under the circle
+    \draw[very thick, dashed, orange!90!black!75] (-0.707,-0.707,-0.354) -- (0,0,0); % under the circle
     \draw[dashed, gray!80!black] plot[domain=1:97, samples=40] ({cos(\x)},{sin(\x)},0);
     \draw[semithick, gray!80!black] plot[domain=97:361, samples=100] ({cos(\x)},{sin(\x)},0);
     \draw[axis] (0,0,0) -- (0,0,0.85) node[slab, anchor=west, inner sep=3pt] {$z$};
-    \draw[axis] (0,0,0) -- (1.3,0,0) node[slab, anchor=south west, inner sep=1pt] {$x$};
-    \draw[thick, dashed] (0,0,0) -- (0,1.12,0);
-    \draw[axis] (0,1.12,0) -- (0,1.36,0) node[slab, anchor=south east, inner sep=1pt] {$y$};
+    \draw[thick] (-1.35,0,0) -- (0,0,0) (0,-1.3,0) -- (0,0,0);
+    \draw[axis] (0,0,0) -- (1.4,0,0) node[slab, anchor=south west, inner sep=1pt] {$x$};
+    \draw[thick, dashed] (0,0,0) -- (0,1.08,0);
+    \draw[axis] (0,1.128,0) -- (0,1.36,0) node[slab, anchor=south east, inner sep=1pt] {$y$};
     \draw[thick, blue!70!black] (-0.707,-0.707,0) -- (0,0,0);
     \draw[dashed, thick, blue!70!black] (0,0,0) -- (0.707,0.707,0);
     \draw[very thick, orange!90!black] (0,0,0) -- (0.707,0.707,0.354);
     \draw[dotted, thick] (0.5,0.5,0) -- (0.5,0.5,0.25);
-    \fill (0,0,0) circle (1.8pt) (0.5,0.5,0) circle (1.6pt) (0.5,0.5,0.25) circle (1.6pt);
+    \fill (0,0,0) circle (1.8pt) (0.5,0.5,0.25) circle (1.6pt);
     \node[slab, orange!90!black, anchor=south east, inner sep=2pt] at (0.707,0.707,0.354)
         {$\bigl(t,t,\frac{t}{2}\bigr)$};
     \node[slab, blue!70!black, anchor=west, inner sep=4pt] at (-0.45,-0.45,0) {$y = x$};
@@ -1687,8 +1688,9 @@ the $y$-axis.
 \caption{The graph of $\fB$ (pink) above the disk $x^2 + y^2 \le 1$ of the $xy$-plane
 (gray boundary); the part below the $xy$-plane is paler. The graph is made of straight lines through the origin. One of
 them is $\bigl(t, t, \frac{t}{2}\bigr)$ (orange), above and below the line $y = x$ of the
-$xy$-plane (blue). The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. The circle,
-the blue line and the $y$-axis are dashed where the graph hides them.}
+$xy$-plane (blue). The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. Lines
+and the border of the graph are dashed below the $xy$-plane, and also where the graph
+hides them.}
 \label{fig:fB_graph}
 \end{figure}
 
@@ -1726,19 +1728,26 @@ curves, and there is no tangent plane.
             (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
             -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
             -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
-    \filldraw[fill=blue!15, fill opacity=0.45, draw=blue!50]
+    \draw[thick, dashed, violet!80!black] plot[domain=180:360, samples=61] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \filldraw[fill=blue!7, fill opacity=0.68, draw=blue!50]
         (-1.1,-1.1,0) -- (1.1,-1.1,0) -- (1.1,1.1,0) -- (-1.1,1.1,0) -- cycle;
     \foreach \a in {0,7.5,15,22.5,30,37.5,45,52.5,60,67.5,75,82.5,90,97.5,105,112.5,120,127.5,135,142.5,150,157.5,165,172.5}
         \filldraw[fill=purple!30, fill opacity=0.8, draw=purple!55, line width=0.2pt, line join=round]
             (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
             -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
             -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
+    \draw[thick, purple!75!black] plot[domain=0:180, samples=61] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
     \draw[thick, dashed, purple!75!black] (0,0,0) -- (-0.707,-0.707,-0.354);
     \draw[thick, purple!75!black] (0,0,0) -- (0.707,0.707,0.354);
-    \draw[thick, purple!75!black] (-1.1,0,0) -- (1.1,0,0) node[slab, black, anchor=south west, inner sep=1pt] {$x$};
-    \draw[thick, purple!75!black] (0,-1.1,0) -- (0,1.1,0) node[slab, black, anchor=south east, inner sep=1pt] {$y$};
+    \draw (-1.35,0,0) -- (-1,0,0);
+    \draw[axis] (1,0,0) -- (1.4,0,0) node[slab, anchor=south west, inner sep=1pt] {$x$};
+    \draw[thick, purple!75!black] (-1,0,0) -- (1,0,0);
+    \draw (0,-1.35,0) -- (0,-1,0);
+    \draw[axis] (0,1.135,0) -- (0,1.42,0) node[slab, anchor=south east, inner sep=1pt] {$y$};
+    \draw[thick, purple!75!black] (0,-1,0) -- (0,0,0);
+    \draw[thick, dashed, purple!75!black] (0,0,0) -- (0,1.07,0); % hidden by the graph
     \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
-    \draw[vect, teal!75!black] (0,0,0) -- (0,0.8,0);
+    \draw[vect, dashed, teal!75!black] (0,0,0) -- (0,0.8,0);
     \draw[vect, orange!90!black] (0,0,0) -- (0.6,0.6,0.3);
     \fill (0,0,0) circle (1.8pt);
     \node[slab, anchor=west, inner sep=6pt, yshift=2pt] at (0,0,0) {$G_0$};
@@ -1759,8 +1768,11 @@ curves, and there is no tangent plane.
             (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
             -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
             -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
-    \draw[dashed, gray] (0,0,0) -- (0,1.2,0) node[slab, black, anchor=north west, inner sep=1pt] {$y$};
-    \filldraw[fill=blue!15, fill opacity=0.45, draw=blue!50]
+    \draw[thick, dashed, violet!80!black] plot[domain=45:135, samples=31] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[thick, dashed, violet!80!black] plot[domain=180:225, samples=16] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[thick, dashed, violet!80!black] plot[domain=315:360, samples=16] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[axis, dashed] (0,0,0) -- (0,1.4,0) node[slab, anchor=north west, inner sep=1pt] {$y$};
+    \filldraw[fill=blue!7, fill opacity=0.68, draw=blue!50]
         (-1.1,-1.1,-0.55) -- (1.1,-1.1,-0.55) -- (1.1,1.1,0.55) -- (-1.1,1.1,0.55)
         -- cycle;
     \foreach \a in {225,232.5,240,247.5,255,262.5,270,277.5,285,292.5,172.5,300,307.5,165,157.5,150,142.5,135,0,7.5,15,22.5,30,37.5}
@@ -1768,27 +1780,35 @@ curves, and there is no tangent plane.
             (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
             -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
             -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
-    \draw[thick, purple!75!black] (-0.707,-0.707,-0.354) -- (0.707,0.707,0.354);
-    \draw[thick, purple!75!black] (-1.1,0,0) -- (1.1,0,0) node[slab, black, anchor=north east, inner sep=1pt] {$x$};
+    \draw[thick, purple!75!black] plot[domain=0:45, samples=16] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[thick, purple!75!black] plot[domain=135:180, samples=16] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[thick, purple!75!black] plot[domain=225:315, samples=31] ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[thick, purple!75!black] (-0.707,-0.707,-0.354) -- (0.707,0.707,0.354)
+        (0.707,-0.707,-0.354) -- (-0.707,0.707,0.354);
+    \draw (-1.35,0,0) -- (-1,0,0) (0,-1.35,0) -- (0,0,0);
+    \draw[axis] (1,0,0) -- (1.4,0,0) node[slab, anchor=north east, inner sep=1pt] {$x$};
+    \draw[thick, purple!75!black] (-1,0,0) -- (1,0,0);
     \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
     \draw[vect, orange!90!black] (0,0,0) -- (0.6,0.6,0.3);
     \fill (0,0,0) circle (1.8pt);
-    \node[slab, anchor=south east, inner sep=4pt] at (0,0,0) {$G_0$};
-    \node[slab, red!75!black, anchor=south east, inner sep=2pt] at (0.5,0,0) {$\bm{u}_1$};
+    \node[slab, anchor=west, inner sep=7pt] at (0,0,0) {$G_0$};
+    \node[slab, red!75!black, anchor=center, inner sep=0pt] at (0.5,0.2,0.08) {$\bm{u}_1$};
     \node[slab, orange!90!black, anchor=north, inner sep=2pt, yshift=-6mm] at (0.707,0.707,0.354)
         {$\bigl(1,1,\frac12\bigr)$};
-    \node[slab, blue!65!black, anchor=south west, inner sep=2pt] at (-1.1,-0.1,-0.05)
+    \node[slab, blue!65!black, anchor=south, inner sep=4pt] at (-1.1,-1.1,-0.55)
         {plane $z = \frac{y}{2}$};
 \end{tikzpicture}
 \caption{The graph of $\fB$ above the disk $x^2 + y^2 \le 1$, and two planes through
 $G_0 = (0,0,0)$. In both drawings the part of the graph above the plane is pink, and the
-part below is violet. Left: the curves above the axes (purple) give the plane $z = 0$
+part below is violet, and paler where the plane hides it. Left: the curves above the axes (purple) give the plane $z = 0$
 (blue), with $\bm{u}_1$ (red) and $\bm{u}_2$ (green). The curve
-$\bigl(t,t,\frac{t}{2}\bigr)$ leaves this plane (dashed where it is below). Right, seen
+$\bigl(t,t,\frac{t}{2}\bigr)$ leaves this plane. Right, seen
 from another side: the $x$-axis and the curve $\bigl(t,t,\frac{t}{2}\bigr)$ (purple) give
 the plane $z = \frac{y}{2}$ (blue), with $\bm{u}_1$ and $\bigl(1,1,\frac12\bigr)$
-(orange). In both cases other half-lines of the graph leave the plane at an angle:
-neither plane is tangent to the graph. The vectors are drawn at a reduced scale.}
+(orange). The graph crosses this plane along these two lines and along
+$\bigl(-t,t,\frac{t}{2}\bigr)$ (purple). In both cases other half-lines of the graph leave the plane at an angle:
+neither plane is tangent to the graph. Lines and the
+border of the graph are dashed below the plane, and also where the graph hides them. The vectors are drawn at a reduced scale.}
 \label{fig:fB_planes}
 \end{figure}
 
