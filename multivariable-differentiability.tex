@@ -1356,6 +1356,7 @@ $c_1 = x(t)$. In the same way, if $\Delta y = 0$, we take $c_2 = y(t)$. Dividing
 the sum by $\Delta t$ yields
 \[
 \frac{z(t+\Delta t) - z(t)}{\Delta t}
+= \frac{\bigl(f(Q) - f(P)\bigr) + \bigl(f(R) - f(Q)\bigr)}{\Delta t}
 = \pd{f}{x}\bigl(c_1, y(t)\bigr)\frac{\Delta x}{\Delta t}
 + \pd{f}{y}\bigl(x(t+\Delta t), c_2\bigr)\frac{\Delta y}{\Delta t}.
 \]
@@ -1370,6 +1371,7 @@ are \textbf{continuous at $P$}, their values converge to $\pd{f}{x}(P)$ and
 $\pd{f}{y}(P)$. Finally $\frac{\Delta x}{\Delta t} \to x'(t)$ and
 $\frac{\Delta y}{\Delta t} \to y'(t)$, which proves~\eqref{eq:chain2d}.
 
+\medskip
 This proof needs the continuity of the partial derivatives because it replaces
 slopes at other points by slopes at $P$. The chain rule itself does not need
 this continuity: the proof of Theorem~\ref{thm:chain_scalar} uses the
