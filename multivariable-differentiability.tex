@@ -1408,28 +1408,30 @@ kind.
 \pagebreak
 \subsection{The Tangent Plane}\label{sec:tangent}
 
-Let $P = (x_0, y_0)$ be a point of $U$, and let
-$P_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ be the point of the graph of $f$ above
-$P$. We look for the plane that is tangent to the graph at $P_0$.
+Let $P$ be a point of $U$, in the $xy$-plane. We write $P = (x_0, y_0)$, because $x$
+and $y$ will be the variables in the equation of the plane. Let
+$G_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ be the point of the graph of $f$ above $P$,
+in $\R^3$. We look for the plane that is tangent to the graph at $G_0$.
 
 \paragraph{Two tangent vectors.} If only $x$ varies, the point
 $\bigl(x, y_0, f(x, y_0)\bigr)$ runs along a curve on the graph. If only $y$
 varies, the point $\bigl(x_0, y, f(x_0, y)\bigr)$ runs along another one. Both
-curves pass through $P_0$. We differentiate the first one with respect to $x$ at
+curves pass through $G_0$. We differentiate the first one with respect to $x$ at
 $x_0$ and the second one with respect to $y$ at $y_0$, entry by entry. This gives
-their velocities at $P_0$:
+their velocities at $G_0$:
 \[
 \bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr), \qquad
 \bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
 \]
-In Figure~\ref{fig:slopes}, $\bm{v}_1 = \Delta x\,\bm{u}_1$ and
-$\bm{w} = \Delta y\,\bm{u}_2$.
+These vectors are attached to $G_0$, but the partial derivatives are taken at $P$,
+because $f$ is defined on $U \subseteq \R^2$. In Figure~\ref{fig:slopes},
+$\bm{v}_1 = \Delta x\,\bm{u}_1$ and $\bm{w} = \Delta y\,\bm{u}_2$.
 
-\paragraph{The equation of the plane.} The \textbf{tangent plane} at $P_0$ is the
-plane through $P_0$ with the directions $\bm{u}_1$ and $\bm{u}_2$
+\paragraph{The equation of the plane.} The \textbf{tangent plane} at $G_0$ is the
+plane through $G_0$ with the directions $\bm{u}_1$ and $\bm{u}_2$
 (Figure~\ref{fig:tangent_vectors}). Its points are
 \[
-P_0 + \alpha\,\bm{u}_1 + \beta\,\bm{u}_2
+G_0 + \alpha\,\bm{u}_1 + \beta\,\bm{u}_2
 = \Bigl(x_0 + \alpha,\ y_0 + \beta,\
 f(P) + \alpha\,\pd{f}{x}(P) + \beta\,\pd{f}{y}(P)\Bigr),
 \qquad \alpha, \beta \in \R.
@@ -1442,7 +1444,7 @@ z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
 \]
 This is the equation of the tangent plane. The plane has the same slopes as $f$ at
 $P$: $\pd{f}{x}(P)$ in the direction of $x$ and $\pd{f}{y}(P)$ in the direction of
-$y$. In Example~\ref{ex:chain_numbers}, at $P = (1,2)$, we have $P_0 = (1,2,4)$,
+$y$. In Example~\ref{ex:chain_numbers}, at $P = (1,2)$, we have $G_0 = (1,2,4)$,
 $\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$, and the equation is
 $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
 
@@ -1466,7 +1468,7 @@ $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
     \draw[vect, red!75!black] (1,2,4) -- (1.5,2,8);
     \draw[vect, teal!75!black] (1,2,4) -- (1,2.5,6);
     \fill (1,2,4) circle (1.8pt) (1,2,-11) circle (1.8pt);
-    \node[slab, anchor=north west, inner sep=2pt] at (1,2,4) {$P_0$};
+    \node[slab, anchor=north west, inner sep=2pt] at (1,2,4) {$G_0$};
     \node[slab, anchor=north west, inner sep=2pt] at (1,2,-11) {$P$};
     \node[slab, red!75!black, anchor=north west, inner sep=1pt] at (1.4,2,7.0)
         {$\bm{u}_1$};
@@ -1481,7 +1483,7 @@ $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
     \node[slab, purple!75!black, anchor=south, inner sep=2pt] at (1,2.65,7.2)
         {$\bigl(x_0, y, f(x_0,y)\bigr)$};
 \end{tikzpicture}
-\caption{The tangent plane (blue) of $f(x,y) = x^2y^2$ at $P_0 = (1,2,4)$. The two
+\caption{The tangent plane (blue) of $f(x,y) = x^2y^2$ at $G_0 = (1,2,4)$. The two
 curves on the graph (purple) lie above the lines $y = y_0$ and $x = x_0$ of the
 $xy$-plane (gray; its distance from the graph is not drawn to scale). Their
 velocities $\bm{u}_1$ (red) and $\bm{u}_2$ (green), drawn at half of their length,
@@ -1509,7 +1511,7 @@ Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
 \Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
 \]
 that is, by two climbs, one for each leg of the staircase. This rise is exactly
-the difference of height between $P_0$ and the point of the tangent plane above
+the difference of height between $G_0$ and the point of the tangent plane above
 $R$. In a given direction, a plane has the same slope at all its points.
 Therefore the slope of the second climb, which starts above $Q$, is still the
 slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$.
@@ -1517,7 +1519,7 @@ slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$.
 Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
 not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
 graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The
-vertical plane through $P$, $R$ and $P_0$ shows both rises
+vertical plane through $P$, $R$ and $G_0$ shows both rises
 (Figure~\ref{fig:tangent3d}, right).
 
 \begin{figure}[H]
@@ -1527,7 +1529,7 @@ vertical plane through $P$, $R$ and $P_0$ shows both rises
 % P=(1,1), Delta x = 2.6, Delta y = 2
 \begin{tikzpicture}[x={(1.08cm,-0.13cm)}, y={(0.58cm,0.40cm)},
     z={(0cm,0.73cm)}]
-    % vertical plane through P, R and P_0
+    % vertical plane through P, R and G_0
     \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
         (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
     \draw[axis] (0,0,0) -- (5.0,0,0) node[right] {$x$};
@@ -1617,7 +1619,7 @@ vertical plane through $P$, $R$ and $P_0$ shows both rises
     \draw[very thick, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
     \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
         {remainder};
-    \fill (1,1,2.5) circle (2pt) node[left=1pt, yshift=2pt, slab] {$P_0$};
+    \fill (1,1,2.5) circle (2pt) node[left=1pt, yshift=2pt, slab] {$G_0$};
     \fill (3.6,1,3.28) circle (2pt);
     \fill (3.6,3,4.18) circle (2pt);
     \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
@@ -1659,17 +1661,17 @@ vertical plane through $P$, $R$ and $P_0$ shows both rises
     \node[slab, blue!70!black, anchor=west] at (4.2,3.34) {$Df(P)\,\bm{h}$};
     \draw[dim, purple!75!black] (5.9,2.5) -- (5.9,5.1484);
     \node[slab, purple!75!black, anchor=west] at (5.9,3.8) {$\Delta f$};
-    \fill (0,2.5) circle (2pt) node[above left=-1pt, lab] {$P_0$};
+    \fill (0,2.5) circle (2pt) node[above left=-1pt, lab] {$G_0$};
     \fill (2.061,3.28) circle (2pt);
     \fill (3.28,4.18) circle (2pt);
     \fill[purple!75!black] (3.28,5.1484) circle (2.2pt);
 \end{tikzpicture}
-\caption{Left: the staircase lifted to the tangent plane at $P_0$. Above the leg
+\caption{Left: the staircase lifted to the tangent plane at $G_0$. Above the leg
 $PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
 $\Delta z_2$ (green triangle). The graph of $f$ is a surface (purple mesh,
 hidden part dashed); the thick purple curve is its part above the segment $PR$.
 The point $H$ is the orthogonal projection of $Q$ onto $PR$. Right: the vertical
-plane through $P$, $R$ and $P_0$ (yellow) seen from the front. This plane meets
+plane through $P$, $R$ and $G_0$ (yellow) seen from the front. This plane meets
 the tangent plane in the blue line and the graph in the purple curve. The two
 triangles are projected orthogonally onto this plane: $Q$ goes to $H$; the
 heights do not change. Above $R$, the blue line has climbed by
@@ -6573,10 +6575,10 @@ $\pt{p} = (1, 0, \frac74)$: the dimension is $2$. Both are perpendicular to
 $\grad F$, since $1\cdot\frac12 + 0 - \frac12\cdot 1 = 0$ and
 $0 + 1 \cdot 0 + 0 = 0$ (Figure~\ref{fig:graph}).
 
-In Figure~\ref{fig:slopes}, where $f(x,y) = x^2y^2$ and $P = (1,2)$, we have
-$D\bm{G}(1,2)\,\bm{e}_1 = (1,0,8)$ and $D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$. The
-vectors $\bm{v}_1$ and $\bm{w}$ of that figure are $\Delta x$ times the first
-vector and $\Delta y$ times the second.
+In Figure~\ref{fig:tangent_vectors}, where $f(x,y) = x^2y^2$ and $P = (1,2)$, the point
+of the graph is $G_0 = \bm{G}(1,2) = (1,2,4)$, and the two tangent vectors are
+$\bm{u}_1 = D\bm{G}(1,2)\,\bm{e}_1 = (1,0,8)$ and
+$\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
 \end{example}
 
 \begin{figure}[H]
