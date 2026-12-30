@@ -156,6 +156,8 @@ a map and its dimension.
 }
 
 \subsection*{Conventions}
+\begingroup
+\setlength{\parskip}{6pt plus 2pt minus 3pt}% more space between the paragraphs
 The elements of the set $\R^n$ ($n \ge 1$) are the $n$-tuples of real numbers.
 They play two roles, depending on the structure that we use on this set, that
 is, on the operations that we define.
@@ -181,7 +183,7 @@ is, on the operations that we define.
 None of these operations needs a basis or an origin. A basis and an origin are
 needed only later, to describe vectors and points by coordinates.
 
-A map is neither a point nor a vector. The maps $\bm{f}$ that we differentiate
+A map is neither a point nor a vector of $\R^n$. The maps $\bm{f}$ that we differentiate
 send points to points: $\bm{f}$ is defined on an open subset $U$ of the affine
 space $\R^n$, with values in the affine space $\R^m$, whatever $n$ and $m$ are.
 The derivative of $\bm{f}$ at a point $\pt{a}$ sends vectors to vectors:
@@ -296,14 +298,8 @@ $\begin{bmatrix} 1 \\ 2 \end{bmatrix}$ in the new frame:
 in another frame, a vector and a point with the same tuple can have different
 columns.
 
-\Needspace{4.7cm} % the drawing and its description on one page
-The drawing shows both sums: on the left for the vector $\bm{h}$, drawn from
-$\bm{0}$, and on the right for the point $\pt{a}$, reached from $\pt{o}$. In the
-standard basis (gray) and the standard frame, both columns have the entries $2$
-and $3$: $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and
-$\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
 \begin{center}
-\begin{tikzpicture}[scale=0.85, >=Stealth,
+\begin{tikzpicture}[scale=0.85, >=Stealth, baseline=(current bounding box.center),
     bvec/.style={->, very thick}, lab/.style={font=\small}]
     \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$h_1$};
     \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$h_2$};
@@ -322,7 +318,15 @@ $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
     \fill (0,0) circle (1.6pt) node[below left, lab] {$\bm{0}$};
 \end{tikzpicture}
 \hfill
-\begin{tikzpicture}[scale=0.85, >=Stealth,
+\begin{minipage}{7.4cm}
+The drawing shows both sums: on the left for the vector $\bm{h}$, drawn from
+$\bm{0}$, and on the right for the point $\pt{a}$, reached from $\pt{o}$. In the
+standard basis (gray) and the standard frame, both columns have the entries $2$
+and $3$: $\bm{h} = 2\bm{e}_1 + 3\bm{e}_2$ and
+$\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
+\end{minipage}
+\hfill
+\begin{tikzpicture}[scale=0.85, >=Stealth, baseline=(current bounding box.center),
     bvec/.style={->, very thick}, lab/.style={font=\small}]
     \draw[->, gray] (-0.4,0) -- (3.2,0) node[right, lab] {$x$};
     \draw[->, gray] (0,-0.4) -- (0,3.5) node[above, lab] {$y$};
@@ -344,6 +348,7 @@ $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
 \end{tikzpicture}
 \end{center}
 
+\pagebreak
 \paragraph{Computing with columns.}
 To find the column of the point $\pt{a} + \bm{h}$ in a frame, we can add first
 and then take the column of the result, or take the two columns first and then
@@ -510,10 +515,11 @@ the vector $\pt{x} - \ptzero$:
     $n \times 1$ column of $\pt{x} - \ptzero$, that is, the column of the point
     $\pt{x}$ in the standard frame;
     \item $\norm{\pt{x}}$ is short for $\norm{\pt{x} - \ptzero}$, the distance
-    between $\pt{x}$ and the origin (used only in Section~\ref{sec:banach}).
+    between $\pt{x}$ and the origin (used mainly in Section~\ref{sec:banach}).
 \end{itemize}
 \end{keyidea}
 
+\pagebreak % the definition of the partial derivative on one page
 A prime always denotes a derivative. Let $f$ be a real function on an open set
 $U \subseteq \R^n$. Its \textbf{partial derivative}
 \[
@@ -533,7 +539,6 @@ $\lim_{\bm{h} \to \bm{0}}$.
 
 Letters such as $V$, $W$, $N$, $K$ and $\omega$ are introduced again where they are
 used.
-\enlargethispage{\baselineskip}
 
 \paragraph{Figures.} In the figures a point is a dot, and a vector is an arrow
 with a filled head, like the coordinate axes. A number, such as a height or a
@@ -547,6 +552,7 @@ algebra (matrices, determinants, rank, linear independence), the Cauchy--Schwarz
 inequality, and convergence, continuity and compactness in $\R^n$. The optional
 Section~\ref{sec:banach} also quotes a few facts of functional analysis.
 
+\pagebreak % the recap on one page
 \paragraph{Recap.}\label{par:recap} The examples use the points $\pt{a} = (1,2)$ and
 $\pt{b} = (3,5)$, the vector $\bm{h} = (2,3)$ and the linear map
 $L(h_1,h_2) = 4h_1 + h_2$.
@@ -602,6 +608,7 @@ $[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, size $2 
 % SECTION 1: GEOMETRIC INTUITION OF THE CHAIN RULE
 % ============================================================================
 \clearpage
+\endgroup
 \section{Geometric Intuition for the Multivariable Chain Rule}
 
 Let $f\colon U \to \R$ be a $C^1$ function on an open set $U \subseteq \R^2$,
@@ -782,8 +789,8 @@ element of the $(h_1,h_2)$-plane, and the graph of the linear form is a plane
 through the origin: the height of this plane above $\bm{h}$ is the number
 $Df\bigl(\bm{r}(t_1)\bigr)\,\bm{h}$ (Figure~\ref{fig:velocity}(c)). The chain
 rule says that the height above the vector $\bm{r}'(t_1)$ is $z'(t_1)$. The
-plane is parallel to the tangent plane of the graph of $f$, which we study in
-Section~\ref{sec:tangent}.
+plane is parallel to the tangent plane of the graph of $f$ at the point above
+$\bm{r}(t_1)$; we study tangent planes in Section~\ref{sec:tangent}.
 
 \begin{figure}[H]
 \centering
@@ -1187,7 +1194,9 @@ To see the slopes we look at the graph of $f$, that is, at the set of points
 \{(x,y,f(x,y)) : (x,y) \in U\}
 = \{(x,y,z) \in \R^3 : (x,y) \in U,\ z = f(x,y)\}.
 \]
-Since $f$ is continuous, this set is a surface: it lies in $\R^3$, but two
+\enlargethispage{\baselineskip}% the text and its figure on one page
+Since $f$ is $C^1$, $f$ is continuous (Theorem~\ref{thm:c1_implies_diff},
+Proposition~\ref{prop:consequences}(c)), and this set is a surface: it lies in $\R^3$, but two
 numbers, $x$ and $y$, determine each point, which varies
 continuously with $x$ and $y$ (Appendix~\ref{sec:graph}). Its equation is
 $z = f(x,y)$.
@@ -1473,6 +1482,11 @@ $y$. In Example~\ref{ex:chain_numbers}, at $P = (1,2)$, we have $G_0 = (1,2,4)$,
 $\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$, and the equation is
 $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
 
+This definition is for the $C^1$ functions of this section. For another function,
+$\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. The end of
+this section gives an example and says what we require of a tangent plane in general
+(box on page~\pageref{box:diff_graph}).
+
 \begin{figure}[H]
 \centering
 % f = x^2 y^2 at P = (1,2); plane z = 8x + 4y - 12; u_1, u_2 at half length;
@@ -1757,7 +1771,7 @@ is thus a property of $f$ at the point $P$. This property is the
 \textbf{differentiability} of $f$ at $P$. To state it, we call a vector
 \textbf{parallel} to a plane if it is the difference of two points of the plane; the
 vector $\bm{0}$ is parallel to every plane.
-\begin{keyidea}[Differentiability at a Point, Seen on the Graph]
+\begin{keyidea}[Differentiability at a Point, Seen on the Graph]\label{box:diff_graph}
 $f$ is differentiable at $P$ if and only if there is a non-vertical plane
 through $G_0$ such that, for every curve $\bm{r}$ in $U$ that passes through $P$ and
 is differentiable there, the curve above $\bm{r}$ on the graph has a velocity at
@@ -1780,11 +1794,13 @@ curve.
 \medskip
 The word ``every'' is essential. Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
-Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. We show there that all its
-directional derivatives at the origin are $0$. The curves above the straight lines
-$\bm{r}(t) = P + t\,(\alpha,\beta)$ therefore have the velocities $(\alpha, \beta, 0)$ at
-$G_0 = (0,0,0)$: all these velocities are parallel to the plane $z = 0$. But for
-$t \neq 0$ we have $\fD(t,t^2) = \frac{t^5}{2t^4} = \frac{t}{2}$. The curve
+Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. On the two axes $\fD$ is $0$, so
+$A = \pd{\fD}{x}(0,0) = 0$ and $B = \pd{\fD}{y}(0,0) = 0$: the plane $z = 0$ is the only
+plane that can satisfy the condition of the box. We show in the counterexample that along
+every straight line $\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of
+$\fD \circ \bm{r}$ at $t = 0$ is $0$. The curves above these lines therefore have the
+velocities $(\alpha, \beta, 0)$ at $G_0 = (0,0,0)$: all these velocities are parallel to
+the plane $z = 0$. But for $t \neq 0$ we have $\fD(t,t^2) = \frac{t^5}{2t^4} = \frac{t}{2}$. The curve
 $\bigl(t, t^2, \frac{t}{2}\bigr)$ above the parabola $y = x^2$ has at $G_0$ the velocity
 $\bigl(1, 0, \frac12\bigr)$, which is not parallel to this plane
 (Figure~\ref{fig:every_curve}). Hence $\fD$ is not differentiable at $(0,0)$.
@@ -2274,13 +2290,9 @@ on the line of slope $\frac12$ (dotted): the mean slope is $\frac12$ for every
 $t$.}
 \label{fig:corner}
 \end{figure}
-\item \textbf{Geometric picture.} For $s \neq 0$ and $(x,y) \neq (0,0)$,
-\[
-\fB(sx, sy) = \frac{s^3 x^2 y}{s^2(x^2+y^2)} = s\,\fB(x,y),
-\]
-so the graph is made of straight lines through the origin of $\R^3$
-    (Figure~\ref{fig:fB_graph}). In polar
-coordinates $\fB(r\cos\theta, r\sin\theta) = r\cos^2\theta\sin\theta$: the
+\item \textbf{Geometric picture.} In Section~\ref{sec:tangent} we saw that the graph
+is made of straight lines through the origin of $\R^3$ (Figure~\ref{fig:fB_graph}).
+In polar coordinates $\fB(r\cos\theta, r\sin\theta) = r\cos^2\theta\sin\theta$: the
 half-line in direction $\theta$ has slope
 $m(\theta) = \cos^2\theta\sin\theta$ per unit of length. A non-vertical plane
 through the origin, $z = \alpha x + \beta y$, has slope
@@ -4048,7 +4060,11 @@ frame. What is the Jacobian matrix in other frames? There are four steps.
     \item \emph{The same in $\R^m$.} With a new origin $\pt{y}_0$, a new basis of
     $\R^m$ and the invertible $m \times m$ matrix $M_2$ of this basis, we have
     $\pt{y} = \pt{y}_0 + M_2\tilde{\pt{y}}$. We solve for the new coordinates:
-    $\tilde{\pt{y}} = M_2^{-1}(\pt{y} - \pt{y}_0)$.
+    $\tilde{\pt{y}} = M_2^{-1}(\pt{y} - \pt{y}_0)$. In this formula both sides are
+    columns: the right-hand side is the product of $M_2^{-1}$ and the column of the
+    vector $\pt{y} - \pt{y}_0$, and $\tilde{\pt{y}}$ stands for its column. The
+    formulas below with $M_2^{-1}(\dots)$ or $M_1^{-1}(\dots)$ are read in the same
+    way.
     \item \emph{The map in the new coordinates.} Let $\pt{y} = \bm{f}(\pt{x})$.
     The map $\tilde{\bm{f}}$ sends the new coordinates $\tilde{\pt{x}}$ of
     $\pt{x}$ to the new coordinates $\tilde{\pt{y}}$ of $\pt{y}$. We compute
