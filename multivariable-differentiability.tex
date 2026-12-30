@@ -1647,24 +1647,37 @@ origin, one for each line through $(0,0)$ in the $xy$-plane
 $\fB(1,1) = \frac12$, and $(a,b) = (1,1)$ gives the line
 $\bigl(t, t, \frac{t}{2}\bigr)$.
 
+\medskip
+For $x \neq 0$ the value $\fB(x,y)$ has the sign of $y$, and $\fB(0,y) = 0$. The graph
+therefore crosses the $xy$-plane along the $x$-axis, but only touches this plane along
+the $y$-axis.
+
 \begin{figure}[H]
 \centering
 % the graph z = r cos^2(a) sin(a), 0 <= r <= 1, by sectors of 7.5 degrees, from back to
-% front
+% front; from this point of view the surface hides the circle for angles from 1 to 97
+% degrees, the line y = x of the xy-plane for x > 0, and the y-axis for 0 < y < 1.12
 \begin{tikzpicture}[x={(1.972cm,1.684cm)}, y={(-3.708cm,0.895cm)}, z={(0cm,4.491cm)}]
-    \draw[dashed, gray] plot[domain=0:360, samples=73] ({cos(\x)},{sin(\x)},0);
-    \foreach \a in {0,352.5,7.5,15,345,22.5,30,37.5,337.5,45,52.5,60,330,67.5,322.5,75,82.5,315,90,307.5,97.5,300,105,292.5,112.5,285,120,277.5,127.5,270,135,262.5,255,142.5,247.5,150,240,232.5,225,157.5,217.5,210,202.5,165,195,187.5,172.5,180}
-        \filldraw[fill=purple!30, fill opacity=0.8, draw=purple!55, line width=0.2pt, line join=round]
+    \foreach \a in {0,352.5,7.5,15,345,22.5,30,37.5,337.5,45,52.5,60,330,67.5,322.5,75,82.5,315,90,307.5,97.5,300,105,292.5,112.5,285,120,277.5,127.5,270,135,262.5,255,142.5,247.5,150,240,232.5,225,157.5,217.5,210,202.5,165,195,187.5,172.5,180} {%
+        \ifdim\a pt<180pt \def\shade{32}\def\tint{55}\else \def\shade{12}\def\tint{35}\fi
+        \filldraw[fill=purple!\shade, fill opacity=0.8, draw=purple!\tint, line width=0.2pt, line join=round]
             (0,0,0) -- ({cos(\a)},{sin(\a)},{cos(\a)^2*sin(\a)})
             -- ({cos(\a+3.75)},{sin(\a+3.75)},{cos(\a+3.75)^2*sin(\a+3.75)})
-            -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;
-    \draw[thick, purple!75!black] plot[domain=0:360, samples=145]
+            -- ({cos(\a+7.5)},{sin(\a+7.5)},{cos(\a+7.5)^2*sin(\a+7.5)}) -- cycle;}
+    \draw[thick, purple!75!black!55] plot[domain=180:360, samples=73]
         ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[thick, purple!75!black] plot[domain=0:180, samples=73]
+        ({cos(\x)},{sin(\x)},{cos(\x)^2*sin(\x)});
+    \draw[very thick, orange!90!black!65] (-0.707,-0.707,-0.354) -- (0,0,0); % under the circle
+    \draw[dashed, gray!80!black] plot[domain=1:97, samples=40] ({cos(\x)},{sin(\x)},0);
+    \draw[semithick, gray!80!black] plot[domain=97:361, samples=100] ({cos(\x)},{sin(\x)},0);
     \draw[axis] (0,0,0) -- (0,0,0.85) node[slab, anchor=west, inner sep=3pt] {$z$};
     \draw[axis] (0,0,0) -- (1.3,0,0) node[slab, anchor=south west, inner sep=1pt] {$x$};
-    \draw[axis] (0,0,0) -- (0,1.25,0) node[slab, anchor=south east, inner sep=1pt] {$y$};
-    \draw[dashed, thick, blue!70!black] (-0.707,-0.707,0) -- (0.707,0.707,0);
-    \draw[very thick, orange!90!black] (-0.707,-0.707,-0.354) -- (0.707,0.707,0.354);
+    \draw[thick, dashed] (0,0,0) -- (0,1.12,0);
+    \draw[axis] (0,1.12,0) -- (0,1.36,0) node[slab, anchor=south east, inner sep=1pt] {$y$};
+    \draw[thick, blue!70!black] (-0.707,-0.707,0) -- (0,0,0);
+    \draw[dashed, thick, blue!70!black] (0,0,0) -- (0.707,0.707,0);
+    \draw[very thick, orange!90!black] (0,0,0) -- (0.707,0.707,0.354);
     \draw[dotted, thick] (0.5,0.5,0) -- (0.5,0.5,0.25);
     \fill (0,0,0) circle (1.8pt) (0.5,0.5,0) circle (1.6pt) (0.5,0.5,0.25) circle (1.6pt);
     \node[slab, orange!90!black, anchor=south east, inner sep=2pt] at (0.707,0.707,0.354)
@@ -1672,9 +1685,10 @@ $\bigl(t, t, \frac{t}{2}\bigr)$.
     \node[slab, blue!70!black, anchor=west, inner sep=4pt] at (-0.45,-0.45,0) {$y = x$};
 \end{tikzpicture}
 \caption{The graph of $\fB$ (pink) above the disk $x^2 + y^2 \le 1$ of the $xy$-plane
-(gray, dashed boundary). The graph is made of straight lines through the origin. One of
+(gray boundary); the part below the $xy$-plane is paler. The graph is made of straight lines through the origin. One of
 them is $\bigl(t, t, \frac{t}{2}\bigr)$ (orange), above and below the line $y = x$ of the
-$xy$-plane (blue, dashed). The dotted segment is a height $\fB(t,t) = \frac{t}{2}$.}
+$xy$-plane (blue). The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. The circle,
+the blue line and the $y$-axis are dashed where the graph hides them.}
 \label{fig:fB_graph}
 \end{figure}
 
