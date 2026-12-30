@@ -1707,13 +1707,24 @@ $\bm{u}_2 = (0,1,0)$, and they give the plane $z = 0$.
 But other curves give another plane. The line $\bigl(t, t, \frac{t}{2}\bigr)$ also lies
 on the graph. Its velocity
 $\bigl(1,1,\frac12\bigr)$ is not in the plane $z = 0$. This velocity and
-$\bm{u}_1 = (1,0,0)$ are linearly independent, and
+$\bm{u}_1 = (1,0,0)$ are linearly independent, so they give a plane through
+$G_0 = (0,0,0)$. The points of this plane are the combinations of the two velocities:
 \[
 \alpha\,(1,0,0) + \beta\,\bigl(1,1,\tfrac12\bigr)
-= \bigl(\alpha + \beta,\ \beta,\ \tfrac{\beta}{2}\bigr);
+= \bigl(\alpha + \beta,\ \beta,\ \tfrac{\beta}{2}\bigr),
+\qquad \alpha, \beta \in \R.
 \]
-thus the $x$-axis and the curve $\bigl(t, t, \frac{t}{2}\bigr)$ give the plane
-$z = \frac{y}{2}$ (Figure~\ref{fig:fB_planes}). Here the plane depends on the chosen
+So $x = \alpha + \beta$, $y = \beta$ and $z = \frac{\beta}{2}$. The third coordinate is
+always half of the second, that is, $z = \frac{y}{2}$. There is no condition on $x$,
+because $\alpha$ is free: whatever $y$ is, we can choose $\alpha$ to get any $x$.
+
+\medskip
+Conversely, every point $\bigl(x, y, \frac{y}{2}\bigr)$ is obtained, with $\beta = y$ and
+$\alpha = x - y$. So we get the whole plane $z = \frac{y}{2}$: this is the plane given by
+the $x$-axis and the curve $\bigl(t, t, \frac{t}{2}\bigr)$ (Figure~\ref{fig:fB_planes}).
+
+\medskip
+Here the plane depends on the chosen
 curves, and there is no tangent plane.
 
 \begin{figure}[H]
@@ -1796,9 +1807,9 @@ curves, and there is no tangent plane.
     \node[slab, blue!65!black, anchor=south, inner sep=4pt] at (-1.1,-1.1,-0.55)
         {plane $z = \frac{y}{2}$};
 \end{tikzpicture}
-\caption{The graph of $\fB$ above the disk $x^2 + y^2 \le 1$, and two planes through
-$G_0 = (0,0,0)$. In both drawings the part of the graph above the plane is pink, and the
-part below is violet, and paler where the plane hides it. Left: the curves above the axes (purple) give the plane $z = 0$
+\caption{The same part of the graph of $\fB$ as in Figure~\ref{fig:fB_graph} (the points
+with $x^2 + y^2 \le 1$), and two planes through $G_0 = (0,0,0)$. In both drawings the part of the graph above the plane is pink, and the
+part below is violet, and paler where the plane hides it. Left: the $x$-axis and the $y$-axis (purple), which lie on the graph, give the plane $z = 0$
 (blue), with $\bm{u}_1$ (red) and $\bm{u}_2$ (green). The curve
 $\bigl(t,t,\frac{t}{2}\bigr)$ leaves this plane. Right, seen
 from another side: the $x$-axis and the curve $\bigl(t,t,\frac{t}{2}\bigr)$ (purple) give
