@@ -877,6 +877,24 @@ in this plane.}
 \end{figure}
 
 \pagebreak
+\begin{keyidea}[To Remember: Two Moving Points, Two Velocities]
+\begin{itemize}
+    \item In the plane, the point $\bm{r}(t) = \bigl(x(t),\, y(t)\bigr)$ has the velocity
+    \[
+    \bm{r}'(t) = \bigl(x'(t),\ y'(t)\bigr).
+    \]
+    \item On the graph of $f$, the point $\bigl(x(t),\, y(t),\, z(t)\bigr)$ above
+    $\bm{r}(t)$ has the velocity
+    \[
+    \bigl(x'(t),\ y'(t),\ z'(t)\bigr) = \Bigl(x'(t),\ y'(t),\
+    \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
+    + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t)\Bigr).
+    \]
+\end{itemize}
+The two velocities have the same horizontal part. The chain rule gives the third entry,
+the rise. In Figure~\ref{fig:velocity} they are $(2,3)$ and $(2,3,28)$.
+\end{keyidea}
+
 The linear form depends on the point: $Df$ attaches to every point $\pt{a}$ of
 $U$ the linear form $Df(\pt{a})$.\footnote{$Df$ is therefore a map too, from the set
 $U$ of points to the vector space of the linear forms on $\R^2$ (the \emph{dual
@@ -901,6 +919,7 @@ $C^1$ in this section only because the elementary proof of
 Section~\ref{sec:staircase} uses the continuity of the partial derivatives. The
 proof of Theorem~\ref{thm:chain_scalar} does not use it.
 
+\pagebreak
 \subsection{The Dependency Diagram (Tracking Rates of Change)}
 
 A small change $\Delta t$ of the parameter $t$ acts on the output through two
