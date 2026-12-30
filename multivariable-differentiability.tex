@@ -1154,8 +1154,8 @@ slope of $f$ at $Q$ in the direction of $y$. But the chain rule contains the
 slope $\pd{f}{y}(P)$. Figure~\ref{fig:slopes} compares these two
 slopes for an example. One may replace the other if the slopes $\pd{f}{y}$ at $Q$
 \emph{and at the other points of the second leg} tend to $\pd{f}{y}(P)$ when
-$\Delta t \to 0$, that is, when the whole leg shrinks to $P$. The
-\textbf{continuity of the partial derivatives} at $P$ guarantees this.
+$\Delta t \to 0$, that is, as the whole leg shrinks to $P$. The
+\textbf{continuity of the partial derivatives} at $P$ ensures this.
 
 To see the slopes we look at the graph of $f$, that is, at the set of points
 \[
@@ -1163,7 +1163,7 @@ To see the slopes we look at the graph of $f$, that is, at the set of points
 = \{(x,y,z) \in \R^3 : (x,y) \in U,\ z = f(x,y)\}.
 \]
 Since $f$ is continuous, this set is a surface: it lies in $\R^3$, but two
-numbers, $x$ and $y$, determine each of its points, and the point varies
+numbers, $x$ and $y$, determine each point, which varies
 continuously with $x$ and $y$ (Appendix~\ref{sec:graph}). Its equation is
 $z = f(x,y)$.
 
@@ -1171,10 +1171,14 @@ Figure~\ref{fig:slopes} shows the two legs for the functions of
 Example~\ref{ex:chain_numbers}, $f(x,y) = x^2y^2$ and
 $\bm{r}(t) = (t^2, 3t-1)$, at $t = 1$. Here $P = (1,2)$,
 $Q = \bigl((1+\Delta t)^2, 2\bigr)$ and
-$R = \bigl((1+\Delta t)^2, 2 + 3\Delta t\bigr)$. The slope
-$\pd{f}{y}(x,y) = 2x^2y$ is $4$ at $P$. On the second leg this slope increases from
-$Q$ to $R$: from $20.25$ to $35.4375$ for $\Delta t = 0.5$, but only from $5.8564$
-to $6.7349$ for $\Delta t = 0.1$. The figure compares the vectors
+$R = \bigl((1+\Delta t)^2, 2 + 3\Delta t\bigr)$. The chain
+rule uses the slope of $f$ at $P$ in the direction of $y$: since
+$\pd{f}{y}(x,y) = 2x^2y$, this slope is $4$. On the second leg $x$ is fixed and $y$
+increases, so the slope is smallest at $Q$ and largest at $R$. For $\Delta t = 0.5$
+it is $20.25$ at $Q$ and $35.4375$ at $R$, far from $4$; for $\Delta t = 0.1$ it is
+$5.8564$ at $Q$ and $6.7349$ at $R$, closer to $4$. When $\Delta t \to 0$, the slopes
+$4(1+\Delta t)^4$ at $Q$ and $2(1+\Delta t)^4(2+3\Delta t)$ at $R$ both tend to $4$,
+and so do all the slopes between them. The figure compares the vectors
 \[
 \bm{v}_1 = \bigl(\Delta x,\ 0,\ \pd{f}{x}(P)\,\Delta x\bigr), \qquad
 \bm{v}_2 = \bigl(0,\ \Delta y,\ \pd{f}{y}(Q)\,\Delta y\bigr), \qquad
