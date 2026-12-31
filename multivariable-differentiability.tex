@@ -1705,16 +1705,19 @@ $\bm{u}_2 = (0,1,0)$, and they give the plane $z = 0$.
 
 \medskip
 But other curves give another plane. The line $\bigl(t, t, \frac{t}{2}\bigr)$ also lies
-on the graph. Its velocity
-$\bigl(1,1,\frac12\bigr)$ is not in the plane $z = 0$. This velocity and
-$\bm{u}_1 = (1,0,0)$ are linearly independent, so they give a plane through
-$G_0 = (0,0,0)$. The points of this plane are the combinations of the two velocities:
+on the graph. Its velocity $\bigl(1,1,\frac12\bigr)$ is not a linear combination of
+$\bm{u}_1$ and $\bm{u}_2$: the third entry of $\alpha\,\bm{u}_1 + \beta\,\bm{u}_2 =
+(\alpha, \beta, 0)$ is always $0$. This velocity and $\bm{u}_1 = (1,0,0)$ are linearly
+independent, so there is exactly one plane through $G_0 = (0,0,0)$ with these two directions.
+As for the tangent plane, the points of this plane are $G_0$ plus a linear
+combination of the two velocities:
 \[
-\alpha\,(1,0,0) + \beta\,\bigl(1,1,\tfrac12\bigr)
+G_0 + \alpha\,(1,0,0) + \beta\,\bigl(1,1,\tfrac12\bigr)
 = \bigl(\alpha + \beta,\ \beta,\ \tfrac{\beta}{2}\bigr),
 \qquad \alpha, \beta \in \R.
 \]
-So $x = \alpha + \beta$, $y = \beta$ and $z = \frac{\beta}{2}$. The third coordinate is
+So a point $(x,y,z)$ of this plane has $x = \alpha + \beta$, $y = \beta$ and
+$z = \frac{\beta}{2}$. The third coordinate is
 always half of the second, that is, $z = \frac{y}{2}$. There is no condition on $x$,
 because $\alpha$ is free: whatever $y$ is, we can choose $\alpha$ to get any $x$.
 
