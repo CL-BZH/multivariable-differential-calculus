@@ -2,7 +2,7 @@
 
 Lecture notes on the derivative of a function of several variables: what it is,
 why the partial derivatives alone are not enough, and what it is used for.
-Every result of Sections 1 to 6 and of the appendix comes with a complete proof;
+Every result of Sections 1 to 6 and of the appendices comes with a complete proof;
 the optional Section 7 quotes a few theorems of functional analysis, with
 references. The notions are introduced with figures, counterexamples and examples
 with numbers.
@@ -32,8 +32,12 @@ with numbers.
 7. **What changes in infinite dimensions (optional):** Gateaux and Fréchet
    derivatives, and what changes in Banach spaces.
 
-Appendix: **the graph of a map**: what continuity and differentiability give, its
-tangent vectors and its dimension.
+Appendices:
+
+- **A. The graph of a map:** what continuity and differentiability give, its
+  tangent vectors and its dimension.
+- **B. The equation of a plane in ℝ³:** from two directions to an equation and
+  back, the normal vector, vertical planes.
 
 **Prerequisites:** calculus in one variable (the Mean Value Theorem), linear
 algebra (matrices, determinants, rank, linear independence), the Cauchy–Schwarz

@@ -115,7 +115,7 @@
 % ============================================================================
 % TITLE
 % ============================================================================
-\title{\vspace{-3.2em}\textbf{Multivariable Differentiability, the Chain Rule,\\
+\title{\vspace{-4.4em}\textbf{Multivariable Differentiability, the Chain Rule,\\
 and Local Inversion}\\[0.4em]
 \large A Rigorous and Geometric Course with Complete Proofs and
 Counterexamples}
@@ -142,8 +142,8 @@ distortion of area and orientation, and prove the Inverse Function Theorem,
 the Implicit Function Theorem, and the method of Lagrange multipliers. Further
 topics are reverse-mode differentiation (backpropagation), multipliers as
 sensitivities, and the Karush--Kuhn--Tucker conditions. An optional last section
-shows what changes in Banach spaces, and an appendix studies the graph of
-a map and its dimension.
+shows what changes in Banach spaces. Two appendices study graphs of maps
+and planes in $\R^3$.
 \end{abstract}
 
 {\small
@@ -1848,15 +1848,32 @@ is differentiable there, the curve above $\bm{r}$ on the graph has a velocity at
 $G_0$, and this velocity is parallel to the plane.
 \end{keyidea}
 
-Let us check that this is the chain rule. Let $z = f(P) + A(x - x_0) + B(y - y_0)$ be
-the plane. Which vectors are parallel to this plane? Take two
-points $(x_1, y_1, z_1)$ and $(x_2, y_2, z_2)$ of the plane. We subtract their equations;
-$f(P)$, $x_0$ and $y_0$ cancel, and
+Let us check, in four steps, that the condition of the box is the chain rule.
+
+\paragraph{The equation of a non-vertical plane.} A plane is \textbf{vertical} if the vector
+$(0,0,1)$ is parallel to this plane. Every plane through $G_0 = \bigl(x_0, y_0, f(P)\bigr)$
+has an equation (Proposition~\ref{prop:plane_equation} in Appendix~\ref{sec:plane})
+\[
+p\,(x - x_0) + q\,(y - y_0) + s\,\bigl(z - f(P)\bigr) = 0,
+\]
+where the numbers $p$, $q$, $s$ are not all $0$. If $s = 0$, the coordinate $z$ is not in the
+equation; the points $G_0$ and $G_0 + (0,0,1)$ are then both in the plane, and the plane is
+vertical. Hence, if the plane is not vertical, then $s \neq 0$. We divide by $s$ and obtain,
+with $A = -\frac{p}{s}$ and $B = -\frac{q}{s}$,
+\[
+z = f(P) + A(x - x_0) + B(y - y_0).
+\]
+Thus every non-vertical plane through $G_0$ has an equation of this form.
+
+\paragraph{Vectors parallel to such a plane.} Consider the plane
+\mbox{$z = f(P) + A(x - x_0) + B(y - y_0)$}. Take two points $(x_1, y_1, z_1)$ and
+$(x_2, y_2, z_2)$ of this plane. We subtract their equations; $f(P)$, $x_0$ and $y_0$
+cancel, and
 \[
 z_2 - z_1 = A(x_2 - x_1) + B(y_2 - y_1).
 \]
-With $a = x_2 - x_1$ and $b = y_2 - y_1$, the difference of the two points is thus
-$(a, b, Aa + Bb)$.
+With $a = x_2 - x_1$ and $b = y_2 - y_1$, the difference of the two points is thus the
+vector $(a, b, Aa + Bb)$.
 
 \medskip
 Conversely, let $a, b \in \R$, and let $M$ be the point
@@ -1877,17 +1894,18 @@ points $M$ and $G_0$ of the plane.
 Therefore a
 vector $(a, b, c)$ is parallel to the plane if and only if $c = Aa + Bb$.
 
-\medskip
-Now let $\bm{r}(t_1) = P$. The curve above $\bm{r}$ has at $G_0$ the velocity
-$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$. We apply this condition with
-$a = x'(t_1)$, $b = y'(t_1)$ and $c = (f \circ \bm{r})'(t_1)$: the velocity is parallel
-to the plane if and only if
+\paragraph{The velocities.} Let $\bm{r}$ be a curve in $U$ with $\bm{r}(t_1) = P$, differentiable
+at $t_1$. If the curve above $\bm{r}$ has a velocity at $G_0$, this velocity is \mbox{$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$}. We apply the
+condition $c = Aa + Bb$ with $a = x'(t_1)$, $b = y'(t_1)$ and
+$c = (f \circ \bm{r})'(t_1)$: the velocity is parallel to the plane if and only if
 \[
 (f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1).
 \]
 
-\medskip
-If this holds for every curve, two particular curves give $A$ and $B$. Take first
+\pagebreak
+\paragraph{The numbers $A$ and $B$.} Suppose that
+$(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ for every such curve. Two particular
+curves then give $A$ and $B$. Take first
 $\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$. This curve is in $U$ for $t$ near $0$,
 because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$, so the right-hand side is
 $A \cdot 1 + B \cdot 0 = A$. The left-hand side is
@@ -1908,7 +1926,6 @@ Hence $B = \pd{f}{y}(P)$. With these values of $A$ and $B$, the condition is the
 rule at $P$. The box therefore says: $f$ is differentiable at $P$ if and only if the partial
 derivatives of $f$ exist at $P$ and the chain rule holds at $P$ along \emph{every} such curve.
 
-\pagebreak
 \paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
 Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
@@ -6803,7 +6820,7 @@ satisfied as soon as $A$ is bijective.
 % ============================================================================
 \clearpage
 \appendix
-% only the title of the appendix in the table of contents (page 1 is full)
+% only the titles of the appendices in the table of contents (page 1 is full)
 \addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \section{The Graph of a Map}\label{sec:graph}
 
@@ -7181,6 +7198,256 @@ $m$ independent equations removes one dimension from the $n + m$ dimensions of
 the space. This is the constraint set of Section~\ref{sec:lagrange}. The
 gradients of the constraints are perpendicular to the tangent vectors, and the
 condition of Lagrange says that $\grad f(\pt{c})$ is perpendicular to them too.
+
+
+% ============================================================================
+% APPENDIX B: THE EQUATION OF A PLANE
+% ============================================================================
+\clearpage
+\section{The Equation of a Plane in \texorpdfstring{$\R^3$}{R3}}\label{sec:plane}
+
+Section~\ref{sec:tangent} describes a plane in two ways: by a point and two directions,
+and by an equation. This appendix proves that the two descriptions are equivalent. It uses
+only linear independence and determinants.
+
+\subsection{From Two Directions to an Equation}
+
+\begin{definition}[Plane]\label{def:plane}
+Let $\pt{a}$ be a point of $\R^3$, and let $\bm{v}$ and $\bm{w}$ be two linearly
+independent vectors. The \textbf{plane} through $\pt{a}$ with the directions $\bm{v}$ and
+$\bm{w}$ is the set
+\[
+\Pi = \{\pt{a} + \alpha\,\bm{v} + \beta\,\bm{w} : \alpha, \beta \in \R\}.
+\]
+\end{definition}
+
+The difference of the points $\pt{a} + \alpha\,\bm{v} + \beta\,\bm{w}$ and
+$\pt{a} + \alpha_1\bm{v} + \beta_1\bm{w}$ of $\Pi$ is
+$(\alpha - \alpha_1)\,\bm{v} + (\beta - \beta_1)\,\bm{w}$. Conversely, the vector
+$\alpha\,\bm{v} + \beta\,\bm{w}$ is the difference of the points
+$\pt{a} + \alpha\,\bm{v} + \beta\,\bm{w}$ and $\pt{a}$ of $\Pi$. Therefore the vectors
+parallel to $\Pi$ are exactly the linear combinations of $\bm{v}$ and $\bm{w}$.
+
+\begin{proposition}[The Equation of a Plane]\label{prop:plane_equation}
+Let $\Pi$ be the plane through $\pt{a} = (a_1, a_2, a_3)$ with the directions
+$\bm{v} = (v_1, v_2, v_3)$ and $\bm{w} = (w_1, w_2, w_3)$. Put
+\[
+p = v_2w_3 - v_3w_2, \qquad q = v_3w_1 - v_1w_3, \qquad s = v_1w_2 - v_2w_1.
+\]
+\begin{enumerate}[label=(\alph*)]
+\item The numbers $p$, $q$, $s$ are not all $0$.
+\item A point $\pt{x} = (x,y,z)$ is in $\Pi$ if and only if
+\begin{equation}\label{eq:plane}
+p\,(x - a_1) + q\,(y - a_2) + s\,(z - a_3) = 0.
+\end{equation}
+\item The plane $\Pi$ is vertical if and only if $s = 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\bm{h} = (h_1, h_2, h_3)$ be a vector. We expand the following determinant along its
+first column:
+\begin{equation}\label{eq:plane_det}
+\begin{aligned}
+\det\begin{bmatrix} h_1 & v_1 & w_1 \\ h_2 & v_2 & w_2 \\ h_3 & v_3 & w_3 \end{bmatrix}
+&= h_1(v_2w_3 - v_3w_2) - h_2(v_1w_3 - v_3w_1) + h_3(v_1w_2 - v_2w_1)\\
+&= p\,h_1 + q\,h_2 + s\,h_3.
+\end{aligned}
+\end{equation}
+
+\medskip
+\emph{A criterion.} We show that this determinant is $0$ if and only if $\bm{h}$ is a
+linear combination of $\bm{v}$ and $\bm{w}$. If $\bm{h}$ is such a combination, the three
+columns are linearly dependent, and the determinant is $0$. Conversely, if the determinant
+is $0$, the columns are linearly dependent: there are numbers $\lambda_1$, $\lambda_2$,
+$\lambda_3$, not all $0$, with
+$\lambda_1\bm{h} + \lambda_2\bm{v} + \lambda_3\bm{w} = \bm{0}$. If $\lambda_1$ were $0$,
+then $\lambda_2\bm{v} + \lambda_3\bm{w} = \bm{0}$ with $\lambda_2$, $\lambda_3$ not both
+$0$, and $\bm{v}$, $\bm{w}$ would be linearly dependent. Hence $\lambda_1 \neq 0$, and
+$\bm{h} = -\frac{\lambda_2}{\lambda_1}\,\bm{v} - \frac{\lambda_3}{\lambda_1}\,\bm{w}$.
+
+\medskip
+(a) Two vectors do not span $\R^3$. So there is a vector $\bm{h}$ that is not a linear
+combination of $\bm{v}$ and $\bm{w}$. By the criterion, $p\,h_1 + q\,h_2 + s\,h_3 \neq 0$
+for this $\bm{h}$; therefore $p$, $q$, $s$ are not all $0$.
+
+\medskip
+(b) By Definition~\ref{def:plane}, the point $\pt{x}$ is in $\Pi$ if and only if the vector
+$\bm{h} = \pt{x} - \pt{a} = (x - a_1,\ y - a_2,\ z - a_3)$ is a linear combination of
+$\bm{v}$ and $\bm{w}$. By the criterion and~\eqref{eq:plane_det}, this is the
+equation~\eqref{eq:plane}.
+
+\medskip
+(c) By the definition of Section~\ref{sec:tangent}, the plane is vertical if and only if $(0,0,1)$ is parallel to $\Pi$, that is, if and
+only if $(0,0,1)$ is a linear combination of $\bm{v}$ and $\bm{w}$. By the criterion
+and~\eqref{eq:plane_det} with $\bm{h} = (0,0,1)$, this means
+$p \cdot 0 + q \cdot 0 + s \cdot 1 = s = 0$.
+\end{proof}
+
+\pagebreak
+\begin{example}[Three Planes]\label{ex:three_planes}
+We compute $p$, $q$, $s$ and the equation~\eqref{eq:plane} for three planes.
+\begin{itemize}
+\item \emph{The plane of Figure~\ref{fig:fB_planes} (right).} Here $\pt{a} = (0,0,0)$,
+$\bm{v} = (1,0,0)$ and $\bm{w} = \bigl(1,1,\frac12\bigr)$. Then
+$p = 0\cdot\frac12 - 0\cdot 1 = 0$, $q = 0\cdot 1 - 1\cdot\frac12 = -\frac12$ and
+$s = 1\cdot 1 - 0\cdot 1 = 1$. The equation is $-\frac{y}{2} + z = 0$, that is,
+$z = \frac{y}{2}$.
+\item \emph{The tangent plane.} Here $\pt{a} = G_0$, and the directions are
+$\bm{u}_1 = \bigl(1, 0, \pd{f}{x}(P)\bigr)$ and
+$\bm{u}_2 = \bigl(0, 1, \pd{f}{y}(P)\bigr)$. Then
+\[
+p = 0\cdot\pd{f}{y}(P) - \pd{f}{x}(P)\cdot 1 = -\pd{f}{x}(P), \qquad
+q = \pd{f}{x}(P)\cdot 0 - 1\cdot\pd{f}{y}(P) = -\pd{f}{y}(P),
+\]
+and $s = 1\cdot 1 - 0\cdot 0 = 1$. For $f(x,y) = x^2y^2$ and $G_0 = (1,2,4)$ the equation is
+$-8(x-1) - 4(y-2) + (z-4) = 0$, that is, $z = 8x + 4y - 12$, as in
+Section~\ref{sec:tangent}. Since $s = 1 \neq 0$, a tangent plane is never vertical.
+\item \emph{A vertical plane.} Let $\pt{a} = (1,0,0)$, $\bm{v} = (0,1,0)$ and
+$\bm{w} = (0,0,1)$. Then $p = 1\cdot 1 - 0\cdot 0 = 1$, $q = 0\cdot 0 - 0\cdot 1 = 0$ and
+$s = 0\cdot 0 - 1\cdot 0 = 0$. The equation is $x - 1 = 0$. The
+coordinate $z$ is not in this equation: the
+plane does not have the form $z = f(P) + A(x - x_0) + B(y - y_0)$.
+\end{itemize}
+\end{example}
+
+\subsection{From an Equation to Two Directions}
+
+\begin{proposition}[Every Such Equation Gives a Plane]\label{prop:equation_plane}
+Let $\pt{a} = (a_1,a_2,a_3)$ be a point, and let $p$, $q$, $s$ be numbers that are not all
+$0$. The set of the points $\pt{x} = (x,y,z)$ that satisfy~\eqref{eq:plane} is a plane
+through $\pt{a}$.
+\end{proposition}
+
+\begin{proof}
+In each case we give two linearly independent directions $\bm{v}$ and $\bm{w}$ such
+that~\eqref{eq:plane} holds if and only if
+$\pt{x} - \pt{a} = \alpha\,\bm{v} + \beta\,\bm{w}$ for some $\alpha, \beta \in \R$.
+
+\medskip
+\emph{Case $s \neq 0$.} Take $\bm{v} = \bigl(1, 0, -\frac{p}{s}\bigr)$ and
+$\bm{w} = \bigl(0, 1, -\frac{q}{s}\bigr)$. Then
+$\alpha\,\bm{v} + \beta\,\bm{w} = \bigl(\alpha,\ \beta,\ -\frac{p}{s}\,\alpha -
+\frac{q}{s}\,\beta\bigr)$. This is $\bm{0}$ only for $\alpha = \beta = 0$, so $\bm{v}$ and
+$\bm{w}$ are linearly independent. This vector is $\pt{x} - \pt{a}$ if and only if
+$\alpha = x - a_1$, $\beta = y - a_2$ and
+$z - a_3 = -\frac{p}{s}(x - a_1) - \frac{q}{s}(y - a_2)$; the last equation
+is~\eqref{eq:plane} divided by $s$.
+
+\medskip
+\emph{Case $s = 0$ and $q \neq 0$.} Take $\bm{v} = \bigl(1, -\frac{p}{q}, 0\bigr)$ and
+$\bm{w} = (0,0,1)$. Then
+$\alpha\,\bm{v} + \beta\,\bm{w} = \bigl(\alpha,\ -\frac{p}{q}\,\alpha,\ \beta\bigr)$, which is
+$\bm{0}$ only for $\alpha = \beta = 0$. This vector is $\pt{x} - \pt{a}$ if and only if
+$\alpha = x - a_1$, $\beta = z - a_3$ and $y - a_2 = -\frac{p}{q}(x - a_1)$; the last
+equation is~\eqref{eq:plane} divided by $q$.
+
+\medskip
+\emph{Case $s = q = 0$.} Then $p \neq 0$, and~\eqref{eq:plane} is $x = a_1$. Take
+$\bm{v} = (0,1,0)$ and $\bm{w} = (0,0,1)$, which are linearly independent. The vector
+$\alpha\,\bm{v} + \beta\,\bm{w} = (0,\alpha,\beta)$ is $\pt{x} - \pt{a}$ if and only if
+$x = a_1$, $\alpha = y - a_2$ and $\beta = z - a_3$.
+\end{proof}
+
+An equation $px + qy + sz = d$, with $p$, $q$, $s$ not all $0$, also gives a plane. Indeed,
+some point $\pt{a}$ satisfies this equation: for example, $\bigl(0,0,\frac{d}{s}\bigr)$ if
+$s \neq 0$. We subtract $pa_1 + qa_2 + sa_3 = d$ and obtain~\eqref{eq:plane}.
+
+\pagebreak
+\subsection{The Normal Vector}
+
+With $\bm{n} = (p,q,s)$, the equation~\eqref{eq:plane} is
+\[
+\bm{n}\cdot(\pt{x} - \pt{a}) = 0,
+\]
+and~\eqref{eq:plane_det} says that the determinant is $\bm{n}\cdot\bm{h}$. For
+$\bm{h} = \alpha\,\bm{v} + \beta\,\bm{w}$ the determinant is $0$. Therefore $\bm{n}$ is
+perpendicular to every vector parallel to $\Pi$ (Figure~\ref{fig:plane_normal}). We call
+$\bm{n}$ a \textbf{normal vector} of $\Pi$. The plane is vertical if and only if $s = 0$, that
+is, if and only if $\bm{n}$ is horizontal.
+
+\begin{figure}[H]
+\centering
+% orthographic view from the direction -55 degrees, 25 degrees above the horizontal
+\begin{tikzpicture}[x={(1.638cm,-0.485cm)}, y={(1.147cm,0.692cm)}, z={(0cm,1.813cm)}]
+    \draw[axis, gray] (0,0,0) -- (0,1.9,0);
+    \filldraw[fill=blue!12, fill opacity=0.75, draw=blue!50]
+        (-0.8,-0.9,-0.45) -- (1.9,-0.9,-0.45) -- (1.9,1.5,0.75) -- (-0.8,1.5,0.75) -- cycle;
+    \draw[axis, gray] (0,0,0) -- (0,0,1.75) node[slab, anchor=west, inner sep=2pt] {$z$};
+    \draw[axis, gray] (0,0,0) -- (2.4,0,0) node[slab, anchor=west, inner sep=2pt] {$x$};
+    \draw[thin] (0.16,0,0) -- (0.16,-0.0716,0.1431) -- (0,-0.0716,0.1431);
+    \draw[thin] (0.1067,0.1067,0.0533) -- (0.1067,0.0351,0.1964) -- (0,-0.0716,0.1431);
+    \draw[vect, red!75!black] (0,0,0) -- (1,0,0);
+    \draw[vect, teal!75!black] (0,0,0) -- (1,1,0.5);
+    \draw[vect, orange!90!black] (0,0,0) -- (0,-0.5,1);
+    \fill (0,0,0) circle (1.6pt);
+    \node[slab, anchor=north east, inner sep=3pt] at (0,0,0) {$\pt{a}$};
+    \node[slab, red!75!black, anchor=north, inner sep=5pt] at (0.8,0,0) {$\bm{v}$};
+    \node[slab, teal!75!black, anchor=north, inner sep=5pt] at (0.8,0.8,0.4) {$\bm{w}$};
+    \node[slab, orange!90!black, anchor=west, inner sep=4pt] at (0,-0.4,0.8) {$\bm{n}$};
+    \node[slab, gray!80!black, anchor=south, inner sep=3pt] at (0,1.9,0) {$y$};
+    \node[slab, blue!65!black, anchor=north east, inner sep=4pt] at (0.5,-0.9,-0.45)
+        {plane $z = \frac{y}{2}$};
+\end{tikzpicture}
+\hspace{1.4cm}
+\begin{tikzpicture}[x={(1.638cm,-0.485cm)}, y={(1.147cm,0.692cm)}, z={(0cm,1.813cm)}]
+    \draw[axis, gray] (0,0,0) -- (0,1.7,0);
+    \draw[axis, gray] (0,0,0) -- (0,0,1.75) node[slab, anchor=east, inner sep=2pt] {$z$};
+    \draw[thick, gray] (0,0,0) -- (1,0,0);
+    \filldraw[fill=blue!12, fill opacity=0.75, draw=blue!50]
+        (1,-0.9,-0.5) -- (1,1.5,-0.5) -- (1,1.5,1.35) -- (1,-0.9,1.35) -- cycle;
+    \draw[axis, gray] (1,0,0) -- (2.5,0,0) node[slab, anchor=west, inner sep=2pt] {$x$};
+    \draw[thin] (1,0.16,0) -- (1.16,0.16,0) -- (1.16,0,0);
+    \draw[thin] (1,0,0.16) -- (1.16,0,0.16) -- (1.16,0,0);
+    \draw[vect, red!75!black] (1,0,0) -- (1,1,0);
+    \draw[vect, teal!75!black] (1,0,0) -- (1,0,1);
+    \draw[vect, orange!90!black] (1,0,0) -- (2,0,0);
+    \fill (1,0,0) circle (1.6pt);
+    \node[slab, anchor=north east, inner sep=3pt] at (1,0,0) {$\pt{a}$};
+    \node[slab, red!75!black, anchor=south east, inner sep=2pt] at (1,0.8,0) {$\bm{v}$};
+    \node[slab, teal!75!black, anchor=east, inner sep=4pt] at (1,0,0.75) {$\bm{w}$};
+    \node[slab, orange!90!black, anchor=north, inner sep=5pt] at (1.75,0,0) {$\bm{n}$};
+    \node[slab, gray!80!black, anchor=south, inner sep=3pt] at (0,1.7,0) {$y$};
+    \node[slab, blue!65!black, anchor=north west, inner sep=4pt] at (1,-0.5,-0.5)
+        {plane $x = 1$};
+\end{tikzpicture}
+\caption{Two planes of Example~\ref{ex:three_planes}, each with the point $\pt{a}$, the
+directions $\bm{v}$ (red) and $\bm{w}$ (green), and the normal vector $\bm{n}$ (orange).
+Left: $\bm{n} = \bigl(0, -\frac12, 1\bigr)$ has the third entry $s = 1$; the plane is not
+vertical. Right: $\bm{n} = (1,0,0)$ is horizontal, $s = 0$, and the plane is vertical. The
+small squares mark right angles.}
+\label{fig:plane_normal}
+\end{figure}
+
+\paragraph{The equation is unique up to a factor.} Let
+$\bm{m}\cdot(\pt{x} - \pt{a}) = 0$, with $\bm{m} \neq \bm{0}$, be another equation of the
+same plane $\Pi$. The points $\pt{a} + \bm{v}$ and $\pt{a} + \bm{w}$ of $\Pi$ satisfy this
+equation; hence $\bm{m}\cdot\bm{v} = 0$ and $\bm{m}\cdot\bm{w} = 0$. This is a linear
+system for the three entries of $\bm{m}$. The matrix of this linear system has the two rows
+$\begin{bmatrix} v_1 & v_2 & v_3 \end{bmatrix}$ and
+$\begin{bmatrix} w_1 & w_2 & w_3 \end{bmatrix}$. These rows are linearly independent, so the
+rank is $2$, and the solutions form a space of dimension $3 - 2 = 1$. This space contains
+$\bm{n} \neq \bm{0}$; therefore $\bm{m} = \lambda\,\bm{n}$ for a number $\lambda$, and
+$\lambda \neq 0$ because $\bm{m} \neq \bm{0}$. Two equations of the same plane thus differ only
+by a non-zero factor.
+
+\begin{remark}[Cross Product and Wedge Product]
+The vector $\bm{n} = (v_2w_3 - v_3w_2,\ v_3w_1 - v_1w_3,\ v_1w_2 - v_2w_1)$ is called the
+\textbf{cross product} of $\bm{v}$ and $\bm{w}$ and is written $\bm{v} \times \bm{w}$. For
+the tangent plane,
+\[
+\bm{u}_1 \times \bm{u}_2 = \Bigl(-\pd{f}{x}(P),\ -\pd{f}{y}(P),\ 1\Bigr).
+\]
+This is the gradient at $G_0$ of the function $F(x,y,z) = z - f(x,y)$, which is $0$ on the
+graph of $f$ (compare Figure~\ref{fig:graph}).
+
+\medskip
+In $\R^n$ with $n > 3$, the vectors perpendicular to a plane form a space of dimension
+$n - 2 > 1$, and there is no normal vector that is unique up to a factor. The numbers
+$v_iw_j - v_jw_i$ with $i < j$ still exist: they are the coefficients of the
+\textbf{wedge product} $\bm{v} \wedge \bm{w}$, which represents the directions of the plane
+without a normal vector. We do not use it in these notes.
+\end{remark}
 
 \Needspace{7cm} % the references on one page
 \begin{thebibliography}{9}
