@@ -1824,13 +1824,19 @@ border of the graph are dashed below the plane. The vectors are drawn at a reduc
 \label{fig:fB_planes}
 \end{figure}
 
+\paragraph{Vectors parallel to a plane.} To say in general what a tangent plane is, we need
+a definition. A vector is \textbf{parallel} to a plane if it is the difference of two points
+of this plane. The vector $\bm{0}$ is thus parallel to every plane. For example, the
+vector $\bigl(1,1,\frac12\bigr)$ is parallel to the plane $z = \frac{y}{2}$: this vector is the difference of the points
+$\bigl(1,1,\frac12\bigr)$ and $(0,0,0)$ of this plane. But this vector is not parallel to the
+plane $z = 0$: two points of this plane both have the third coordinate $0$, so the third entry of
+their difference is $0$.
 
 \pagebreak
-\paragraph{What the tangent plane says about $f$.} The existence of a tangent plane
-is thus a property of $f$ at the point $P$. This property is the
-\textbf{differentiability} of $f$ at $P$. To state it, we call a vector
-\textbf{parallel} to a plane if it is the difference of two points of the plane; the
-vector $\bm{0}$ is parallel to every plane.
+\paragraph{What the tangent plane says about $f$.} We have seen that a graph may
+have no tangent plane. The existence of a tangent plane at $G_0$ is a property of $f$ at the
+point $P$. This property is the
+\textbf{differentiability} of $f$ at $P$.
 \begin{keyidea}[Differentiability at a Point, Seen on the Graph]\label{box:diff_graph}
 Let $P = (x_0, y_0)$ be a point of $U$, and let
 $G_0 = \bigl(x_0, y_0, f(x_0, y_0)\bigr)$ be the point of the graph of $f$ above $P$.
@@ -1879,10 +1885,28 @@ to the plane if and only if
 \[
 (f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1).
 \]
-The curve $(x_0 + t,\ y_0)$ at $t_1 = 0$ gives $A = \pd{f}{x}(P)$, and the curve
-$(x_0,\ y_0 + t)$ gives $B = \pd{f}{y}(P)$. The box therefore says: $f$ is
-differentiable at $P$ if and only if the chain rule holds at $P$ along \emph{every} such
-curve.
+
+\medskip
+If this holds for every curve, two particular curves give $A$ and $B$. Take first
+$\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$. This curve is in $U$ for $t$ near $0$,
+because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$, so the right-hand side is
+$A \cdot 1 + B \cdot 0 = A$. The left-hand side is
+\[
+(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0 + t,\ y_0) - f(x_0, y_0)}{t}
+= \pd{f}{x}(P),
+\]
+by the definition of the partial derivative. Hence $A = \pd{f}{x}(P)$.
+
+\medskip
+Then take $\bm{r}(t) = (x_0,\ y_0 + t)$, again with $t_1 = 0$. Now $x'(0) = 0$ and
+$y'(0) = 1$, so the right-hand side is $A \cdot 0 + B \cdot 1 = B$, and
+\[
+(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0,\ y_0 + t) - f(x_0, y_0)}{t}
+= \pd{f}{y}(P).
+\]
+Hence $B = \pd{f}{y}(P)$. With these values of $A$ and $B$, the condition is the chain
+rule at $P$. The box therefore says: $f$ is differentiable at $P$ if and only if the partial
+derivatives of $f$ exist at $P$ and the chain rule holds at $P$ along \emph{every} such curve.
 
 \pagebreak
 \paragraph{The word ``every'' is essential.} Take the function
