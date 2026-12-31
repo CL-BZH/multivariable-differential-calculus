@@ -1856,12 +1856,15 @@ $G_0 = \bigl(x_0, y_0, f(x_0, y_0)\bigr)$ be the point of the graph of $f$ above
 
 \smallskip
 $f$ is differentiable at $P$ if and only if there is a non-vertical plane
-through $G_0$ such that, for every curve $\bm{r}$ in $U$ that passes through $P$ and
-is differentiable there, the curve above $\bm{r}$ on the graph has a velocity at
-$G_0$, and this velocity is parallel to the plane.
+through $G_0$ with this property: for every curve $\bm{r} = (x, y)$ in $U$ and
+every time $t_1$ with $\bm{r}(t_1) = P$ at which $\bm{r}$ is differentiable, the curve above $\bm{r}$ on the graph has
+a velocity at $G_0$, and this velocity
+$\bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)$ is parallel to the plane.
 \end{keyidea}
 
-Let us check, in four steps, that the condition of the box is the chain rule.
+Here we show that there is such a plane if and only if the chain rule holds at $P$ along
+every such curve. Section~\ref{sec:total} gives the definition of ``differentiable'' and
+completes the proof of the box.
 
 \paragraph{The equation of a non-vertical plane.} A plane is \textbf{vertical} if the vector
 $(0,0,1)$ is parallel to this plane. Every plane through $G_0 = \bigl(x_0, y_0, f(P)\bigr)$
@@ -1916,9 +1919,9 @@ $c = (f \circ \bm{r})'(t_1)$: the velocity is parallel to the plane if and only 
 \]
 
 \pagebreak
-\paragraph{The numbers $A$ and $B$.} Suppose that
-$(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ for every such curve. Two particular
-curves then give $A$ and $B$. Take first
+\paragraph{If the plane exists, the chain rule holds.} Suppose that a plane has the property of
+the box. By the previous paragraph, $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ for every such curve. Two
+particular curves give $A$ and $B$. Take first
 $\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$. This curve is in $U$ for $t$ near $0$,
 because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$, so the right-hand side is
 $A \cdot 1 + B \cdot 0 = A$. The left-hand side is
@@ -1935,10 +1938,44 @@ $y'(0) = 1$, so the right-hand side is $A \cdot 0 + B \cdot 1 = B$, and
 (f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0,\ y_0 + t) - f(x_0, y_0)}{t}
 = \pd{f}{y}(P).
 \]
-Hence $B = \pd{f}{y}(P)$. With these values of $A$ and $B$, the condition is the chain
-rule at $P$. The box therefore says: $f$ is differentiable at $P$ if and only if the partial
-derivatives of $f$ exist at $P$ and the chain rule holds at $P$ along \emph{every} such curve.
+Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, and for every
+such curve
+\[
+(f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
+\]
+This is the chain rule at $P$. We also see that there is at most one such plane, because $A$
+and $B$ are determined by $f$.
 
+\paragraph{If the chain rule holds, the plane exists.} Conversely, suppose that the partial
+derivatives of $f$ exist at $P$, and that for every such curve $(f \circ \bm{r})'(t_1)$
+exists and is given by the chain rule. Take the plane
+\[
+z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0),
+\]
+that is, $A = \pd{f}{x}(P)$ and $B = \pd{f}{y}(P)$. This plane passes through $G_0$. This
+plane is not vertical: for $(a,b,c) = (0,0,1)$ we have $Aa + Bb = 0 \neq c$, so the vector
+$(0,0,1)$ is not parallel to the plane.
+
+\medskip
+Let $\bm{r}$ be such a
+curve. Since $x'(t_1)$, $y'(t_1)$ and $(f \circ \bm{r})'(t_1)$ exist, the curve above
+$\bm{r}$ has a velocity at $G_0$. By the chain rule its third entry is
+$A\,x'(t_1) + B\,y'(t_1)$; therefore the velocity is parallel to the plane.
+
+\paragraph{What is proved, and where.} Consider three statements about $f$ and $P$:
+\begin{enumerate}[label=(\roman*)]
+\item there is a plane with the property of the box;
+\item the partial derivatives of $f$ exist at $P$, and the chain rule holds at $P$ along
+every curve $\bm{r}$ in $U$, at every time $t_1$ with $\bm{r}(t_1) = P$ at which $\bm{r}$ is
+differentiable;
+\item $f$ is differentiable at $P$, as defined in Section~\ref{sec:total} with the remainder
+$f(P + \bm{h}) - f(P) - Df(P)\,\bm{h}$.
+\end{enumerate}
+We have just proved that (i) and (ii) are equivalent. Theorem~\ref{thm:chain_scalar} proves
+that (iii) implies (ii), and Proposition~\ref{prop:hadamard} proves that (ii) implies (iii).
+Hence (i) and (iii) are equivalent, which is the statement of the box.
+
+\pagebreak
 \paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
 Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
@@ -1963,6 +2000,11 @@ $\bigl(1, 2t, \frac12\bigr)$, and at $G_0$, for $t = 0$, the velocity is
 $\bigl(1, 0, \frac12\bigr)$. The third entry is not $0$, so this
 velocity is not parallel to the plane $z = 0$ (Figure~\ref{fig:every_curve}). Hence $\fD$
 is not differentiable at $(0,0)$.
+
+\medskip
+Note that the third entry of the velocity is the derivative of $\fD \circ \bm{r}$, not the
+value of the chain rule formula. Here the formula gives $0 \cdot 1 + 0 \cdot 0 = 0$, and the
+vector $(1,0,0)$ is parallel to the plane; but this vector is not the velocity of the curve.
 
 \begin{figure}[H]
 \centering
@@ -2004,9 +2046,6 @@ dashed where they are below the plane.}
 \label{fig:every_curve}
 \end{figure}
 
-Section~\ref{sec:total} defines differentiability in another way, with the remainder
-$f(P + \bm{h}) - f(P) - Df(P)\,\bm{h}$. Theorem~\ref{thm:chain_scalar} and
-Proposition~\ref{prop:hadamard} prove that the two descriptions are equivalent.
 
 \pagebreak
 \paragraph{The staircase on the tangent plane.} Let us lift the staircase from the
