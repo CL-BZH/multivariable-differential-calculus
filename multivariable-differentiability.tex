@@ -45,6 +45,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}{Corollary}[section]
 
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}[section]
@@ -1498,7 +1499,7 @@ $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
 This definition is for the $C^1$ functions of this section. For another function,
 $\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. The end of
 this section gives an example and says what we require of a tangent plane in general
-(box on page~\pageref{box:diff_graph}).
+(Definition~\ref{def:tangent_plane}).
 
 \begin{figure}[H]
 \centering
@@ -1846,28 +1847,75 @@ plane $z = 0$: two points of this plane both have the third coordinate $0$, so t
 their difference is $0$.
 
 \pagebreak
-\paragraph{What the tangent plane says about $f$.} We have seen that a graph may
-have no tangent plane. The existence of a tangent plane at $G_0$ is a property of $f$ at the
-point $P$. This property is the
-\textbf{differentiability} of $f$ at $P$.
-\begin{keyidea}[Differentiability at a Point, Seen on the Graph]\label{box:diff_graph}
+\paragraph{The general definition.} We can now define a tangent plane for any function $f$,
+of class $C^1$ or not.
+
+\begin{definition}[Tangent Plane]\label{def:tangent_plane}
 Let $P = (x_0, y_0)$ be a point of $U$, and let
 $G_0 = \bigl(x_0, y_0, f(x_0, y_0)\bigr)$ be the point of the graph of $f$ above $P$.
 
-\smallskip
-$f$ is differentiable at $P$ if and only if there is a non-vertical plane
-through $G_0$ with this property: for every curve $\bm{r} = (x, y)$ in $U$ and
-every time $t_1$ with $\bm{r}(t_1) = P$ at which $\bm{r}$ is differentiable, the curve above $\bm{r}$ on the graph has
-a velocity at $G_0$, and this velocity
-$\bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)$ is parallel to the plane.
-\end{keyidea}
+\medskip
+A plane is \textbf{vertical} if the vector $(0,0,1)$ is parallel to this plane.
 
-Here we show that there is such a plane if and only if the chain rule holds at $P$ along
-every such curve. Section~\ref{sec:total} gives the definition of ``differentiable'' and
-completes the proof of the box.
+\medskip
+A non-vertical plane through $G_0$ is \textbf{tangent} to the graph of $f$ at $G_0$ if, for
+every curve $\bm{r} = (x, y)$ in $U$ and every time $t_1$ with $\bm{r}(t_1) = P$ at which
+$\bm{r}$ is differentiable, the curve above $\bm{r}$ on the graph has a velocity at $G_0$,
+and this velocity
+\[
+\bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
+\]
+is parallel to the plane.
+\end{definition}
 
-\paragraph{The equation of a non-vertical plane.} A plane is \textbf{vertical} if the vector
-$(0,0,1)$ is parallel to this plane. Every plane through $G_0 = \bigl(x_0, y_0, f(P)\bigr)$
+\medskip
+If $f$ is of class $C^1$, the plane through $G_0$ with the directions
+\[
+\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
+\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr)
+\]
+is tangent in this sense. Indeed, let $\bm{r} = (x,y)$ be such a curve in $U$. The chain
+rule~\eqref{eq:chain2d} gives $(f \circ \bm{r})'(t_1)$, and the velocity at $G_0$ of the curve
+above $\bm{r}$ is
+\begin{align*}
+\bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
+&= \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)\\
+&= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
+\end{align*}
+This is a linear combination of $\bm{u}_1$ and $\bm{u}_2$, so the velocity is parallel to the
+plane. The plane is not vertical: the first two entries of
+$\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ are $\alpha$ and $\beta$. For $(0,0,1)$ we would need
+$\alpha = \beta = 0$, but then the vector is $\bm{0}$, not $(0,0,1)$.
+
+\medskip
+The graph of $\fB$ has no tangent plane at $(0,0,0)$. Indeed, the vectors parallel to a plane
+are the linear combinations of two directions, so a plane cannot be parallel to three linearly
+independent vectors. But the velocities $(1,0,0)$, $(0,1,0)$ and $\bigl(1,1,\frac12\bigr)$
+of three curves on this graph are linearly independent.
+
+\paragraph{The tangent plane and the chain rule.} Some graphs have a tangent plane at $G_0$,
+and others do not. The chain rule makes the difference.
+
+\begin{proposition}[The Tangent Plane and the Chain Rule]\label{prop:tangent_chain}
+Let $f\colon U \to \R$ be a function, and let $P$ and $G_0$ be as in
+Definition~\ref{def:tangent_plane}. The graph of $f$ has a tangent plane at $G_0$ if and only
+if the following two conditions hold:
+\begin{enumerate}[label=(\alph*)]
+\item the partial derivatives of $f$ exist at $P$;
+\item for every curve $\bm{r} = (x,y)$ in $U$ and every time $t_1$ with $\bm{r}(t_1) = P$ at
+which $\bm{r}$ is differentiable, the derivative $(f \circ \bm{r})'(t_1)$ exists and
+\[
+(f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
+\]
+\end{enumerate}
+There is then only one tangent plane at $G_0$:
+$z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0)$.
+\end{proposition}
+
+\pagebreak
+We prepare the proof in three steps.
+
+\paragraph{The equation of a non-vertical plane.} Every plane through $G_0 = \bigl(x_0, y_0, f(P)\bigr)$
 has an equation (Proposition~\ref{prop:plane_equation} in Appendix~\ref{sec:plane})
 \[
 p\,(x - x_0) + q\,(y - y_0) + s\,\bigl(z - f(P)\bigr) = 0,
@@ -1919,9 +1967,18 @@ $c = (f \circ \bm{r})'(t_1)$: the velocity is parallel to the plane if and only 
 \]
 
 \pagebreak
-\paragraph{If the plane exists, the chain rule holds.} Suppose that a plane has the property of
-the box. By the previous paragraph, $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ for every such curve. Two
-particular curves give $A$ and $B$. Take first
+\begin{proof}[Proof of Proposition~\ref{prop:tangent_chain}]
+\emph{If there is a tangent plane, (a) and (b) hold.} Suppose that the plane
+\[
+z = f(P) + A(x - x_0) + B(y - y_0)
+\]
+is tangent to the graph at $G_0$. By the third step above,
+\mbox{$(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$} for every curve $\bm{r}$ and every
+time $t_1$ as in (b).
+Two particular curves give $A$ and $B$.
+
+\medskip
+Take first
 $\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$. This curve is in $U$ for $t$ near $0$,
 because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$, so the right-hand side is
 $A \cdot 1 + B \cdot 0 = A$. The left-hand side is
@@ -1938,17 +1995,12 @@ $y'(0) = 1$, so the right-hand side is $A \cdot 0 + B \cdot 1 = B$, and
 (f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0,\ y_0 + t) - f(x_0, y_0)}{t}
 = \pd{f}{y}(P).
 \]
-Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, and for every
-such curve
-\[
-(f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
-\]
-This is the chain rule at $P$. We also see that there is at most one such plane, because $A$
-and $B$ are determined by $f$.
+Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, which is (a), and
+the formula $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ is (b). We also see that there
+is only one tangent plane at $G_0$, because $A$ and $B$ are determined by $f$.
 
-\paragraph{If the chain rule holds, the plane exists.} Conversely, suppose that the partial
-derivatives of $f$ exist at $P$, and that for every such curve $(f \circ \bm{r})'(t_1)$
-exists and is given by the chain rule. Take the plane
+\medskip
+\emph{If (a) and (b) hold, there is a tangent plane.} By (a) we can take the plane
 \[
 z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0),
 \]
@@ -1957,30 +2009,26 @@ plane is not vertical: for $(a,b,c) = (0,0,1)$ we have $Aa + Bb = 0 \neq c$, so 
 $(0,0,1)$ is not parallel to the plane.
 
 \medskip
-Let $\bm{r}$ be such a
-curve. Since $x'(t_1)$, $y'(t_1)$ and $(f \circ \bm{r})'(t_1)$ exist, the curve above
-$\bm{r}$ has a velocity at $G_0$. By the chain rule its third entry is
-$A\,x'(t_1) + B\,y'(t_1)$; therefore the velocity is parallel to the plane.
+Let $\bm{r}$ and $t_1$ be as in (b). Since $x'(t_1)$, $y'(t_1)$ and
+$(f \circ \bm{r})'(t_1)$ exist, the curve above $\bm{r}$ has a velocity at $G_0$. By (b) the
+third entry of this velocity is $A\,x'(t_1) + B\,y'(t_1)$; therefore, by the third step above,
+the velocity is parallel to the plane. Hence this plane is tangent to the graph at $G_0$.
+\end{proof}
 
-\paragraph{What is proved, and where.} Consider three statements about $f$ and $P$:
-\begin{enumerate}[label=(\roman*)]
-\item there is a plane with the property of the box;
-\item the partial derivatives of $f$ exist at $P$, and the chain rule holds at $P$ along
-every curve $\bm{r}$ in $U$, at every time $t_1$ with $\bm{r}(t_1) = P$ at which $\bm{r}$ is
-differentiable;
-\item $f$ is differentiable at $P$, as defined in Section~\ref{sec:total} with the remainder
-$f(P + \bm{h}) - f(P) - Df(P)\,\bm{h}$.
-\end{enumerate}
-We have just proved that (i) and (ii) are equivalent. Theorem~\ref{thm:chain_scalar} proves
-that (iii) implies (ii), and Proposition~\ref{prop:hadamard} proves that (ii) implies (iii).
-Hence (i) and (iii) are equivalent, which is the statement of the box.
+\begin{keyidea}[Towards Differentiability]\label{box:diff_graph}
+The existence of a tangent plane is the geometric meaning of the main notion of these notes:
+the \emph{differentiability} of $f$ at $P$. Section~\ref{sec:total} defines this notion for
+functions of $n$ variables, without curves and without graphs. Once the word is defined,
+Corollary~\ref{cor:tangent_diff} proves for two variables that $f$ is differentiable at $P$ if
+and only if the graph of $f$ has a tangent plane at $G_0$.
+\end{keyidea}
 
 \pagebreak
 \paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
 Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
 axes $\fD$ is $0$, so $A = \pd{\fD}{x}(0,0) = 0$ and $B = \pd{\fD}{y}(0,0) = 0$: the plane
-$z = 0$ is the only plane that can satisfy the condition of the box. A vector $(a,b,c)$ is
+$z = 0$ is the only plane that can be tangent to the graph at $G_0$. A vector $(a,b,c)$ is
 parallel to this plane if and only if $c = 0$.
 
 \medskip
@@ -1998,8 +2046,9 @@ and this is also true for $t = 0$. The curve above the parabola is thus
 $\bigl(t, t^2, \frac{t}{2}\bigr)$. Its velocity at time $t$ is
 $\bigl(1, 2t, \frac12\bigr)$, and at $G_0$, for $t = 0$, the velocity is
 $\bigl(1, 0, \frac12\bigr)$. The third entry is not $0$, so this
-velocity is not parallel to the plane $z = 0$ (Figure~\ref{fig:every_curve}). Hence $\fD$
-is not differentiable at $(0,0)$.
+velocity is not parallel to the plane $z = 0$ (Figure~\ref{fig:every_curve}). Hence the
+graph of $\fD$ has no tangent plane at $G_0$: the chain rule holds along every straight line, but
+not along the parabola.
 
 \medskip
 Note that the third entry of the velocity is the derivative of $\fD \circ \bm{r}$, not the
@@ -3337,6 +3386,62 @@ $t$ in an open interval $I$ containing $0$, to which we restrict $\bm{r}$.
 $\bm{r}\colon I \to U$. This contradicts the hypothesis; therefore $f$ is
 differentiable at $\pt{a}$.
 \end{proof}
+
+\pagebreak
+For two variables we can now go back to the graph, and prove what we announced at the end of
+Section~\ref{sec:tangent}.
+
+\begin{corollary}[Differentiability and the Tangent Plane]\label{cor:tangent_diff}
+Let $U \subseteq \R^2$ be open, let $f\colon U \to \R$, and let $P \in U$. The function $f$
+is differentiable at $P$ if and only if the graph of $f$ has a tangent plane at the point
+$G_0$ above $P$ (Definition~\ref{def:tangent_plane}).
+\end{corollary}
+
+\begin{proof}
+Suppose that $f$ is differentiable at $P$. Then the partial derivatives of $f$ exist at $P$
+(Proposition~\ref{prop:consequences}(b)), and by Theorem~\ref{thm:chain_scalar} the chain rule holds at $P$ along every curve in $U$, at
+every time at which the curve is at $P$ and is differentiable. These are the conditions (a)
+and (b) of Proposition~\ref{prop:tangent_chain}; therefore the graph has a tangent plane at
+$G_0$.
+
+Conversely, suppose that the graph has a tangent plane at $G_0$. By
+Proposition~\ref{prop:tangent_chain}, the partial derivatives of $f$ exist at $P$, and the
+chain rule holds at $P$ along every such curve, in particular along every $C^1$ curve through
+$P$. By Proposition~\ref{prop:hadamard}, $f$ is differentiable at $P$.
+\end{proof}
+
+\paragraph{Three descriptions of one property.} For a function $f$ of two variables, the
+following statements are thus equivalent:
+\begin{itemize}
+\item \emph{with the remainder:} $f$ is differentiable at $P$
+(Definition~\ref{def:diff_scalar});
+\item \emph{with curves:} the partial derivatives of $f$ exist at $P$, and the chain rule holds
+at $P$ along every curve in $U$, at every time at which the curve is at $P$ and is
+differentiable;
+\item \emph{with the graph:} the graph of $f$ has a tangent plane at $G_0$
+(Definition~\ref{def:tangent_plane}).
+\end{itemize}
+
+\paragraph{The same function seen in the three ways.} Take
+$\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, at $P = (0,0)$. Both partial derivatives
+are $0$ there, and $\fD(t,t^2) = \frac{t}{2}$. The parabola $y = x^2$ shows in each way that
+$\fD$ is not differentiable at $P$:
+\begin{itemize}
+\item \emph{with the remainder:} the only possible linear map is $L = 0$
+(Proposition~\ref{prop:consequences}(b)), so the remainder is $\fD(\bm{h})$. For
+$\bm{h} = (t,t^2)$ with $t > 0$,
+\[
+\frac{\abs{\fD(t,t^2)}}{\norm{\bm{h}}} = \frac{t/2}{\sqrt{t^2 + t^4}}
+= \frac{1}{2\sqrt{1+t^2}} \to \frac12 \neq 0 \qquad (t \to 0^+);
+\]
+\item \emph{with curves:} along $\bm{r}(t) = (t,t^2)$ we have
+$(\fD \circ \bm{r})'(0) = \frac12$, but the chain rule formula gives
+$0 \cdot 1 + 0 \cdot 0 = 0$;
+\item \emph{with the graph:} the velocity $\bigl(1,0,\frac12\bigr)$ is not parallel to the
+plane $z = 0$, the only plane that can be tangent (Figure~\ref{fig:every_curve}).
+\end{itemize}
+
+\pagebreak
 
 \subsection{The Affine Point of View}\label{sec:affine}
 
@@ -7330,7 +7435,7 @@ $\bm{v}$ and $\bm{w}$. By the criterion and~\eqref{eq:plane_det}, this is the
 equation~\eqref{eq:plane}.
 
 \medskip
-(c) By the definition of Section~\ref{sec:tangent}, the plane is vertical if and only if $(0,0,1)$ is parallel to $\Pi$, that is, if and
+(c) By Definition~\ref{def:tangent_plane}, the plane is vertical if and only if $(0,0,1)$ is parallel to $\Pi$, that is, if and
 only if $(0,0,1)$ is a linear combination of $\bm{v}$ and $\bm{w}$. By the criterion
 and~\eqref{eq:plane_det} with $\bm{h} = (0,0,1)$, this means
 $p \cdot 0 + q \cdot 0 + s \cdot 1 = s = 0$.
