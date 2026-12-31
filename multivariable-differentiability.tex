@@ -1908,8 +1908,10 @@ which $\bm{r}$ is differentiable, the derivative $(f \circ \bm{r})'(t_1)$ exists
 (f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
 \]
 \end{enumerate}
-There is then only one tangent plane at $G_0$:
-$z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0)$.
+If there is a tangent plane at $G_0$, it is unique, and its equation is
+\[
+z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0).
+\]
 \end{proposition}
 
 \pagebreak
@@ -1996,8 +1998,9 @@ $y'(0) = 1$, so the right-hand side is $A \cdot 0 + B \cdot 1 = B$, and
 = \pd{f}{y}(P).
 \]
 Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, which is (a), and
-the formula $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ is (b). We also see that there
-is only one tangent plane at $G_0$, because $A$ and $B$ are determined by $f$.
+the formula $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ is (b). This also proves
+the last sentence of the proposition: the numbers $A$ and $B$ of a tangent plane can only be
+$\pd{f}{x}(P)$ and $\pd{f}{y}(P)$, so there cannot be two different tangent planes at $G_0$.
 
 \medskip
 \emph{If (a) and (b) hold, there is a tangent plane.} By (a) we can take the plane
@@ -2014,6 +2017,13 @@ $(f \circ \bm{r})'(t_1)$ exist, the curve above $\bm{r}$ has a velocity at $G_0$
 third entry of this velocity is $A\,x'(t_1) + B\,y'(t_1)$; therefore, by the third step above,
 the velocity is parallel to the plane. Hence this plane is tangent to the graph at $G_0$.
 \end{proof}
+
+\paragraph{``The'' tangent plane, for every function.} For a $C^1$ function we already knew that
+the plane does not depend on the chosen curves (paragraph ``Why we say \emph{the} tangent
+plane''). Definition~\ref{def:tangent_plane} is for any function, so the question had to be
+asked again. The answer is the same: the graph of a function has either no tangent plane at
+$G_0$, or exactly one, and we can say \emph{the} tangent plane.
+
 
 \begin{keyidea}[Towards Differentiability]\label{box:diff_graph}
 The existence of a tangent plane is the geometric meaning of the main notion of these notes:
