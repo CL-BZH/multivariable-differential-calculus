@@ -1843,10 +1843,39 @@ $G_0$, and this velocity is parallel to the plane.
 \end{keyidea}
 
 Let us check that this is the chain rule. Let $z = f(P) + A(x - x_0) + B(y - y_0)$ be
-the plane, and let $\bm{r}(t_1) = P$. The curve above $\bm{r}$ has the velocity
-$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$. The difference of two points of
-the plane has the form $(a, b, Aa + Bb)$. The velocity is therefore parallel to the
-plane if and only if
+the plane. Which vectors are parallel to this plane? Take two
+points $(x_1, y_1, z_1)$ and $(x_2, y_2, z_2)$ of the plane. We subtract their equations;
+$f(P)$, $x_0$ and $y_0$ cancel, and
+\[
+z_2 - z_1 = A(x_2 - x_1) + B(y_2 - y_1).
+\]
+With $a = x_2 - x_1$ and $b = y_2 - y_1$, the difference of the two points is thus
+$(a, b, Aa + Bb)$.
+
+\medskip
+Conversely, let $a, b \in \R$, and let $M$ be the point
+\[
+M = G_0 + (a, b, Aa + Bb) = \bigl(x_0 + a,\ y_0 + b,\ f(P) + Aa + Bb\bigr).
+\]
+The point $M$ is in the plane. Indeed, for $x = x_0 + a$ and $y = y_0 + b$, the
+equation of the plane gives the height
+\[
+z = f(P) + A\bigl((x_0 + a) - x_0\bigr) + B\bigl((y_0 + b) - y_0\bigr)
+= f(P) + Aa + Bb,
+\]
+which is the third coordinate of $M$. The point $G_0$ is also in the plane, and
+$M - G_0 = (a, b, Aa + Bb)$. The vector $(a, b, Aa + Bb)$ is thus the difference of the two
+points $M$ and $G_0$ of the plane.
+
+\medskip
+Therefore a
+vector $(a, b, c)$ is parallel to the plane if and only if $c = Aa + Bb$.
+
+\medskip
+Now let $\bm{r}(t_1) = P$. The curve above $\bm{r}$ has at $G_0$ the velocity
+$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$. We apply this condition with
+$a = x'(t_1)$, $b = y'(t_1)$ and $c = (f \circ \bm{r})'(t_1)$: the velocity is parallel
+to the plane if and only if
 \[
 (f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1).
 \]
@@ -1855,19 +1884,31 @@ $(x_0,\ y_0 + t)$ gives $B = \pd{f}{y}(P)$. The box therefore says: $f$ is
 differentiable at $P$ if and only if the chain rule holds at $P$ along \emph{every} such
 curve.
 
-\medskip
-The word ``every'' is essential. Take the function
+\pagebreak
+\paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
-Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. On the two axes $\fD$ is $0$, so
-$A = \pd{\fD}{x}(0,0) = 0$ and $B = \pd{\fD}{y}(0,0) = 0$: the plane $z = 0$ is the only
-plane that can satisfy the condition of the box. We show in the counterexample that along
-every straight line $\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of
-$\fD \circ \bm{r}$ at $t = 0$ is $0$. The curves above these lines therefore have the
-velocities $(\alpha, \beta, 0)$ at $G_0 = (0,0,0)$: all these velocities are parallel to
-the plane $z = 0$. But for $t \neq 0$ we have $\fD(t,t^2) = \frac{t^5}{2t^4} = \frac{t}{2}$. The curve
-$\bigl(t, t^2, \frac{t}{2}\bigr)$ above the parabola $y = x^2$ has at $G_0$ the velocity
-$\bigl(1, 0, \frac12\bigr)$, which is not parallel to this plane
-(Figure~\ref{fig:every_curve}). Hence $\fD$ is not differentiable at $(0,0)$.
+Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
+axes $\fD$ is $0$, so $A = \pd{\fD}{x}(0,0) = 0$ and $B = \pd{\fD}{y}(0,0) = 0$: the plane
+$z = 0$ is the only plane that can satisfy the condition of the box. A vector $(a,b,c)$ is
+parallel to this plane if and only if $c = 0$.
+
+\medskip
+We show in the counterexample that along every straight line
+$\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of $\fD \circ \bm{r}$ at $t = 0$ is
+$0$. The curves above these lines therefore have the velocities $(\alpha, \beta, 0)$ at
+$G_0$: all these velocities are parallel to the plane $z = 0$.
+
+\medskip
+But take the parabola $y = x^2$, that is, the curve $\bm{r}(t) = (t, t^2)$. For $t \neq 0$,
+\[
+\fD(t,t^2) = \frac{t^3 \cdot t^2}{t^4 + (t^2)^2} = \frac{t^5}{2t^4} = \frac{t}{2},
+\]
+and this is also true for $t = 0$. The curve above the parabola is thus
+$\bigl(t, t^2, \frac{t}{2}\bigr)$. Its velocity at time $t$ is
+$\bigl(1, 2t, \frac12\bigr)$, and at $G_0$, for $t = 0$, the velocity is
+$\bigl(1, 0, \frac12\bigr)$. The third entry is not $0$, so this
+velocity is not parallel to the plane $z = 0$ (Figure~\ref{fig:every_curve}). Hence $\fD$
+is not differentiable at $(0,0)$.
 
 \begin{figure}[H]
 \centering
