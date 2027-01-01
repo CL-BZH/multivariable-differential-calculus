@@ -1564,6 +1564,17 @@ $\frac{\Delta y}{\Delta t} \to y'(t)$, by the definition of these two derivative
 the quotient $\frac{z(t+\Delta t) - z(t)}{\Delta t}$ has a limit, that is, $z$ is
 differentiable at $t$, and the limit is the right-hand side of~\eqref{eq:chain2d}.
 
+\begin{keyidea}[Proved: The Chain Rule for $C^1$ Functions]
+Let $f\colon U \to \R$ be of class $C^1$ on an open set $U \subseteq \R^2$, and let
+$\bm{r} = (x,y)$ be a curve in $U$. At every time $t$ at which $\bm{r}$ is differentiable, the
+function $z = f \circ \bm{r}$ is differentiable, and
+\[
+z'(t) = \pd{f}{x}\bigl(\bm{r}(t)\bigr)\,x'(t) + \pd{f}{y}\bigl(\bm{r}(t)\bigr)\,y'(t).
+\]
+This is what we accepted on page~\pageref{eq:chain2d}. For $C^1$ functions, we can now use it
+freely.
+\end{keyidea}
+
 \medskip
 This proof needs the continuity of the partial derivatives because it replaces
 slopes at other points by slopes at $P$. The chain rule itself does not need
@@ -2020,8 +2031,6 @@ and this is also true for $t = 0$. The point of the graph above $(ta, tb)$ is th
 \[
 \bigl(ta,\ tb,\ t\,\fB(a,b)\bigr) = t\,\bigl(a,\ b,\ \fB(a,b)\bigr).
 \]
-
-\pagebreak
 When $t$ varies, this point runs along a straight line through the origin; all these
 points are on the graph, so the whole line lies on the graph. Conversely, every point of
 the graph is on such a line: the point above $(a,b)$ is obtained for $t = 1$, and the
@@ -2041,7 +2050,7 @@ the $y$-axis.
 % the graph z = r cos^2(a) sin(a), 0 <= r <= 1, by sectors of 7.5 degrees, from back to
 % front; from this point of view the border has no loop, and the surface hides only the
 % circle for angles from 1 to 135 degrees and the line y = x of the xy-plane for x > 0
-\begin{tikzpicture}[x={(3.637cm,1.050cm)}, y={(-2.100cm,1.819cm)}, z={(0cm,4.365cm)}]
+\begin{tikzpicture}[x={(2.910cm,0.840cm)}, y={(-1.680cm,1.455cm)}, z={(0cm,3.492cm)}]
     \foreach \a in {67.5,75,60,82.5,52.5,90,45,37.5,97.5,30,22.5,15,105,7.5,0,352.5,112.5,345,337.5,120,330,127.5,322.5,135,315,142.5,307.5,150,300,157.5,165,292.5,172.5,180,187.5,285,195,202.5,210,277.5,217.5,225,270,232.5,262.5,240,255,247.5} {%
         \ifdim\a pt<180pt \def\shade{32}\def\tint{55}\else \def\shade{12}\def\tint{35}\fi
         \filldraw[fill=purple!\shade, fill opacity=0.8, draw=purple!\tint, line width=0.2pt, line join=round]
@@ -2069,9 +2078,9 @@ the $y$-axis.
     \node[slab, blue!70!black, anchor=east, inner sep=5pt] at (-0.45,-0.45,0) {$y = x$};
 \end{tikzpicture}
 \caption{The graph of $\fB$ (pink) above the disk $x^2 + y^2 \le 1$ of the $xy$-plane
-(gray boundary); the part below the $xy$-plane is paler. The graph is made of straight lines through the origin. One of
-them is $\bigl(t, t, \frac{t}{2}\bigr)$ (orange), above the line $y = x$ of the
-$xy$-plane (blue); for $t < 0$ its points are below the $xy$-plane. The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. Lines
+(gray boundary); the part below the $xy$-plane is paler. The line $\bigl(t, t, \frac{t}{2}\bigr)$ (orange)
+lies on the graph, above the line $y = x$ of the $xy$-plane (blue); its points with $t < 0$ are
+below the $xy$-plane. The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. Lines
 and the border of the graph are dashed below the
 $xy$-plane.}
 \label{fig:fB_graph}
