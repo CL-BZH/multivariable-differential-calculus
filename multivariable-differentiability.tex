@@ -131,7 +131,7 @@ Counterexamples}
 \begin{abstract}
 These notes develop the foundations of multivariable differential calculus.
 Starting from the geometric intuition of the two-variable chain rule---the
-dependency graph, the staircase in the domain, and the tangent plane---we
+dependency diagram, the staircase in the domain, and the tangent plane---we
 examine why the existence of partial derivatives alone does not guarantee
 differentiability. A graded sequence of counterexamples, together with
 proofs, settles which implications hold between continuous partial
@@ -173,8 +173,8 @@ is, on the operations that we define.
     \end{align*}
     \item In the \textbf{affine space} $\R^n$, the elements are \textbf{points},
     or positions. Points are set in sans-serif:
-    $\pt{a}, \pt{b}, \pt{p}, \pt{x}$; in plane figures they are also called
-    $P, Q, R$. A point plus a vector is a point, and the difference of two
+    $\pt{a}, \pt{b}, \pt{p}, \pt{x}$; in $\R^2$ and $\R^3$ some points are also called
+    by italic capitals, such as $P$, $Q$, $R$ and $G_0$. A point plus a vector is a point, and the difference of two
     points is a vector, again entry by entry:
     \begin{align*}
     \pt{a} + \bm{h} &= (a_1 + h_1, \dots, a_n + h_n),\\
@@ -513,8 +513,8 @@ the vector $\pt{x} - \ptzero$:
     \item $\bm{a}\cdot\pt{x}$ is short for
     $\bm{a}\cdot(\pt{x} - \ptzero) = a_1x_1 + \dots + a_nx_n$;
     \item $C\pt{x}$, with an $m \times n$ matrix $C$, is the product of $C$ and the
-    $n \times 1$ column of $\pt{x} - \ptzero$, that is, the column of the point
-    $\pt{x}$ in the standard frame;
+    column of the point $\pt{x}$ in the standard frame, which is the $n \times 1$ column of
+    the vector $\pt{x} - \ptzero$;
     \item $\norm{\pt{x}}$ is short for $\norm{\pt{x} - \ptzero}$, the distance
     between $\pt{x}$ and the origin (used mainly in Section~\ref{sec:banach}).
 \end{itemize}
@@ -529,8 +529,8 @@ $U \subseteq \R^n$. Its \textbf{partial derivative}
 \]
 is an ordinary derivative in the $j$-th coordinate, the others being fixed. The
 function $f$ is \textbf{of class $C^1$} (or \textbf{$C^1$}) if all its partial derivatives exist and are continuous on $U$;
-a map into $\R^m$ is $C^1$ if each of its $m$ components is $C^1$. A curve
-$\bm{r} = (r_1, \dots, r_n)$ on an open interval is differentiable at $t$ if
+a map into $\R^m$ is $C^1$ if each of its $m$ components is $C^1$. A \textbf{curve}
+in a set is a map $\bm{r} = (r_1, \dots, r_n)$ from an open interval into this set. It is differentiable at $t$ if
 every $r_j$ is, and then $\bm{r}'(t)$ is the vector with the entries $r_j'(t)$.
 
 In a limit $\lim_{s \to 0}$ the variable $s$ takes only values $s \neq 0$. For a
@@ -567,8 +567,8 @@ inequality, and convergence, continuity and compactness in $\R^n$. The optional
 Section~\ref{sec:banach} also quotes a few facts of functional analysis.
 
 \pagebreak % the recap on one page
-\paragraph{Recap.}\label{par:recap} The examples use the points $\pt{a} = (1,2)$ and
-$\pt{b} = (3,5)$, the vector $\bm{h} = (2,3)$ and the linear map
+\paragraph{Recap.}\label{par:recap} The examples of the table and of the box below use the
+points $\pt{a} = (1,2)$ and $\pt{b} = (3,5)$ (no longer those of the figures above), the vector $\bm{h} = (2,3)$ and the linear map
 $L(h_1,h_2) = 4h_1 + h_2$.
 \begin{center}
 \renewcommand{\arraystretch}{1.25}
@@ -626,7 +626,7 @@ $[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, size $2 
 \section{Geometric Intuition for the Multivariable Chain Rule}
 
 Let $f\colon U \to \R$ be a $C^1$ function on an open set $U \subseteq \R^2$,
-and let $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ be a differentiable curve in $U$
+and let $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ be a curve in $U$
 defined on an open interval $I \subseteq \R$. Consider the composite function
 \[
 z(t) = f\bigl(x(t), y(t)\bigr), \qquad t \in I.
@@ -638,8 +638,8 @@ Above the point $\bm{r}(t)$, the height of the graph is
 $z(t) = f\bigl(\bm{r}(t)\bigr)$. When $t$ varies, the point
 $\bigl(x(t), y(t), z(t)\bigr)$ draws a curve on the graph; the vertical
 projection of this point onto the $xy$-plane is $\bm{r}(t)$. The function $z$
-keeps only the heights: it is a function of the single variable $t$, and $z'(t)$
-is the slope of its graph.
+keeps only the heights: it is a function of $t$ alone, and $z'(t)$, if it exists, is the
+slope of the graph of $z$.
 
 \begin{figure}[H]
 \centering
@@ -759,17 +759,18 @@ $z$ (red), with its tangent line at $t_1$ (orange).}
 \label{fig:three_functions}
 \end{figure}
 
-Our goal is to understand why the derivative of $z$ is given by the
-multivariable chain rule
+\enlargethispage{\baselineskip}% the formula and its matrix form on one page
+Our goal is to understand the multivariable chain rule: at every time $t \in I$ at
+which the curve $\bm{r}$ is differentiable, the function $z$ is differentiable too, and
 \begin{equation}\label{eq:chain2d}
 z'(t) = \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
-      + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t),
+      + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t).
 \end{equation}
-which is often abbreviated to
+The formula is often abbreviated to
 $\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this short
 form one must remember that both partial derivatives are taken at the
-\emph{same} point $\bigl(x(t), y(t)\bigr)$. In \textbf{matrix form}, the formula
-is the product of a $1 \times 2$ matrix, the row of the slopes of $f$, which is
+\emph{same} point $\bigl(x(t), y(t)\bigr)$. In \textbf{matrix form}, this is
+the product of a $1 \times 2$ matrix, the row of the slopes of $f$, which is
 the matrix of the linear map $Df(x,y)$, and a $2 \times 1$ matrix, the column of
 the velocity of the curve:
 \[
@@ -779,7 +780,7 @@ Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
 [\bm{r}'(t)] = \begin{bmatrix} x'(t) \\ y'(t) \end{bmatrix}.
 \]
 
-Now fix a value $t_1 \in I$. The velocity $\bm{r}'(t_1)$ is a vector. In a
+Now fix a time $t_1 \in I$ at which $\bm{r}$ is differentiable. The velocity $\bm{r}'(t_1)$ is a vector. In a
 drawing we attach this vector to the point $\bm{r}(t_1)$; it is then tangent to
 the curve (Figure~\ref{fig:velocity}(a)). The curve on the graph of $f$ has at
 $t_1$ the velocity $\bigl(x'(t_1), y'(t_1), z'(t_1)\bigr)$: its horizontal part
@@ -897,7 +898,6 @@ in this plane.}
 \label{fig:velocity}
 \end{figure}
 
-\pagebreak
 \begin{keyidea}[To Remember: Two Moving Points, Two Velocities]
 \begin{itemize}
     \item In the plane, the point $\bm{r}(t) = \bigl(x(t),\, y(t)\bigr)$ has the velocity
@@ -940,7 +940,7 @@ $C^1$ in this section only because the elementary proof of
 Section~\ref{sec:staircase} uses the continuity of the partial derivatives. The
 proof of Theorem~\ref{thm:chain_scalar} does not use it.
 
-\pagebreak
+\Needspace{8cm}
 \subsection{The Dependency Diagram (Tracking Rates of Change)}
 
 A small change $\Delta t$ of the parameter $t$ acts on the output through two
@@ -965,14 +965,14 @@ channels, $x(t)$ and $y(t)$. Figure~\ref{fig:dependency} summarizes this flow.
     \draw[arr] (y) -- node[below right=-1pt, lab]
         {$\dfrac{\partial f}{\partial y}$} (f);
 \end{tikzpicture}
-\caption{Dependency graph of $z(t) = f\bigl(x(t), y(t)\bigr)$. Multiply the
+\caption{Dependency diagram of $z(t) = f\bigl(x(t), y(t)\bigr)$. Multiply the
 rates along each directed path from $t$ to $z$, then add the results of all
 paths. The rates $\frac{dx}{dt}$ and $\frac{dy}{dt}$ are taken at $t$, the rates
 $\pd{f}{x}$ and $\pd{f}{y}$ at the point $\bigl(x(t), y(t)\bigr)$.}
 \label{fig:dependency}
 \end{figure}
 
-\begin{keyidea}[Reading the Dependency Graph]
+\begin{keyidea}[Reading the Dependency Diagram]
 The two paths from $t$ to $z$ go through $x$ and through $y$. The rate
 $\frac{dz}{dt}$ is the sum of the contribution $\pd{f}{x}\frac{dx}{dt}$ of the
 $x$-channel and the contribution $\pd{f}{y}\frac{dy}{dt}$ of the $y$-channel.
@@ -999,7 +999,7 @@ A direct computation agrees: $z(t) = (t^2)^2(3t - 1)^2 = 9t^6 - 6t^5 + t^4$, so
 $z'(t) = 54t^5 - 30t^4 + 4t^3$ and $z'(1) = 54 - 30 + 4 = 28$.
 \end{example}
 
-\pagebreak % the staircase and its figure on one page
+\Needspace{8cm}
 \subsection{The Domain-Space Staircase and the Role of Continuous Partials}
 \label{sec:staircase}
 
@@ -1008,7 +1008,9 @@ decomposition in the $xy$-plane shows \emph{why} the two contributions add,
 and where the \textbf{continuity of the partial derivatives} is used in the
 elementary proof.
 
-Fix $t \in I$ and let $\Delta t \neq 0$ be small. The point moves along the
+Fix a time $t \in I$ at which the curve $\bm{r}$ is differentiable. About the other
+times we assume only that the curve is in $U$. Let $\Delta t \neq 0$ be small. The point
+moves along the
 curve from $P = \bigl(x(t), y(t)\bigr)$ to
 $R = \bigl(x(t+\Delta t), y(t+\Delta t)\bigr)$. Instead of going directly from
 $P$ to $R$, go through the corner $Q = \bigl(x(t+\Delta t), y(t)\bigr)$, as
@@ -1099,6 +1101,7 @@ tangent line.}
 \label{fig:staircase}
 \end{figure}
 
+\pagebreak % this sentence and its figure on one page
 Figure~\ref{fig:heights} shows what the staircase does to the values of $f$. The
 points of the graph of $f$ above $P$, $Q$ and $R$ have the heights $f(P)$, $f(Q)$
 and $f(R)$.
@@ -1107,7 +1110,7 @@ and $f(R)$.
 \centering
 % f = x^2 y^2 above P = (1,2), Q = (2.25,2), R = (2.25,3.5);
 % coordinates X = (x-1)/1.25, Y = (y-2)/1.5, Z = 0.14005(f-4)
-\begin{tikzpicture}[x={(2.5cm,-0.40cm)}, y={(1.95cm,1.05cm)}, z={(0cm,0.32cm)},
+\begin{tikzpicture}[x={(3.1cm,-0.50cm)}, y={(2.42cm,1.30cm)}, z={(0cm,0.40cm)},
     mesh/.style={thin, purple!35},
     declare function={
         cx(\u) = (\u*\u - 1)/1.25;
@@ -1183,7 +1186,7 @@ along $\bm{r}$ (black): $16.25 + 41.765625 = 58.015625$.}
 The set $U$ is open, so it contains an open disk centered at $P$. Every point of
 the two legs is at a distance of at most $\sqrt{\Delta x^2 + \Delta y^2}$ from
 $P$, and this number tends to $0$ as $\Delta t \to 0$, because the curve is
-continuous at $t$. Therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and
+differentiable, hence continuous, at $t$. Therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and
 both legs lie in this disk. Adding and subtracting $f(Q)$ gives the sum of
 Figure~\ref{fig:heights}:
 \[
@@ -1203,6 +1206,7 @@ slopes for an example. One may replace the other if the slopes $\pd{f}{y}$ at $Q
 $\Delta t \to 0$, that is, as the whole leg shrinks to $P$. The
 \textbf{continuity of the partial derivatives} at $P$ ensures this.
 
+\pagebreak % the slopes and their figure on one page
 To see the slopes we look at the graph of $f$, that is, at the set of points
 \[
 \{(x,y,f(x,y)) : (x,y) \in U\}
@@ -1221,8 +1225,8 @@ $\bm{r}(t) = (t^2, 3t-1)$, at $t = 1$. Here $P = (1,2)$,
 $Q = \bigl((1+\Delta t)^2, 2\bigr)$ and
 $R = \bigl((1+\Delta t)^2, 2 + 3\Delta t\bigr)$. The chain
 rule uses the slope of $f$ at $P$ in the direction of $y$: since
-$\pd{f}{y}(x,y) = 2x^2y$, this slope is $4$. On the second leg $x$ is fixed and $y$
-increases, so the slope is smallest at $Q$ and largest at $R$. For $\Delta t = 0.5$
+$\pd{f}{y}(x,y) = 2x^2y$, this slope is $4$. On the second leg $x$ is fixed. For $\Delta t > 0$, as in the figure,
+$y$ increases from $Q$ to $R$, so the slope is smallest at $Q$ and largest at $R$. For $\Delta t = 0.5$
 it is $20.25$ at $Q$ and $35.4375$ at $R$, far from $4$; for $\Delta t = 0.1$ it is
 $5.8564$ at $Q$ and $6.7349$ at $R$, closer to $4$. When $\Delta t \to 0$, the slopes
 $4(1+\Delta t)^4$ at $Q$ and $2(1+\Delta t)^4(2+3\Delta t)$ at $R$ both tend to $4$,
@@ -1416,14 +1420,16 @@ $\bigl(c_1, y(t)\bigr)$, the second at $\bigl(x(t+\Delta t), c_2\bigr)$.
 
 \medskip
 Let
-$\Delta t \to 0$. Since $x$ and $y$ are continuous at $t$, we have
+$\Delta t \to 0$. Since $x$ and $y$ are differentiable at $t$, they are continuous at $t$, and we have
 $x(t+\Delta t) \to x(t)$ and $y(t+\Delta t) \to y(t)$. The number $c_1$ lies
 between $x(t)$ and $x(t+\Delta t)$, and $c_2$ between $y(t)$ and
 $y(t+\Delta t)$; therefore $c_1 \to x(t)$ and $c_2 \to y(t)$. Both points
 of evaluation therefore converge to $P$. Because $\pd{f}{x}$ and $\pd{f}{y}$
 are \textbf{continuous at $P$}, their values converge to $\pd{f}{x}(P)$ and
 $\pd{f}{y}(P)$. Finally $\frac{\Delta x}{\Delta t} \to x'(t)$ and
-$\frac{\Delta y}{\Delta t} \to y'(t)$, which proves~\eqref{eq:chain2d}.
+$\frac{\Delta y}{\Delta t} \to y'(t)$, by the definition of these two derivatives. Therefore
+the quotient $\frac{z(t+\Delta t) - z(t)}{\Delta t}$ has a limit, that is, $z$ is
+differentiable at $t$, and the limit is the right-hand side of~\eqref{eq:chain2d}.
 
 \medskip
 This proof needs the continuity of the partial derivatives because it replaces
@@ -1433,8 +1439,8 @@ differentiability of $f$ at $P$ and nothing else about $f$.
 
 \medskip
 \begin{remark}[One continuous partial derivative is enough]\label{rem:one}
-The proof used less than announced: the partial derivatives exist near $P$ and
-are continuous at $P$, and the curve is differentiable at $t$. Even less is
+The proof used less than the hypothesis that $f$ is $C^1$: it used only that the
+partial derivatives exist near $P$ and are continuous at $P$. Even less is
 enough. The first leg starts at $P$ itself, so it does not need any continuity.
 Indeed, the function $\tau \mapsto f\bigl(x(\tau), y(t)\bigr)$ is a composite of
 two functions of one variable. By the one-variable chain rule, its derivative at
@@ -1477,7 +1483,8 @@ $\bm{v}_1 = \Delta x\,\bm{u}_1$ and $\bm{w} = \Delta y\,\bm{u}_2$.
 
 \paragraph{The equation of the plane.} The \textbf{tangent plane} at $G_0$ is the
 plane through $G_0$ with the directions $\bm{u}_1$ and $\bm{u}_2$
-(Figure~\ref{fig:tangent_vectors}). Its points are
+(Figure~\ref{fig:tangent_vectors}; Appendix~\ref{sec:plane} recalls what the plane through a
+point with two directions is). Its points are
 \[
 G_0 + \alpha\,\bm{u}_1 + \beta\,\bm{u}_2
 = \Bigl(x_0 + \alpha,\ y_0 + \beta,\
@@ -1497,8 +1504,8 @@ $\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$, and the equation is
 $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
 
 This definition is for the $C^1$ functions of this section. For another function,
-$\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. The end of
-this section gives an example and says what we require of a tangent plane in general
+$\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. Later in
+this section we give an example and say what we require of a tangent plane in general
 (Definition~\ref{def:tangent_plane}).
 
 \begin{figure}[H]
@@ -1545,10 +1552,10 @@ are the directions of the plane.}
 \end{figure}
 
 \paragraph{The other curves on the graph.} We used only two curves. What about the
-others? Take any differentiable curve on the graph,
-$t \mapsto \bigl(x(t), y(t), z(t)\bigr)$, that passes through $G_0$ at $t = t_1$. Then
-$\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is a differentiable curve in $U$ with
-$\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because the curve is on the
+others? Take any curve on the graph,
+$t \mapsto \bigl(x(t), y(t), z(t)\bigr)$, that passes through $G_0$ at $t = t_1$ and is
+differentiable at $t_1$. Then $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is a curve in $U$,
+differentiable at $t_1$, with $\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because the curve is on the
 graph. Since $f$ is $C^1$ in this section, the chain rule~\eqref{eq:chain2d} gives
 $z'(t_1)$, and the velocity at $G_0$ is
 \[
@@ -1574,15 +1581,15 @@ t\beta)\bigr)$, and by the formula above, with $t_1 = 0$, its velocity at $G_0$ 
 \]
 
 \paragraph{Why we say \emph{the} tangent plane.} We built the plane from two special
-curves. We now show that any two differentiable curves on the graph through $G_0$ give
-the same plane, if their velocities at $G_0$ are linearly independent.
+curves. We now show that any two curves on the graph that have velocities at $G_0$ give
+the same plane, if these two velocities are linearly independent.
 
 \medskip
 First, $\bm{u}_1$ and $\bm{u}_2$ are linearly independent: the first two entries of
 $\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ are $\alpha$ and $\beta$, so this vector is
 $\bm{0}$ only if $\alpha = \beta = 0$. The space spanned by $\bm{u}_1$ and $\bm{u}_2$
-therefore has dimension $2$. Now take the velocities of the two other curves. By the
-previous paragraph they belong to this space, and by hypothesis they are linearly
+therefore has dimension $2$. Now take the velocities of the two other curves. By
+the paragraph ``The other curves on the graph'', they belong to this space, and by hypothesis they are linearly
 independent. Two linearly independent vectors of a
 space of dimension $2$ form a basis of this space; therefore the two velocities span
 the same space as $\bm{u}_1$ and $\bm{u}_2$, and the plane through $G_0$ with these two
@@ -1591,7 +1598,7 @@ directions is the same plane (Figure~\ref{fig:the_plane}).
 \medskip
 The tangent plane thus depends only on the graph and on $G_0$, not on the chosen
 curves. Its points are the points $G_0 + \bm{v}$, where $\bm{v}$ is the velocity at
-$G_0$ of a differentiable curve on the graph.
+$G_0$ of a curve on the graph.
 
 \begin{figure}[H]
 \centering
@@ -1609,8 +1616,8 @@ $G_0$ of a differentiable curve on the graph.
         ({1+\x},{2+\x},{(1+\x)^2*(2+\x)^2});
     \draw[thick, dashed, purple!75!black] plot[domain=-0.5:0.47, samples=40]
         ({1-\x},{2+\x},{(1-\x)^2*(2+\x)^2});
-    \draw[vect, red!75!black] (1,2,4) -- (1.5,2,8);
-    \draw[vect, teal!75!black] (1,2,4) -- (1,2.5,6);
+    \draw[vect, red!75!black] (1,2,4) -- (1.4,2,7.2);
+    \draw[vect, teal!75!black] (1,2,4) -- (1,2.4,5.6);
     \draw[vect, orange!90!black] (1,2,4) -- (1.4,2.4,8.8);
     \draw[vect, orange!90!black] (1,2,4) -- (0.6,2.4,2.4);
     \fill (1,2,4) circle (1.8pt);
@@ -1623,7 +1630,7 @@ $G_0$ of a differentiable curve on the graph.
         {tangent plane};
 \end{tikzpicture}
 \caption{Curves on the graph of $f(x,y) = x^2y^2$ through $G_0 = (1,2,4)$ (purple,
-dashed where they are below the plane) and their velocities, drawn at a reduced scale.
+dashed where they are below the plane) and their velocities, drawn at $0.4$ of their length.
 The velocities $\bm{u}_1$ and $\bm{u}_2$, and those of the curves above two other lines
 through $P$ (orange), are all in one plane.}
 \label{fig:the_plane}
@@ -1846,6 +1853,11 @@ $\bigl(1,1,\frac12\bigr)$ and $(0,0,0)$ of this plane. But this vector is not pa
 plane $z = 0$: two points of this plane both have the third coordinate $0$, so the third entry of
 their difference is $0$.
 
+\medskip
+We shall use the following fact several times. The vectors parallel to a plane with the
+directions $\bm{v}$ and $\bm{w}$ are exactly the linear combinations of $\bm{v}$ and $\bm{w}$
+(the proof is in Appendix~\ref{sec:plane}, after Definition~\ref{def:plane}).
+
 \pagebreak
 \paragraph{The general definition.} We can now define a tangent plane for any function $f$,
 of class $C^1$ or not.
@@ -1874,8 +1886,9 @@ If $f$ is of class $C^1$, the plane through $G_0$ with the directions
 \bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
 \bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr)
 \]
-is tangent in this sense. Indeed, let $\bm{r} = (x,y)$ be such a curve in $U$. The chain
-rule~\eqref{eq:chain2d} gives $(f \circ \bm{r})'(t_1)$, and the velocity at $G_0$ of the curve
+is tangent in this sense. Indeed, let $\bm{r} = (x,y)$ be such a curve in $U$. It is
+differentiable at $t_1$; therefore the chain rule~\eqref{eq:chain2d} holds at the time $t_1$
+and gives $(f \circ \bm{r})'(t_1)$. The velocity at $G_0$ of the curve
 above $\bm{r}$ is
 \begin{align*}
 \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
@@ -1889,8 +1902,8 @@ $\alpha = \beta = 0$, but then the vector is $\bm{0}$, not $(0,0,1)$.
 
 \medskip
 The graph of $\fB$ has no tangent plane at $(0,0,0)$. Indeed, the vectors parallel to a plane
-are the linear combinations of two directions, so a plane cannot be parallel to three linearly
-independent vectors. But the velocities $(1,0,0)$, $(0,1,0)$ and $\bigl(1,1,\frac12\bigr)$
+are the linear combinations of two directions: they form a space of dimension $2$, which does
+not contain three linearly independent vectors. But the velocities $(1,0,0)$, $(0,1,0)$ and $\bigl(1,1,\frac12\bigr)$
 of three curves on this graph are linearly independent.
 
 \paragraph{The tangent plane and the chain rule.} Some graphs have a tangent plane at $G_0$,
@@ -1900,7 +1913,7 @@ and others do not. The chain rule makes the difference.
 Let $f\colon U \to \R$ be a function, and let $P$ and $G_0$ be as in
 Definition~\ref{def:tangent_plane}. The graph of $f$ has a tangent plane at $G_0$ if and only
 if the following two conditions hold:
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}[label=(\roman*)]
 \item the partial derivatives of $f$ exist at $P$;
 \item for every curve $\bm{r} = (x,y)$ in $U$ and every time $t_1$ with $\bm{r}(t_1) = P$ at
 which $\bm{r}$ is differentiable, the derivative $(f \circ \bm{r})'(t_1)$ exists and
@@ -1931,8 +1944,17 @@ z = f(P) + A(x - x_0) + B(y - y_0).
 \]
 Thus every non-vertical plane through $G_0$ has an equation of this form.
 
-\paragraph{Vectors parallel to such a plane.} Consider the plane
-\mbox{$z = f(P) + A(x - x_0) + B(y - y_0)$}. Take two points $(x_1, y_1, z_1)$ and
+\paragraph{Vectors parallel to such a plane.} Conversely, let $A$ and $B$ be any two
+numbers. The points $(x,y,z)$ with \mbox{$z = f(P) + A(x - x_0) + B(y - y_0)$} form a plane
+through $G_0$. Indeed, we can write this equation in the form
+\[
+-A\,(x - x_0) - B\,(y - y_0) + 1\cdot\bigl(z - f(P)\bigr) = 0,
+\]
+the coefficients $-A$, $-B$, $1$ are not all $0$, and every such equation is the equation of
+a plane through $G_0$ (Proposition~\ref{prop:equation_plane} in Appendix~\ref{sec:plane}).
+
+\medskip
+We now look for the vectors parallel to this plane. Take two points $(x_1, y_1, z_1)$ and
 $(x_2, y_2, z_2)$ of this plane. We subtract their equations; $f(P)$, $x_0$ and $y_0$
 cancel, and
 \[
@@ -1970,13 +1992,13 @@ $c = (f \circ \bm{r})'(t_1)$: the velocity is parallel to the plane if and only 
 
 \pagebreak
 \begin{proof}[Proof of Proposition~\ref{prop:tangent_chain}]
-\emph{If there is a tangent plane, (a) and (b) hold.} Suppose that the plane
+\emph{If there is a tangent plane, (i) and (ii) hold.} Suppose that the plane
 \[
 z = f(P) + A(x - x_0) + B(y - y_0)
 \]
 is tangent to the graph at $G_0$. By the third step above,
 \mbox{$(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$} for every curve $\bm{r}$ and every
-time $t_1$ as in (b).
+time $t_1$ as in (ii).
 Two particular curves give $A$ and $B$.
 
 \medskip
@@ -1997,23 +2019,23 @@ $y'(0) = 1$, so the right-hand side is $A \cdot 0 + B \cdot 1 = B$, and
 (f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0,\ y_0 + t) - f(x_0, y_0)}{t}
 = \pd{f}{y}(P).
 \]
-Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, which is (a), and
-the formula $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ is (b). This also proves
+Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, which is (i), and
+the formula $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ is (ii). This also proves
 the last sentence of the proposition: the numbers $A$ and $B$ of a tangent plane can only be
 $\pd{f}{x}(P)$ and $\pd{f}{y}(P)$, so there cannot be two different tangent planes at $G_0$.
 
 \medskip
-\emph{If (a) and (b) hold, there is a tangent plane.} By (a) we can take the plane
+\emph{If (i) and (ii) hold, there is a tangent plane.} By (i) we can take the plane
 \[
 z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0),
 \]
-that is, $A = \pd{f}{x}(P)$ and $B = \pd{f}{y}(P)$. This plane passes through $G_0$. This
-plane is not vertical: for $(a,b,c) = (0,0,1)$ we have $Aa + Bb = 0 \neq c$, so the vector
+that is, $A = \pd{f}{x}(P)$ and $B = \pd{f}{y}(P)$. By the second step above, this is the
+equation of a plane through $G_0$. This plane is not vertical: for $(a,b,c) = (0,0,1)$ we have $Aa + Bb = 0 \neq c$, so the vector
 $(0,0,1)$ is not parallel to the plane.
 
 \medskip
-Let $\bm{r}$ and $t_1$ be as in (b). Since $x'(t_1)$, $y'(t_1)$ and
-$(f \circ \bm{r})'(t_1)$ exist, the curve above $\bm{r}$ has a velocity at $G_0$. By (b) the
+Let $\bm{r}$ and $t_1$ be as in (ii). Since $x'(t_1)$, $y'(t_1)$ and
+$(f \circ \bm{r})'(t_1)$ exist, the curve above $\bm{r}$ has a velocity at $G_0$. By (ii) the
 third entry of this velocity is $A\,x'(t_1) + B\,y'(t_1)$; therefore, by the third step above,
 the velocity is parallel to the plane. Hence this plane is tangent to the graph at $G_0$.
 \end{proof}
@@ -2024,6 +2046,23 @@ plane''). Definition~\ref{def:tangent_plane} is for any function, so the questio
 asked again. The answer is the same: the graph of a function has either no tangent plane at
 $G_0$, or exactly one, and we can say \emph{the} tangent plane.
 
+\medskip
+\begin{remark}[Why a tangent plane is never vertical]\label{rem:not_vertical}
+In Definition~\ref{def:tangent_plane} we required that a tangent plane is not vertical. This
+excludes nothing. Indeed, suppose that a plane through $G_0$ is parallel to the velocity at
+$G_0$ of the curve above every curve $\bm{r}$ of the definition. For the two curves
+$\bm{r}(t) = (x_0 + t,\ y_0)$ and $\bm{r}(t) = (x_0,\ y_0 + t)$ these velocities are
+\[
+\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
+\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
+\]
+They are linearly independent and parallel to the plane; therefore they are two directions of
+the plane, and the vectors parallel to the plane are the linear combinations
+$\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$. Their first two entries are $\alpha$ and $\beta$. For
+$(0,0,1)$ we would need $\alpha = \beta = 0$, but then the vector is $\bm{0}$. Hence
+$(0,0,1)$ is not parallel to the plane: the plane is not vertical.
+\end{remark}
+
 
 \begin{keyidea}[Towards Differentiability]\label{box:diff_graph}
 The existence of a tangent plane is the geometric meaning of the main notion of these notes:
@@ -2033,7 +2072,7 @@ Corollary~\ref{cor:tangent_diff} proves for two variables that $f$ is differenti
 and only if the graph of $f$ has a tangent plane at $G_0$.
 \end{keyidea}
 
-\pagebreak
+\Needspace{5cm}
 \paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
 Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
@@ -2042,9 +2081,12 @@ $z = 0$ is the only plane that can be tangent to the graph at $G_0$. A vector $(
 parallel to this plane if and only if $c = 0$.
 
 \medskip
-We show in the counterexample that along every straight line
-$\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of $\fD \circ \bm{r}$ at $t = 0$ is
-$0$. The curves above these lines therefore have the velocities $(\alpha, \beta, 0)$ at
+Along every straight line $\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of
+$\fD \circ \bm{r}$ at $t = 0$ is $0$. Indeed, we show in the counterexample that the
+derivative is $0$ when the direction is a unit vector $\bm{u} = (u_1,u_2)$. If
+$(\alpha,\beta) \neq (0,0)$, we write $(\alpha,\beta) = c\,\bm{u}$ with
+$c = \sqrt{\alpha^2 + \beta^2}$; the derivative is then $c \cdot 0 = 0$. If
+$(\alpha,\beta) = (0,0)$, the curve is constant. The curves above these lines therefore have the velocities $(\alpha, \beta, 0)$ at
 $G_0$: all these velocities are parallel to the plane $z = 0$.
 
 \medskip
@@ -2107,7 +2149,8 @@ dashed where they are below the plane.}
 
 
 \pagebreak
-\paragraph{The staircase on the tangent plane.} Let us lift the staircase from the
+\paragraph{The staircase on the tangent plane.} Let $f$ be again of class $C^1$, as at the
+beginning of this section. Let us lift the staircase from the
 $xy$-plane to the tangent plane. Let $Q$ and $R$ be the corner and the end of the staircase for the displacement
 $\bm{h} = (\Delta x, \Delta y)$. The plane then rises by
 \[
@@ -2138,7 +2181,7 @@ vertical plane through $P$, $R$ and $G_0$ shows both rises
     \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
         (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
     \draw[axis] (0,0,0) -- (5.0,0,0) node[right] {$x$};
-    \draw[axis] (0,0,0) -- (0,3.0,0) node[above right] {$y$};
+    \draw[axis] (0,0,0) -- (0,2.45,0) node[above left=-2pt] {$y$};
     \draw[axis] (0,0,0) -- (0,0,5.0) node[above] {$z$};
     % tangent plane patch: z = 2.5 + 0.30(x-1) + 0.45(y-1)
     \filldraw[fill=blue!10, fill opacity=0.65, draw=blue!55!black, thick]
@@ -2365,7 +2408,7 @@ $\fA(r\cos\theta, r\sin\theta) = \cos\theta\sin\theta
 = \frac{1}{2}\sin 2\theta$ for $r > 0$: the value depends on the direction
 $\theta$ only, and every value of $\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$ is
 taken arbitrarily close to the origin (Figure~\ref{fig:fA}, left).
-\item \textbf{The chain rule fails.} Along the smooth curve
+\item \textbf{The chain rule fails.} Along the $C^1$ curve
 $x(t) = t$, $y(t) = t$, the formula~\eqref{eq:chain2d} would give at $t = 0$
 \[
 \pd{\fA}{x}(0,0)\,x'(0) + \pd{\fA}{y}(0,0)\,y'(0) = 0\cdot 1 + 0\cdot 1 = 0,
@@ -2677,7 +2720,7 @@ all the way to the origin. A line $y = mx$ with $m \neq 0$ crosses the parabola
 at $x = m$, where it meets the ridge, and then leaves it: as
 $x \to 0$, $\fC(x, mx) = mx/(x^2 + m^2) \to 0$
 (Figure~\ref{fig:fC}). The smaller $\abs{m}$ is, the closer to the origin this
-descent takes place. The chain rule fails too: along the smooth curve
+descent takes place. The chain rule fails too: along the $C^1$ curve
 $\bm{r}(t) = (t,t^2)$, the function $z(t) = \fC(t,t^2)$ is $\frac12$ for
 $t \neq 0$ and $z(0) = 0$, so $z'(0)$ does not exist.
 \begin{figure}[H]
@@ -2757,7 +2800,7 @@ $t \neq 0$,
 \]
 In particular both partial derivatives are $0$, so the chain rule would give
 the derivative $0$ along every differentiable curve through the origin. Yet
-along the smooth curve $\bm{r}(t) = (t, t^2)$,
+along the $C^1$ curve $\bm{r}(t) = (t, t^2)$,
 \[
 z(t) = \fD(t,t^2) = \frac{t^5}{2t^4} = \frac{1}{2}\,t \qquad (t \neq 0),
 \]
@@ -3398,8 +3441,8 @@ differentiable at $\pt{a}$.
 \end{proof}
 
 \pagebreak
-For two variables we can now go back to the graph, and prove what we announced at the end of
-Section~\ref{sec:tangent}.
+For two variables we can now go back to the graph, and prove what we announced in
+Section~\ref{sec:tangent} (box ``Towards Differentiability'', page~\pageref{box:diff_graph}).
 
 \begin{corollary}[Differentiability and the Tangent Plane]\label{cor:tangent_diff}
 Let $U \subseteq \R^2$ be open, let $f\colon U \to \R$, and let $P \in U$. The function $f$
@@ -3410,8 +3453,8 @@ $G_0$ above $P$ (Definition~\ref{def:tangent_plane}).
 \begin{proof}
 Suppose that $f$ is differentiable at $P$. Then the partial derivatives of $f$ exist at $P$
 (Proposition~\ref{prop:consequences}(b)), and by Theorem~\ref{thm:chain_scalar} the chain rule holds at $P$ along every curve in $U$, at
-every time at which the curve is at $P$ and is differentiable. These are the conditions (a)
-and (b) of Proposition~\ref{prop:tangent_chain}; therefore the graph has a tangent plane at
+every time at which the curve is at $P$ and is differentiable. These are the conditions (i)
+and (ii) of Proposition~\ref{prop:tangent_chain}; therefore the graph has a tangent plane at
 $G_0$.
 
 Conversely, suppose that the graph has a tangent plane at $G_0$. By
@@ -3468,9 +3511,9 @@ S(\pt{p} + \bm{h}) = S(\pt{p}) + L(\bm{h})
 \qquad\text{for all points } \pt{p} \text{ and all displacements } \bm{h}.
 \]
 For example, let $S(\pt{x}) = C\pt{x} + \bm{d}$ with an $m \times n$ matrix $C$
-and an $m \times 1$ column $\bm{d}$. In this formula $\pt{x}$ and $S(\pt{x})$
-stand for the columns of these points in the standard frames. Since the column
-of $\ptzero$ is zero, $\bm{d}$ is the column of the point $S(\ptzero)$. We have
+and a vector $\bm{d} \in \R^m$. In this formula $\pt{x}$, $\bm{d}$ and $S(\pt{x})$
+stand for their $n \times 1$ and $m \times 1$ columns in the standard frames. Since the column
+of $\ptzero$ is zero, $\bm{d}$ and the point $S(\ptzero)$ have the same column. We have
 $S(\pt{p} + \bm{h}) = C\pt{p} + C\bm{h} + \bm{d} = S(\pt{p}) + C\bm{h}$;
 therefore $S$ is affine, and its linear part is $\bm{h} \mapsto C\bm{h}$.
 
@@ -5700,7 +5743,7 @@ only candidates; therefore the maximum is $5$ and the minimum is $-5$
 (Figure~\ref{fig:lagrange}, left).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=0.66]
     \draw[axis] (-3.1,0) -- (3.9,0) node[right] {$x$};
@@ -5759,6 +5802,37 @@ curve at the tip without being tangent to it; there $\grad f = (1,0)$
 \label{fig:lagrange}
 \end{figure}
 
+\Needspace{8cm} % no page break inside this box
+\begin{warningbox}[The Full-Rank Condition Cannot Be Dropped]
+When $\rank D\bm{F}(\pt{c}) < m$, the Implicit Function Theorem does not apply,
+and multipliers can fail to exist. Minimize $f(x,y) = x$ on the curve
+$F(x,y) = y^2 - x^3 = 0$ (Figure~\ref{fig:lagrange}, right). On this curve
+$x^3 = y^2 \ge 0$, so $x \ge 0$, and the global minimum $0$ is attained at the
+tip $(0,0)$. There $\grad f(0,0) = (1,0)$, while
+$\grad F(x,y) = (-3x^2, 2y)$ gives $\grad F(0,0) = (0,0)$. No
+$\lambda \in \R$ satisfies $(1,0) = \lambda(0,0)$.
+
+The figure shows what goes wrong. On the circle, the level line of an extremum
+is tangent to the constraint curve. The cusp is the curve $(\tau^2, \tau^3)$;
+the chord from the tip to this point has the direction $(1, \tau)$, which tends
+to $(1,0)$ as $\tau \to 0$. Hence the cusp leaves the tip along the $x$-axis,
+perpendicular to the level line $x = 0$. Both branches leave in the \emph{same}
+direction, in which $f$ increases, so the tip is a minimum although $\grad f$ is
+not perpendicular to the curve.
+
+In practice, the points of $S$ where the rank is less than $m$ must be examined
+separately.
+\end{warningbox}
+
+\begin{warningbox}[The Condition Is Necessary, Not Sufficient]
+A solution of~\eqref{eq:lagrange} need not be an extremum. For $f(x,y) = x^3$ on
+the line $F(x,y) = y = 0$, we have $\grad f(0,0) = \bm{0} = 0\cdot\grad F(0,0)$,
+so $\lambda = 0$ is a multiplier at $(0,0)$. But on this line $f(x,0) = x^3$ is
+negative for $x < 0$ and positive for $x > 0$; hence $(0,0)$ is not a local
+extremum.
+\end{warningbox}
+
+\Needspace{12cm}
 \begin{example}[Two constraints in $\R^3$]\label{ex:two_constraints}
 Find the extrema of $f(x, y_1, y_2) = x$ on the circle in which the sphere and
 the plane of Example~\ref{ex:system} meet:
@@ -5793,7 +5867,7 @@ two gradients span the plane through $\pt{c}$ perpendicular to the circle, and
 $\grad f(\pt{c})$ lies in this plane (Figure~\ref{fig:two_constraints}).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \centering
 % orthographic view of R^3; circle: (2,2,2) + sqrt2 (cos s m + sin s t),
 % m = (2,-1,-1)/sqrt6, t = (0,1,-1)/sqrt2; c = (3.1547,1.4226,1.4226)
@@ -5834,36 +5908,6 @@ blue) span the plane perpendicular to $S$ (green). The gradient $\grad f$ (red)
 lies in this plane. The other dot is the minimum point.}
 \label{fig:two_constraints}
 \end{figure}
-
-\Needspace{8cm} % no page break inside this box
-\begin{warningbox}[The Full-Rank Condition Cannot Be Dropped]
-When $\rank D\bm{F}(\pt{c}) < m$, the Implicit Function Theorem does not apply,
-and multipliers can fail to exist. Minimize $f(x,y) = x$ on the curve
-$F(x,y) = y^2 - x^3 = 0$ (Figure~\ref{fig:lagrange}, right). On this curve
-$x^3 = y^2 \ge 0$, so $x \ge 0$, and the global minimum $0$ is attained at the
-tip $(0,0)$. There $\grad f(0,0) = (1,0)$, while
-$\grad F(x,y) = (-3x^2, 2y)$ gives $\grad F(0,0) = (0,0)$. No
-$\lambda \in \R$ satisfies $(1,0) = \lambda(0,0)$.
-
-The figure shows what goes wrong. On the circle, the level line of an extremum
-is tangent to the constraint curve. The cusp is the curve $(\tau^2, \tau^3)$;
-the chord from the tip to this point has the direction $(1, \tau)$, which tends
-to $(1,0)$ as $\tau \to 0$. Hence the cusp leaves the tip along the $x$-axis,
-perpendicular to the level line $x = 0$. Both branches leave in the \emph{same}
-direction, in which $f$ increases, so the tip is a minimum although $\grad f$ is
-not perpendicular to the curve.
-
-In practice, the points of $S$ where the rank is less than $m$ must be examined
-separately.
-\end{warningbox}
-
-\begin{warningbox}[The Condition Is Necessary, Not Sufficient]
-A solution of~\eqref{eq:lagrange} need not be an extremum. For $f(x,y) = x^3$ on
-the line $F(x,y) = y = 0$, we have $\grad f(0,0) = \bm{0} = 0\cdot\grad F(0,0)$,
-so $\lambda = 0$ is a multiplier at $(0,0)$. But on this line $f(x,0) = x^3$ is
-negative for $x < 0$ and positive for $x > 0$; hence $(0,0)$ is not a local
-extremum.
-\end{warningbox}
 
 \subsection{Multipliers as Sensitivities}\label{sec:sensitivity}
 
@@ -5918,18 +5962,6 @@ The $i$-th entry of this equality is
 $\pd{\nu}{b_i}(\pt{b}_0) = \lambda_i$.
 \end{proof}
 
-\begin{keyidea}[The Economic Reading: A Shadow Price]
-Let $f$ be a revenue to be maximized, and let $F(\pt{p}) = b$ say that the
-available quantity $b$ of a resource is used up. Under the hypotheses of
-Proposition~\ref{prop:sensitivity}, a small additional quantity $\Delta b$
-changes the best revenue by about $\lambda\,\Delta b$. The multiplier $\lambda$
-is thus a revenue per unit of the resource, called the \textbf{shadow price} of
-the resource. If $\lambda > 0$, a small additional quantity is worth buying as
-long as its price per unit is less than $\lambda$. If $\lambda < 0$, a small
-additional quantity lowers the best revenue, because the equation
-$F(\pt{p}) = b$ does not allow us to leave a part of the resource unused.
-\end{keyidea}
-
 \begin{example}[The linear function on a circle of variable radius]
 \label{ex:sensitivity}
 Maximize $f(x,y) = x + 2y$ on $x^2 + y^2 = b$ with $b > 0$; for $b = 5$ this is
@@ -5951,7 +5983,7 @@ $\nu(5.1) \approx 5 + \frac12\cdot 0.1 = 5.05$; the exact value is
 $\sqrt{25.5} \approx 5.0498$ (Figure~\ref{fig:sensitivity}, left).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[x=0.72cm, y=0.62cm]
     \draw[axis] (-0.3,0) -- (9,0) node[right] {$b$};
@@ -6003,6 +6035,18 @@ Theorem~\ref{thm:lagrange} and of Proposition~\ref{prop:sensitivity} fail
 together: there is no multiplier at the cusp, and the optimal value has no
 finite rate of change.
 \end{warningbox}
+
+\begin{keyidea}[The Economic Reading: A Shadow Price]
+Let $f$ be a revenue to be maximized, and let $F(\pt{p}) = b$ say that the
+available quantity $b$ of a resource is used up. Under the hypotheses of
+Proposition~\ref{prop:sensitivity}, a small additional quantity $\Delta b$
+changes the best revenue by about $\lambda\,\Delta b$. The multiplier $\lambda$
+is thus a revenue per unit of the resource, called the \textbf{shadow price} of
+the resource. If $\lambda > 0$, a small additional quantity is worth buying as
+long as its price per unit is less than $\lambda$. If $\lambda < 0$, a small
+additional quantity lowers the best revenue, because the equation
+$F(\pt{p}) = b$ does not allow us to leave a part of the resource unused.
+\end{keyidea}
 
 \begin{remark}[Checking hypothesis (i)]
 How can hypothesis (i) of Proposition~\ref{prop:sensitivity} be checked? If $f$
@@ -6158,18 +6202,7 @@ $\grad f(\pt{c})$ with respect to linearly independent vectors; hence they are
 unique.
 \end{proof}
 
-\Needspace{4.2cm} % no page break inside this box
-\begin{keyidea}[Why an Inequality Multiplier Has a Sign]
-On an equality constraint one may not leave the level $F_j = 0$ on either side,
-so $\lambda_j$ can have both signs. An inequality may be left toward
-$G_i < 0$. At a minimum, moving inward must not decrease $f$. With one active
-constraint $G \le 0$ and no equation, $\grad f(\pt{c}) = -\mu\grad G(\pt{c})$.
-If $\mu > 0$, the direction $-\grad f(\pt{c}) = \mu\grad G(\pt{c})$, in which
-$f$ decreases fastest, points out of the feasible set; if $\mu = 0$, then
-$\grad f(\pt{c}) = \bm{0}$.
-For a \emph{maximum} of $f$, apply Theorem~\ref{thm:kkt} to $-f$.
-\end{keyidea}
-
+\Needspace{12cm}
 \begin{example}[The point of a disk closest to a given point]\label{ex:kkt}
 On the disk $G(x,y) = x^2 + y^2 - 5 \le 0$, minimize the squared distance to
 $(2,4)$, that is $f(x,y) = (x-2)^2 + (y-4)^2$. The disk is compact and $f$ is
@@ -6197,7 +6230,7 @@ $\grad f(1,1) = \bm{0}$ as for a minimum without constraint
 (Figure~\ref{fig:kkt}, right).
 \end{example}
 
-\begin{figure}[ht]
+\begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=0.72]
     \fill[blue!8] (0,0) circle (2.23607);
@@ -6244,6 +6277,18 @@ Right: the given point $(1,1)$ lies in the disk; the constraint is inactive and
 $\grad f = \bm{0}$ at the minimum.}
 \label{fig:kkt}
 \end{figure}
+
+\Needspace{4.2cm} % no page break inside this box
+\begin{keyidea}[Why an Inequality Multiplier Has a Sign]
+On an equality constraint one may not leave the level $F_j = 0$ on either side,
+so $\lambda_j$ can have both signs. An inequality may be left toward
+$G_i < 0$. At a minimum, moving inward must not decrease $f$. With one active
+constraint $G \le 0$ and no equation, $\grad f(\pt{c}) = -\mu\grad G(\pt{c})$.
+If $\mu > 0$, the direction $-\grad f(\pt{c}) = \mu\grad G(\pt{c})$, in which
+$f$ decreases fastest, points out of the feasible set; if $\mu = 0$, then
+$\grad f(\pt{c}) = \bm{0}$.
+For a \emph{maximum} of $f$, apply Theorem~\ref{thm:kkt} to $-f$.
+\end{keyidea}
 
 \begin{example}[The multiplier of the disk as a sensitivity]
 \label{ex:kkt_sensitivity}
@@ -6755,7 +6800,7 @@ component): this is what the compactness of the unit sphere gives.}
 
 The sufficient condition of Theorem~\ref{thm:c1_implies_diff} has a counterpart.
 Its proof cannot use partial derivatives. It uses the
-\textbf{Hahn--Banach theorem} in this form: for every $\bm{y} \in Y$ there is a
+\textbf{Hahn--Banach theorem} in this form: for every Banach space $Y$ and every $\bm{y} \in Y$ there is a
 bounded linear map $y^*\colon Y \to \R$ with $\norm{y^*}_{\op} \leq 1$ and
 $y^*(\bm{y}) = \norm{\bm{y}}$. We quote this theorem without proof; see
 \cite[6.72]{axler} or \cite[Theorem~5.9-3]{ciarlet} for $\bm{y} \neq \bm{0}$;
@@ -7004,7 +7049,7 @@ tears: this is what the word ``surface'' means for two variables;
 vector space. This gives its dimension.
 \end{enumerate}
 The last step uses Sections~\ref{sec:total} and~\ref{sec:vector}, and at the end
-also Section~\ref{sec:lagrange}.
+also the Implicit Function Theorem (Theorem~\ref{thm:implicit_fn}).
 
 \subsection{Every Map Has a Graph}
 
@@ -7068,7 +7113,8 @@ continuous: for points $\pt{x}_k$ and $\pt{x}$ of $U$, we have
 $\bm{G}(\pt{x}_k) \to \bm{G}(\pt{x})$ if and only if $\pt{x}_k \to \pt{x}$. The
 graph is then a bent copy of $U$, neither
 torn nor glued. For $n = 2$ we call it a \textbf{surface}, for $n = 1$ and an
-interval $U$ a \textbf{curve}.
+interval $U$ a \textbf{curve}. (Here the word ``curve'' names a set of points, and not a map
+$\bm{r}$ defined on an interval.)
 
 \Needspace{9cm} % the paragraph and its figure on one page
 Without continuity the graph can be torn. Let $f\colon \R \to \R$ be $0$ for
@@ -7254,7 +7300,7 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
 \centering
 % orthographic view of R^3 (azimuth -60, elevation 25 degrees)
 % f = 2 - (x^2+y^2)/4 on the disk of radius 1.6; p = (1,0,1.75)
-\begin{tikzpicture}[scale=1.75, x={(0.8660cm,-0.2113cm)},
+\begin{tikzpicture}[scale=1.6, x={(0.8660cm,-0.2113cm)},
     y={(0.5cm,0.3660cm)}, z={(0cm,0.9063cm)},
     mesh/.style={thin, purple!40}]
     \filldraw[fill=gray!10, draw=gray] plot[domain=0:360, samples=90,
@@ -7274,9 +7320,17 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
     \fill (1,0,0) circle (1pt);
     \node[slab, anchor=north east] at (1,0,0) {$\pt{a}$};
     \node[lab, gray!80!black] at (-0.75,-0.75,0) {$U$};
+    % visible outline: front part of the border, then the silhouette of the surface, which lies
+    % above the line y = 0.57735 x + 1.07690 (the normal there is perpendicular to the
+    % direction of view (0.5, -0.866, 0.4663)); the hidden part of the border is dashed
     \filldraw[fill=purple!10, fill opacity=0.85, draw=purple!75!black, thick]
-        plot[domain=0:360, samples=90, smooth cycle]
-        ({1.6*cos(\x)},{1.6*sin(\x)},1.36);
+        plot[domain=174.34:425.65, samples=90, smooth]
+        ({1.6*cos(\x)},{1.6*sin(\x)},1.36)
+        -- plot[domain=0.6596:-1.5922, samples=40, smooth]
+        (\x,{0.57735*\x+1.07690},
+         {2-(\x*\x+(0.57735*\x+1.07690)^2)/4}) -- cycle;
+    \draw[thin, dashed, purple!75!black] plot[domain=65.65:174.34, samples=40,
+        smooth] ({1.6*cos(\x)},{1.6*sin(\x)},1.36);
     \foreach \q in {-1.2,-0.8,-0.4,0,0.4,0.8,1.2}{
         \draw[mesh] plot[domain=-1:1, samples=30, smooth]
             (\q,{\x*sqrt(2.56-\q*\q)},
@@ -7308,7 +7362,8 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
 \end{tikzpicture}
 \caption{Example~\ref{ex:graph_surface}. The map $\bm{G}$ lifts the disk $U$
 (gray) to the graph $\Gamma$ (purple): each point keeps its coordinates $x$ and
-$y$, and the lines of the grid become curves. The vectors $D\bm{G}(\pt{a})\,\bm{e}_1$
+$y$, and the lines of the grid become curves. The hidden part of the border of $\Gamma$ is
+dashed. The vectors $D\bm{G}(\pt{a})\,\bm{e}_1$
 (red) and $D\bm{G}(\pt{a})\,\bm{e}_2$ (green) lie above the displacements $\bm{e}_1$ and $\bm{e}_2$ and span
 the tangent plane at $\pt{p}$ (blue); $\grad F(\pt{p})$ (orange) is
 perpendicular to this plane. All five
@@ -7357,10 +7412,35 @@ case by its hypothesis on $f$.
 \paragraph{Sets given by equations.} Let $\bm{F}\colon N \to \R^m$ be any $C^1$
 map on an open set $N \subseteq \R^{n+m}$ with $n \ge 1$, let
 $S = \{\pt{p} \in N : \bm{F}(\pt{p}) = \ptzero\}$, and let $\pt{c} \in S$ be a
-point where $D\bm{F}(\pt{c})$ has rank $m$. After renumbering the coordinates,
-Theorem~\ref{thm:implicit_fn} applies: near $\pt{c}$, the set $S$ is the graph
-of a $C^1$ map $\bm{\phi}$ of $n$ variables. By
-Proposition~\ref{prop:graph_dim}, $S$ has dimension $n$ at $\pt{c}$: each of the
+point where $D\bm{F}(\pt{c})$ has rank $m$. We define the tangent vectors to $S$ at
+$\pt{c}$, the set $T_{\pt{c}}S$ and the dimension of $S$ at $\pt{c}$ as in
+Definition~\ref{def:tangent_graph}, with $S$ in the place of $\Gamma$. We show that the
+dimension is $n$.
+
+\medskip
+As in the proof of Theorem~\ref{thm:lagrange}, we renumber the coordinates so that the last
+$m$ columns of $D\bm{F}(\pt{c})$ are linearly independent. This permutes the entries of all
+vectors in the same way, and does not change the dimension of a space of vectors. By
+Theorem~\ref{thm:implicit_fn} there are open sets $V \subseteq \R^n$ and $W \subseteq \R^m$
+with $\pt{c} \in V \times W \subseteq N$, and a $C^1$ map $\bm{\phi}\colon V \to W$, such that
+\[
+S \cap (V \times W) = \{(\pt{x}, \bm{\phi}(\pt{x})) : \pt{x} \in V\} =: \Gamma,
+\]
+where $\Gamma$ is the graph of $\bm{\phi}$.
+
+\medskip
+The sets $S$ and $\Gamma$ have the same tangent vectors at $\pt{c}$. First, a curve in
+$\Gamma$ is also a curve in $S$, because $\Gamma \subseteq S$; hence
+$T_{\pt{c}}\Gamma \subseteq T_{\pt{c}}S$. Conversely, let $\bm{r}$ be a curve in $S$,
+differentiable at $0$, with $\bm{r}(0) = \pt{c}$. Then $\bm{r}$ is continuous at $0$, and
+$V \times W$ is an open set that contains $\pt{c}$. Therefore there is a $\delta > 0$ with
+$\bm{r}(t) \in S \cap (V \times W) = \Gamma$ for $\abs{t} < \delta$. On the interval
+$(-\delta, \delta)$, $\bm{r}$ is thus a curve in $\Gamma$, with the same velocity
+$\bm{r}'(0)$; hence $T_{\pt{c}}S \subseteq T_{\pt{c}}\Gamma$.
+
+\medskip
+Thus $T_{\pt{c}}S = T_{\pt{c}}\Gamma$. By Proposition~\ref{prop:graph_dim}, this is a vector
+space of dimension $n$: each of the
 $m$ independent equations removes one dimension from the $n + m$ dimensions of
 the space. This is the constraint set of Section~\ref{sec:lagrange}. The
 gradients of the constraints are perpendicular to the tangent vectors, and the
@@ -7375,7 +7455,7 @@ condition of Lagrange says that $\grad f(\pt{c})$ is perpendicular to them too.
 
 Section~\ref{sec:tangent} describes a plane in two ways: by a point and two directions,
 and by an equation. This appendix proves that the two descriptions are equivalent. It uses
-only linear independence and determinants.
+linear independence and determinants and, in the last paragraph, the rank of a matrix.
 
 \subsection{From Two Directions to an Equation}
 
@@ -7388,12 +7468,36 @@ $\bm{w}$ is the set
 \]
 \end{definition}
 
+Any other point of $\Pi$ can take the place of $\pt{a}$. Indeed, let
+$\pt{a}_1 = \pt{a} + \alpha_1\bm{v} + \beta_1\bm{w}$ be a point of $\Pi$. For all
+$\alpha, \beta \in \R$,
+\[
+\pt{a} + \alpha\,\bm{v} + \beta\,\bm{w}
+= \pt{a}_1 + (\alpha - \alpha_1)\,\bm{v} + (\beta - \beta_1)\,\bm{w}.
+\]
+When $\alpha$ and $\beta$ take all real values, so do $\alpha - \alpha_1$ and
+$\beta - \beta_1$. Therefore $\Pi$ is also the plane through $\pt{a}_1$ with the directions
+$\bm{v}$ and $\bm{w}$. A plane that contains a point, for example $G_0$, can thus always be
+described as a plane through this point with two directions.
+
+\medskip
+Two vectors parallel to $\Pi$ that are linearly independent can also take the place of
+$\bm{v}$ and $\bm{w}$. We prove this after we have found the vectors parallel to $\Pi$.
+
+\medskip
 The difference of the points $\pt{a} + \alpha\,\bm{v} + \beta\,\bm{w}$ and
 $\pt{a} + \alpha_1\bm{v} + \beta_1\bm{w}$ of $\Pi$ is
 $(\alpha - \alpha_1)\,\bm{v} + (\beta - \beta_1)\,\bm{w}$. Conversely, the vector
 $\alpha\,\bm{v} + \beta\,\bm{w}$ is the difference of the points
 $\pt{a} + \alpha\,\bm{v} + \beta\,\bm{w}$ and $\pt{a}$ of $\Pi$. Therefore the vectors
-parallel to $\Pi$ are exactly the linear combinations of $\bm{v}$ and $\bm{w}$.
+parallel to $\Pi$ are exactly the linear combinations of $\bm{v}$ and $\bm{w}$. They form a
+space of dimension $2$.
+
+\medskip
+Let now $\bm{v}_1$ and $\bm{w}_1$ be two linearly independent vectors parallel to $\Pi$. Two
+linearly independent vectors of a space of dimension $2$ are a basis of this space. Therefore
+$\bm{v}_1$ and $\bm{w}_1$ have the same linear combinations as $\bm{v}$ and $\bm{w}$, and
+$\Pi$ is also the plane through $\pt{a}$ with the directions $\bm{v}_1$ and $\bm{w}_1$.
 
 \begin{proposition}[The Equation of a Plane]\label{prop:plane_equation}
 Let $\Pi$ be the plane through $\pt{a} = (a_1, a_2, a_3)$ with the directions
@@ -7451,7 +7555,7 @@ and~\eqref{eq:plane_det} with $\bm{h} = (0,0,1)$, this means
 $p \cdot 0 + q \cdot 0 + s \cdot 1 = s = 0$.
 \end{proof}
 
-\pagebreak
+\Needspace{6cm}
 \begin{example}[Three Planes]\label{ex:three_planes}
 We compute $p$, $q$, $s$ and the equation~\eqref{eq:plane} for three planes.
 \begin{itemize}
@@ -7469,7 +7573,8 @@ q = \pd{f}{x}(P)\cdot 0 - 1\cdot\pd{f}{y}(P) = -\pd{f}{y}(P),
 \]
 and $s = 1\cdot 1 - 0\cdot 0 = 1$. For $f(x,y) = x^2y^2$ and $G_0 = (1,2,4)$ the equation is
 $-8(x-1) - 4(y-2) + (z-4) = 0$, that is, $z = 8x + 4y - 12$, as in
-Section~\ref{sec:tangent}. Since $s = 1 \neq 0$, a tangent plane is never vertical.
+Section~\ref{sec:tangent}. Since $s = 1 \neq 0$, this plane is never vertical, as we
+found in Section~\ref{sec:tangent} without the equation.
 \item \emph{A vertical plane.} Let $\pt{a} = (1,0,0)$, $\bm{v} = (0,1,0)$ and
 $\bm{w} = (0,0,1)$. Then $p = 1\cdot 1 - 0\cdot 0 = 1$, $q = 0\cdot 0 - 0\cdot 1 = 0$ and
 $s = 0\cdot 0 - 1\cdot 0 = 0$. The equation is $x - 1 = 0$. The
@@ -7520,7 +7625,7 @@ An equation $px + qy + sz = d$, with $p$, $q$, $s$ not all $0$, also gives a pla
 some point $\pt{a}$ satisfies this equation: for example, $\bigl(0,0,\frac{d}{s}\bigr)$ if
 $s \neq 0$. We subtract $pa_1 + qa_2 + sa_3 = d$ and obtain~\eqref{eq:plane}.
 
-\pagebreak
+\Needspace{6cm}
 \subsection{The Normal Vector}
 
 With $\bm{n} = (p,q,s)$, the equation~\eqref{eq:plane} is
@@ -7596,7 +7701,7 @@ $\begin{bmatrix} w_1 & w_2 & w_3 \end{bmatrix}$. These rows are linearly indepen
 rank is $2$, and the solutions form a space of dimension $3 - 2 = 1$. This space contains
 $\bm{n} \neq \bm{0}$; therefore $\bm{m} = \lambda\,\bm{n}$ for a number $\lambda$, and
 $\lambda \neq 0$ because $\bm{m} \neq \bm{0}$. Two equations of the same plane thus differ only
-by a non-zero factor.
+by a nonzero factor.
 
 \begin{remark}[Cross Product and Wedge Product]
 The vector $\bm{n} = (v_2w_3 - v_3w_2,\ v_3w_1 - v_1w_3,\ v_1w_2 - v_2w_1)$ is called the

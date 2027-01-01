@@ -13,7 +13,7 @@ with numbers.
 ## Contents
 
 1. **Geometric intuition for the multivariable chain rule:** the dependency
-   graph, the staircase in the domain, the tangent plane.
+   diagram, the staircase in the domain, the tangent plane.
 2. **A graded sequence of counterexamples at the origin:** functions whose
    partial derivatives exist but for which continuity, the tangent plane or the
    chain rule fails.
