@@ -562,6 +562,18 @@ number $x$, and therefore $\R^1$ with $\R$, just as we identify a $1 \times 1$ m
 entry. For $n \ge 2$, a tuple and its column are not identified.
 
 \medskip
+If the tuple has a name, we keep the parentheses: for $\pt{a} = (x,y)$ we write $f(\pt{a})$,
+and $f(\pt{a}) = f(x,y)$. We leave them out only for a linear map, $L\bm{h} = L(\bm{h})$, and
+for functions with a usual name, such as $\sin t$.
+
+\medskip
+A tuple can also be given in two parts. For $\pt{x} \in \R^n$ and $\pt{y} \in \R^m$,
+$(\pt{x}, \pt{y})$ is the tuple of the $n + m$ numbers $(x_1, \dots, x_n, y_1, \dots, y_m)$.
+In this way we identify $\R^n \times \R^m$ with $\R^{n+m}$, and $\bm{F}(\pt{x}, \pt{y})$ is the
+value of $\bm{F}$ at this one tuple. For example, if $\pt{x} = (1,2)$ and $\pt{y} = (3,4)$, then
+$(\pt{x}, \pt{y}) = (1,2,3,4)$. The same holds for vectors.
+
+\medskip
 \paragraph{The word ``above''.} The graph of a function $f$ of two variables is the set of the
 points $\bigl(x, y, f(x,y)\bigr)$. We say that the point $\bigl(x, y, f(x,y)\bigr)$ of the
 graph is \textbf{above} the point $(x,y)$, whatever the sign of $f(x,y)$. The word only means
@@ -728,10 +740,9 @@ fit together. The \textbf{graph} of $f$ is the set of the points
 $\bigl(x, y, f(x,y)\bigr)$ with $(x,y) \in U$. The curve $\bm{r}$ runs in $U$.
 Above the point $\bm{r}(t)$, the height of the graph is
 $z(t) = f\bigl(\bm{r}(t)\bigr)$. When $t$ varies, the point
-$\bm{\gamma}(t) = \bigl(x(t), y(t), z(t)\bigr)$ draws a curve $\bm{\gamma}$ on the graph; the vertical
+$\bm{\gamma}(t) = \bigl(x(t), y(t), z(t)\bigr) = \bigl(\bm{r}(t), z(t)\bigr)$ draws a curve $\bm{\gamma}$ on the graph; the vertical
 projection of this point onto the $xy$-plane is $\bm{r}(t)$. The function $z$
-keeps only the heights: it is a function of $t$ alone, and $z'(t)$, if it exists, is the
-slope of the graph of $z$.
+keeps only the heights; $z'(t)$, if it exists, is the slope of the graph of $z$.
 
 \begin{figure}[H]
 \centering
@@ -884,7 +895,7 @@ Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
 Now fix a time $t_1 \in I$ at which $\bm{r}$ is differentiable. The velocity $\bm{r}'(t_1)$ is a vector. In a
 drawing we attach this vector to the point $\bm{r}(t_1)$; it is then tangent to
 the curve (Figure~\ref{fig:velocity}(a)). The curve $\bm{\gamma}$ on the graph of $f$ has at
-$t_1$ the velocity $\bm{\gamma}'(t_1) = \bigl(x'(t_1), y'(t_1), z'(t_1)\bigr)$: its horizontal part
+$t_1$ the velocity $\bm{\gamma}'(t_1) = \bigl(x'(t_1), y'(t_1), z'(t_1)\bigr) = \bigl(\bm{r}'(t_1), z'(t_1)\bigr)$: its horizontal part
 is $\bm{r}'(t_1)$, and its rise is $z'(t_1)$ (Figure~\ref{fig:velocity}(b)). The
 chain rule computes the rise from the horizontal part. For this, it uses the
 derivative $Df\bigl(\bm{r}(t_1)\bigr)$, which is a \textbf{linear form} on
@@ -4909,8 +4920,9 @@ network, there is a formula for these products. In this formula we do not
 distinguish points from vectors: $\bm{x}, \bm{y}, \bm{s}, \bm{d}, \bm{w}$ are tuples, all written in bold.
 
 \begin{proposition}[Vector--Jacobian Products of One Layer]\label{prop:layer}
-Let $\sigma\colon \R \to \R$ be $C^1$, applied to a vector entry by entry. Let
-$C$ be a $p \times q$ matrix, $\bm{d} \in \R^p$, $\bm{x} \in \R^q$, and
+Let $\sigma\colon \R \to \R$ be $C^1$. For a tuple $\bm{s} = (s_1, \dots, s_p)$ we write
+$\sigma(\bm{s}) := \bigl(\sigma(s_1), \dots, \sigma(s_p)\bigr)$: the function $\sigma$ is applied to
+each entry. Let $C$ be a $p \times q$ matrix, $\bm{d} \in \R^p$, $\bm{x} \in \R^q$, and
 \[
 \bm{y} = \sigma(\bm{s}), \qquad \bm{s} = C\bm{x} + \bm{d}.
 \]
