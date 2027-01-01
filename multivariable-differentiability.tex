@@ -894,7 +894,7 @@ The formula is often abbreviated to
 $\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$; both partial
 derivatives are taken at the \emph{same} point $\bigl(x(t), y(t)\bigr)$. In
 \textbf{matrix form}, this is the product of the matrix of the linear map $Df(x,y)$ (the row of
-the slopes of $f$) and the column of the velocity of the curve:
+the slopes of $f$) and the column of the velocity of the curve $\bm{r}$:
 \[
 z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
 Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
@@ -903,8 +903,7 @@ Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
 \]
 
 Now fix a time $t_1 \in I$ at which $\bm{r}$ is differentiable. The velocity $\bm{r}'(t_1)$ is a vector. In a
-drawing we attach this vector to the point $\bm{r}(t_1)$; it is then tangent to
-the curve (Figure~\ref{fig:velocity}(a)). The curve $\bm{\gamma}$ on the graph of $f$ has at
+drawing we attach this vector to the point $\bm{r}(t_1)$; it is then tangent to the curve $\bm{r}$ (Figure~\ref{fig:velocity}(a)). The curve $\bm{\gamma}$ on the graph of $f$ has at
 $t_1$ the velocity $\bm{\gamma}'(t_1) = \bigl(x'(t_1), y'(t_1), z'(t_1)\bigr) = \bigl(\bm{r}'(t_1), z'(t_1)\bigr)$: its horizontal part
 is $\bm{r}'(t_1)$, and its rise is $z'(t_1)$ (Figure~\ref{fig:velocity}(b)). The
 chain rule computes the rise from the horizontal part. For this, it uses the
@@ -988,10 +987,12 @@ $\bm{r}(t_1)$; we study tangent planes in Section~\ref{sec:tangent}.
     \foreach \c in {1.1,2.2}
         \draw[very thin, orange!60] (0,\c,{4*\c}) -- (2.2,\c,{17.6+4*\c});
     \draw[axis] (0,0,0) -- (0,0,36);
-    \node[slab, anchor=west, inner sep=2pt] at (0,4.25,0) {$h_2$};
+    \node[slab, anchor=east, inner sep=4pt] at (0,3.68,0) {$h_2$};
     \draw[vect] (0,0,0) -- (0,1,0);
     \node[slab, anchor=south east, inner sep=1pt] at (0,0.95,3.6) {$\bm{e}_2$};
     \draw[vect, red!75!black] (0,0,0) -- (2,3,28);
+    \node[slab, red!75!black, anchor=west, inner sep=1pt] at ($(2,3,28)+(0.38cm,-0.05cm)$)
+        {$\bm{\gamma}'(t_1)$};
     \node[slab, orange!80!black, anchor=west, inner sep=2pt] at (1,0,3.3) {$8$};
     \node[slab, orange!80!black, anchor=west, inner sep=2pt] at (0,1,1.9) {$4$};
     \fill (0,0,0) circle (1.4pt);
@@ -1016,7 +1017,7 @@ $\bm{0}$. The graph of the linear form is the plane of height $8h_1 + 4h_2$
 (light orange; only a part with $h_1, h_2 \ge 0$ is drawn). Its heights (orange
 segments) are $8$ above $\bm{e}_1$, $4$ above $\bm{e}_2$, and therefore
 $z'(t_1) = 2 \cdot 8 + 3 \cdot 4 = 28$ above
-$\bm{r}'(t_1) = 2\bm{e}_1 + 3\bm{e}_2$; the red vector $(2, 3, 28)$ of (b) lies
+$\bm{r}'(t_1) = 2\bm{e}_1 + 3\bm{e}_2$; the red vector $\bm{\gamma}'(t_1)$ of (b) lies
 in this plane.}
 \label{fig:velocity}
 \end{figure}
@@ -1048,8 +1049,7 @@ $Df(\pt{a})$ is a linear map, defined on vectors. For example, if
 $f(x,y) = x^2y^2$, then the matrix of $Df(x,y)$ is
 $\begin{bmatrix} 2xy^2 & 2x^2y \end{bmatrix}$. At the point $(1,2)$ this matrix is
 $\begin{bmatrix} 8 & 4 \end{bmatrix}$: the value $Df(1,2)$ is the linear form
-$\bm{h} \mapsto 8h_1 + 4h_2$.} The
-curve chooses the point: the composite map
+$\bm{h} \mapsto 8h_1 + 4h_2$.} The curve $\bm{r}$ chooses the point: the composite map
 $t \mapsto Df\bigl(\bm{r}(t)\bigr)$ attaches to every $t \in I$ the linear form
 at $\bm{r}(t)$. This is why both partial derivatives are taken at $\bm{r}(t)$.
 
@@ -1144,9 +1144,8 @@ is differentiable, and formula~\eqref{eq:chain2d} holds. The proof has three ste
 \end{enumerate}
 
 Fix a time $t \in I$ at which the curve $\bm{r}$ is differentiable. About the other
-times we assume only that the curve is in $U$. Let $\Delta t \neq 0$ be small. The point
-moves along the
-curve from $P = \bigl(x(t), y(t)\bigr)$ to
+times we assume only that $\bm{r}$ is in $U$. Let $\Delta t \neq 0$ be small. The point
+moves along the curve $\bm{r}$ from $P = \bigl(x(t), y(t)\bigr)$ to
 $R = \bigl(x(t+\Delta t), y(t+\Delta t)\bigr)$. Instead of going directly from
 $P$ to $R$, go through the corner $Q = \bigl(x(t+\Delta t), y(t)\bigr)$, as
 shown in Figure~\ref{fig:staircase}(a). Write
@@ -1319,9 +1318,8 @@ along $\bm{r}$ (black): $16.25 + 41.765625 = 58.015625$.}
 \end{figure}
 
 The set $U$ is open, so it contains an open disk centered at $P$. Every point of
-the two legs is at a distance of at most $\sqrt{\Delta x^2 + \Delta y^2}$ from
-$P$, and this number tends to $0$ as $\Delta t \to 0$, because the curve is
-differentiable, hence continuous, at $t$. Therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and
+the two legs is at a distance of at most $\sqrt{\Delta x^2 + \Delta y^2}$ from $P$. The curve $\bm{r}$ is differentiable, hence continuous, at $t$; thus $\Delta x \to 0$ and
+$\Delta y \to 0$ as $\Delta t \to 0$, and $\sqrt{\Delta x^2 + \Delta y^2}$ tends to $0$ too. Therefore, for $\abs{\Delta t}$ small enough, $Q$ and $R$ and
 both legs lie in this disk. Adding and subtracting $f(Q)$ gives the sum of
 Figure~\ref{fig:heights}:
 \[
@@ -1689,8 +1687,7 @@ are the directions of the plane.}
 others? Take any curve
 $\bm{\gamma}(t) = \bigl(x(t), y(t), z(t)\bigr)$ on the graph that passes through $G_0$ at $t = t_1$ and is
 differentiable at $t_1$. Then $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is a curve in $U$,
-differentiable at $t_1$, with $\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because the curve is on the
-graph. Since $f$ is $C^1$ in this section, the chain rule~\eqref{eq:chain2d} gives
+differentiable at $t_1$, with $\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because $\bm{\gamma}$ is on the graph. Since $f$ is $C^1$ in this section, the chain rule~\eqref{eq:chain2d} gives
 $z'(t_1)$, and the velocity at $G_0$ is
 \[
 \bm{\gamma}'(t_1) = \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)
@@ -1698,7 +1695,7 @@ $z'(t_1)$, and the velocity at $G_0$ is
 \]
 The velocity is thus a linear combination of $\bm{u}_1$ and $\bm{u}_2$. In
 Figure~\ref{fig:velocity}(b) it is $(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$. If the
-velocity is not $\bm{0}$, the tangent line of the curve at $G_0$ lies in the tangent
+velocity is not $\bm{0}$, the tangent line of $\bm{\gamma}$ at $G_0$ lies in the tangent
 plane.
 
 \medskip
@@ -2471,7 +2468,7 @@ not along the parabola.
 \medskip
 Note that the third entry of the velocity is the derivative of $\fD \circ \bm{r}$, not the
 value of the chain rule formula. Here the formula gives $0 \cdot 1 + 0 \cdot 0 = 0$, and the
-vector $(1,0,0)$ is parallel to the plane; but this vector is not the velocity of the curve.
+vector $(1,0,0)$ is parallel to the plane; but this vector is not the velocity of the curve above $\bm{r}$.
 
 \begin{figure}[H]
 \centering
