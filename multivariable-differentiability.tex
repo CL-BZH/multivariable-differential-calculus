@@ -556,22 +556,31 @@ Letters such as $V$, $W$, $N$, $K$ and $\omega$ are introduced again where they 
 used.
 
 \paragraph{Functions and tuples.} A function $f$ on a subset of $\R^n$ is always applied to a
-tuple of $n$ numbers: $f(x,y)$ is the value of $f$ at the tuple $(x,y)$, and $f(x)$ is the
-value of $f$ at the tuple $(x)$. We identify the tuple $(x)$, which has only one entry, with the
-number $x$, and therefore $\R^1$ with $\R$, just as we identify a $1 \times 1$ matrix with its
-entry. For $n \ge 2$, a tuple and its column are not identified.
+tuple. Its value at the tuple $(x,y)$ is $f\bigl((x,y)\bigr)$; as usual, we write $f(x,y)$.
 
 \medskip
-If the tuple has a name, we keep the parentheses: for $\pt{a} = (x,y)$ we write $f(\pt{a})$,
-and $f(\pt{a}) = f(x,y)$. We leave them out only for a linear map, $L\bm{h} = L(\bm{h})$, and
-for functions with a usual name, such as $\sin t$.
+If the tuple has a name, we keep the parentheses: for $\pt{a} = (x,y)$ we write $f(\pt{a})$.
+We leave them out only for a linear map, $L\bm{h} = L(\bm{h})$, and for functions with a usual
+name, such as $\sin t$.
 
 \medskip
-A tuple can also be given in two parts. For $\pt{x} \in \R^n$ and $\pt{y} \in \R^m$,
-$(\pt{x}, \pt{y})$ is the tuple of the $n + m$ numbers $(x_1, \dots, x_n, y_1, \dots, y_m)$.
-In this way we identify $\R^n \times \R^m$ with $\R^{n+m}$, and $\bm{F}(\pt{x}, \pt{y})$ is the
-value of $\bm{F}$ at this one tuple. For example, if $\pt{x} = (1,2)$ and $\pt{y} = (3,4)$, then
-$(\pt{x}, \pt{y}) = (1,2,3,4)$. The same holds for vectors.
+Some objects are different but contain the same numbers in the same order. We \textbf{identify}
+them, that is, we treat them as the same object:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Object & identified with & so that \\
+\midrule
+the $1$-tuple $(x)$ & the number $x$ & $\R^1 = \R$ \\[0.5ex]
+the $1 \times 1$ matrix $\begin{bmatrix} x \end{bmatrix}$ & the number $x$ & \\[1ex]
+the pair $\bigl((1,2),\, (3,4)\bigr)$ & the tuple $(1,2,3,4)$ & $\R^2 \times \R^2 = \R^4$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+In the same way, $\R^n \times \R^m = \R^{n+m}$: for $\pt{x} \in \R^n$ and $\pt{y} \in \R^m$,
+$\bm{F}(\pt{x}, \pt{y})$ is the value of $\bm{F}$ at the tuple
+$(x_1, \dots, x_n, y_1, \dots, y_m)$. But for $n \ge 2$, we do not
+identify a tuple with its column.
 
 \medskip
 \paragraph{The word ``above''.} The graph of a function $f$ of two variables is the set of the
@@ -594,13 +603,13 @@ head stands for a map, or for the direction of motion on a curve. In diagrams
 with boxes the arrows stand for dependencies or implications. In drawings in space, a line is
 dashed or paler where something is in front of it.
 
+\pagebreak % with the recap on one page
 \paragraph{What the reader should know.}
 These notes assume calculus in one variable (the Mean Value Theorem), linear
 algebra (matrices, determinants, rank, linear independence), the Cauchy--Schwarz
 inequality, and convergence, continuity and compactness in $\R^n$. The optional
 Section~\ref{sec:banach} also quotes a few facts of functional analysis.
 
-\pagebreak % the recap on one page
 \paragraph{Recap.}\label{par:recap} The examples of the table and of the box below use the
 points $\pt{a} = (1,2)$ and $\pt{b} = (3,5)$ (no longer those of the figures above), the vector $\bm{h} = (2,3)$ and the linear map
 $L(h_1,h_2) = 4h_1 + h_2$.
