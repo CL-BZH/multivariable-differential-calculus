@@ -1226,8 +1226,8 @@ for the changes of the two coordinates (Figure~\ref{fig:staircase}(b) and (c)).
 \end{tikzpicture}
 \caption{The staircase for $\bm{r}(t) = (t^2, 3t-1)$ (Example~\ref{ex:chain_numbers},
 with $I = \R$), $t = 1$ and $\Delta t = 0.5$. (a)~The displacement from $P$ to $R$
-is split into a horizontal leg $P \to Q$ of signed length $\Delta x$ (red) and a
-vertical leg $Q \to R$ of signed length $\Delta y$ (green). (b), (c)~During the time
+is split into a first leg $P \to Q$ of signed length $\Delta x$ (red) and a
+second leg $Q \to R$ of signed length $\Delta y$ (green). (b), (c)~During the time
 $\Delta t$ the coordinates change by $\Delta x$ and $\Delta y$. As $\Delta t \to 0$,
 $\frac{\Delta x}{\Delta t}$ and $\frac{\Delta y}{\Delta t}$ tend to the slopes
 $x'(t)$ and $y'(t)$ of the tangent lines (orange). The line in (c) is its own
@@ -1519,13 +1519,13 @@ one-variable calculus therefore applies to each leg and replaces ``about'' by
 equalities. The price is that the slopes are taken at two
 intermediate points:
 \begin{enumerate}
-    \item \textbf{Horizontal leg} ($P \to Q$, second coordinate fixed at
+    \item \textbf{First leg} ($P \to Q$: only $x$ changes, the second coordinate is fixed at
     $y(t)$). There is a number $c_1$ between $x(t)$ and $x(t+\Delta t)$ with
     \[
     f(Q) - f(P) = f\bigl(x(t+\Delta t), y(t)\bigr) - f\bigl(x(t), y(t)\bigr)
     = \pd{f}{x}\bigl(c_1, y(t)\bigr)\,\Delta x.
     \]
-    \item \textbf{Vertical leg} ($Q \to R$, first coordinate fixed at
+    \item \textbf{Second leg} ($Q \to R$: only $y$ changes, the first coordinate is fixed at
     $x(t+\Delta t)$). There is a number $c_2$ between $y(t)$ and
     $y(t+\Delta t)$ with
     \[
@@ -2615,7 +2615,7 @@ value is $0$.}
 For the curve $(t,t)$ and $P = (0,0)$, the corner of the staircase is
 $Q = (t,0)$. The slope at $Q$ in the direction of $y$ is $\frac{1}{t}$, which is
 unbounded as $t \to 0$, whereas the slope at $P$ is $0$: the first cannot be
-replaced by the second. The Mean Value Theorem sees this too. On the vertical
+replaced by the second. The Mean Value Theorem sees this too. On the second
 leg from $Q = (t,0)$ to $R = (t,t)$, the function rises from $0$ to
 $\frac{1}{2}$ over the length $\abs{t}$. The partial derivative at the
 intermediate point $(t, c_2)$ of the Mean Value
@@ -2855,8 +2855,8 @@ u_1^2/u_2 & \text{if } u_2 \neq 0, \\ 0 & \text{if } u_2 = 0.
 \]
 These slopes are finite but not bounded: they tend to $\pm\infty$ as
 $u_2 \to 0^{\pm}$. For example, $\bm{u} = (0.6, 0.8)$ gives
-$0.36/0.8 = 0.45$, while the almost horizontal
-$\bm{u} = (\cos 0.1, \sin 0.1) \approx (0.995, 0.0998)$ gives
+$0.36/0.8 = 0.45$, while
+$\bm{u} = (\cos 0.1, \sin 0.1) \approx (0.995, 0.0998)$, almost in the direction of the $x$-axis, gives
 $\cos^2 0.1/\sin 0.1 \approx 9.92$.
 \item \textbf{The function is not continuous at $(0,0)$.} On the parabola
 $y = x^2$ with $x \neq 0$,
