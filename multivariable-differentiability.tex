@@ -599,7 +599,8 @@ the graph is lower.
 \paragraph{Figures.} In the figures a point is a dot, and a vector is an arrow
 with a filled head, like the coordinate axes. A number, such as a height or a
 rise, is the length of a segment without an arrowhead. An arrow with an open
-head stands for a map, or for the direction of motion on a curve. In diagrams
+head stands for a map, or for the direction of motion on a curve. A curve $\bm{r}$ is drawn as
+the set of its points $\bm{r}(t)$. In diagrams
 with boxes the arrows stand for dependencies or implications. In drawings in space, a line is
 dashed or paler where something is in front of it.
 
@@ -846,8 +847,8 @@ keeps only the heights; $z'(t)$, if it exists, is the slope of the graph of $z$.
     \draw[thin, leafgreen!75!black] (1,2,1.5) -- ++(1.75cm,0.3cm)
         node[right=-1pt, slab] {$z(t_1)$};
     \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
-    \draw[thin, red!75!black] (1.21,2.3,7.744) -- ++(-0.95cm,0.3cm)
-        node[left=-1pt, slab] {$\bm{\gamma}$};
+    \draw[thin] (1,2,4) -- ++(-0.5cm,1.3cm)
+        node[left=-1pt, slab] {$\bm{\gamma}(t_1)$};
     \node[lab] at (1.3,0,-5.0) {(c) the curve $\bm{\gamma}$ on the graph of $f$};
 \end{tikzpicture}
 \hfill
