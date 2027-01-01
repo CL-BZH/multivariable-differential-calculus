@@ -50,6 +50,9 @@
 \theoremstyle{remark}
 \newtheorem{remark}{Remark}[section]
 
+% the green of the figures: a yellowish green, clearly different from the blue
+\definecolor{leafgreen}{RGB}{60,165,10}
+
 \newtcolorbox{keyidea}[1][Key Geometric Intuition]{
     colback=blue!4!white,
     colframe=blue!55!black,
@@ -58,6 +61,17 @@
     before skip=10pt plus 2pt,
     after skip=10pt plus 2pt,
     breakable
+}
+
+% band that announces a change of the hypothesis on f
+\newtcolorbox{stepband}[1][]{
+    colback=orange!9!white,
+    colframe=orange!80!black,
+    boxrule=0pt, leftrule=3pt, arc=0pt, outer arc=0pt,
+    left=6pt, right=6pt, top=3pt, bottom=3pt,
+    before skip=8pt plus 2pt,
+    after skip=8pt plus 2pt,
+    #1
 }
 
 \newtcolorbox{warningbox}[1][Common Pitfall]{
@@ -135,7 +149,7 @@ dependency diagram, the staircase in the domain, and the tangent plane---we
 examine why the existence of partial derivatives alone does not guarantee
 differentiability. A graded sequence of counterexamples, together with
 proofs, settles which implications hold between continuous partial
-derivatives, total (Fr\'echet) differentiability, the chain rule, continuity,
+derivatives, total differentiability, the chain rule, continuity,
 directional derivatives, and partial derivatives. We then prove the chain rule
 with the little-$o$ definition, extend the theory to maps
 $\bm{f}\colon \R^n \to \R^m$ and their Jacobian matrices, picture the local
@@ -311,11 +325,11 @@ columns.
     \draw[bvec, black] (0,0) -- (2,3);
     \draw[bvec, red!75!black] (0,0) -- (1,1);
     \draw[bvec, red!75!black] (1,1) -- (2,2);
-    \draw[bvec, teal!75!black] (2,2) -- (2,3);
+    \draw[bvec, leafgreen!75!black] (2,2) -- (2,3);
     \node[lab, anchor=south east] at (0.95,1.5) {$\bm{h}$};
     \node[lab, red!75!black, anchor=west] at (0.6,0.45) {$\bm{b}_1$};
     \node[lab, red!75!black, anchor=north west] at (1.5,1.55) {$\bm{b}_1$};
-    \node[lab, teal!75!black, anchor=west] at (2.03,2.5) {$\bm{b}_2$};
+    \node[lab, leafgreen!75!black, anchor=west] at (2.03,2.5) {$\bm{b}_2$};
     \fill (0,0) circle (1.6pt) node[below left, lab] {$\bm{0}$};
 \end{tikzpicture}
 \hfill
@@ -337,12 +351,12 @@ $\pt{a} - \ptzero = 2\bm{e}_1 + 3\bm{e}_2$.
     \node[lab, gray!50!black, anchor=east] at (-0.03,0.6) {$\bm{e}_2$};
     \draw[->, thick, black] (1,0) -- (1.96,2.88);
     \draw[bvec, red!75!black] (1,0) -- (2,1);
-    \draw[bvec, teal!75!black] (2,1) -- (2,2);
-    \draw[bvec, teal!75!black] (2,2) -- (2,2.95);
+    \draw[bvec, leafgreen!75!black] (2,1) -- (2,2);
+    \draw[bvec, leafgreen!75!black] (2,2) -- (2,2.95);
     \node[lab, anchor=south east] at (1.5,1.5) {$\pt{a} - \pt{o}$};
     \node[lab, red!75!black, anchor=north west] at (1.5,0.55) {$\bm{b}_1$};
-    \node[lab, teal!75!black, anchor=west] at (2.03,1.5) {$\bm{b}_2$};
-    \node[lab, teal!75!black, anchor=west] at (2.03,2.45) {$\bm{b}_2$};
+    \node[lab, leafgreen!75!black, anchor=west] at (2.03,1.5) {$\bm{b}_2$};
+    \node[lab, leafgreen!75!black, anchor=west] at (2.03,2.45) {$\bm{b}_2$};
     \fill (0,0) circle (1.6pt) node[below left, lab] {$\ptzero$};
     \fill (1,0) circle (1.6pt) node[below, lab] {$\pt{o}$};
     \fill (2,3) circle (1.6pt) node[above right, lab] {$\pt{a}$};
@@ -409,16 +423,16 @@ depend on the origin of the frame.
     \draw[->, gray] (-0.6,0) -- (5.6,0) node[right, lab] {$x$};
     \draw[->, gray] (0,-0.6) -- (0,7) node[above, lab] {$y$};
     \draw[bvec, red!75!black] (1,0) -- (2,1);
-    \draw[bvec, teal!75!black] (2,1) -- (2,2);
-    \draw[bvec, teal!75!black] (2,2) -- (2,3);
+    \draw[bvec, leafgreen!75!black] (2,1) -- (2,2);
+    \draw[bvec, leafgreen!75!black] (2,2) -- (2,3);
     \draw[bvec, red!75!black] (2,3) -- (3,4);
     \draw[bvec, red!75!black] (3,4) -- (4,5);
-    \draw[bvec, teal!75!black] (4,5) -- (4,6);
+    \draw[bvec, leafgreen!75!black] (4,5) -- (4,6);
     \draw[bvec, black] (2,3) -- (4,6);
     \node[lab, red!75!black, anchor=north west] at (1.5,0.6) {$\bm{b}_1$};
-    \node[lab, teal!75!black, anchor=west] at (2.05,2) {$2\,\bm{b}_2$};
+    \node[lab, leafgreen!75!black, anchor=west] at (2.05,2) {$2\,\bm{b}_2$};
     \node[lab, red!75!black, anchor=north west] at (3,4.05) {$2\,\bm{b}_1$};
-    \node[lab, teal!75!black, anchor=west] at (4.05,5.4) {$\bm{b}_2$};
+    \node[lab, leafgreen!75!black, anchor=west] at (4.05,5.4) {$\bm{b}_2$};
     \node[lab, anchor=south east] at (3,4.5) {$\bm{h}$};
     \fill (0,0) circle (2.6pt) node[below left, lab] {$\ptzero$};
     \fill (1,0) circle (2.6pt) node[below, lab] {$\pt{o}$};
@@ -541,13 +555,20 @@ $\lim_{\bm{h} \to \bm{0}}$.
 Letters such as $V$, $W$, $N$, $K$ and $\omega$ are introduced again where they are
 used.
 
+\paragraph{Functions and tuples.} A function $f$ on a subset of $\R^n$ is always applied to a
+tuple of $n$ numbers: $f(x,y)$ is the value of $f$ at the tuple $(x,y)$, and $f(x)$ is the
+value of $f$ at the tuple $(x)$. We identify the tuple $(x)$, which has only one entry, with the
+number $x$, and therefore $\R^1$ with $\R$, just as we identify a $1 \times 1$ matrix with its
+entry. For $n \ge 2$, a tuple and its column are not identified.
+
+\medskip
 \paragraph{The word ``above''.} The graph of a function $f$ of two variables is the set of the
 points $\bigl(x, y, f(x,y)\bigr)$. We say that the point $\bigl(x, y, f(x,y)\bigr)$ of the
 graph is \textbf{above} the point $(x,y)$, whatever the sign of $f(x,y)$. The word only means
 that the two points have the same $x$ and the same $y$. For example, for $f(x,y) = xy$, the
 point of the graph above $(1,-2)$ is $(1,-2,-2)$, although this point is lower than the
-$xy$-plane. In the same way, the curve above a curve $\bigl(x(t), y(t)\bigr)$ is
-$\bigl(x(t),\ y(t),\ f(x(t),y(t))\bigr)$.
+$xy$-plane. In the same way, the curve above a curve $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is
+$\bigl(x(t),\ y(t),\ f(x(t),y(t))\bigr)$; we call this curve on the graph $\bm{\gamma}$.
 
 \medskip
 But when we compare the graph with a plane, the words keep their usual meaning: a part of the
@@ -626,6 +647,76 @@ $[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, size $2 
 \endgroup
 \section{Geometric Intuition for the Multivariable Chain Rule}
 
+\subsection*{Plan of Sections 1 to 4}
+
+Let $f\colon U \to \R$ be a function on an open set $U$, and let $P$ be a point of $U$. Two
+questions come back several times in these notes:
+\begin{itemize}
+\item Does the chain rule hold for $f$ at the point $P$?
+\item Does the graph of $f$ have a tangent plane above $P$?
+\end{itemize}
+The questions are the same each time, but the hypothesis on $f$ is not. We begin with the
+functions of class $C^1$, for which both answers are always yes. Then we drop this hypothesis.
+The answers can now be no, and we look for the exact condition under which they are yes. This
+condition is called \emph{differentiability}.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+Step & Where & Hypothesis on $f$ & What we show \\
+\midrule
+1. $C^1$ functions & beginning of Section 1 to Section~\ref{sec:tangent} &
+$f$ is of class $C^1$ on $U \subseteq \R^2$ &
+the chain rule always holds, and there is always a tangent plane \\
+2. Any function & Sections~\ref{sec:general_tangent} and~\ref{sec:counterexamples} &
+none in Section~\ref{sec:general_tangent}; the partial derivatives exist in
+Section~\ref{sec:counterexamples} &
+both can fail, even if the partial derivatives exist; the tangent plane exists exactly when the
+chain rule holds \\
+3. Differentiable functions & Section~\ref{sec:total} &
+$f$ is differentiable at one point of $U \subseteq \R^n$ &
+this is the exact condition: the chain rule holds and, for $n = 2$, there is a tangent plane if
+and only if $f$ is differentiable at the point \\
+4. Summary & Section~\ref{sec:hierarchy} & --- &
+which property of $f$ implies which \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+Two results therefore appear twice:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}
+\toprule
+Result & For $C^1$ functions & In general \\
+\midrule
+The chain rule & formula~\eqref{eq:chain2d}, proved with a staircase
+(Section~\ref{sec:staircase}) &
+Theorem~\ref{thm:chain_scalar}, for a function that is differentiable at the point \\
+The tangent plane & the plane with the directions $\bm{u}_1$ and $\bm{u}_2$
+(Section~\ref{sec:tangent}) &
+Definition~\ref{def:tangent_plane}; this plane exists if and only if $f$ is differentiable at
+$P$ (Corollary~\ref{cor:tangent_diff}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+The second version is not a repetition: the hypothesis is weaker, so a new definition or a new
+proof is needed. The general version contains the first one, because every $C^1$ function is
+differentiable (Theorem~\ref{thm:c1_implies_diff}). A band like the one at the top of the next
+page announces each change of the hypothesis.
+
+\pagebreak
+\begin{stepband}[before skip=0pt, after skip=3pt, top=1pt, bottom=1pt]
+\textbf{Step 1: $C^1$ functions.} From here to the end of Section~\ref{sec:tangent}, $f$ is of
+class $C^1$.
+\end{stepband}
+\noindent
 Let $f\colon U \to \R$ be a $C^1$ function on an open set $U \subseteq \R^2$,
 and let $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ be a curve in $U$
 defined on an open interval $I \subseteq \R$. Consider the composite function
@@ -637,7 +728,7 @@ fit together. The \textbf{graph} of $f$ is the set of the points
 $\bigl(x, y, f(x,y)\bigr)$ with $(x,y) \in U$. The curve $\bm{r}$ runs in $U$.
 Above the point $\bm{r}(t)$, the height of the graph is
 $z(t) = f\bigl(\bm{r}(t)\bigr)$. When $t$ varies, the point
-$\bigl(x(t), y(t), z(t)\bigr)$ draws a curve on the graph; the vertical
+$\bm{\gamma}(t) = \bigl(x(t), y(t), z(t)\bigr)$ draws a curve $\bm{\gamma}$ on the graph; the vertical
 projection of this point onto the $xy$-plane is $\bm{r}(t)$. The function $z$
 keeps only the heights: it is a function of $t$ alone, and $z'(t)$, if it exists, is the
 slope of the graph of $z$.
@@ -654,7 +745,7 @@ slope of the graph of $z$.
     \filldraw[fill=gray!20, draw=gray, dashed]
         (0,0,0) -- (1.5,0,0) -- (1.5,2.7,0) -- (0,2.7,0) -- cycle;
     \fill (1,2,0) circle (1.6pt);
-    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,4);
+    \draw[very thick, leafgreen!75!black] (1,2,0) -- (1,2,4);
     \fill[purple!30, fill opacity=0.35]
         (0,0,0) -- (1.5,0,0) 
         -- plot[domain=0:2.7, samples=30] (1.5,\x,{2.25*\x*\x})
@@ -667,7 +758,7 @@ slope of the graph of $z$.
             (\x,\c,{\c*\c*\x*\x});
     \fill (1,2,4) circle (1.6pt);
     \draw[thin] (1,2,0) -- ++(0.95cm,-0.62cm) node[right=-1pt, slab] {$(x,y)$};
-    \draw[thin, teal!75!black] (1,2,2) -- ++(1.75cm,0.38cm)
+    \draw[thin, leafgreen!75!black] (1,2,2) -- ++(1.75cm,0.38cm)
         node[right=-1pt, slab] {$f(x,y)$};
     \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
     \node[slab, purple!75!black, anchor=south east] at (1.1,2.7,10.4)
@@ -712,7 +803,7 @@ slope of the graph of $z$.
     \draw[map, very thick, blue!70!black] plot[domain=1.04:1.12, samples=5]
         ({\x*\x},{3*\x-1},0);
     \fill (1,2,0) circle (1.6pt);
-    \draw[very thick, teal!75!black] (1,2,0) -- (1,2,4);
+    \draw[very thick, leafgreen!75!black] (1,2,0) -- (1,2,4);
     % velocity (2,3,28) of the curve on the graph at t_1 = 1, at scale 0.2
     \draw[thin, dashed, orange!90!black] (1,2,4) -- (1.4,2.6,4);
     \draw[very thick, orange!90!black] (1.4,2.6,4) -- (1.4,2.6,9.6);
@@ -732,10 +823,12 @@ slope of the graph of $z$.
         ({\x*\x},{3*\x-1},{\x^4*(3*\x-1)^2});
     \fill (1,2,4) circle (1.6pt);
     \draw[thin] (1,2,0) -- ++(0.95cm,-0.62cm) node[right=-1pt, slab] {$\bm{r}(t_1)$};
-    \draw[thin, teal!75!black] (1,2,1.5) -- ++(1.75cm,0.3cm)
+    \draw[thin, leafgreen!75!black] (1,2,1.5) -- ++(1.75cm,0.3cm)
         node[right=-1pt, slab] {$z(t_1)$};
     \node[slab, gray!60!black, anchor=south east] at (1.46,0.02,0) {$U$};
-    \node[lab] at (1.3,0,-5.0) {(c) the curve on the graph of $f$};
+    \draw[thin, red!75!black] (1.21,2.3,7.744) -- ++(-0.95cm,0.3cm)
+        node[left=-1pt, slab] {$\bm{\gamma}$};
+    \node[lab] at (1.3,0,-5.0) {(c) the curve $\bm{\gamma}$ on the graph of $f$};
 \end{tikzpicture}
 \hfill
 \begin{tikzpicture}[x=3.6cm, y=0.21cm]
@@ -744,13 +837,13 @@ slope of the graph of $z$.
     \draw[very thick, red!75!black] plot[domain=0.5:1.2, samples=50]
         (\x,{\x^4*(3*\x-1)^2});
     \draw[thick, orange!90!black] (0.86,0.08) -- (1.2,9.6);
-    \draw[very thick, teal!75!black] (1,0) -- (1,4);
+    \draw[very thick, leafgreen!75!black] (1,0) -- (1,4);
     \fill (1,4) circle (1.6pt);
     \draw[line width=2pt] (0.5,0) -- (1.2,0);
     \draw[thick, fill=white] (0.5,0) circle (1.5pt) (1.2,0) circle (1.5pt);
     \fill (1,0) circle (1.6pt) node[below, slab] {$t_1$};
     \node[slab, anchor=north] at (0.65,-0.13) {$I$};
-    \node[slab, teal!75!black, anchor=west] at (1.01,1.9) {$z(t_1)$};
+    \node[slab, leafgreen!75!black, anchor=west] at (1.01,1.9) {$z(t_1)$};
     \node[slab, orange!80!black, anchor=west] at (1.19,8.6) {slope $z'(t_1)$};
     \node[slab, red!75!black, anchor=east] at (1.13,12.8) {graph of $z$};
     \node[lab] at (0.75,-4.58) {(d) the function $z$};
@@ -760,8 +853,8 @@ $\bm{r}(t) = (t^2, 3t-1)$, for $t \in I = (0.5, 1.2)$, with
 $U = (0, 1.5) \times (0, 2.7)$ and $t_1 = 1$. (a)~The number
 $f(x,y)$ is the height of the graph of $f$ (purple) above the point $(x,y)$ of
 $U$. (b)~The map $\bm{r}$ sends $t \in I$ to the point $\bm{r}(t)$ of $U$.
-(c)~The curve $\bm{r}$ in $U$ (blue) and the curve above it on the graph of $f$ (red), with
-the height $z(t_1)$ (green). The velocity of the red curve at $t_1$ (orange, at scale $0.2$)
+(c)~The curve $\bm{r}$ in $U$ (blue) and the curve $\bm{\gamma}$ above $\bm{r}$ on the graph of $f$ (red), with
+the height $z(t_1)$ (green). The velocity $\bm{\gamma}'(t_1)$ (orange, at scale $0.2$)
 has the third entry $z'(t_1)$. (d)~The same heights above $I$: the graph of
 $z$ (red) and its tangent line at $t_1$ (orange).}
 \label{fig:three_functions}
@@ -790,8 +883,8 @@ Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
 
 Now fix a time $t_1 \in I$ at which $\bm{r}$ is differentiable. The velocity $\bm{r}'(t_1)$ is a vector. In a
 drawing we attach this vector to the point $\bm{r}(t_1)$; it is then tangent to
-the curve (Figure~\ref{fig:velocity}(a)). The curve on the graph of $f$ has at
-$t_1$ the velocity $\bigl(x'(t_1), y'(t_1), z'(t_1)\bigr)$: its horizontal part
+the curve (Figure~\ref{fig:velocity}(a)). The curve $\bm{\gamma}$ on the graph of $f$ has at
+$t_1$ the velocity $\bm{\gamma}'(t_1) = \bigl(x'(t_1), y'(t_1), z'(t_1)\bigr)$: its horizontal part
 is $\bm{r}'(t_1)$, and its rise is $z'(t_1)$ (Figure~\ref{fig:velocity}(b)). The
 chain rule computes the rise from the horizontal part. For this, it uses the
 derivative $Df\bigl(\bm{r}(t_1)\bigr)$, which is a \textbf{linear form} on
@@ -853,7 +946,8 @@ $\bm{r}(t_1)$; we study tangent planes in Section~\ref{sec:tangent}.
     \fill (1,2,4) circle (1.6pt);
     \node[slab, blue!70!black, anchor=west] at (1.52,2.75,0) {$\bm{r}'(t_1)$};
     \node[slab, orange!80!black, anchor=west] at (1.52,2.75,7.3) {$z'(t_1)$};
-    \node[lab] at (1.4,0,-5.7) {(b) the velocity on the graph};
+    \node[slab, red!75!black, anchor=west] at (1.52,2.75,11.2) {$\bm{\gamma}'(t_1)$};
+    \node[lab] at (1.4,0,-5.7) {(b) the velocity $\bm{\gamma}'(t_1)$};
 \end{tikzpicture}
 
 \medskip
@@ -893,7 +987,7 @@ $\bm{r}(t_1)$; we study tangent planes in Section~\ref{sec:tangent}.
 \caption{The chain rule for vectors, with the functions of
 Example~\ref{ex:chain_numbers} at $t_1 = 1$. (a)~The velocity
 $\bm{r}'(t_1) = (2, 3)$ (blue), attached to the point $\bm{r}(t_1) = (1, 2)$.
-(b)~The velocity $(2, 3, 28)$ of the curve on the graph of $f$ (red): its
+(b)~The velocity $\bm{\gamma}'(t_1) = (2, 3, 28)$ of the curve $\bm{\gamma}$ (red): its
 horizontal part is $\bm{r}'(t_1)$ (blue), its rise is $z'(t_1)$ (orange). In (a)
 and (b) the velocities are drawn at one quarter of their length. (c)~The vector
 $\bm{r}'(t_1)$ in the vector space $\R^2$, the $(h_1,h_2)$-plane, drawn from
@@ -912,13 +1006,14 @@ in this plane.}
     \[
     \bm{r}'(t) = \bigl(x'(t),\ y'(t)\bigr).
     \]
-    \item On the graph of $f$, the point $\bigl(x(t),\, y(t),\, z(t)\bigr)$ above
+    \item On the graph of $f$, the point $\bm{\gamma}(t) = \bigl(x(t),\, y(t),\, z(t)\bigr)$ above
     $\bm{r}(t)$ has the velocity
-    \[
-    \bigl(x'(t),\ y'(t),\ z'(t)\bigr) = \Bigl(x'(t),\ y'(t),\
+    \begin{align*}
+    \bm{\gamma}'(t) &= \bigl(x'(t),\ y'(t),\ z'(t)\bigr)\\
+    &= \Bigl(x'(t),\ y'(t),\
     \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
     + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t)\Bigr).
-    \]
+    \end{align*}
 \end{itemize}
 The two velocities have the same horizontal part. The chain rule gives the third entry,
 the rise. In Figure~\ref{fig:velocity} they are $(2,3)$ and $(2,3,28)$.
@@ -944,7 +1039,7 @@ in Section~\ref{sec:total}; it means more than the existence of the partial
 derivatives, as Section~\ref{sec:counterexamples} will show. A $C^1$ function is
 differentiable (Theorem~\ref{thm:c1_implies_diff}), but a differentiable
 function need not be $C^1$ (Counterexample~\ref{ex:oscillating}). We assume
-$C^1$ in this section only because the elementary proof of
+$C^1$ up to Section~\ref{sec:tangent} only because the elementary proof of
 Section~\ref{sec:staircase} uses the continuity of the partial derivatives. The
 proof of Theorem~\ref{thm:chain_scalar} does not use it.
 
@@ -1049,7 +1144,7 @@ for the changes of the two coordinates (Figure~\ref{fig:staircase}(b) and (c)).
     \node[slab, blue!70!black, anchor=south east] at (1.5,2.7) {curve $\bm{r}$};
     \draw[dashed, very thick, red!75!black] (P) -- (Q)
         node[midway, below=1pt, slab] {$\Delta x$};
-    \draw[dashed, very thick, teal!75!black] (Q) -- (R)
+    \draw[dashed, very thick, leafgreen!75!black] (Q) -- (R)
         node[pos=0.4, right=1pt, slab] {$\Delta y$};
     \fill (P) circle (1.8pt) node[above left, inner sep=2pt, slab] {$P$};
     \fill (Q) circle (1.8pt) node[below right, inner sep=2pt, slab] {$Q$};
@@ -1093,7 +1188,7 @@ for the changes of the two coordinates (Figure~\ref{fig:staircase}(b) and (c)).
     \draw[very thick, black!75] (0.55,0.65) -- (1.6,3.8);
     \draw[dashed, very thick, gray] (1,2) -- (1.5,2)
         node[midway, below=1pt, slab, black] {$\Delta t$};
-    \draw[dashed, very thick, teal!75!black] (1.5,2) -- (1.5,3.5)
+    \draw[dashed, very thick, leafgreen!75!black] (1.5,2) -- (1.5,3.5)
         node[pos=0.3, right=1pt, slab] {$\Delta y$};
     \fill (1,2) circle (1.8pt) (1.5,3.5) circle (1.8pt);
     \node[lab] at (0.9,-1.25) {(c) the graph of $y$};
@@ -1127,9 +1222,9 @@ and $f(R)$.
     \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-4.9)
         -- (1.14,-0.12,-4.9) -- (1.14,1.14,-4.9) -- (-0.12,1.14,-4.9) -- cycle;
     \draw[dashed, very thick, red!75!black] (0,0,-4.9) -- (1,0,-4.9);
-    \draw[dashed, very thick, teal!75!black] (1,0,-4.9) -- (1,1,-4.9);
+    \draw[dashed, very thick, leafgreen!75!black] (1,0,-4.9) -- (1,1,-4.9);
     \node[slab, red!75!black, anchor=north] at (0.5,-0.05,-4.9) {$\Delta x$};
-    \node[slab, teal!75!black, anchor=north west] at (1.06,0.5,-4.9)
+    \node[slab, leafgreen!75!black, anchor=north west] at (1.06,0.5,-4.9)
         {$\Delta y$};
     \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,0)
         (1,1,-4.9) -- (1,1,2.2758);
@@ -1165,12 +1260,12 @@ and $f(R)$.
         (1,1,2.2758) -- ([xshift=8pt]1,1,2.2758)
         (1,1,8.1250) -- ([xshift=78pt]1,1,8.1250);
     \draw[dim, red!75!black] (1,0,0) -- (1,0,2.2758);
-    \draw[dim, teal!75!black] ([xshift=6pt]1,1,2.2758)
+    \draw[dim, leafgreen!75!black] ([xshift=6pt]1,1,2.2758)
         -- ([xshift=6pt]1,1,8.1250);
     \draw[dim] ([xshift=77pt]1,1,0) -- ([xshift=77pt]1,1,8.1250);
     \node[slab, red!75!black, rotate=28.3] at (1,0.47,1.1379)
         {$f(Q) - f(P)$};
-    \node[slab, teal!75!black, anchor=west] at ([xshift=7pt]1,1,5.2)
+    \node[slab, leafgreen!75!black, anchor=west] at ([xshift=7pt]1,1,5.2)
         {$f(R) - f(Q)$};
     \node[slab, anchor=west] at ([xshift=78pt]1,1,4.1)
         {$f(R) - f(P)$};
@@ -1257,9 +1352,9 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-4.9)
         -- (1.14,-0.12,-4.9) -- (1.14,1.14,-4.9) -- (-0.12,1.14,-4.9) -- cycle;
     \draw[dashed, very thick, red!75!black] (0,0,-4.9) -- (1,0,-4.9);
-    \draw[dashed, very thick, teal!75!black] (1,0,-4.9) -- (1,1,-4.9);
+    \draw[dashed, very thick, leafgreen!75!black] (1,0,-4.9) -- (1,1,-4.9);
     \node[slab, red!75!black, anchor=north] at (0.5,-0.05,-4.9) {$\Delta x$};
-    \node[slab, teal!75!black, anchor=north west] at (1.06,0.5,-4.9)
+    \node[slab, leafgreen!75!black, anchor=north west] at (1.06,0.5,-4.9)
         {$\Delta y$};
     \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,2.2758)
         (1,1,-4.9) -- (1,1,8.1250);
@@ -1284,7 +1379,7 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \draw[vect, red!75!black] (0,0,0) -- (1,0,1.4005);
     \draw[vect, orange!90!black] (0,0,0) -- (0,1,0.8403);
     \draw[vect, dashed, orange!90!black] (1,0,2.2758) -- (1,1,3.1161);
-    \draw[vect, teal!75!black] (1,0,2.2758) -- (1,1,6.5298);
+    \draw[vect, leafgreen!75!black] (1,0,2.2758) -- (1,1,6.5298);
     % the rises, measured from the starting point of each vector
     \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.2758) -- (1,1,2.2758);
     \draw[thin, gray] (1,0,0) -- ([xshift=6pt]1,0,0)
@@ -1295,18 +1390,18 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \draw[dim, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,1.4005);
     \draw[dim, orange!90!black] ([xshift=7pt]1,1,2.2758)
         -- ([xshift=7pt]1,1,3.1161);
-    \draw[dim, teal!75!black] ([xshift=16pt]1,1,2.2758)
+    \draw[dim, leafgreen!75!black] ([xshift=16pt]1,1,2.2758)
         -- ([xshift=16pt]1,1,6.5298);
     \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,0.7002)
         {$\pd{f}{x}(P)\,\Delta x$};
-    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,5.2)
+    \node[slab, leafgreen!75!black, anchor=west] at ([xshift=17pt]1,1,5.2)
         {$\pd{f}{y}(Q)\,\Delta y$};
     \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,3.0)
         {$\pd{f}{y}(P)\,\Delta y$};
     \node[slab, red!75!black, anchor=north, inner sep=1.5pt]
         at (0.87,0,1.018) {$\bm{v}_1$};
     \node[slab, orange!80!black, anchor=south east] at (0,0.6,0.504) {$\bm{w}$};
-    \node[slab, teal!75!black, anchor=south east] at (1,0.55,4.765)
+    \node[slab, leafgreen!75!black, anchor=south east] at (1,0.55,4.765)
         {$\bm{v}_2$};
     \node[slab, orange!80!black, anchor=north west, inner sep=1pt] at (1,0.55,2.276) {$\bm{w}$};
     \fill (0,0,0) circle (1.6pt) (1,0,2.2758) circle (1.6pt);
@@ -1320,9 +1415,9 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \filldraw[fill=gray!10, draw=gray!50] (-0.12,-0.12,-4.9)
         -- (1.14,-0.12,-4.9) -- (1.14,1.14,-4.9) -- (-0.12,1.14,-4.9) -- cycle;
     \draw[dashed, very thick, red!75!black] (0,0,-4.9) -- (1,0,-4.9);
-    \draw[dashed, very thick, teal!75!black] (1,0,-4.9) -- (1,1,-4.9);
+    \draw[dashed, very thick, leafgreen!75!black] (1,0,-4.9) -- (1,1,-4.9);
     \node[slab, red!75!black, anchor=north] at (0.5,-0.05,-4.9) {$\Delta x$};
-    \node[slab, teal!75!black, anchor=north west] at (1.06,0.5,-4.9)
+    \node[slab, leafgreen!75!black, anchor=north west] at (1.06,0.5,-4.9)
         {$\Delta y$};
     \draw[dotted, thick, gray] (0,0,-4.9) -- (0,0,0) (1,0,-4.9) -- (1,0,2.3205)
         (1,1,-4.9) -- (1,1,4.6814);
@@ -1347,7 +1442,7 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \draw[vect, red!75!black] (0,0,0) -- (1,0,2.1000);
     \draw[vect, orange!90!black] (0,0,0) -- (0,1,1.5000);
     \draw[vect, dashed, orange!90!black] (1,0,2.3205) -- (1,1,3.8205);
-    \draw[vect, teal!75!black] (1,0,2.3205) -- (1,1,4.5166);
+    \draw[vect, leafgreen!75!black] (1,0,2.3205) -- (1,1,4.5166);
     % the rises, measured from the starting point of each vector
     \draw[thin, dashed, gray] (0,0,0) -- (1,0,0) (1,0,2.3205) -- (1,1,2.3205);
     \draw[thin, gray] (1,0,0) -- ([xshift=6pt]1,0,0)
@@ -1358,18 +1453,18 @@ $\bm{v}_2$ by the rise of $\bm{w}$.
     \draw[dim, red!75!black] ([xshift=5pt]1,0,0) -- ([xshift=5pt]1,0,2.1000);
     \draw[dim, orange!90!black] ([xshift=7pt]1,1,2.3205)
         -- ([xshift=7pt]1,1,3.8205);
-    \draw[dim, teal!75!black] ([xshift=16pt]1,1,2.3205)
+    \draw[dim, leafgreen!75!black] ([xshift=16pt]1,1,2.3205)
         -- ([xshift=16pt]1,1,4.5166);
     \node[slab, red!75!black, anchor=west] at ([xshift=6pt]1,0,1.0500)
         {$\pd{f}{x}(P)\,\Delta x$};
-    \node[slab, teal!75!black, anchor=west] at ([xshift=17pt]1,1,4.75)
+    \node[slab, leafgreen!75!black, anchor=west] at ([xshift=17pt]1,1,4.75)
         {$\pd{f}{y}(Q)\,\Delta y$};
     \node[slab, orange!80!black, anchor=west] at ([xshift=17pt]1,1,2.75)
         {$\pd{f}{y}(P)\,\Delta y$};
     \node[slab, red!75!black, anchor=north, inner sep=1.5pt]
         at (0.87,0,1.627) {$\bm{v}_1$};
     \node[slab, orange!80!black, anchor=south east] at (0,0.6,0.900) {$\bm{w}$};
-    \node[slab, teal!75!black, anchor=south east] at (1,0.55,3.678)
+    \node[slab, leafgreen!75!black, anchor=south east] at (1,0.55,3.678)
         {$\bm{v}_2$};
     \node[slab, orange!80!black, anchor=north west, inner sep=1pt] at (1,0.6,2.421) {$\bm{w}$};
     \fill (0,0,0) circle (1.6pt) (1,0,2.3205) circle (1.6pt);
@@ -1468,7 +1563,7 @@ kind.
 \end{remark}
 
 \pagebreak
-\subsection{The Tangent Plane}\label{sec:tangent}
+\subsection{The Tangent Plane of a \texorpdfstring{$C^1$}{C1} Function}\label{sec:tangent}
 
 Let $P$ be a point of $U$, in the $xy$-plane. We write $P = (x_0, y_0)$, because $x$
 and $y$ will be the variables in the equation of the plane. Let
@@ -1511,9 +1606,8 @@ $y$. In Example~\ref{ex:chain_numbers}, at $P = (1,2)$, we have $G_0 = (1,2,4)$,
 $\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$, and the equation is
 $z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
 
-This definition is for the $C^1$ functions of this section. For another function,
-$\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. Later in
-this section we give an example and say what we require of a tangent plane in general
+This definition is for the $C^1$ functions of Step 1. For another function,
+$\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. In Section~\ref{sec:general_tangent} we give an example and say what we require of a tangent plane in general
 (Definition~\ref{def:tangent_plane}).
 
 \begin{figure}[H]
@@ -1524,7 +1618,7 @@ this section we give an example and say what we require of a tangent plane in ge
     \filldraw[fill=gray!10, draw=gray!50] (0.5,1.4,-11) -- (1.65,1.4,-11)
         -- (1.65,2.65,-11) -- (0.5,2.65,-11) -- cycle;
     \draw[dashed, thick, red!75!black] (0.5,2,-11) -- (1.65,2,-11);
-    \draw[dashed, thick, teal!75!black] (1,1.4,-11) -- (1,2.65,-11);
+    \draw[dashed, thick, leafgreen!75!black] (1,1.4,-11) -- (1,2.65,-11);
     \draw[dotted, thick, gray] (1,2,-11) -- (1,2,4);
     \filldraw[fill=blue!12, fill opacity=0.8, draw=blue!50]
         (0.5,1.4,-2.4) -- (1.65,1.4,6.8) -- (1.65,2.65,11.8)
@@ -1534,16 +1628,16 @@ this section we give an example and say what we require of a tangent plane in ge
     \draw[very thick, purple!75!black] plot[domain=1.4:2.65, samples=40]
         (1,\x,{\x*\x});
     \draw[vect, red!75!black] (1,2,4) -- (1.5,2,8);
-    \draw[vect, teal!75!black] (1,2,4) -- (1,2.5,6);
+    \draw[vect, leafgreen!75!black] (1,2,4) -- (1,2.5,6);
     \fill (1,2,4) circle (1.8pt) (1,2,-11) circle (1.8pt);
     \node[slab, anchor=north west, inner sep=2pt] at (1,2,4) {$G_0$};
     \node[slab, anchor=north west, inner sep=2pt] at (1,2,-11) {$P$};
     \node[slab, red!75!black, anchor=north west, inner sep=1pt] at (1.4,2,7.0)
         {$\bm{u}_1$};
-    \node[slab, teal!75!black, anchor=north west, inner sep=2pt] at (1,2.33,5.32)
+    \node[slab, leafgreen!75!black, anchor=north west, inner sep=2pt] at (1,2.33,5.32)
         {$\bm{u}_2$};
     \node[slab, red!75!black, anchor=west] at (1.67,2,-11) {$y = y_0$};
-    \node[slab, teal!75!black, anchor=south west, inner sep=1pt]
+    \node[slab, leafgreen!75!black, anchor=south west, inner sep=1pt]
         at (1,2.67,-11) {$x = x_0$};
     \node[slab, blue!65!black, anchor=west] at (1.67,1.6,7.0) {tangent plane};
     \node[slab, purple!75!black, anchor=west, inner sep=2pt] at ([xshift=5mm]1.66,2,11.0)
@@ -1560,14 +1654,14 @@ are the directions of the plane.}
 \end{figure}
 
 \paragraph{The other curves on the graph.} We used only two curves. What about the
-others? Take any curve on the graph,
-$t \mapsto \bigl(x(t), y(t), z(t)\bigr)$, that passes through $G_0$ at $t = t_1$ and is
+others? Take any curve
+$\bm{\gamma}(t) = \bigl(x(t), y(t), z(t)\bigr)$ on the graph that passes through $G_0$ at $t = t_1$ and is
 differentiable at $t_1$. Then $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is a curve in $U$,
 differentiable at $t_1$, with $\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because the curve is on the
 graph. Since $f$ is $C^1$ in this section, the chain rule~\eqref{eq:chain2d} gives
 $z'(t_1)$, and the velocity at $G_0$ is
 \[
-\Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)
+\bm{\gamma}'(t_1) = \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)
 = x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
 \]
 The velocity is thus a linear combination of $\bm{u}_1$ and $\bm{u}_2$. In
@@ -1625,14 +1719,14 @@ $G_0$ of a curve on the graph.
     \draw[thick, dashed, purple!75!black] plot[domain=-0.5:0.47, samples=40]
         ({1-\x},{2+\x},{(1-\x)^2*(2+\x)^2});
     \draw[vect, red!75!black] (1,2,4) -- (1.4,2,7.2);
-    \draw[vect, teal!75!black] (1,2,4) -- (1,2.4,5.6);
+    \draw[vect, leafgreen!75!black] (1,2,4) -- (1,2.4,5.6);
     \draw[vect, orange!90!black] (1,2,4) -- (1.4,2.4,8.8);
     \draw[vect, orange!90!black] (1,2,4) -- (0.6,2.4,2.4);
     \fill (1,2,4) circle (1.8pt);
     \node[slab, anchor=north, inner sep=4pt] at (1,2,4) {$G_0$};
     \node[slab, red!75!black, anchor=north, inner sep=3pt] at (1.42,2,7.3)
         {$\bm{u}_1$};
-    \node[slab, teal!75!black, anchor=south east, inner sep=2pt] at (1,2.27,5.1)
+    \node[slab, leafgreen!75!black, anchor=south east, inner sep=2pt] at (1,2.27,5.1)
         {$\bm{u}_2$};
     \node[slab, blue!65!black, anchor=north west, inner sep=1pt] at (1.35,1.36,3.4)
         {tangent plane};
@@ -1645,7 +1739,237 @@ through $P$ (orange), are all in one plane.}
 \end{figure}
 
 \pagebreak
-\paragraph{A graph without a tangent plane.} So far $f$ was of class $C^1$. This
+\paragraph{The staircase on the tangent plane.} We lift the staircase of
+Section~\ref{sec:staircase} from the $xy$-plane to the tangent plane. Let $Q$ and $R$ be the corner and the end of the staircase for the displacement
+$\bm{h} = (\Delta x, \Delta y)$. The plane then rises by
+\[
+Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
+\Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
+\Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
+\]
+that is, by two climbs, one for each leg of the staircase. This rise is exactly
+the difference of height between $G_0$ and the point of the tangent plane above
+$R$. In a given direction, a plane has the same slope at all its points.
+Therefore the slope of the second climb, which starts above $Q$, is still the
+slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$.
+
+Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
+not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
+graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The
+vertical plane through $P$, $R$ and $G_0$ shows both rises
+(Figure~\ref{fig:tangent3d}, right).
+
+\begin{figure}[H]
+\noindent
+% Exact projection of the surface
+%   z = 2.5 + 0.30(x-1) + 0.45(y-1) + 0.09((x-1)^2 + (y-1)^2)
+% P=(1,1), Delta x = 2.6, Delta y = 2
+\begin{tikzpicture}[x={(1.08cm,-0.13cm)}, y={(0.58cm,0.40cm)},
+    z={(0cm,0.73cm)}]
+    % vertical plane through P, R and G_0
+    \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
+        (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+    \draw[axis] (0,0,0) -- (5.0,0,0) node[right] {$x$};
+    \draw[axis] (0,0,0) -- (0,2.45,0) node[above left=-2pt] {$y$};
+    \draw[axis] (0,0,0) -- (0,0,5.0) node[above] {$z$};
+    % tangent plane patch: z = 2.5 + 0.30(x-1) + 0.45(y-1)
+    \filldraw[fill=blue!10, fill opacity=0.65, draw=blue!55!black, thick]
+        (0.1,0.5,2.005) -- (4.9,0.5,3.445) -- (4.9,3.4,4.75)
+        -- (0.1,3.4,3.31) -- cycle;
+    % above the blue line, the vertical plane is in front of the tangent plane;
+    % the hidden border of the tangent plane is dashed
+    \fill[yellow!21] (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+    \draw[yellow!60!black] (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- (1,1,2.5);
+    \begin{scope}
+        \clip (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+        \draw[dashed, blue!55!black!60] (0.1,0.5,2.005) -- (0.1,3.4,3.31)
+            -- (4.9,3.4,4.75);
+    \end{scope}
+    \path (0.1,0.5,2.005) -- (0.1,3.4,3.31)
+        node[pos=0.4, sloped, above, slab, blue!65!black] {tangent plane};
+    % base staircase
+    \draw[dashed, thick, gray] (1,1,0) -- (3.6,1,0)
+        node[midway, below, slab, black] {$\Delta x$};
+    \draw[dashed, thick, gray] (3.6,1,0) -- (3.6,3,0)
+        node[midway, below right=-2pt, slab, black] {$\Delta y$};
+    \fill (1,1,0) circle (1.6pt) node[below left=-1pt, slab] {$P$};
+    \fill (3.6,1,0) circle (1.6pt) node[below, slab] {$Q$};
+    \fill (3.6,3,0) circle (1.6pt) node[right, slab] {$R$};
+    % H = orthogonal projection of Q onto PR:
+    % P + (2.6^2/|h|^2) h = (2.6335, 2.2565)
+    \draw[thick] (3.6,1,0) -- (2.6335,2.2565,0);
+    \draw (2.3957,2.0736,0) -- (2.5786,1.8358,0) -- (2.8164,2.0187,0);
+    \fill (2.6335,2.2565,0) circle (1.6pt) node[above, slab] {$H$};
+    \draw[dotted, gray] (1,1,0) -- (1,1,2.5);
+    \draw[dotted, gray] (3.6,1,0) -- (3.6,1,2.5);
+    \draw[dotted, gray] (3.6,3,0) -- (3.6,3,3.28);
+    \fill[red!25, fill opacity=0.7] (1,1,2.5) -- (3.6,1,2.5)
+        -- (3.6,1,3.28) -- cycle;
+    \fill[leafgreen!30, fill opacity=0.7] (3.6,1,3.28) -- (3.6,3,3.28)
+        -- (3.6,3,4.18) -- cycle;
+    % climb 1: 0.30*2.6 = 0.78 ; climb 2: 0.45*2 = 0.90
+    \draw[dashed, thick, red!75!black] (1,1,2.5) -- (3.6,1,2.5);
+    \draw[very thick, red!75!black] (3.6,1,2.5) -- (3.6,1,3.28);
+    \node[slab, red!75!black, anchor=west] at (3.64,1,2.56) {$\Delta z_1$};
+    \draw[thick, red!75!black] (1,1,2.5) -- (3.6,1,3.28);
+    \draw[dashed, thick, leafgreen!75!black] (3.6,1,3.28) -- (3.6,3,3.28);
+    \draw[very thick, leafgreen!75!black] (3.6,3,3.28) -- (3.6,3,4.18);
+    \node[slab, leafgreen!75!black, anchor=west] at (3.63,3,3.65) {$\Delta z_2$};
+    \draw[thick, leafgreen!75!black] (3.6,1,3.28) -- (3.6,3,4.18);
+    % the front part of the graph hides the blue segment up to (3.202,2.694,3.923)
+    \draw[very thick, blue!45] (1,1,2.5) -- (3.202,2.694,3.923);
+    \draw[very thick, blue!70!black] (3.202,2.694,3.923) -- (3.6,3,4.18);
+    % surface z(a,b), x = 1 + 2.6a, y = 1 + 2b: part in front of the vertical
+    % plane (b <= a), then the hidden part (dashed)
+    \fill[purple!30, fill opacity=0.35]
+        plot[domain=0:1, samples=30]
+            ({1+2.6*\x},1,{2.5+0.78*\x+0.6084*\x*\x})
+        -- plot[domain=0:1, samples=30]
+            (3.6,{1+2*\x},{3.8884+0.9*\x+0.36*\x*\x})
+        -- plot[domain=1:0, samples=30]
+            ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x}) -- cycle;
+    \foreach \c in {0.2,0.4,0.6,0.8} {
+        \draw[thin, purple!45] plot[domain=0:\c, samples=20]
+            ({1+2.6*\c},{1+2*\x},
+            {2.5+0.78*\c+0.6084*\c*\c+0.9*\x+0.36*\x*\x});
+        \draw[thin, purple!45] plot[domain=\c:1, samples=20]
+            ({1+2.6*\x},{1+2*\c},
+            {2.5+0.9*\c+0.36*\c*\c+0.78*\x+0.6084*\x*\x});
+    }
+    \draw[purple!75!black] plot[domain=0:1, samples=30]
+            ({1+2.6*\x},1,{2.5+0.78*\x+0.6084*\x*\x})
+        plot[domain=0:1, samples=30]
+            (3.6,{1+2*\x},{3.8884+0.9*\x+0.36*\x*\x});
+    \foreach \c in {0.2,0.4,0.6,0.8} {
+        \draw[very thin, dashed, purple!45] plot[domain=\c:1, samples=20]
+            ({1+2.6*\c},{1+2*\x},
+            {2.5+0.78*\c+0.6084*\c*\c+0.9*\x+0.36*\x*\x});
+        \draw[very thin, dashed, purple!45] plot[domain=0:\c, samples=20]
+            ({1+2.6*\x},{1+2*\c},
+            {2.5+0.9*\c+0.36*\c*\c+0.78*\x+0.6084*\x*\x});
+    }
+    \draw[dashed, purple!60] plot[domain=0:1, samples=30]
+            (1,{1+2*\x},{2.5+0.9*\x+0.36*\x*\x})
+        plot[domain=0:1, samples=30]
+            ({1+2.6*\x},3,{3.76+0.78*\x+0.6084*\x*\x});
+    % surface along the segment: remainder 0.09*(2.6^2+2^2)=0.9684
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
+        ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x});
+    \draw[very thick, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
+    \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
+        {remainder};
+    \fill (1,1,2.5) circle (2pt) node[left=1pt, yshift=2pt, slab] {$G_0$};
+    \fill (3.6,1,3.28) circle (2pt);
+    \fill (3.6,3,4.18) circle (2pt);
+    \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
+\end{tikzpicture}
+\hfill
+% projection onto the vertical plane: horizontal axis = distance from P,
+% |h| = sqrt(2.6^2 + 2^2) = 3.280; H is at 2.6^2/|h| = 2.061;
+% heights 2.5 + 1.68 s + 0.9684 s^2
+\begin{tikzpicture}[x=0.95cm, y=0.90cm]
+    \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
+        (0,0) rectangle (3.28,5.35);
+    \draw[dotted, thick, gray] (0,0) -- (0,2.5) (2.061,0) -- (2.061,2.5)
+        (3.28,0) -- (3.28,3.28);
+    \draw[vect] (0,0) -- (3.28,0);
+    \node[lab, anchor=south] at (1.03,0) {$\bm{h}$};
+    \fill (0,0) circle (1.6pt) node[below, slab] {$P$};
+    \fill (2.061,0) circle (1.6pt) node[below, slab] {$H$};
+    \fill (3.28,0) circle (1.6pt) node[below, slab] {$R$};
+    \fill[red!25] (0,2.5) -- (2.061,2.5) -- (2.061,3.28) -- cycle;
+    \fill[leafgreen!30] (2.061,3.28) -- (3.28,3.28) -- (3.28,4.18) -- cycle;
+    \draw[dashed, thick, red!75!black] (0,2.5) -- (2.061,2.5);
+    \draw[thick, red!75!black] (0,2.5) -- (2.061,3.28);
+    \draw[very thick, red!75!black] (2.061,2.5) -- (2.061,3.28);
+    \draw[dashed, thick, leafgreen!75!black] (2.061,3.28) -- (3.28,3.28);
+    \draw[thick, leafgreen!75!black] (2.061,3.28) -- (3.28,4.18);
+    \draw[very thick, leafgreen!75!black] (3.28,3.28) -- (3.28,4.18);
+    \draw[very thick, blue!70!black] (-0.4,2.2951) -- (3.7,4.3951);
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
+        ({3.28*\x},{2.5+1.68*\x+0.9684*\x*\x});
+    \draw[very thick, orange!90!black] (3.28,4.18) -- (3.28,5.1484);
+    \node[slab, red!75!black, anchor=west] at (2.1,2.87) {$\Delta z_1$};
+    \node[slab, leafgreen!75!black, anchor=west] at (3.32,3.7) {$\Delta z_2$};
+    \node[slab, orange!80!black, anchor=west] at (3.32,4.75) {remainder};
+    \node[slab, purple!75!black, anchor=north west, align=left] at (0.05,5.25)
+        {curve on the\\graph of $f$};
+    \draw[thin, gray] (2.15,2.5) -- (6.0,2.5) (3.75,4.18) -- (4.3,4.18)
+        (3.33,5.1484) -- (6.0,5.1484);
+    \draw[dim, blue!70!black] (4.2,2.5) -- (4.2,4.18);
+    \node[slab, blue!70!black, anchor=west] at (4.2,3.34) {$Df(P)\,\bm{h}$};
+    \draw[dim, purple!75!black] (5.9,2.5) -- (5.9,5.1484);
+    \node[slab, purple!75!black, anchor=west] at (5.9,3.8) {$\Delta f$};
+    \fill (0,2.5) circle (2pt) node[above left=-1pt, lab] {$G_0$};
+    \fill (2.061,3.28) circle (2pt);
+    \fill (3.28,4.18) circle (2pt);
+    \fill[purple!75!black] (3.28,5.1484) circle (2.2pt);
+\end{tikzpicture}
+\caption{Left: the staircase lifted to the tangent plane at $G_0$. Above the leg
+$PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
+$\Delta z_2$ (green triangle). The graph of $f$ is a surface (purple mesh). The
+thick purple curve is the part of the graph above
+$PR$.
+The point $H$ is the orthogonal projection of $Q$ onto $PR$. Right: the vertical
+plane through $P$, $R$ and $G_0$ (yellow) seen from the front. This plane meets
+the tangent plane in the blue line and the graph in the purple curve. The two
+triangles are projected orthogonally onto this plane: $Q$ goes to $H$; the
+heights do not change. Above $R$, the blue line has climbed by
+$Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ and the graph by $\Delta f$; the
+orange segment is the remainder $\Delta f - Df(P)\,\bm{h}$.}
+\label{fig:tangent3d}
+\end{figure}
+
+\enlargethispage{1.6\baselineskip} % the table on the same page
+Let $\bm{h} = (\Delta x, \Delta y)$ be again the displacement along the curve
+$\bm{r}$ between $t$ and $t + \Delta t$, with
+$(x_0, y_0) = \bigl(x(t), y(t)\bigr)$. Then
+\[
+\frac{Df(P)\,\bm{h}}{\Delta t} = \pd{f}{x}(P)\frac{\Delta x}{\Delta t}
++ \pd{f}{y}(P)\frac{\Delta y}{\Delta t}
+\xrightarrow[\Delta t \to 0]{} \pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t).
+\]
+By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
+hence $\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t} \to 0$. This is written
+$\Delta f - Df(P)\,\bm{h} = o(\Delta t)$: the remainder shrinks \emph{faster}
+than $\Delta t$. Table~\ref{tab:remainder} shows it for
+Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y^2$, $(x_0, y_0) = (1,2)$ at
+$t = 1$, and $Df(P)\,\bm{h} = 8\,\Delta x + 4\,\Delta y$ with
+$\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$. The first row is the case
+$\Delta t = 0.1$ of Figure~\ref{fig:slopes}.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$\Delta t$ & $\Delta f$ & $Df(P)\,\bm{h}$ & $\Delta f - Df(P)\,\bm{h}$ &
+$(\Delta f - Df(P)\,\bm{h})/\Delta t$ \\
+\midrule
+$0.1$   & $3.745089$ & $2.880000$ & $0.865089$ & $8.6509$ \\
+$0.01$  & $0.288225$ & $0.280800$ & $0.007425$ & $0.7425$ \\
+$0.001$ & $0.028081$ & $0.028008$ & $0.000073$ & $0.0731$ \\
+\bottomrule
+\end{tabular}
+\caption{The remainder for $f(x,y) = x^2y^2$ along $x(t) = t^2$,
+$y(t) = 3t-1$, at $t = 1$. Each time $\Delta t$ is divided by $10$, the last
+column is divided by about $10$: it tends to $0$. (Rounded values.)}
+\label{tab:remainder}
+\end{table}
+
+\clearpage
+\subsection{The Tangent Plane in the General Case}\label{sec:general_tangent}
+
+\begin{stepband}
+\textbf{Step 2: any function.} From here to the end of Section~\ref{sec:counterexamples} we no
+longer assume that $f$ is of class $C^1$: $f\colon U \to \R$ is any function.
+\end{stepband}
+
+We ask the same question again: is there a tangent plane? We first see a graph that has none.
+Then we define ``tangent plane'' for any function, and we prove that the tangent plane exists
+exactly when the chain rule holds.
+
+\paragraph{A graph without a tangent plane.} In Section~\ref{sec:tangent} $f$ was of class
+$C^1$. This
 hypothesis was sufficient for the existence of the tangent plane: the chain
 rule~\eqref{eq:chain2d} holds for $C^1$ functions, and we used the chain rule to show
 that the velocities at $G_0$ of all the curves on the graph lie in one plane. If $f$ is
@@ -1667,6 +1991,8 @@ and this is also true for $t = 0$. The point of the graph above $(ta, tb)$ is th
 \[
 \bigl(ta,\ tb,\ t\,\fB(a,b)\bigr) = t\,\bigl(a,\ b,\ \fB(a,b)\bigr).
 \]
+
+\pagebreak
 When $t$ varies, this point runs along a straight line through the origin; all these
 points are on the graph, so the whole line lies on the graph. Conversely, every point of
 the graph is on such a line: the point above $(a,b)$ is obtained for $t = 1$, and the
@@ -1788,12 +2114,12 @@ curves, and there is no tangent plane.
     \draw[axis] (0,1,0) -- (0,1.42,0) node[slab, anchor=south east, inner sep=1pt] {$y$};
     \draw[thick, purple!75!black] (0,-1,0) -- (0,1,0);
     \draw[vect, red!75!black] (0,0,0) -- (0.8,0,0);
-    \draw[vect, teal!75!black] (0,0,0) -- (0,0.8,0);
+    \draw[vect, leafgreen!75!black] (0,0,0) -- (0,0.8,0);
     \draw[vect, orange!90!black] (0,0,0) -- (0.6,0.6,0.3);
     \fill (0,0,0) circle (1.8pt);
     \node[slab, anchor=west, inner sep=8pt, yshift=-1pt] at (0,0,0) {$G_0$};
     \node[slab, red!75!black, anchor=north west, inner sep=2pt] at (0.6,0,0) {$\bm{u}_1$};
-    \node[slab, teal!75!black, anchor=north east, inner sep=2pt] at (0,0.6,0)
+    \node[slab, leafgreen!75!black, anchor=north east, inner sep=2pt] at (0,0.6,0)
         {$\bm{u}_2$};
     \node[slab, orange!90!black, anchor=south west, inner sep=2pt] at (0.707,0.707,0.354)
         {$\bigl(1,1,\frac12\bigr)$};
@@ -1880,10 +2206,10 @@ A plane is \textbf{vertical} if the vector $(0,0,1)$ is parallel to this plane.
 \medskip
 A non-vertical plane through $G_0$ is \textbf{tangent} to the graph of $f$ at $G_0$ if, for
 every curve $\bm{r} = (x, y)$ in $U$ and every time $t_1$ with $\bm{r}(t_1) = P$ at which
-$\bm{r}$ is differentiable, the curve above $\bm{r}$ on the graph has a velocity at $G_0$,
+$\bm{r}$ is differentiable, the curve $\bm{\gamma}$ above $\bm{r}$ on the graph has a velocity at $G_0$,
 and this velocity
 \[
-\bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
+\bm{\gamma}'(t_1) = \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
 \]
 is parallel to the plane.
 \end{definition}
@@ -1896,8 +2222,8 @@ If $f$ is of class $C^1$, the plane through $G_0$ with the directions
 \]
 is tangent in this sense. Indeed, let $\bm{r} = (x,y)$ be such a curve in $U$. It is
 differentiable at $t_1$; therefore the chain rule~\eqref{eq:chain2d} holds at the time $t_1$
-and gives $(f \circ \bm{r})'(t_1)$. The velocity at $G_0$ of the curve
-above $\bm{r}$ is
+and gives $(f \circ \bm{r})'(t_1)$. The velocity $\bm{\gamma}'(t_1)$ of the curve
+$\bm{\gamma}$ above $\bm{r}$ is
 \begin{align*}
 \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
 &= \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)\\
@@ -1991,7 +2317,7 @@ Therefore a
 vector $(a, b, c)$ is parallel to the plane if and only if $c = Aa + Bb$.
 
 \paragraph{The velocities.} Let $\bm{r}$ be a curve in $U$ with $\bm{r}(t_1) = P$, differentiable
-at $t_1$. If the curve above $\bm{r}$ has a velocity at $G_0$, this velocity is \mbox{$\bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$}. We apply the
+at $t_1$. If the curve $\bm{\gamma}$ above $\bm{r}$ has a velocity at $G_0$, then \mbox{$\bm{\gamma}'(t_1) = \bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$}. We apply the
 condition $c = Aa + Bb$ with $a = x'(t_1)$, $b = y'(t_1)$ and
 $c = (f \circ \bm{r})'(t_1)$: the velocity is parallel to the plane if and only if
 \[
@@ -2043,8 +2369,8 @@ $(0,0,1)$ is not parallel to the plane.
 
 \medskip
 Let $\bm{r}$ and $t_1$ be as in (ii). Since $x'(t_1)$, $y'(t_1)$ and
-$(f \circ \bm{r})'(t_1)$ exist, the curve above $\bm{r}$ has a velocity at $G_0$. By (ii) the
-third entry of this velocity is $A\,x'(t_1) + B\,y'(t_1)$; therefore, by the third step above,
+$(f \circ \bm{r})'(t_1)$ exist, the curve $\bm{\gamma}$ above $\bm{r}$ has a velocity at $G_0$. By (ii) the
+third entry of $\bm{\gamma}'(t_1)$ is $A\,x'(t_1) + B\,y'(t_1)$; therefore, by the third step above,
 the velocity is parallel to the plane. Hence this plane is tangent to the graph at $G_0$.
 \end{proof}
 
@@ -2132,12 +2458,12 @@ vector $(1,0,0)$ is parallel to the plane; but this vector is not the velocity o
         (\x,{\x*\x},{\x/2});
     \draw[dotted, thick, gray] (0.7,0,0) -- (0.7,0,0.35) (1,1,0) -- (1,1,0.5);
     \draw[vect, red!75!black] (0,0,0) -- (0.7,0,0);
-    \draw[vect, teal!75!black] (0,0,0) -- (-0.6,0.6,0);
+    \draw[vect, leafgreen!75!black] (0,0,0) -- (-0.6,0.6,0);
     \draw[vect, orange!90!black] (0,0,0) -- (0.7,0,0.35);
     \fill (0,0,0) circle (1.8pt);
     \node[slab, anchor=north, inner sep=4pt] at (0,0,0) {$G_0$};
     \node[slab, red!75!black, anchor=north, inner sep=4pt] at (0.55,0,0) {$(1,0,0)$};
-    \node[slab, teal!75!black, anchor=south west, inner sep=2pt] at (-0.45,0.45,0)
+    \node[slab, leafgreen!75!black, anchor=south west, inner sep=2pt] at (-0.45,0.45,0)
         {$(-1,1,0)$};
     \node[slab, orange!90!black, anchor=west, inner sep=2pt] at (0.72,0,0.38)
         {$\bigl(1,0,\frac12\bigr)$};
@@ -2155,226 +2481,6 @@ dashed where they are below the plane.}
 \label{fig:every_curve}
 \end{figure}
 
-
-\pagebreak
-\paragraph{The staircase on the tangent plane.} Let $f$ be again of class $C^1$, as at the
-beginning of this section. Let us lift the staircase from the
-$xy$-plane to the tangent plane. Let $Q$ and $R$ be the corner and the end of the staircase for the displacement
-$\bm{h} = (\Delta x, \Delta y)$. The plane then rises by
-\[
-Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
-\Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
-\Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
-\]
-that is, by two climbs, one for each leg of the staircase. This rise is exactly
-the difference of height between $G_0$ and the point of the tangent plane above
-$R$. In a given direction, a plane has the same slope at all its points.
-Therefore the slope of the second climb, which starts above $Q$, is still the
-slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$.
-
-Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
-not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
-graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The
-vertical plane through $P$, $R$ and $G_0$ shows both rises
-(Figure~\ref{fig:tangent3d}, right).
-
-\begin{figure}[H]
-\noindent
-% Exact projection of the surface
-%   z = 2.5 + 0.30(x-1) + 0.45(y-1) + 0.09((x-1)^2 + (y-1)^2)
-% P=(1,1), Delta x = 2.6, Delta y = 2
-\begin{tikzpicture}[x={(1.08cm,-0.13cm)}, y={(0.58cm,0.40cm)},
-    z={(0cm,0.73cm)}]
-    % vertical plane through P, R and G_0
-    \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
-        (1,1,0) -- (3.6,3,0) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
-    \draw[axis] (0,0,0) -- (5.0,0,0) node[right] {$x$};
-    \draw[axis] (0,0,0) -- (0,2.45,0) node[above left=-2pt] {$y$};
-    \draw[axis] (0,0,0) -- (0,0,5.0) node[above] {$z$};
-    % tangent plane patch: z = 2.5 + 0.30(x-1) + 0.45(y-1)
-    \filldraw[fill=blue!10, fill opacity=0.65, draw=blue!55!black, thick]
-        (0.1,0.5,2.005) -- (4.9,0.5,3.445) -- (4.9,3.4,4.75)
-        -- (0.1,3.4,3.31) -- cycle;
-    % above the blue line, the vertical plane is in front of the tangent plane;
-    % the hidden border of the tangent plane is dashed
-    \fill[yellow!21] (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
-    \draw[yellow!60!black] (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- (1,1,2.5);
-    \begin{scope}
-        \clip (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
-        \draw[dashed, blue!55!black!60] (0.1,0.5,2.005) -- (0.1,3.4,3.31)
-            -- (4.9,3.4,4.75);
-    \end{scope}
-    \path (0.1,0.5,2.005) -- (0.1,3.4,3.31)
-        node[pos=0.4, sloped, above, slab, blue!65!black] {tangent plane};
-    % base staircase
-    \draw[dashed, thick, gray] (1,1,0) -- (3.6,1,0)
-        node[midway, below, slab, black] {$\Delta x$};
-    \draw[dashed, thick, gray] (3.6,1,0) -- (3.6,3,0)
-        node[midway, below right=-2pt, slab, black] {$\Delta y$};
-    \fill (1,1,0) circle (1.6pt) node[below left=-1pt, slab] {$P$};
-    \fill (3.6,1,0) circle (1.6pt) node[below, slab] {$Q$};
-    \fill (3.6,3,0) circle (1.6pt) node[right, slab] {$R$};
-    % H = orthogonal projection of Q onto PR:
-    % P + (2.6^2/|h|^2) h = (2.6335, 2.2565)
-    \draw[thick] (3.6,1,0) -- (2.6335,2.2565,0);
-    \draw (2.3957,2.0736,0) -- (2.5786,1.8358,0) -- (2.8164,2.0187,0);
-    \fill (2.6335,2.2565,0) circle (1.6pt) node[above, slab] {$H$};
-    \draw[dotted, gray] (1,1,0) -- (1,1,2.5);
-    \draw[dotted, gray] (3.6,1,0) -- (3.6,1,2.5);
-    \draw[dotted, gray] (3.6,3,0) -- (3.6,3,3.28);
-    \fill[red!25, fill opacity=0.7] (1,1,2.5) -- (3.6,1,2.5)
-        -- (3.6,1,3.28) -- cycle;
-    \fill[teal!30, fill opacity=0.7] (3.6,1,3.28) -- (3.6,3,3.28)
-        -- (3.6,3,4.18) -- cycle;
-    % climb 1: 0.30*2.6 = 0.78 ; climb 2: 0.45*2 = 0.90
-    \draw[dashed, thick, red!75!black] (1,1,2.5) -- (3.6,1,2.5);
-    \draw[very thick, red!75!black] (3.6,1,2.5) -- (3.6,1,3.28);
-    \node[slab, red!75!black, anchor=west] at (3.64,1,2.56) {$\Delta z_1$};
-    \draw[thick, red!75!black] (1,1,2.5) -- (3.6,1,3.28);
-    \draw[dashed, thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,3.28);
-    \draw[very thick, teal!75!black] (3.6,3,3.28) -- (3.6,3,4.18);
-    \node[slab, teal!75!black, anchor=west] at (3.63,3,3.65) {$\Delta z_2$};
-    \draw[thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,4.18);
-    % the front part of the graph hides the blue segment up to (3.202,2.694,3.923)
-    \draw[very thick, blue!45] (1,1,2.5) -- (3.202,2.694,3.923);
-    \draw[very thick, blue!70!black] (3.202,2.694,3.923) -- (3.6,3,4.18);
-    % surface z(a,b), x = 1 + 2.6a, y = 1 + 2b: part in front of the vertical
-    % plane (b <= a), then the hidden part (dashed)
-    \fill[purple!30, fill opacity=0.35]
-        plot[domain=0:1, samples=30]
-            ({1+2.6*\x},1,{2.5+0.78*\x+0.6084*\x*\x})
-        -- plot[domain=0:1, samples=30]
-            (3.6,{1+2*\x},{3.8884+0.9*\x+0.36*\x*\x})
-        -- plot[domain=1:0, samples=30]
-            ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x}) -- cycle;
-    \foreach \c in {0.2,0.4,0.6,0.8} {
-        \draw[thin, purple!45] plot[domain=0:\c, samples=20]
-            ({1+2.6*\c},{1+2*\x},
-            {2.5+0.78*\c+0.6084*\c*\c+0.9*\x+0.36*\x*\x});
-        \draw[thin, purple!45] plot[domain=\c:1, samples=20]
-            ({1+2.6*\x},{1+2*\c},
-            {2.5+0.9*\c+0.36*\c*\c+0.78*\x+0.6084*\x*\x});
-    }
-    \draw[purple!75!black] plot[domain=0:1, samples=30]
-            ({1+2.6*\x},1,{2.5+0.78*\x+0.6084*\x*\x})
-        plot[domain=0:1, samples=30]
-            (3.6,{1+2*\x},{3.8884+0.9*\x+0.36*\x*\x});
-    \foreach \c in {0.2,0.4,0.6,0.8} {
-        \draw[very thin, dashed, purple!45] plot[domain=\c:1, samples=20]
-            ({1+2.6*\c},{1+2*\x},
-            {2.5+0.78*\c+0.6084*\c*\c+0.9*\x+0.36*\x*\x});
-        \draw[very thin, dashed, purple!45] plot[domain=0:\c, samples=20]
-            ({1+2.6*\x},{1+2*\c},
-            {2.5+0.9*\c+0.36*\c*\c+0.78*\x+0.6084*\x*\x});
-    }
-    \draw[dashed, purple!60] plot[domain=0:1, samples=30]
-            (1,{1+2*\x},{2.5+0.9*\x+0.36*\x*\x})
-        plot[domain=0:1, samples=30]
-            ({1+2.6*\x},3,{3.76+0.78*\x+0.6084*\x*\x});
-    % surface along the segment: remainder 0.09*(2.6^2+2^2)=0.9684
-    \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
-        ({1+2.6*\x},{1+2*\x},{2.5+1.68*\x+0.9684*\x*\x});
-    \draw[very thick, orange!90!black] (3.6,3,4.18) -- (3.6,3,5.1484);
-    \node[slab, orange!80!black, anchor=west] at (3.63,3,5.0)
-        {remainder};
-    \fill (1,1,2.5) circle (2pt) node[left=1pt, yshift=2pt, slab] {$G_0$};
-    \fill (3.6,1,3.28) circle (2pt);
-    \fill (3.6,3,4.18) circle (2pt);
-    \fill[purple!75!black] (3.6,3,5.1484) circle (2.2pt);
-\end{tikzpicture}
-\hfill
-% projection onto the vertical plane: horizontal axis = distance from P,
-% |h| = sqrt(2.6^2 + 2^2) = 3.280; H is at 2.6^2/|h| = 2.061;
-% heights 2.5 + 1.68 s + 0.9684 s^2
-\begin{tikzpicture}[x=0.95cm, y=0.90cm]
-    \filldraw[fill=yellow!35, fill opacity=0.6, draw=yellow!60!black]
-        (0,0) rectangle (3.28,5.35);
-    \draw[dotted, thick, gray] (0,0) -- (0,2.5) (2.061,0) -- (2.061,2.5)
-        (3.28,0) -- (3.28,3.28);
-    \draw[vect] (0,0) -- (3.28,0);
-    \node[lab, anchor=south] at (1.03,0) {$\bm{h}$};
-    \fill (0,0) circle (1.6pt) node[below, slab] {$P$};
-    \fill (2.061,0) circle (1.6pt) node[below, slab] {$H$};
-    \fill (3.28,0) circle (1.6pt) node[below, slab] {$R$};
-    \fill[red!25] (0,2.5) -- (2.061,2.5) -- (2.061,3.28) -- cycle;
-    \fill[teal!30] (2.061,3.28) -- (3.28,3.28) -- (3.28,4.18) -- cycle;
-    \draw[dashed, thick, red!75!black] (0,2.5) -- (2.061,2.5);
-    \draw[thick, red!75!black] (0,2.5) -- (2.061,3.28);
-    \draw[very thick, red!75!black] (2.061,2.5) -- (2.061,3.28);
-    \draw[dashed, thick, teal!75!black] (2.061,3.28) -- (3.28,3.28);
-    \draw[thick, teal!75!black] (2.061,3.28) -- (3.28,4.18);
-    \draw[very thick, teal!75!black] (3.28,3.28) -- (3.28,4.18);
-    \draw[very thick, blue!70!black] (-0.4,2.2951) -- (3.7,4.3951);
-    \draw[very thick, purple!75!black] plot[domain=0:1, samples=40, smooth]
-        ({3.28*\x},{2.5+1.68*\x+0.9684*\x*\x});
-    \draw[very thick, orange!90!black] (3.28,4.18) -- (3.28,5.1484);
-    \node[slab, red!75!black, anchor=west] at (2.1,2.87) {$\Delta z_1$};
-    \node[slab, teal!75!black, anchor=west] at (3.32,3.7) {$\Delta z_2$};
-    \node[slab, orange!80!black, anchor=west] at (3.32,4.75) {remainder};
-    \node[slab, purple!75!black, anchor=north west, align=left] at (0.05,5.25)
-        {curve on the\\graph of $f$};
-    \draw[thin, gray] (2.15,2.5) -- (6.0,2.5) (3.75,4.18) -- (4.3,4.18)
-        (3.33,5.1484) -- (6.0,5.1484);
-    \draw[dim, blue!70!black] (4.2,2.5) -- (4.2,4.18);
-    \node[slab, blue!70!black, anchor=west] at (4.2,3.34) {$Df(P)\,\bm{h}$};
-    \draw[dim, purple!75!black] (5.9,2.5) -- (5.9,5.1484);
-    \node[slab, purple!75!black, anchor=west] at (5.9,3.8) {$\Delta f$};
-    \fill (0,2.5) circle (2pt) node[above left=-1pt, lab] {$G_0$};
-    \fill (2.061,3.28) circle (2pt);
-    \fill (3.28,4.18) circle (2pt);
-    \fill[purple!75!black] (3.28,5.1484) circle (2.2pt);
-\end{tikzpicture}
-\caption{Left: the staircase lifted to the tangent plane at $G_0$. Above the leg
-$PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
-$\Delta z_2$ (green triangle). The graph of $f$ is a surface (purple mesh). The
-thick purple curve is the part of the graph above
-$PR$.
-The point $H$ is the orthogonal projection of $Q$ onto $PR$. Right: the vertical
-plane through $P$, $R$ and $G_0$ (yellow) seen from the front. This plane meets
-the tangent plane in the blue line and the graph in the purple curve. The two
-triangles are projected orthogonally onto this plane: $Q$ goes to $H$; the
-heights do not change. Above $R$, the blue line has climbed by
-$Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2$ and the graph by $\Delta f$; the
-orange segment is the remainder $\Delta f - Df(P)\,\bm{h}$.}
-\label{fig:tangent3d}
-\end{figure}
-
-\enlargethispage{1.6\baselineskip} % the table on the same page
-Let $\bm{h} = (\Delta x, \Delta y)$ be again the displacement along the curve
-$\bm{r}$ between $t$ and $t + \Delta t$, with
-$(x_0, y_0) = \bigl(x(t), y(t)\bigr)$. Then
-\[
-\frac{Df(P)\,\bm{h}}{\Delta t} = \pd{f}{x}(P)\frac{\Delta x}{\Delta t}
-+ \pd{f}{y}(P)\frac{\Delta y}{\Delta t}
-\xrightarrow[\Delta t \to 0]{} \pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t).
-\]
-By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
-hence $\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t} \to 0$. This is written
-$\Delta f - Df(P)\,\bm{h} = o(\Delta t)$: the remainder shrinks \emph{faster}
-than $\Delta t$. Table~\ref{tab:remainder} shows it for
-Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y^2$, $(x_0, y_0) = (1,2)$ at
-$t = 1$, and $Df(P)\,\bm{h} = 8\,\Delta x + 4\,\Delta y$ with
-$\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$. The first row is the case
-$\Delta t = 0.1$ of Figure~\ref{fig:slopes}.
-
-\begin{table}[H]
-\centering
-\begin{tabular}{@{}ccccc@{}}
-\toprule
-$\Delta t$ & $\Delta f$ & $Df(P)\,\bm{h}$ & $\Delta f - Df(P)\,\bm{h}$ &
-$(\Delta f - Df(P)\,\bm{h})/\Delta t$ \\
-\midrule
-$0.1$   & $3.745089$ & $2.880000$ & $0.865089$ & $8.6509$ \\
-$0.01$  & $0.288225$ & $0.280800$ & $0.007425$ & $0.7425$ \\
-$0.001$ & $0.028081$ & $0.028008$ & $0.000073$ & $0.0731$ \\
-\bottomrule
-\end{tabular}
-\caption{The remainder for $f(x,y) = x^2y^2$ along $x(t) = t^2$,
-$y(t) = 3t-1$, at $t = 1$. Each time $\Delta t$ is divided by $10$, the last
-column is divided by about $10$: it tends to $0$. (Rounded values.)}
-\label{tab:remainder}
-\end{table}
-
 % ============================================================================
 % SECTION 2: GRADED COUNTEREXAMPLES
 % ============================================================================
@@ -2382,8 +2488,11 @@ column is divided by about $10$: it tends to $0$. (Rounded values.)}
 \section{A Graded Sequence of Counterexamples at the Origin}
 \label{sec:counterexamples}
 
-What happens when the partial derivatives exist at a point but are not
-continuous there? The three counterexamples of this section show, in
+\begin{stepband}
+\textbf{Step 2, continued.} The partial derivatives of $f$ exist at $(0,0)$, but they are not
+continuous there.
+\end{stepband}
+What can happen? The three counterexamples of this section show, in
 progressively subtler ways, how differentiability and the chain rule can break
 down at $(0,0)$. They need not break down: the function $\fE$ of
 Section~\ref{sec:sufficient} is differentiable at $(0,0)$ although its partial
@@ -2560,8 +2669,8 @@ misses.
     \draw[thick, blue!70!black] (0,0) -- (1.12,1.12);
     \node[lab, blue!70!black, anchor=south east] at (0.74,0.76) {$(t,t)$};
     \draw[very thick, red!75!black] (0,0) -- (1,0);
-    \draw[very thick, teal!75!black] (1,0) -- (1,1);
-    \draw[very thick, dashed, teal!75!black] (0.5,0) -- (0.5,0.5);
+    \draw[very thick, leafgreen!75!black] (1,0) -- (1,1);
+    \draw[very thick, dashed, leafgreen!75!black] (0.5,0) -- (0.5,0.5);
     \fill (0,0) circle (2pt) node[below left=1pt, lab] {$P$};
     \fill (1,1) circle (2pt) node[right=3pt, lab] {$R$};
     \fill (0.5,0.5) circle (2pt);
@@ -2580,9 +2689,9 @@ misses.
     \node[slab, orange!80!black, anchor=west] at (0.64,0.63)
         {slope $1$: at $Q$};
     \draw[thick, dotted] (0,0) -- (1.1,0.55);
-    \draw[very thick, teal!75!black] plot[domain=0:1, samples=80, smooth]
+    \draw[very thick, leafgreen!75!black] plot[domain=0:1, samples=80, smooth]
         (\x,{\x/(1+\x*\x)});
-    \draw[very thick, dashed, teal!75!black] plot[domain=0:0.5, samples=60,
+    \draw[very thick, dashed, leafgreen!75!black] plot[domain=0:0.5, samples=60,
         smooth] (\x,{0.25*\x/(0.25+\x*\x)});
     \fill (1,0.5) circle (2pt);
     \fill (0.5,0.25) circle (2pt);
@@ -2601,7 +2710,7 @@ on the line of slope $\frac12$ (dotted): the mean slope is $\frac12$ for every
 $t$.}
 \label{fig:corner}
 \end{figure}
-\item \textbf{Geometric picture.} In Section~\ref{sec:tangent} we saw that the graph
+\item \textbf{Geometric picture.} In Section~\ref{sec:general_tangent} we saw that the graph
 is made of straight lines through the origin of $\R^3$ (Figure~\ref{fig:fB_graph}).
 In polar coordinates $\fB(r\cos\theta, r\sin\theta) = r\cos^2\theta\sin\theta$: the
 half-line in direction $\theta$ has slope
@@ -2743,13 +2852,13 @@ $t \neq 0$ and $z(0) = 0$, so $z'(0)$ does not exist.
         (\x,{\x*\x});
     \node[lab, red!75!black, anchor=east] at (0.88,0.82) {$y = x^2$};
     \draw[thick, blue!75!black] (0,0) -- (1,0.6);
-    \draw[thick, teal!80!black] (0,0) -- (1,0.3);
+    \draw[thick, leafgreen!80!black] (0,0) -- (1,0.3);
     \draw[thick, orange!90!black] (0,0) -- (1,0.1);
     \fill[blue!75!black] (0.6,0.36) circle (2.2pt);
-    \fill[teal!80!black] (0.3,0.09) circle (2.2pt);
+    \fill[leafgreen!80!black] (0.3,0.09) circle (2.2pt);
     \fill[orange!90!black] (0.1,0.01) circle (2.2pt);
     \node[slab, blue!75!black, anchor=west] at (1.0,0.61) {$m = 0.6$};
-    \node[slab, teal!80!black, anchor=west] at (1.0,0.31) {$m = 0.3$};
+    \node[slab, leafgreen!80!black, anchor=west] at (1.0,0.31) {$m = 0.3$};
     \node[slab, orange!90!black, anchor=west] at (1.0,0.11) {$m = 0.1$};
 \end{tikzpicture}
 \hfill
@@ -2761,19 +2870,19 @@ $t \neq 0$ and $z(0) = 0$, so $z'(0)$ does not exist.
         {on $y = x^2$};
     \draw[thick, blue!75!black] plot[domain=0:1, samples=100, smooth]
         (\x,{0.6*\x/(\x*\x+0.36)});
-    \draw[thick, teal!80!black] plot[domain=0:1, samples=140, smooth]
+    \draw[thick, leafgreen!80!black] plot[domain=0:1, samples=140, smooth]
         (\x,{0.3*\x/(\x*\x+0.09)});
     \draw[thick, orange!90!black] plot[domain=0:1, samples=300]
         (\x,{0.1*\x/(\x*\x+0.01)});
     \fill[blue!75!black] (0.6,0.5) circle (2.2pt);
-    \fill[teal!80!black] (0.3,0.5) circle (2.2pt);
+    \fill[leafgreen!80!black] (0.3,0.5) circle (2.2pt);
     \fill[orange!90!black] (0.1,0.5) circle (2.2pt);
     \filldraw[draw=red!75!black, fill=white, thick] (0,0.5) circle (2.2pt);
     \fill (0,0) circle (2pt);
     \node[lab, left] at (-0.01,0.5) {$\frac12$};
     \node[slab, blue!75!black, anchor=west] at (1.0,0.441)
         {$m = 0.6$};
-    \node[slab, teal!80!black, anchor=west] at (1.0,0.275)
+    \node[slab, leafgreen!80!black, anchor=west] at (1.0,0.275)
         {$m = 0.3$};
     \node[slab, orange!90!black, anchor=west] at (1.0,0.099)
         {$m = 0.1$};
@@ -2882,6 +2991,11 @@ the continuity of $\pd{f}{y}$ at $P$ gives this.
 \section{Total Differentiability and the Little-\texorpdfstring{$o$}{o} Chain
 Rule}\label{sec:total}
 
+\enlargethispage{2\baselineskip} % the following pages keep their breaks
+\begin{stepband}[before skip=0pt, after skip=3pt, top=1pt, bottom=1pt]
+\textbf{Step 3: differentiable functions.} $f$ has $n$ variables and is differentiable at one point.
+\end{stepband}
+\noindent
 Counterexample~\ref{ex:parabolic_ridge} shows that checking straight lines one
 direction at a time is not sufficient. In Section~\ref{sec:tangent} the
 remainder $\Delta f - Df(P)\,\bm{h}$, the gap between the graph and the tangent
@@ -3058,7 +3172,7 @@ $\abs{\rho(\bm{h})} \le \frac{\norm{\bm{h}}}{2}\norm{\bm{h}}
     \draw[thick, orange!90!black] (-1.3,-0.65) -- (1.3,0.65);
     \draw[very thick, blue!70!black] plot[domain=-1.3:1.3, samples=80,
         smooth] (\x,{0.5*\x*\x});
-    \draw[very thick, teal!80!black] plot[domain=-1.3:1.3, samples=80,
+    \draw[very thick, leafgreen!80!black] plot[domain=-1.3:1.3, samples=80,
         smooth] (\x,{-0.5*\x*\x});
     \draw[dashed] (1,-0.5) -- (1,0.5);
     \draw[dashed] (-1,-0.5) -- (-1,0.5);
@@ -3066,7 +3180,7 @@ $\abs{\rho(\bm{h})} \le \frac{\norm{\bm{h}}}{2}\norm{\bm{h}}
     \node[lab, below left] at (-1,0) {$-\delta$};
     \node[lab, blue!70!black, anchor=west] at (1.31,0.85)
         {$\rho = \frac{s^2}{2}$};
-    \node[lab, teal!80!black, anchor=west] at (1.31,-0.85)
+    \node[lab, leafgreen!80!black, anchor=west] at (1.31,-0.85)
         {$\rho = -\frac{s^2}{2}$};
     \node[lab, orange!80!black, anchor=west] at (1.31,0.60)
         {$\varepsilon s$};
@@ -3342,19 +3456,19 @@ passages.
 
 \emph{Step 3: a smooth passage from each bad point to the next.} The function
 \[
-\gamma(\tau) := 3\tau^2 - 2\tau^3, \qquad
-\gamma'(\tau) = 6\tau(1 - \tau) \qquad (0 \le \tau \le 1)
+\xi(\tau) := 3\tau^2 - 2\tau^3, \qquad
+\xi'(\tau) = 6\tau(1 - \tau) \qquad (0 \le \tau \le 1)
 \]
-increases from $\gamma(0) = 0$ to $\gamma(1) = 1$, with
-$\gamma'(0) = \gamma'(1) = 0$ and
-$0 \le \gamma'(\tau) \le \gamma'\bigl(\frac{1}{2}\bigr) = \frac{3}{2}$. Between
+increases from $\xi(0) = 0$ to $\xi(1) = 1$, with
+$\xi'(0) = \xi'(1) = 0$ and
+$0 \le \xi'(\tau) \le \xi'\bigl(\frac{1}{2}\bigr) = \frac{3}{2}$. Between
 the times $t_{k+1}$ and $t_k$ we use it to turn the direction from
 $\bm{u}_{k+1}$ to $\bm{u}_k$. For $\abs{t} < t_1$ let
 \[
 \bm{r}(t) := \pt{a} + t\,\bm{v}(t), \qquad
 \bm{v}(t) := \begin{cases}
 \bm{u} & \text{if } t \le 0, \\
-\bm{u}_{k+1} + \gamma(\tau)\,(\bm{u}_k - \bm{u}_{k+1})
+\bm{u}_{k+1} + \xi(\tau)\,(\bm{u}_k - \bm{u}_{k+1})
 & \text{if } t_{k+1} \le t < t_k,
 \end{cases}
 \]
@@ -3410,10 +3524,10 @@ both curves have the velocity $\bm{u}$ at $\pt{a}$.}
 \begin{itemize}
 \item \emph{The derivative at $0$.} For $t_{k+1} \le t < t_k$,
 \[
-\bm{v}(t) - \bm{u} = \bigl(1 - \gamma(\tau)\bigr)(\bm{u}_{k+1} - \bm{u})
-+ \gamma(\tau)\,(\bm{u}_k - \bm{u}).
+\bm{v}(t) - \bm{u} = \bigl(1 - \xi(\tau)\bigr)(\bm{u}_{k+1} - \bm{u})
++ \xi(\tau)\,(\bm{u}_k - \bm{u}).
 \]
-Since $0 \le \gamma(\tau) \le 1$, the triangle inequality gives
+Since $0 \le \xi(\tau) \le 1$, the triangle inequality gives
 $\norm{\bm{v}(t) - \bm{u}} \le \norm{\bm{u}_{k+1} - \bm{u}}
 + \norm{\bm{u}_k - \bm{u}}$. As $t \to 0^+$, the index $k$ tends to $\infty$ and
 this bound tends to $0$; therefore
@@ -3424,14 +3538,14 @@ $\bm{r}'(t) = \bm{u}$. For $t_{k+1} \le t < t_k$ the product rule and the
 one-variable chain rule give
 \[
 \bm{r}'(t) = \bm{v}(t) + t\,\bm{v}'(t), \qquad
-\bm{v}'(t) = \gamma'(\tau)\,\frac{\bm{u}_k - \bm{u}_{k+1}}{t_k - t_{k+1}}
+\bm{v}'(t) = \xi'(\tau)\,\frac{\bm{u}_k - \bm{u}_{k+1}}{t_k - t_{k+1}}
 \]
 (at $t = t_{k+1}$, the derivatives from the right). At each $t_k$ with $k \ge 2$
 two such formulas for $\bm{v}$ meet. Both give the value $\bm{u}_k$ and the
-one-sided derivative $\bm{0}$, because $\gamma'(0) = \gamma'(1) = 0$. Hence
+one-sided derivative $\bm{0}$, because $\xi'(0) = \xi'(1) = 0$. Hence
 $\bm{v}$ is $C^1$ on $(0, t_1)$, and so is $\bm{r}$.
 \item \emph{The continuity of $\bm{r}'$ at $0$.} For $t_{k+1} \le t < t_k$ we
-use $t < t_k$, $\gamma'(\tau) \le \frac{3}{2}$ and
+use $t < t_k$, $\xi'(\tau) \le \frac{3}{2}$ and
 $t_k - t_{k+1} \ge \frac{1}{2}t_k$:
 \[
 \norm{t\,\bm{v}'(t)}
@@ -3453,7 +3567,7 @@ differentiable at $\pt{a}$.
 
 \pagebreak
 For two variables we can now go back to the graph, and prove what we announced in
-Section~\ref{sec:tangent} (box ``Towards Differentiability'', page~\pageref{box:diff_graph}).
+Section~\ref{sec:general_tangent} (box ``Towards Differentiability'', page~\pageref{box:diff_graph}).
 
 \begin{corollary}[Differentiability and the Tangent Plane]\label{cor:tangent_diff}
 Let $U \subseteq \R^2$ be open, let $f\colon U \to \R$, and let $P \in U$. The function $f$
@@ -3862,7 +3976,7 @@ derivatives is needed by the staircase proof, not by the chain rule itself.
     \fill[red!75!black] (0,0) circle (2.2pt);
     \foreach \k in {1,2,3}{
         \fill[orange!90!black] ({1/(2*\k*3.14159265)},-1) circle (1.8pt);
-        \fill[teal!80!black] ({1/((2*\k+1)*3.14159265)},1) circle (1.8pt);
+        \fill[leafgreen!80!black] ({1/((2*\k+1)*3.14159265)},1) circle (1.8pt);
     }
 \end{tikzpicture}
 \caption{The function $\fE$ on the $x$-axis (drawn up to a small distance from
@@ -3912,12 +4026,12 @@ only exist at $\pt{a}$.
     prop/.style={rectangle, rounded corners=4pt, draw=blue!65!black,
         fill=blue!5!white, thick, align=center, minimum width=3.9cm,
         minimum height=1.05cm, font=\small\bfseries},
-    imp/.style={-{Stealth[length=2.4mm]}, very thick, draw=teal!70!black},
+    imp/.style={-{Stealth[length=2.4mm]}, very thick, draw=leafgreen!70!black},
     eqv/.style={{Stealth[length=2.4mm]}-{Stealth[length=2.4mm]}, very thick,
-        draw=teal!70!black},
+        draw=leafgreen!70!black},
     noimp/.style={dashed, very thick, draw=red!75!black}
 ]
-    \node[prop, fill=teal!8!white, draw=teal!70!black] (c1) at (0,0)
+    \node[prop, fill=leafgreen!8!white, draw=leafgreen!70!black] (c1) at (0,0)
         {Partials exist near $\pt{a}$,\\ continuous at $\pt{a}$};
     \node[prop] (diff) at (0,-2.0) {Differentiable at $\pt{a}$};
     \node[prop] (chain) at (7.2,-2.0) {Chain rule holds at $\pt{a}$};
@@ -4628,7 +4742,7 @@ the second is counterclockwise, and $-$ if it is clockwise.
 \begin{scope}[shift={(22.4,0)}]
     \draw[axis] (-0.6,0) -- (7.2,0) node[right] {$\Delta x$};
     \draw[axis] (0,-5.5) -- (0,11.4) node[above] {$\Delta y$};
-    \filldraw[fill=teal!18, draw=teal!75!black, thick, fill opacity=0.8]
+    \filldraw[fill=leafgreen!18, draw=leafgreen!75!black, thick, fill opacity=0.8]
         (0,0) -- (2,10) -- (6,5) -- (4,-5) -- cycle;
     \draw[dashed, thick, blue!70!black]
         (0,0) -- (2,2) -- (6,1) -- (4,-1) -- cycle;
@@ -5099,14 +5213,14 @@ it is bijective.
     \begin{scope}
         \fill[blue!6] (0,0) circle (2);
         \draw[thick, dashed, blue!70!black] (0,0) circle (2);
-        \filldraw[fill=teal!20, draw=teal!75!black, thick]
+        \filldraw[fill=leafgreen!20, draw=leafgreen!75!black, thick]
             plot[domain=0:360, samples=90, smooth cycle]
             ({0.88*cos(\x)-0.45*0.88*sin(\x)},
              {0.95*sin(\x)-0.28*(0.88*cos(\x)-0.45*0.88*sin(\x))^2});
         \fill (0,0) circle (2pt) node[below=1pt, lab] {$\pt{p}_0$};
         \draw[thin] (0,0) -- (150:2);
         \node[lab] at (138:1.45) {$s$};
-        \node[lab, teal!60!black] at (0.12,0.42) {$V$};
+        \node[lab, leafgreen!60!black] at (0.12,0.42) {$V$};
         \node[lab, blue!70!black, anchor=west] at (45:2.08)
             {$\ball{\pt{p}_0}{s}$};
     \end{scope}
@@ -5115,10 +5229,10 @@ it is bijective.
     \draw[map] (5.6,-0.45) to[bend left=18]
         node[below, lab] {$\bm{g}^{-1}$} (2.9,-0.45);
     \begin{scope}[shift={(7.9,0)}]
-        \filldraw[fill=teal!20, draw=teal!75!black, thick] (0,0) circle (1.25);
+        \filldraw[fill=leafgreen!20, draw=leafgreen!75!black, thick] (0,0) circle (1.25);
         \fill (0,0) circle (2pt) node[below=1pt, lab] {$\pt{q}_0$};
         \draw[thin] (0,0) -- (30:1.25);
-        \node[lab, teal!60!black] at (-0.5,0.55) {$W$};
+        \node[lab, leafgreen!60!black] at (-0.5,0.55) {$W$};
         \draw[thin, gray] (30:0.75) -- (1.75,0.85);
         \node[lab, anchor=west] at (1.72,0.88)
             {radius $\frac{s}{2\beta}$};
@@ -5232,7 +5346,7 @@ the column of the vector $(2,2) = D\bm{f}(1,2)\,\bm{e}_1$ of Example~\ref{ex:pol
     \begin{scope}
         \draw[axis] (-0.15,0) -- (2.7,0) node[right] {$r$};
         \draw[axis] (0,-0.15) -- (0,2.1) node[above] {$\theta$};
-        \fill[teal!18] (1,0.5236) rectangle (2,1.0472);
+        \fill[leafgreen!18] (1,0.5236) rectangle (2,1.0472);
         \foreach \q in {1,1.25,1.5,1.75,2}
             \draw[blue!70!black] (\q,0.5236) -- (\q,1.0472);
         \foreach \q in {0.5236,0.6545,0.7854,0.9163,1.0472}
@@ -5251,7 +5365,7 @@ the column of the vector $(2,2) = D\bm{f}(1,2)\,\bm{e}_1$ of Example~\ref{ex:pol
     \begin{scope}[shift={(4.9,0)}]
         \draw[axis] (-0.15,0) -- (2.5,0) node[right] {$x$};
         \draw[axis] (0,-0.15) -- (0,2.1) node[above] {$y$};
-        \fill[teal!18] (30:1) -- (30:2) arc (30:60:2) -- (60:1)
+        \fill[leafgreen!18] (30:1) -- (30:2) arc (30:60:2) -- (60:1)
             arc (60:30:1) -- cycle;
         \foreach \q in {1,1.25,1.5,1.75,2}
             \draw[blue!70!black] (30:\q) arc (30:60:\q);
@@ -5390,8 +5504,8 @@ $\bm{\phi}\colon V \to W$ is $C^1$, because $\bm{\psi}$ is.
 \begin{tikzpicture}[scale=1.3]
     \begin{scope}
         \fill[blue!6] (3,4) circle (1.25);
-        \fill[teal!20] (2.4,3.1) rectangle (3.6,4.9);
-        \draw[dashed, thick, teal!75!black] (2.4,3.1) rectangle (3.6,4.9);
+        \fill[leafgreen!20] (2.4,3.1) rectangle (3.6,4.9);
+        \draw[dashed, thick, leafgreen!75!black] (2.4,3.1) rectangle (3.6,4.9);
         \begin{scope}
             \clip (3,4) circle (1.25);
             \foreach \q in {20,30}
@@ -5404,10 +5518,10 @@ $\bm{\phi}\colon V \to W$ is $C^1$, because $\bm{\psi}$ is.
         \fill (3,4) circle (1.5pt);
         \draw[axis] (1.5,2.3) -- (4.75,2.3) node[right] {$x$};
         \draw[axis] (1.5,2.3) -- (1.5,5.6) node[above] {$y$};
-        \draw[ultra thick, teal!75!black] (2.4,2.3) -- (3.6,2.3);
-        \node[slab, below, teal!60!black] at (3,2.27) {$V$};
-        \draw[ultra thick, teal!75!black] (1.5,3.1) -- (1.5,4.9);
-        \node[slab, left, teal!60!black] at (1.47,4) {$W$};
+        \draw[ultra thick, leafgreen!75!black] (2.4,2.3) -- (3.6,2.3);
+        \node[slab, below, leafgreen!60!black] at (3,2.27) {$V$};
+        \draw[ultra thick, leafgreen!75!black] (1.5,3.1) -- (1.5,4.9);
+        \node[slab, left, leafgreen!60!black] at (1.47,4) {$W$};
         \node[lab, blue!70!black, anchor=west] at (4.05,4.75) {$N$};
     \end{scope}
     \draw[map] (5.1,4.5) to[bend left=18] node[above, lab] {$\bm{\Phi}$}
@@ -5417,9 +5531,9 @@ $\bm{\phi}\colon V \to W$ is $C^1$, because $\bm{\psi}$ is.
     \begin{scope}[shift={(5,3.85)}, y=0.115cm]
         \fill[blue!6] plot[domain=0:360, samples=120, smooth cycle]
             ({3+1.25*cos(\x)},{(3+1.25*cos(\x))^2+(4+1.25*sin(\x))^2-25});
-        \fill[teal!20] plot[domain=2.4:3.6, samples=30] (\x,{\x*\x-15.39})
+        \fill[leafgreen!20] plot[domain=2.4:3.6, samples=30] (\x,{\x*\x-15.39})
             -- plot[domain=3.6:2.4, samples=30] (\x,{\x*\x-0.99}) -- cycle;
-        \draw[dashed, thick, teal!75!black]
+        \draw[dashed, thick, leafgreen!75!black]
             plot[domain=2.4:3.6, samples=30] (\x,{\x*\x-15.39})
             -- plot[domain=3.6:2.4, samples=30] (\x,{\x*\x-0.99}) -- cycle;
         \begin{scope}
@@ -5436,8 +5550,8 @@ $\bm{\phi}\colon V \to W$ is $C^1$, because $\bm{\psi}$ is.
         \fill (3,0) circle (1.5pt);
         \draw[axis] (1.5,-13.5) -- (4.75,-13.5) node[right] {$x$};
         \draw[axis] (1.5,-13.5) -- (1.5,15.2) node[above] {$w$};
-        \draw[ultra thick, teal!75!black] (2.4,-13.5) -- (3.6,-13.5);
-        \node[slab, below, teal!60!black] at (3,-13.8) {$V$};
+        \draw[ultra thick, leafgreen!75!black] (2.4,-13.5) -- (3.6,-13.5);
+        \node[slab, below, leafgreen!60!black] at (3,-13.8) {$V$};
         \draw (1.54,0) -- (1.46,0) node[left, slab] {$0$};
         \node[lab, blue!70!black, anchor=west] at (4.2,8.5) {$N_1$};
     \end{scope}
@@ -5518,15 +5632,15 @@ Figure~\ref{fig:circle} shows a possible choice of $V$ and $W$.
     \draw[axis] (0,-5.6) -- (0,6.0) node[above] {$y$};
     \draw[thick, blue!70!black] (0,0) circle (5);
     % box V x W = (2,4) x (2.5,5.2)
-    \fill[teal!20, opacity=0.7] (2,2.5) rectangle (4,5.2);
-    \draw[dashed, teal!75!black, thick] (2,2.5) rectangle (4,5.2);
-    \draw[ultra thick, teal!75!black] plot[domain=2:4, samples=40, smooth]
+    \fill[leafgreen!20, opacity=0.7] (2,2.5) rectangle (4,5.2);
+    \draw[dashed, leafgreen!75!black, thick] (2,2.5) rectangle (4,5.2);
+    \draw[ultra thick, leafgreen!75!black] plot[domain=2:4, samples=40, smooth]
         (\x,{sqrt(25-\x*\x)});
     \fill (3,4) circle (3.2pt);
     \node[slab, anchor=north] at (2.78,3.65) {$(3,4)$};
-    \node[slab, teal!60!black, anchor=west] at (4.1,4.4) {$V \times W$};
-    \draw[very thick, teal!75!black] (2,0) -- (4,0);
-    \node[slab, below, teal!60!black] at (3,0) {$V$};
+    \node[slab, leafgreen!60!black, anchor=west] at (4.1,4.4) {$V \times W$};
+    \draw[very thick, leafgreen!75!black] (2,0) -- (4,0);
+    \node[slab, below, leafgreen!60!black] at (3,0) {$V$};
     % failure at (5,0)
     \draw[thick, red!75!black] (4.8,-2.4) -- (4.8,2.4);
     \fill[red!75!black] (4.8,1.4) circle (3.4pt);
@@ -5885,9 +5999,9 @@ $\grad f(\pt{c})$ lies in this plane (Figure~\ref{fig:two_constraints}).
 \begin{tikzpicture}[scale=1.4, x={(0.7071cm,-0.6146cm)},
     y={(0.7071cm,0.6146cm)}, z={(0.0cm,0.4945cm)}]
     % plane perpendicular to the circle at c: c + a(1,0,0) + b(0,1,1)/sqrt2
-    \fill[teal!15] (2.7547,1.1397,1.1397) -- (5.6047,1.1397,1.1397)
+    \fill[leafgreen!15] (2.7547,1.1397,1.1397) -- (5.6047,1.1397,1.1397)
         -- (5.6047,2.9782,2.9782) -- (2.7547,2.9782,2.9782) -- cycle;
-    \draw[teal!75!black] (2.7547,1.1397,1.1397) -- (5.6047,1.1397,1.1397)
+    \draw[leafgreen!75!black] (2.7547,1.1397,1.1397) -- (5.6047,1.1397,1.1397)
         -- (5.6047,2.9782,2.9782) -- (2.7547,2.9782,2.9782) -- cycle;
     \draw[very thick, blue!70!black] plot[domain=0:360, samples=120,
         smooth cycle] ({2+1.154701*cos(\x)},{2-0.577350*cos(\x)+sin(\x)},
@@ -6406,7 +6520,7 @@ $\grad G_2(\pt{c})$ (Figure~\ref{fig:kkt_corner}).
     \begin{scope}
         \clip (-0.4,-1.1) rectangle (4.7,3.6);
         \fill[blue!8] (-1,-2) -- (2,-2) -- (2,1) -- (-1,4) -- cycle;
-        \fill[teal!20] (2,1) -- (2.8,1) arc (0:45:0.8) -- cycle;
+        \fill[leafgreen!20] (2,1) -- (2.8,1) arc (0:45:0.8) -- cycle;
         \draw[orange!90!black, thick] (4,2) circle (2.23607);
         \draw[very thick, blue!70!black] (2,-2) -- (2,1) -- (-1,4);
     \end{scope}
@@ -6430,7 +6544,7 @@ $\grad G_2(\pt{c})$ (Figure~\ref{fig:kkt_corner}).
     \begin{scope}
         \clip (-0.4,-1.1) rectangle (4.2,3.6);
         \fill[blue!8] (-1,-2) -- (2,-2) -- (2,1) -- (-1,4) -- cycle;
-        \fill[teal!20] (2,1) -- (2.8,1) arc (0:45:0.8) -- cycle;
+        \fill[leafgreen!20] (2,1) -- (2.8,1) arc (0:45:0.8) -- cycle;
         \draw[orange!90!black, thick] (3,3) circle (2.12132);
         \draw[very thick, blue!70!black] (2,-2) -- (2,1) -- (-1,4);
     \end{scope}
@@ -6785,7 +6899,7 @@ there is thus a third property (Figure~\ref{fig:banach}).
     prop/.style={rectangle, rounded corners=4pt, draw=blue!65!black,
         fill=blue!5!white, thick, align=center, minimum width=3.1cm,
         minimum height=1.1cm, font=\small\bfseries},
-    imp/.style={-{Stealth[length=2.4mm]}, very thick, draw=teal!70!black},
+    imp/.style={-{Stealth[length=2.4mm]}, very thick, draw=leafgreen!70!black},
     no/.style={-{Stealth[length=2.4mm]}, very thick, dashed,
         draw=red!75!black}]
     \node[prop] (fr) at (0,0) {Fr\'echet\\ differentiable};
@@ -7323,9 +7437,9 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
             -- ({sqrt(2.56-\q*\q)},\q,0);
     }
     \draw[vect, red!75!black] (1,0,0) -- (1.6,0,0);
-    \draw[vect, teal!75!black] (1,0,0) -- (1,0.6,0);
+    \draw[vect, leafgreen!75!black] (1,0,0) -- (1,0.6,0);
     \node[slab, red!75!black, anchor=west] at (1.62,0,0) {$\bm{e}_1$};
-    \node[slab, teal!75!black, anchor=west] at (1.02,0.64,0)
+    \node[slab, leafgreen!75!black, anchor=west] at (1.02,0.64,0)
         {$\bm{e}_2$};
     \draw[dotted, thick] (1,0,0) -- (1,0,1.36);
     \fill (1,0,0) circle (1pt);
@@ -7354,7 +7468,7 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
         (0.3,-0.7,2.1) -- (1.7,-0.7,1.4) -- (1.7,0.7,1.4)
         -- (0.3,0.7,2.1) -- cycle;
     \draw[vect, red!75!black] (1,0,1.75) -- (1.6,0,1.45);
-    \draw[vect, teal!75!black] (1,0,1.75) -- (1,0.6,1.75);
+    \draw[vect, leafgreen!75!black] (1,0,1.75) -- (1,0.6,1.75);
     \draw[vect, orange!90!black] (1,0,1.75) -- (1.3,0,2.35);
     \fill (1,0,1.75) circle (1pt);
     \node[slab, anchor=north east] at (1,0,1.75) {$\pt{p}$};
@@ -7362,7 +7476,7 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
     \node[slab, red!75!black, anchor=west] at (2.05,0.25,1.45)
         {$D\bm{G}(\pt{a})\,\bm{e}_1$};
     \draw[thin, gray] (1.03,0.62,1.76) -- (1.85,0.9,1.95);
-    \node[slab, teal!75!black, anchor=west] at (1.85,0.9,1.95)
+    \node[slab, leafgreen!75!black, anchor=west] at (1.85,0.9,1.95)
         {$D\bm{G}(\pt{a})\,\bm{e}_2$};
     \node[slab, orange!80!black, anchor=west] at (1.33,0,2.38)
         {$\grad F(\pt{p})$};
@@ -7584,7 +7698,7 @@ q = \pd{f}{x}(P)\cdot 0 - 1\cdot\pd{f}{y}(P) = -\pd{f}{y}(P),
 and $s = 1\cdot 1 - 0\cdot 0 = 1$. For $f(x,y) = x^2y^2$ and $G_0 = (1,2,4)$ the equation is
 $-8(x-1) - 4(y-2) + (z-4) = 0$, that is, $z = 8x + 4y - 12$, as in
 Section~\ref{sec:tangent}. Since $s = 1 \neq 0$, this plane is never vertical, as we
-found in Section~\ref{sec:tangent} without the equation.
+found in Section~\ref{sec:general_tangent} without the equation.
 \item \emph{A vertical plane.} Let $\pt{a} = (1,0,0)$, $\bm{v} = (0,1,0)$ and
 $\bm{w} = (0,0,1)$. Then $p = 1\cdot 1 - 0\cdot 0 = 1$, $q = 0\cdot 0 - 0\cdot 1 = 0$ and
 $s = 0\cdot 0 - 1\cdot 0 = 0$. The equation is $x - 1 = 0$. The
@@ -7660,12 +7774,12 @@ is, if and only if $\bm{n}$ is horizontal.
     \draw[thin] (0.16,0,0) -- (0.16,-0.0716,0.1431) -- (0,-0.0716,0.1431);
     \draw[thin] (0.1067,0.1067,0.0533) -- (0.1067,0.0351,0.1964) -- (0,-0.0716,0.1431);
     \draw[vect, red!75!black] (0,0,0) -- (1,0,0);
-    \draw[vect, teal!75!black] (0,0,0) -- (1,1,0.5);
+    \draw[vect, leafgreen!75!black] (0,0,0) -- (1,1,0.5);
     \draw[vect, orange!90!black] (0,0,0) -- (0,-0.5,1);
     \fill (0,0,0) circle (1.6pt);
     \node[slab, anchor=north east, inner sep=3pt] at (0,0,0) {$\pt{a}$};
     \node[slab, red!75!black, anchor=north, inner sep=5pt] at (0.8,0,0) {$\bm{v}$};
-    \node[slab, teal!75!black, anchor=north, inner sep=5pt] at (0.8,0.8,0.4) {$\bm{w}$};
+    \node[slab, leafgreen!75!black, anchor=north, inner sep=5pt] at (0.8,0.8,0.4) {$\bm{w}$};
     \node[slab, orange!90!black, anchor=west, inner sep=4pt] at (0,-0.4,0.8) {$\bm{n}$};
     \node[slab, gray!80!black, anchor=south, inner sep=3pt] at (0,1.9,0) {$y$};
     \node[slab, blue!65!black, anchor=north east, inner sep=4pt] at (0.5,-0.9,-0.45)
@@ -7682,12 +7796,12 @@ is, if and only if $\bm{n}$ is horizontal.
     \draw[thin] (1,0.16,0) -- (1.16,0.16,0) -- (1.16,0,0);
     \draw[thin] (1,0,0.16) -- (1.16,0,0.16) -- (1.16,0,0);
     \draw[vect, red!75!black] (1,0,0) -- (1,1,0);
-    \draw[vect, teal!75!black] (1,0,0) -- (1,0,1);
+    \draw[vect, leafgreen!75!black] (1,0,0) -- (1,0,1);
     \draw[vect, orange!90!black] (1,0,0) -- (2,0,0);
     \fill (1,0,0) circle (1.6pt);
     \node[slab, anchor=north east, inner sep=3pt] at (1,0,0) {$\pt{a}$};
     \node[slab, red!75!black, anchor=south east, inner sep=2pt] at (1,0.8,0) {$\bm{v}$};
-    \node[slab, teal!75!black, anchor=east, inner sep=4pt] at (1,0,0.75) {$\bm{w}$};
+    \node[slab, leafgreen!75!black, anchor=east, inner sep=4pt] at (1,0,0.75) {$\bm{w}$};
     \node[slab, orange!90!black, anchor=north, inner sep=5pt] at (1.75,0,0) {$\bm{n}$};
     \node[slab, gray!80!black, anchor=south, inner sep=3pt] at (0,1.7,0) {$y$};
     \node[slab, blue!65!black, anchor=north west, inner sep=4pt] at (1,-0.5,-0.5)
