@@ -558,7 +558,8 @@ the graph is lower.
 with a filled head, like the coordinate axes. A number, such as a height or a
 rise, is the length of a segment without an arrowhead. An arrow with an open
 head stands for a map, or for the direction of motion on a curve. In diagrams
-with boxes the arrows stand for dependencies or implications.
+with boxes the arrows stand for dependencies or implications. In drawings in space, a line is
+dashed or paler where something is in front of it.
 
 \paragraph{What the reader should know.}
 These notes assume calculus in one variable (the Mean Value Theorem), linear
@@ -1709,8 +1710,8 @@ the $y$-axis.
 (gray boundary); the part below the $xy$-plane is paler. The graph is made of straight lines through the origin. One of
 them is $\bigl(t, t, \frac{t}{2}\bigr)$ (orange), above the line $y = x$ of the
 $xy$-plane (blue); for $t < 0$ its points are below the $xy$-plane. The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. Lines
-and the border of the graph are dashed below the $xy$-plane, and also where the graph
-hides them.}
+and the border of the graph are dashed below the
+$xy$-plane.}
 \label{fig:fB_graph}
 \end{figure}
 
@@ -2189,8 +2190,8 @@ vertical plane through $P$, $R$ and $G_0$ shows both rises
         -- (0.1,3.4,3.31) -- cycle;
     % above the blue line, the vertical plane is in front of the tangent plane;
     % the hidden border of the tangent plane is dashed
-    \filldraw[fill=yellow!21, draw=yellow!60!black]
-        (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+    \fill[yellow!21] (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
+    \draw[yellow!60!black] (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- (1,1,2.5);
     \begin{scope}
         \clip (1,1,2.5) -- (3.6,3,4.18) -- (3.6,3,5.35) -- (1,1,5.35) -- cycle;
         \draw[dashed, blue!55!black!60] (0.1,0.5,2.005) -- (0.1,3.4,3.31)
@@ -2227,7 +2228,9 @@ vertical plane through $P$, $R$ and $G_0$ shows both rises
     \draw[very thick, teal!75!black] (3.6,3,3.28) -- (3.6,3,4.18);
     \node[slab, teal!75!black, anchor=west] at (3.63,3,3.65) {$\Delta z_2$};
     \draw[thick, teal!75!black] (3.6,1,3.28) -- (3.6,3,4.18);
-    \draw[very thick, blue!70!black] (1,1,2.5) -- (3.6,3,4.18);
+    % the front part of the graph hides the blue segment up to (3.202,2.694,3.923)
+    \draw[very thick, blue!45] (1,1,2.5) -- (3.202,2.694,3.923);
+    \draw[very thick, blue!70!black] (3.202,2.694,3.923) -- (3.6,3,4.18);
     % surface z(a,b), x = 1 + 2.6a, y = 1 + 2b: part in front of the vertical
     % plane (b <= a), then the hidden part (dashed)
     \fill[purple!30, fill opacity=0.35]
@@ -2316,8 +2319,9 @@ vertical plane through $P$, $R$ and $G_0$ shows both rises
 \end{tikzpicture}
 \caption{Left: the staircase lifted to the tangent plane at $G_0$. Above the leg
 $PQ$ the plane climbs by $\Delta z_1$ (red triangle), above the leg $QR$ by
-$\Delta z_2$ (green triangle). The graph of $f$ is a surface (purple mesh,
-hidden part dashed); the thick purple curve is its part above the segment $PR$.
+$\Delta z_2$ (green triangle). The graph of $f$ is a surface (purple mesh). The
+thick purple curve is the part of the graph above
+$PR$.
 The point $H$ is the orthogonal projection of $Q$ onto $PR$. Right: the vertical
 plane through $P$, $R$ and $G_0$ (yellow) seen from the front. This plane meets
 the tangent plane in the blue line and the graph in the purple curve. The two
@@ -7362,8 +7366,7 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
 \end{tikzpicture}
 \caption{Example~\ref{ex:graph_surface}. The map $\bm{G}$ lifts the disk $U$
 (gray) to the graph $\Gamma$ (purple): each point keeps its coordinates $x$ and
-$y$, and the lines of the grid become curves. The hidden part of the border of $\Gamma$ is
-dashed. The vectors $D\bm{G}(\pt{a})\,\bm{e}_1$
+$y$, and the lines of the grid become curves. The vectors $D\bm{G}(\pt{a})\,\bm{e}_1$
 (red) and $D\bm{G}(\pt{a})\,\bm{e}_2$ (green) lie above the displacements $\bm{e}_1$ and $\bm{e}_2$ and span
 the tangent plane at $\pt{p}$ (blue); $\grad F(\pt{p})$ (orange) is
 perpendicular to this plane. All five
