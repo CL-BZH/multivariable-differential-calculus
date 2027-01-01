@@ -888,13 +888,13 @@ which the curve $\bm{r}$ is differentiable, the function $z$ is differentiable t
 z'(t) = \pd{f}{x}\bigl(x(t), y(t)\bigr)\,x'(t)
       + \pd{f}{y}\bigl(x(t), y(t)\bigr)\,y'(t).
 \end{equation}
+We accept for now that $z$ is differentiable and that~\eqref{eq:chain2d} holds; we prove both in Section~\ref{sec:staircase}.
+
 The formula is often abbreviated to
-$\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$. In this short
-form one must remember that both partial derivatives are taken at the
-\emph{same} point $\bigl(x(t), y(t)\bigr)$. In \textbf{matrix form}, this is
-the product of a $1 \times 2$ matrix, the row of the slopes of $f$, which is
-the matrix of the linear map $Df(x,y)$, and a $2 \times 1$ matrix, the column of
-the velocity of the curve:
+$\frac{dz}{dt} = \pd{f}{x}\frac{dx}{dt} + \pd{f}{y}\frac{dy}{dt}$; both partial
+derivatives are taken at the \emph{same} point $\bigl(x(t), y(t)\bigr)$. In
+\textbf{matrix form}, this is the product of the matrix of the linear map $Df(x,y)$ (the row of
+the slopes of $f$) and the column of the velocity of the curve:
 \[
 z'(t) = Df\bigl(\bm{r}(t)\bigr)\,\bm{r}'(t), \qquad
 Df(x,y) = \begin{bmatrix} \pd{f}{x}(x,y) & \pd{f}{y}(x,y) \end{bmatrix},
@@ -1131,6 +1131,17 @@ Figure~\ref{fig:dependency} is a mnemonic for~\eqref{eq:chain2d}. A
 decomposition in the $xy$-plane shows \emph{why} the two contributions add,
 and where the \textbf{continuity of the partial derivatives} is used in the
 elementary proof.
+
+\medskip
+We now prove what we accepted until here: $z$ is differentiable at every time at which $\bm{r}$
+is differentiable, and formula~\eqref{eq:chain2d} holds. The proof has three steps:
+\begin{enumerate}
+    \item go from the point $P = \bm{r}(t)$ to the point $R = \bm{r}(t + \Delta t)$ in two legs,
+    through a corner $Q$, so that only one coordinate changes on each leg;
+    \item apply the Mean Value Theorem on each leg;
+    \item divide by $\Delta t$ and let $\Delta t \to 0$; here the continuity of the partial
+    derivatives is used.
+\end{enumerate}
 
 Fix a time $t \in I$ at which the curve $\bm{r}$ is differentiable. About the other
 times we assume only that the curve is in $U$. Let $\Delta t \neq 0$ be small. The point
