@@ -544,7 +544,8 @@ $U \subseteq \R^n$. Its \textbf{partial derivative}
 is an ordinary derivative in the $j$-th coordinate, the others being fixed. The
 function $f$ is \textbf{of class $C^1$} (or \textbf{$C^1$}) if all its partial derivatives exist and are continuous on $U$;
 a map into $\R^m$ is $C^1$ if each of its $m$ components is $C^1$. A \textbf{curve}
-in a set is a map $\bm{r} = (r_1, \dots, r_n)$ from an open interval into this set. It is differentiable at $t$ if
+in a set is a map $\bm{r}$ from an open interval into this set. The letter $\bm{r}$ alone is the curve; its value
+$\bm{r}(t) = \bigl(r_1(t), \dots, r_n(t)\bigr)$ at the time $t$ is a point. The curve $\bm{r}$ is differentiable at $t$ if
 every $r_j$ is, and then $\bm{r}'(t)$ is the vector with the entries $r_j'(t)$.
 
 In a limit $\lim_{s \to 0}$ the variable $s$ takes only values $s \neq 0$. For a
@@ -588,8 +589,8 @@ points $\bigl(x, y, f(x,y)\bigr)$. We say that the point $\bigl(x, y, f(x,y)\big
 graph is \textbf{above} the point $(x,y)$, whatever the sign of $f(x,y)$. The word only means
 that the two points have the same $x$ and the same $y$. For example, for $f(x,y) = xy$, the
 point of the graph above $(1,-2)$ is $(1,-2,-2)$, although this point is lower than the
-$xy$-plane. In the same way, the curve above a curve $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is
-$\bigl(x(t),\ y(t),\ f(x(t),y(t))\bigr)$; we call this curve on the graph $\bm{\gamma}$.
+$xy$-plane. In the same way, above a curve $\bm{r}$ with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ there is a curve on the graph. We call it
+$\bm{\gamma}$; its points are $\bm{\gamma}(t) = \bigl(x(t),\ y(t),\ f(x(t),y(t))\bigr)$.
 
 \medskip
 But when we compare the graph with a plane, the words keep their usual meaning: a part of the
@@ -659,6 +660,7 @@ $[\bm{h}] = \left[\begin{smallmatrix} 2 \\ 3 \end{smallmatrix}\right]$, size $2 
     \item $L\bm{h}$ is the value of $L$ at $\bm{h}$, and also the product
     $[L]\,[\bm{h}]$ of two matrices, written without the brackets.
     \item A prime always denotes a derivative.
+    \item $\bm{r}$ is a curve, that is, a map; $\bm{r}(t)$ is a point; $\bm{r}'(t)$ is a vector.
 \end{enumerate}
 \end{keyidea}
 
@@ -739,8 +741,8 @@ class $C^1$.
 \end{stepband}
 \noindent
 Let $f\colon U \to \R$ be a $C^1$ function on an open set $U \subseteq \R^2$,
-and let $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ be a curve in $U$
-defined on an open interval $I \subseteq \R$. Consider the composite function
+and let $\bm{r}$ be a curve in $U$, defined on an open interval $I \subseteq \R$, with
+$\bm{r}(t) = \bigl(x(t), y(t)\bigr)$. Consider the composite function
 \[
 z(t) = f\bigl(x(t), y(t)\bigr), \qquad t \in I.
 \]
@@ -1565,7 +1567,7 @@ differentiable at $t$, and the limit is the right-hand side of~\eqref{eq:chain2d
 
 \begin{keyidea}[Proved: The Chain Rule for $C^1$ Functions]
 Let $f\colon U \to \R$ be of class $C^1$ on an open set $U \subseteq \R^2$, and let
-$\bm{r} = (x,y)$ be a curve in $U$. At every time $t$ at which $\bm{r}$ is differentiable, the
+$\bm{r}$ be a curve in $U$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$. At every time $t$ at which $\bm{r}$ is differentiable, the
 function $z = f \circ \bm{r}$ is differentiable, and
 \[
 z'(t) = \pd{f}{x}\bigl(\bm{r}(t)\bigr)\,x'(t) + \pd{f}{y}\bigl(\bm{r}(t)\bigr)\,y'(t).
@@ -1610,7 +1612,7 @@ $G_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ be the point of the graph $\Gamma$ of $
 curves on $\Gamma$ pass through $G_0$, each with its own velocity. We put all these velocities in one
 set and ask: is this set a vector space?
 
-\paragraph{The velocities at $G_0$.} Let $\bm{r} = (x,y)$ be a curve in $U$ that is at $P$ at the time $t_1$,
+\paragraph{The velocities at $G_0$.} Let $\bm{r}$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$, be a curve in $U$ that is at $P$ at the time $t_1$,
 that is, $\bm{r}(t_1) = P$, and let $\bm{r}$ be differentiable at $t_1$. The curve $\bm{\gamma}$
 above $\bm{r}$ is then at $G_0$ at the time $t_1$. If $\bm{\gamma}$ has a velocity there, this
 velocity is
@@ -1666,14 +1668,14 @@ Section~\ref{sec:general_tangent}.
 \paragraph{Two velocities.} On this page $f$ is any function. We look at two curves.
 
 \medskip
-Take first $\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$: only $x$ varies. This curve is in $U$ for
+Take first the curve $\bm{r}$ with $\bm{r}(t) = (x_0 + t,\ y_0)$, and $t_1 = 0$: only $x$ varies. This curve is in $U$ for
 $t$ near $0$, because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$. The third entry of the
 velocity is, if the limit exists,
 \[
 (f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0 + t,\ y_0) - f(x_0, y_0)}{t}
 = \pd{f}{x}(P),
 \]
-by the definition of the partial derivative. Then take $\bm{r}(t) = (x_0,\ y_0 + t)$, again with
+by the definition of the partial derivative. Then take the curve $\bm{r}$ with $\bm{r}(t) = (x_0,\ y_0 + t)$, again with
 $t_1 = 0$: only $y$ varies. Now $x'(0) = 0$ and $y'(0) = 1$, and the third entry is, if the limit
 exists,
 \[
@@ -1766,7 +1768,7 @@ c = \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b.
 \end{equation}
 
 \pagebreak
-\paragraph{For a $C^1$ function, the candidate is the tangent space.} Now let $f$ be of class
+\paragraph{For a $C^1$ function, the candidate is the tangent space.}\label{par:c1_inclusions} Now let $f$ be of class
 $C^1$ again. The partial derivatives exist, and by the chain rule all the curves
 $\bm{\gamma}$ have a velocity at $G_0$. We prove that
 $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. For the moment $T_{G_0}\Gamma$ is only a \emph{set}: we do not know
@@ -1774,7 +1776,7 @@ yet that it is a vector space, so we cannot compare dimensions as on page~\pager
 sets by two inclusions.
 
 \medskip
-\emph{Every velocity is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.} Let $\bm{r} = (x,y)$ be a curve in $U$ and $t_1$ a time with
+\emph{Every velocity is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.} Let $\bm{r}$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$, be a curve in $U$ and $t_1$ a time with
 $\bm{r}(t_1) = P$ at which $\bm{r}$ is differentiable. By the chain rule,
 \begin{align*}
 \bm{\gamma}'(t_1)
@@ -1786,12 +1788,12 @@ is $(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$.
 
 \medskip
 \emph{Every vector of $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ is a velocity.} Let $a, b \in \R$. We must prove that $a\,\bm{u}_1 + b\,\bm{u}_2$ is
-the velocity at $G_0$ of a curve on $\Gamma$. Take the line
+the velocity at $G_0$ of a curve on $\Gamma$. Take the curve $\bm{r}$ with the points
 \[
 \bm{r}(t) = P + t\,(a, b) = (x_0 + ta,\ y_0 + tb).
 \]
 For $t$ close to $0$ the point $\bm{r}(t)$ is in $U$, because $U$ is open. At the time $t = 0$ we have
-$\bm{r}(0) = P$, $x'(0) = a$ and $y'(0) = b$. Let $\bm{\gamma}$ be the curve on $\Gamma$ above this line. By the
+$\bm{r}(0) = P$, $x'(0) = a$ and $y'(0) = b$. Let $\bm{\gamma}$ be the curve on $\Gamma$ above $\bm{r}$. By the
 chain rule at the time $0$,
 \begin{align*}
 \bm{\gamma}'(0)
@@ -2229,11 +2231,11 @@ can happen if $f$ is not of class $C^1$?
 \begin{itemize}
 \item There may be no tangent space. We show this now, with the function $\fB$.
 \item There may also be one: the function of Counterexample~\ref{ex:oscillating} is not of
-class $C^1$, but its graph has a tangent space above $(0,0)$.
+class $C^1$, but its graph has a tangent space at the point above $(0,0)$.
 \end{itemize}
 The hypothesis $C^1$ is thus sufficient but not necessary, and we look for the exact condition.
-Proposition~\ref{prop:tangent_chain} gives it: there is a tangent space exactly when the chain rule
-holds.
+Proposition~\ref{prop:tangent_chain} gives it: there is a tangent space exactly when the partial derivatives
+exist and the chain rule holds along every curve.
 
 \paragraph{A graph without a tangent space.} Take the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
 Section~\ref{sec:counterexamples}. Its partial derivatives exist everywhere, but they are
@@ -2244,7 +2246,7 @@ $(a,b) \neq (0,0)$ of the $xy$-plane. For $t \neq 0$,
 \fB(ta, tb) = \frac{(ta)^2\,(tb)}{(ta)^2 + (tb)^2} = \frac{t^3\,a^2b}{t^2\,(a^2+b^2)}
 = t\,\fB(a,b),
 \]
-and this is also true for $t = 0$. The point of the graph above $(ta, tb)$ is therefore
+and this is also true for $t = 0$, since $\fB(0,0) = 0$. The point of the graph above $(ta, tb)$ is thus
 \[
 \bigl(ta,\ tb,\ t\,\fB(a,b)\bigr) = t\,\bigl(a,\ b,\ \fB(a,b)\bigr).
 \]
@@ -2254,20 +2256,20 @@ the graph is on such a line: the point above $(a,b)$ is obtained for $t = 1$, an
 point above $(0,0)$ for $t = 0$. The graph is thus made of straight lines through the
 origin, one for each line through $(0,0)$ in the $xy$-plane
 (Figure~\ref{fig:fB_graph}). For example,
-$\fB(1,1) = \frac12$, and $(a,b) = (1,1)$ gives the line
+$\fB(1,1) = \frac12$, and $(a,b) = (1,1)$ gives the line of the points
 $\bigl(t, t, \frac{t}{2}\bigr)$.
 
 \medskip
-For $x \neq 0$ the value $\fB(x,y)$ has the sign of $y$, and $\fB(0,y) = 0$. The graph
-therefore crosses the $xy$-plane along the $x$-axis, but only touches this plane along
-the $y$-axis.
+For $x \neq 0$ the value $\fB(x,y) = \frac{x^2}{x^2+y^2}\,y$ has the sign of $y$, because
+$\frac{x^2}{x^2+y^2} > 0$; and $\fB(0,y) = 0$. The graph
+thus crosses the $xy$-plane along the $x$-axis, but only touches it along the $y$-axis.
 
 \begin{figure}[H]
 \centering
 % the graph z = r cos^2(a) sin(a), 0 <= r <= 1, by sectors of 7.5 degrees, from back to
 % front; from this point of view the border has no loop, and the surface hides only the
 % circle for angles from 1 to 135 degrees and the line y = x of the xy-plane for x > 0
-\begin{tikzpicture}[x={(2.910cm,0.840cm)}, y={(-1.680cm,1.455cm)}, z={(0cm,3.492cm)}]
+\begin{tikzpicture}[x={(2.42cm,0.70cm)}, y={(-1.395cm,1.208cm)}, z={(0cm,2.90cm)}]
     \foreach \a in {67.5,75,60,82.5,52.5,90,45,37.5,97.5,30,22.5,15,105,7.5,0,352.5,112.5,345,337.5,120,330,127.5,322.5,135,315,142.5,307.5,150,300,157.5,165,292.5,172.5,180,187.5,285,195,202.5,210,277.5,217.5,225,270,232.5,262.5,240,255,247.5} {%
         \ifdim\a pt<180pt \def\shade{32}\def\tint{55}\else \def\shade{12}\def\tint{35}\fi
         \filldraw[fill=purple!\shade, fill opacity=0.8, draw=purple!\tint, line width=0.2pt, line join=round]
@@ -2295,7 +2297,7 @@ the $y$-axis.
     \node[slab, blue!70!black, anchor=east, inner sep=5pt] at (-0.45,-0.45,0) {$y = x$};
 \end{tikzpicture}
 \caption{The graph of $\fB$ (pink) above the disk $x^2 + y^2 \le 1$ of the $xy$-plane
-(gray boundary); the part below the $xy$-plane is paler. The line $\bigl(t, t, \frac{t}{2}\bigr)$ (orange)
+(gray boundary); the part below the $xy$-plane is paler. The line of the points $\bigl(t, t, \frac{t}{2}\bigr)$ (orange)
 lies on the graph, above the line $y = x$ of the $xy$-plane (blue); its points with $t < 0$ are
 below the $xy$-plane. The dotted segment is a height $\fB(t,t) = \frac{t}{2}$. Lines
 and the border of the graph are dashed below the
@@ -2304,28 +2306,78 @@ $xy$-plane.}
 \end{figure}
 
 \pagebreak
-\paragraph{The set of the velocities.} At $P = (0,0)$ the point of the graph is $G_0 = (0,0,0)$. Let
-$\bm{r}$ be a curve with $\bm{r}(t_1) = P$, differentiable at $t_1$. For $t \neq t_1$ let
-$\bm{w}(t) = \frac{1}{t - t_1}\,\bm{r}(t)$, so that
-$\bm{r}(t) = (t - t_1)\,\bm{w}(t)$; then
-$\bm{w}(t) \to \bm{r}'(t_1)$ as $t \to t_1$. Since $\fB(ta,tb) = t\,\fB(a,b)$, we have
-$\fB\bigl(\bm{r}(t)\bigr) = (t - t_1)\,\fB\bigl(\bm{w}(t)\bigr)$. The function $\fB$ is continuous
-(Counterexample~\ref{ex:continuous_pinched}); therefore
+\paragraph{The set of the velocities.} We look for all the velocities at the point of the graph above $P = (0,0)$. This
+point is $G_0 = (0,0,0)$, because $\fB(0,0) = 0$. Let $\bm{r}$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$, be a curve that is at $P$ at the time $t_1$, differentiable at $t_1$. We write
 \[
-\frac{\fB\bigl(\bm{r}(t)\bigr) - \fB\bigl(\bm{r}(t_1)\bigr)}{t - t_1} = \fB\bigl(\bm{w}(t)\bigr)
-\xrightarrow[t \to t_1]{} \fB\bigl(\bm{r}'(t_1)\bigr).
+a = x'(t_1), \qquad b = y'(t_1).
 \]
-Thus all the curves $\bm{\gamma}$ have a velocity at $G_0$: if $\bm{r}'(t_1) = (a,b)$, it is
-$\bigl(a, b, \fB(a,b)\bigr)$. Every $(a,b)$ occurs, with the line $\bm{r}(t) = (ta,tb)$. Hence
-\[
-T_{G_0}\Gamma = \bigl\{\bigl(a,\ b,\ \fB(a,b)\bigr) : (a,b) \in \R^2\bigr\}:
-\]
-the set of the velocities is the graph of $\fB$ itself.
+The velocity of the curve $\bm{\gamma}$ above $\bm{r}$ is $\bigl(a,\ b,\ (\fB \circ \bm{r})'(t_1)\bigr)$, if the
+derivative $(\fB \circ \bm{r})'(t_1)$ exists. We must prove that it exists, and compute it.
 
-\paragraph{This set is not a vector space.} It contains $\bm{u}_1 = (1,0,0)$ and $\bm{u}_2 = (0,1,0)$,
-because $\fB$ is $0$ on the two axes. It does not contain their sum $(1,1,0)$: since
-$\fB(1,1) = \frac12$, the only vector of $T_{G_0}\Gamma$ that begins with $(1,1,\dots)$ is
-$\bigl(1,1,\frac12\bigr)$. Therefore the graph of $\fB$ has no tangent space at $G_0$, and no tangent plane.
+\medskip
+\emph{The two coordinates.} Since $x(t_1) = 0$ and $y(t_1) = 0$, the difference quotients of $x$ and $y$ are, for
+$t \neq t_1$, the numbers
+\[
+p(t) = \frac{x(t) - x(t_1)}{t - t_1} = \frac{x(t)}{t - t_1}, \qquad
+q(t) = \frac{y(t) - y(t_1)}{t - t_1} = \frac{y(t)}{t - t_1}.
+\]
+By the definition of the derivative, $p(t) \to a$ and $q(t) \to b$ as $t \to t_1$. Moreover
+$x(t) = (t - t_1)\,p(t)$ and $y(t) = (t - t_1)\,q(t)$.
+
+\medskip
+\emph{The height.} We have seen that $\fB(sc, sd) = s\,\fB(c,d)$ for every number $s$ and every point
+$(c,d) \neq (0,0)$; for $(c,d) = (0,0)$ both sides are $0$. We use this with $s = t - t_1$ and the point
+$\bigl(p(t), q(t)\bigr)$:
+\[
+\fB\bigl(x(t), y(t)\bigr) = \fB\bigl((t - t_1)\,p(t),\ (t - t_1)\,q(t)\bigr)
+= (t - t_1)\,\fB\bigl(p(t), q(t)\bigr).
+\]
+At the time $t_1$ the height is $\fB(0,0) = 0$. The difference quotient of the height is therefore
+\[
+\frac{\fB\bigl(x(t), y(t)\bigr) - \fB\bigl(x(t_1), y(t_1)\bigr)}{t - t_1} = \fB\bigl(p(t), q(t)\bigr)
+\xrightarrow[t \to t_1]{} \fB(a,b),
+\]
+because $\fB$ is continuous (Counterexample~\ref{ex:continuous_pinched}). Thus $(\fB \circ \bm{r})'(t_1)$ exists and is equal to
+$\fB(a,b)$: every curve $\bm{\gamma}$ has a velocity at $G_0$, and this velocity is $\bigl(a,\ b,\ \fB(a,b)\bigr)$.
+
+\medskip
+\emph{An example.} Take the curve $\bm{r}$ with $\bm{r}(t) = (t,\ t + t^2)$, and $t_1 = 0$. Then $x'(0) = 1$ and $y'(0) = 1$, so the velocity
+must be $\bigl(1, 1, \fB(1,1)\bigr) = \bigl(1, 1, \frac12\bigr)$. Indeed, for $t \neq 0$,
+\[
+\frac{\fB(t,\ t + t^2)}{t} = \frac{1}{t} \cdot \frac{t^2\,(t + t^2)}{t^2 + (t + t^2)^2}
+= \frac{1 + t}{1 + (1 + t)^2} \xrightarrow[t \to 0]{} \frac12.
+\]
+
+\medskip
+\emph{All the velocities.} Every $(a,b) \in \R^2$ occurs: take the curve $\bm{r}$ with $\bm{r}(t) = (ta, tb)$, and $t_1 = 0$. Hence
+\[
+T_{G_0}\Gamma = \bigl\{\bigl(a,\ b,\ \fB(a,b)\bigr) : (a,b) \in \R^2\bigr\}.
+\]
+This is a set of vectors. If we draw them from the point $G_0 = (0,0,0)$, they end exactly at the points of the
+graph $\Gamma$ of $\fB$ (point $+$ vector $=$ point):
+\[
+G_0 + T_{G_0}\Gamma = \bigl\{\bigl(a,\ b,\ \fB(a,b)\bigr) : (a,b) \in \R^2\bigr\} = \Gamma.
+\]
+For a $C^1$ function, $G_0 + T_{G_0}\Gamma$ is the tangent plane. Here it is the graph itself, which is not a plane
+(Figure~\ref{fig:fB_graph}).
+
+\pagebreak
+\paragraph{This set is not a vector space.} A vector space contains the sum of any two of its vectors. We show that
+$T_{G_0}\Gamma$ does not have this property.
+
+\medskip
+The function $\fB$ is $0$ on the two axes. Therefore its two partial derivatives at $P$ are $0$, and
+$\bm{u}_1 = (1,0,0)$, $\bm{u}_2 = (0,1,0)$. Both are velocities, that is, elements of $T_{G_0}\Gamma$:
+\[
+\bm{u}_1 = \bigl(1,\ 0,\ \fB(1,0)\bigr), \qquad \bm{u}_2 = \bigl(0,\ 1,\ \fB(0,1)\bigr).
+\]
+Their sum is $\bm{u}_1 + \bm{u}_2 = (1,1,0)$. But the only element of $T_{G_0}\Gamma$ that begins with $1, 1$ is
+\[
+\bigl(1,\ 1,\ \fB(1,1)\bigr) = \bigl(1,\ 1,\ \tfrac12\bigr) \neq (1,1,0).
+\]
+Thus $\bm{u}_1 + \bm{u}_2$ is not in $T_{G_0}\Gamma$, and $T_{G_0}\Gamma$ is not a vector space. By
+Definition~\ref{def:tangent_plane}, the graph of $\fB$ has no tangent space at $G_0$, and no tangent plane, although all the
+velocities exist.
 
 \medskip
 Figure~\ref{fig:fB_planes} shows this with two planes through $G_0$. The plane $z = 0$ has the directions
@@ -2343,7 +2395,7 @@ $\bm{u}_2 = (0,1,0)$.
 \noindent
 % the graph z = r cos^2(a) sin(a), 0 <= r <= 1, by sectors of 7.5 degrees; first the
 % sectors below the plane, then the plane, then the sectors above, from back to front
-\begin{tikzpicture}[x={(2.208cm,0.637cm)}, y={(-1.275cm,1.104cm)}, z={(0cm,2.650cm)},
+\begin{tikzpicture}[x={(1.943cm,0.561cm)}, y={(-1.122cm,0.972cm)}, z={(0cm,2.332cm)},
     baseline=(current bounding box.south)]
     \foreach \a in {352.5,345,337.5,330,322.5,315,307.5,300,292.5,180,187.5,285,195,202.5,210,277.5,217.5,225,270,232.5,262.5,240,255,247.5}
         \filldraw[fill=violet!35, fill opacity=0.8, draw=violet!60, line width=0.2pt, line join=round]
@@ -2382,7 +2434,7 @@ $\bm{u}_2 = (0,1,0)$.
 \end{tikzpicture}
 \hfill
 % seen from the side of the positive x and y
-\begin{tikzpicture}[x={(-1.877cm,-1.206cm)}, y={(1.575cm,-1.438cm)}, z={(0cm,2.205cm)},
+\begin{tikzpicture}[x={(-1.652cm,-1.061cm)}, y={(1.386cm,-1.265cm)}, z={(0cm,1.940cm)},
     baseline=(current bounding box.south)]
     \foreach \a in {217.5,210,202.5,195,187.5,180,315,322.5,330,337.5,345,127.5,120,352.5,112.5,105,97.5,90,82.5,75,67.5,60,52.5,45}
         \filldraw[fill=violet!35, fill opacity=0.8, draw=violet!60, line width=0.2pt, line join=round]
@@ -2422,15 +2474,31 @@ $\bm{u}_2 = (0,1,0)$.
 \caption{The same part of the graph of $\fB$ as in Figure~\ref{fig:fB_graph} (the points
 with $x^2 + y^2 \le 1$), and two planes through $G_0 = (0,0,0)$. In both drawings the part of the graph above the plane is pink, and the
 part below is violet, and paler where the plane hides it. Left: the $x$-axis and the $y$-axis (purple), which lie on the graph, give the plane $z = 0$
-(blue), with $\bm{u}_1$ (red) and $\bm{u}_2$ (green). The curve
+(blue), with $\bm{u}_1$ (red) and $\bm{u}_2$ (green). The line of the points
 $\bigl(t,t,\frac{t}{2}\bigr)$ leaves this plane. Right, seen
-from another side: the $x$-axis and the curve $\bigl(t,t,\frac{t}{2}\bigr)$ (purple) give
+from another side: the $x$-axis and the line of the points $\bigl(t,t,\frac{t}{2}\bigr)$ (purple) give
 the plane $z = \frac{y}{2}$ (blue), with $\bm{u}_1$ and $\bigl(1,1,\frac12\bigr)$
-(orange). The graph crosses this plane along these two lines and along
+(orange). The graph crosses this plane along these two lines and along the line of the points
 $\bigl(-t,t,\frac{t}{2}\bigr)$ (purple). Neither plane is tangent to the graph. Lines and the
 border of the graph are dashed below the plane. The vectors are drawn at a reduced scale.}
 \label{fig:fB_planes}
 \end{figure}
+
+\paragraph{Recap.} Let $\bm{r}$ be a curve that is at $P$ at the time $t_1$, with $\bm{r}'(t_1) = (a,b)$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $f$ of class $C^1$ & $\fB$ at $P = (0,0)$ \\
+\midrule
+Do all the velocities exist? & yes & yes \\[0.5ex]
+Third entry of the velocity & $\pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b$ & $\fB(a,b)$ \\[1ex]
+Is $T_{G_0}\Gamma$ a vector space? & yes, $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+The difference is in the second line: for a $C^1$ function it is the chain rule. For $\fB$ the chain rule would give
+$0 \cdot a + 0 \cdot b = 0$, which is false for $(a,b) = (1,1)$, since $\fB(1,1) = \frac12$. Is there a tangent space
+exactly when the chain rule holds along every curve? We now prove that the answer is yes.
 
 \pagebreak
 \paragraph{The tangent space and the chain rule.} We can now say exactly when there is a tangent space.
@@ -2441,7 +2509,7 @@ Definition~\ref{def:tangent_plane}. The graph $\Gamma$ has a tangent space at $G
 if the following two conditions hold:
 \begin{enumerate}[label=(\roman*)]
 \item the partial derivatives of $f$ exist at $P$;
-\item for every curve $\bm{r} = (x,y)$ in $U$ and every time $t_1$ with $\bm{r}(t_1) = P$ at
+\item for every curve $\bm{r}$ in $U$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$, and every time $t_1$ with $\bm{r}(t_1) = P$ at
 which $\bm{r}$ is differentiable, the derivative $(f \circ \bm{r})'(t_1)$ exists and
 \[
 (f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
@@ -2452,54 +2520,108 @@ In this case $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$, and the 
 
 \begin{proof}
 \emph{If there is a tangent space, (i) and (ii) hold.} Suppose that $\Gamma$ has a tangent space at
-$G_0$. Then all the velocities exist, in particular those of the two curves above the lines $y = y_0$ and
-$x = x_0$. We saw in Section~\ref{sec:tangent} that the
-partial derivatives of $f$ then exist at $P$, which is (i), and that
-$T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. Let $\bm{r}$ and $t_1$ be as in (ii). The curve
-$\bm{\gamma}$ above $\bm{r}$ has a velocity at the time $t_1$; thus $(f \circ \bm{r})'(t_1)$
-exists. The velocity
+$G_0$. By Definition~\ref{def:tangent_plane}, all the velocities at $G_0$ exist, and $T_{G_0}\Gamma$ is a vector space of
+dimension $2$.
+
+\medskip
+\emph{Proof of (i).} We recall the argument of page~\pageref{eq:u1u2}. Take the curve $\bm{r}$ with $\bm{r}(t) = (x_0 + t,\ y_0)$.
+The curve above it has a velocity at $G_0$, so the third entry of this velocity exists:
 \[
-\bm{\gamma}'(t_1) = \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
+(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0 + t,\ y_0) - f(x_0, y_0)}{t} = \pd{f}{x}(P).
 \]
-is in $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. Therefore~\eqref{eq:parallel_candidate}, with $a = x'(t_1)$,
-$b = y'(t_1)$ and $c = (f \circ \bm{r})'(t_1)$, gives
+In the same way, the curve $\bm{r}$ with $\bm{r}(t) = (x_0,\ y_0 + t)$ shows that $\pd{f}{y}(P)$ exists. This is (i). The
+velocities of the two curves are
+\[
+\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
+\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
+\]
+
+\emph{The tangent space is $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.} The velocities $\bm{u}_1$ and $\bm{u}_2$ are in the
+vector space $T_{G_0}\Gamma$, and so are their linear combinations: $\operatorname{Span}(\bm{u}_1, \bm{u}_2) \subseteq T_{G_0}\Gamma$.
+Since $\bm{u}_1$ and $\bm{u}_2$ are linearly independent, both spaces have dimension $2$. Therefore
+$T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$.
+
+\medskip
+\emph{Proof of (ii).} Let $\bm{r}$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$, be a curve in $U$ and $t_1$ a time with
+$\bm{r}(t_1) = P$ at which $\bm{r}$ is differentiable. We must prove that $(f \circ \bm{r})'(t_1)$ exists, and that it is given
+by the formula in (ii).
+
+The curve $\bm{\gamma}$ above $\bm{r}$ has the points $\bm{\gamma}(t) = \bigl(x(t),\ y(t),\ (f \circ \bm{r})(t)\bigr)$. All the
+velocities at $G_0$ exist, so $\bm{\gamma}$ is differentiable at $t_1$. Therefore its third entry $f \circ \bm{r}$ is
+differentiable at $t_1$, and
+\[
+\bm{\gamma}'(t_1) = \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr).
+\]
+This velocity is in $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. Hence there are numbers $a, b \in \R$ with
+\[
+\bm{\gamma}'(t_1) = a\,\bm{u}_1 + b\,\bm{u}_2 = \Bigl(a,\ b,\ \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b\Bigr).
+\]
+We compare the two expressions of $\bm{\gamma}'(t_1)$ entry by entry. The first two entries give $a = x'(t_1)$ and
+$b = y'(t_1)$. The third entry then gives
 \[
 (f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
 \]
 This is (ii).
 
-\medskip
-\emph{If (i) and (ii) hold, there is a tangent space.} By (i) the vectors $\bm{u}_1$ and $\bm{u}_2$ exist. We
-prove again two inclusions.
+\pagebreak
+\emph{If (i) and (ii) hold, there is a tangent space.} By (i) the partial derivatives exist at $P$, and we can write the two
+vectors
+\[
+\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
+\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
+\]
+They are linearly independent, so $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ is a vector space of dimension $2$. But
+$T_{G_0}\Gamma$ is for the moment only a set. As we did for a $C^1$ function (page~\pageref{par:c1_inclusions}), we prove
+$T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$ by two inclusions. There the chain rule was a theorem; here it is the hypothesis (ii).
 
-Let $\bm{r}$ be a curve in $U$ and $t_1$ a time with $\bm{r}(t_1) = P$ at which $\bm{r}$ is
-differentiable. By (ii) the derivative $(f \circ \bm{r})'(t_1)$ exists; hence the curve
-$\bm{\gamma}$ above $\bm{r}$ has a velocity at the time $t_1$. The formula in (ii) is
-the condition in~\eqref{eq:parallel_candidate} for this velocity; therefore
-$\bm{\gamma}'(t_1) \in \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. This shows that all the velocities exist and that
+\medskip
+\emph{Every velocity is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.}
+Let $\bm{r}$, with $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$, be a curve in $U$ and $t_1$ a time with $\bm{r}(t_1) = P$ at which
+$\bm{r}$ is differentiable. By (ii) the derivative $(f \circ \bm{r})'(t_1)$ exists; hence the curve
+$\bm{\gamma}$ above $\bm{r}$ has a velocity at the time $t_1$. By the formula in (ii),
+\begin{align*}
+\bm{\gamma}'(t_1)
+&= \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)\\
+&= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
+\end{align*}
+This shows that all the velocities exist and that
 $T_{G_0}\Gamma \subseteq \operatorname{Span}(\bm{u}_1, \bm{u}_2)$.
 
-Conversely, let $a, b \in \R$. We must prove that $a\,\bm{u}_1 + b\,\bm{u}_2$ is a velocity.
-For $t$ close to $0$ the line $\bm{r}(t) = P + t\,(a,b)$ is in $U$, and
-$\bm{r}'(0) = (a,b)$. By (ii), the curve above this line has at $G_0$ the velocity
+\medskip
+\emph{Every vector of $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ is a velocity.}
+Let $a, b \in \R$. We must prove that $a\,\bm{u}_1 + b\,\bm{u}_2$ is the velocity at $G_0$ of a curve on $\Gamma$.
+Take the curve $\bm{r}$ with $\bm{r}(t) = P + t\,(a,b)$. For $t$ close to $0$ the point $\bm{r}(t)$ is in $U$,
+because $U$ is open. We have $\bm{r}(0) = P$, $x'(0) = a$ and $y'(0) = b$. By (ii), at the time $0$, the curve $\bm{\gamma}$ above $\bm{r}$ has the velocity
 \[
-\Bigl(a,\ b,\ \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b\Bigr) = a\,\bm{u}_1 + b\,\bm{u}_2.
+\bm{\gamma}'(0) = \Bigl(a,\ b,\ \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b\Bigr) = a\,\bm{u}_1 + b\,\bm{u}_2.
 \]
 This shows that $\operatorname{Span}(\bm{u}_1, \bm{u}_2) \subseteq T_{G_0}\Gamma$.
 
-Hence $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$, which is a vector space of dimension $2$. By
-Definition~\ref{def:tangent_plane}, it is the tangent space of $\Gamma$ at $G_0$.
+\medskip
+Hence $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$, which is a vector space of dimension $2$, and all the velocities
+exist. By Definition~\ref{def:tangent_plane}, $T_{G_0}\Gamma$ is the tangent space of $\Gamma$ at $G_0$. The tangent plane is then
+$G_0 + \operatorname{Span}(\bm{u}_1, \bm{u}_2)$, and its equation is~\eqref{eq:candidate}.
 \end{proof}
 
+\bigskip\medskip
 \begin{keyidea}[Towards Differentiability]\label{box:diff_graph}
-The existence of a tangent plane is the geometric meaning of the main notion of these notes:
+The existence of a tangent space, and thus of a tangent plane, is the geometric meaning of the main notion of these notes:
 the \emph{differentiability} of $f$ at $P$. Section~\ref{sec:total} defines this notion for
 functions of $n$ variables, without curves and without graphs. Once the word is defined,
-Corollary~\ref{cor:tangent_diff} proves for two variables that $f$ is differentiable at $P$ if
-and only if the graph of $f$ has a tangent plane at $G_0$.
+Corollary~\ref{cor:tangent_diff} proves, for any number of variables, that $f$ is differentiable at $P$ if
+and only if the graph of $f$ has a tangent space at $G_0$.
 \end{keyidea}
 
-\Needspace{5cm}
+\paragraph{Continuity.} If (i) and (ii) hold, then $f$ is continuous at $P$. We do not see this directly, because (ii) is about
+curves only. But by Corollary~\ref{cor:tangent_diff} the function $f$ is then differentiable at $P$, and a differentiable function is
+continuous (Proposition~\ref{prop:consequences}(c)). Thus, if $f$ is \emph{not} continuous at $P$, then (i) or (ii) fails, and
+the graph has no tangent space at $G_0$. The continuity of $f$ is necessary, but not sufficient: $\fB$ is continuous, and its
+graph has no tangent space at $G_0$.
+
+\paragraph{Are the straight lines enough?} Condition (ii) speaks of \emph{every} curve. Would it be enough to check the chain rule along the straight lines through
+$P$? The next example shows that the answer is no.
+
+\pagebreak
 \paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
 Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
@@ -2507,26 +2629,35 @@ axes $\fD$ is $0$, so both partial derivatives are $0$ at $P$, and $\bm{u}_1 = (
 candidate for the tangent space is $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$, the space of the vectors $(a,b,0)$.
 
 \medskip
-Along every straight line $\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of
-$\fD \circ \bm{r}$ at $t = 0$ is $0$. Indeed, we show in the counterexample that the
-derivative is $0$ when the direction is a unit vector $\bm{u} = (u_1,u_2)$. If
-$(\alpha,\beta) \neq (0,0)$, we write $(\alpha,\beta) = c\,\bm{u}$ with
-$c = \sqrt{\alpha^2 + \beta^2}$; the derivative is then $c \cdot 0 = 0$. If
-$(\alpha,\beta) = (0,0)$, the curve is constant. The curves above these lines therefore have the velocities $(\alpha, \beta, 0)$ at
-$G_0$: all these velocities are in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.
+Consider first the straight lines through $P$: the curves $\bm{r}$ with
+$\bm{r}(t) = P + t\,(\alpha,\beta) = (t\alpha, t\beta)$. The derivative of
+$\fD \circ \bm{r}$ at $t = 0$ is always $0$. To see it, we compute the quotient
+$\frac{1}{t}\bigl(\fD(t\alpha,t\beta) - \fD(0,0)\bigr) = \frac{1}{t}\,\fD(t\alpha,t\beta)$ for $t \neq 0$.
+\begin{itemize}
+\item If $\beta = 0$, then $\fD(t\alpha, 0) = 0$, because $\fD$ is $0$ on the $x$-axis. The quotient is $0$.
+\item If $\beta \neq 0$, then
+\[
+\frac{\fD(t\alpha,t\beta)}{t} = \frac{1}{t}\cdot\frac{t^4\,\alpha^3\beta}{t^4\alpha^4 + t^2\beta^2}
+= \frac{t\,\alpha^3\beta}{t^2\alpha^4 + \beta^2} \xrightarrow[t \to 0]{} \frac{0}{\beta^2} = 0.
+\]
+\end{itemize}
+In both cases $(\fD \circ \bm{r})'(0) = 0$. The curves above these lines therefore have the velocities
+$(\alpha, \beta, 0)$ at $G_0$: all these velocities are in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.
 
 \medskip
-But take the parabola $y = x^2$, that is, the curve $\bm{r}(t) = (t, t^2)$. For $t \neq 0$,
+But take the parabola $y = x^2$, that is, the curve $\bm{r}$ with $\bm{r}(t) = (t, t^2)$. For $t \neq 0$,
 \[
 \fD(t,t^2) = \frac{t^3 \cdot t^2}{t^4 + (t^2)^2} = \frac{t^5}{2t^4} = \frac{t}{2},
 \]
-and this is also true for $t = 0$. The curve above the parabola is thus
-$\bigl(t, t^2, \frac{t}{2}\bigr)$. Its velocity at time $t$ is
-$\bigl(1, 2t, \frac12\bigr)$, and at $G_0$, for $t = 0$, the velocity is
+and this is also true for $t = 0$. The curve $\bm{\gamma}$ above the parabola has thus the points
+$\bm{\gamma}(t) = \bigl(t, t^2, \frac{t}{2}\bigr)$. Its velocity at time $t$ is
+$\bm{\gamma}'(t) = \bigl(1, 2t, \frac12\bigr)$, and at $G_0$, for $t = 0$, the velocity is
 $\bigl(1, 0, \frac12\bigr)$. The third entry is not $0$, so this
-velocity is not in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ (Figure~\ref{fig:every_curve}). Hence the
-graph of $\fD$ has no tangent plane at $G_0$: the chain rule holds along every straight line, but
-not along the parabola.
+velocity is not in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ (Figure~\ref{fig:every_curve}). But if the graph of
+$\fD$ had a tangent space at $G_0$, this space would be $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$, and it would contain
+all the velocities. Hence the graph of $\fD$ has no tangent space at $G_0$, and no tangent plane. In terms of
+Proposition~\ref{prop:tangent_chain}: the chain rule holds along every straight line, but not along the
+parabola, where it would give $0$ and the derivative is $\frac12$; so (ii) fails.
 
 \medskip
 Note that the third entry of the velocity is the derivative of $\fD \circ \bm{r}$, not the
@@ -2536,7 +2667,7 @@ vector $(1,0,0)$ is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$; but this vecto
 \begin{figure}[H]
 \centering
 % f_D at the origin; curves above y = 0, y = -x and y = x^2
-\begin{tikzpicture}[x={(3.7cm,-0.55cm)}, y={(1.9cm,1.15cm)}, z={(0cm,2.6cm)}]
+\begin{tikzpicture}[x={(3.15cm,-0.47cm)}, y={(1.62cm,0.98cm)}, z={(0cm,2.2cm)}]
     \filldraw[fill=blue!12, draw=blue!50]
         (-1,-1,0) -- (1.1,-1,0) -- (1.1,1.1,0) -- (-1,1.1,0) -- cycle;
     \draw[dashed, gray] plot[domain=-1:1, samples=40] (\x,{\x*\x},0);
@@ -2572,6 +2703,16 @@ $y = -x$ and above the parabola $y = x^2$ (dashed, gray). The velocities above t
 dashed where they are below the plane.}
 \label{fig:every_curve}
 \end{figure}
+
+\paragraph{What comes next.} We now know what to look for when $f$ is not of class $C^1$: the partial derivatives
+at $P$, and the chain rule along \emph{every} curve through $P$.
+\begin{itemize}
+\item Section~\ref{sec:counterexamples} studies the functions $\fA$, $\fB$, $\fC$ and $\fD$ at $(0,0)$ in detail. Their
+partial derivatives exist there, so (i) holds; but for each of them (ii) fails: the chain rule does not hold along some
+curve. Two of them, $\fA$ and $\fC$, are not even continuous at $(0,0)$.
+\item Section~\ref{sec:total} gives the definition of differentiability. It needs no curves, and it
+holds exactly when the graph has a tangent space (Corollary~\ref{cor:tangent_diff}).
+\end{itemize}
 
 % ============================================================================
 % SECTION 2: GRADED COUNTEREXAMPLES
@@ -2620,8 +2761,8 @@ $\fA(r\cos\theta, r\sin\theta) = \cos\theta\sin\theta
 = \frac{1}{2}\sin 2\theta$ for $r > 0$: the value depends on the direction
 $\theta$ only, and every value of $\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$ is
 taken arbitrarily close to the origin (Figure~\ref{fig:fA}, left).
-\item \textbf{The chain rule fails.} Along the $C^1$ curve
-$x(t) = t$, $y(t) = t$, the formula~\eqref{eq:chain2d} would give at $t = 0$
+\item \textbf{The chain rule fails.} Along the $C^1$ curve $\bm{r}$ with
+$\bm{r}(t) = (t,t)$, that is, $x(t) = t$ and $y(t) = t$, the formula~\eqref{eq:chain2d} would give at $t = 0$
 \[
 \pd{\fA}{x}(0,0)\,x'(0) + \pd{\fA}{y}(0,0)\,y'(0) = 0\cdot 1 + 0\cdot 1 = 0,
 \]
@@ -2675,7 +2816,7 @@ value is $0$.}
 = \frac{x(x^2-y^2)}{(x^2+y^2)^2}, \qquad\text{so}\qquad
 \pd{\fA}{y}(x,0) = \frac{1}{x}.
 \]
-For the curve $(t,t)$ and $P = (0,0)$, the corner of the staircase is
+For the curve $\bm{r}$ with $\bm{r}(t) = (t,t)$ and $P = (0,0)$, the corner of the staircase is
 $Q = (t,0)$. The slope at $Q$ in the direction of $y$ is $\frac{1}{t}$, which is
 unbounded as $t \to 0$, whereas the slope at $P$ is $0$: the first cannot be
 replaced by the second. The Mean Value Theorem sees this too. On the second
@@ -2727,7 +2868,7 @@ For $x \neq 0$, $\pd{\fB}{x}(x,x) = \frac{2x^4}{4x^4} = \frac{1}{2}$ and
 $\pd{\fB}{y}(x,0) = \frac{x^4}{x^4} = 1$. As $x \to 0$, these values do not tend
 to $\pd{\fB}{x}(0,0) = 0$ and $\pd{\fB}{y}(0,0) = 0$; hence neither partial
 derivative is continuous at $(0,0)$.
-\item \textbf{The chain rule fails.} Along $x(t) = t$, $y(t) = t$, the
+\item \textbf{The chain rule fails.} Along the curve $\bm{r}$ with $\bm{r}(t) = (t,t)$, the
 formula~\eqref{eq:chain2d} would give $0\cdot 1 + 0\cdot 1 = 0$ at $t = 0$.
 However, for all $t \neq 0$,
 \[
@@ -2853,7 +2994,7 @@ $\frac{\sqrt2}{4} \approx 0.354$ (orange dot), not $0$.}
 
 \begin{remark}[Slope and speed]
 The derivative $z'(0) = \frac12$ and the slope $\frac{\sqrt2}{4}$ do not
-contradict each other: the curve $(t,t)$ has speed $\norm{(1,1)} = \sqrt2$,
+contradict each other: the curve $\bm{r}$ with $\bm{r}(t) = (t,t)$ has speed $\norm{(1,1)} = \sqrt2$,
 and $\sqrt2 \cdot \frac{\sqrt2}{4} = \frac12$.
 \end{remark}
 
@@ -2932,7 +3073,7 @@ all the way to the origin. A line $y = mx$ with $m \neq 0$ crosses the parabola
 at $x = m$, where it meets the ridge, and then leaves it: as
 $x \to 0$, $\fC(x, mx) = mx/(x^2 + m^2) \to 0$
 (Figure~\ref{fig:fC}). The smaller $\abs{m}$ is, the closer to the origin this
-descent takes place. The chain rule fails too: along the $C^1$ curve
+descent takes place. The chain rule fails too: along the $C^1$ curve $\bm{r}$ with
 $\bm{r}(t) = (t,t^2)$, the function $z(t) = \fC(t,t^2)$ is $\frac12$ for
 $t \neq 0$ and $z(0) = 0$, so $z'(0)$ does not exist.
 \begin{figure}[H]
@@ -3012,7 +3153,7 @@ $t \neq 0$,
 \]
 In particular both partial derivatives are $0$, so the chain rule would give
 the derivative $0$ along every differentiable curve through the origin. Yet
-along the $C^1$ curve $\bm{r}(t) = (t, t^2)$,
+along the $C^1$ curve $\bm{r}$ with $\bm{r}(t) = (t, t^2)$,
 \[
 z(t) = \fD(t,t^2) = \frac{t^5}{2t^4} = \frac{1}{2}\,t \qquad (t \neq 0),
 \]
@@ -3324,9 +3465,9 @@ With Definition~\ref{def:diff_scalar} we can prove the chain rule assuming
 even if its partial derivatives are not continuous there.
 
 \begin{theorem}[Chain Rule for Differentiable Functions]\label{thm:chain_scalar}
-Let $U \subseteq \R^n$ be open, let $\bm{r} = (r_1, \dots, r_n)\colon I
-\to U$ be defined on an open interval $I$ and differentiable at $t_0 \in I$,
-with $\bm{r}(t_0) = \pt{a}$, and let $f\colon U \to \R$ be differentiable at
+Let $U \subseteq \R^n$ be open, let $\bm{r}\colon I \to U$ be a curve, with
+$\bm{r}(t) = \bigl(r_1(t), \dots, r_n(t)\bigr)$ on an open interval $I$, differentiable at $t_0 \in I$
+and with $\bm{r}(t_0) = \pt{a}$, and let $f\colon U \to \R$ be differentiable at
 $\pt{a}$. Then $z(t) = f\bigl(\bm{r}(t)\bigr)$ is differentiable at $t_0$, and
 \[
 z'(t_0) = Df(\pt{a})\,\bm{r}'(t_0) = \grad f(\pt{a}) \cdot \bm{r}'(t_0)
@@ -3658,38 +3799,109 @@ differentiable at $\pt{a}$.
 \end{proof}
 
 \pagebreak
-For two variables we can now go back to the graph, and prove what we announced in
-Section~\ref{sec:general_tangent} (box ``Towards Differentiability'', page~\pageref{box:diff_graph}).
+We can now go back to the graph, and prove what we announced in
+Section~\ref{sec:general_tangent} (box ``Towards Differentiability'', page~\pageref{box:diff_graph}). We do it for any number
+$n$ of variables.
 
-\begin{corollary}[Differentiability and the Tangent Plane]\label{cor:tangent_diff}
-Let $U \subseteq \R^2$ be open, let $f\colon U \to \R$, and let $P \in U$. The function $f$
-is differentiable at $P$ if and only if the graph of $f$ has a tangent plane at the point
-$G_0$ above $P$ (Definition~\ref{def:tangent_plane}).
+\paragraph{The tangent space for $n$ variables.} Definition~\ref{def:tangent_plane} is for two variables. For
+$f\colon U \subseteq \R^n \to \R$ we only change the dimension. Let $\pt{a} \in U$, and let $G_0 = (\pt{a}, f(\pt{a}))$ be the
+point of the graph $\Gamma$ above $\pt{a}$; it is a point of $\R^{n+1}$. We take all the curves $\bm{r}$ in $U$ and all the times
+$t_1$ with $\bm{r}(t_1) = \pt{a}$ at which $\bm{r}$ is differentiable. The curve $\bm{\gamma}$ above $\bm{r}$ has the points
+$\bm{\gamma}(t) = \bigl(\bm{r}(t), f(\bm{r}(t))\bigr)$, and $T_{G_0}\Gamma$ is the set of the velocities $\bm{\gamma}'(t_1)$, when they
+exist. 
+
+\medskip
+If all these velocities exist, and if $T_{G_0}\Gamma$ is a vector space of dimension $n$, then $T_{G_0}\Gamma$ is the
+\textbf{tangent space} of $\Gamma$ at $G_0$, and $G_0 + T_{G_0}\Gamma$ is the \textbf{tangent hyperplane}: the tangent line for
+$n = 1$, the tangent plane for $n = 2$.
+
+\begin{corollary}[Differentiability and the Tangent Space]\label{cor:tangent_diff}
+Let $U \subseteq \R^n$ be open, let $f\colon U \to \R$, and let $\pt{a} \in U$. The function $f$ is differentiable at
+$\pt{a}$ if and only if its graph $\Gamma$ has a tangent space at the point $G_0$ above $\pt{a}$. In this case the
+tangent space is the graph of the linear map $Df(\pt{a})$:
+\[
+T_{G_0}\Gamma = \bigl\{\bigl(\bm{h},\ Df(\pt{a})\,\bm{h}\bigr) : \bm{h} \in \R^n\bigr\}.
+\]
 \end{corollary}
 
 \begin{proof}
-Suppose that $f$ is differentiable at $P$. Then the partial derivatives of $f$ exist at $P$
-(Proposition~\ref{prop:consequences}(b)), and by Theorem~\ref{thm:chain_scalar} the chain rule holds at $P$ along every curve in $U$, at
-every time at which the curve is at $P$ and is differentiable. These are the conditions (i)
-and (ii) of Proposition~\ref{prop:tangent_chain}; therefore the graph has a tangent plane at
-$G_0$.
+When the partial derivatives exist at $\pt{a}$, we write
+\[
+\bm{u}_j = \Bigl(\bm{e}_j,\ \pd{f}{x_j}(\pt{a})\Bigr), \qquad j = 1, \dots, n.
+\]
+For $\bm{h} = (h_1, \dots, h_n)$ we have
+\begin{equation*}
+h_1\bm{u}_1 + \dots + h_n\bm{u}_n = \Bigl(\bm{h},\ \sum_{j=1}^n \pd{f}{x_j}(\pt{a})\,h_j\Bigr). \tag{$*$}
+\end{equation*}
+This vector is $\bm{0}$ only if $\bm{h} = \bm{0}$. Therefore the vectors $\bm{u}_1, \dots, \bm{u}_n$ are linearly independent,
+and the space $\operatorname{Span}(\bm{u}_1, \dots, \bm{u}_n)$ has dimension $n$.
 
-Conversely, suppose that the graph has a tangent plane at $G_0$. By
-Proposition~\ref{prop:tangent_chain}, the partial derivatives of $f$ exist at $P$, and the
-chain rule holds at $P$ along every such curve, in particular along every $C^1$ curve through
-$P$. By Proposition~\ref{prop:hadamard}, $f$ is differentiable at $P$.
+\medskip
+\emph{If $f$ is differentiable at $\pt{a}$, there is a tangent space.} The partial derivatives exist at $\pt{a}$, and
+$Df(\pt{a})\,\bm{h}$ is the sum in $(*)$ (Proposition~\ref{prop:consequences}(b)). Let $\bm{r}$ be a curve in $U$ and $t_1$ a time with
+$\bm{r}(t_1) = \pt{a}$ at which $\bm{r}$ is differentiable, and let $\bm{h} = \bm{r}'(t_1)$. By Theorem~\ref{thm:chain_scalar},
+$(f \circ \bm{r})'(t_1)$ exists and is equal to $Df(\pt{a})\,\bm{h}$. The curve $\bm{\gamma}$ above $\bm{r}$ has thus the velocity
+\[
+\bm{\gamma}'(t_1) = \bigl(\bm{h},\ Df(\pt{a})\,\bm{h}\bigr).
+\]
+So all the velocities exist. Moreover every $\bm{h} \in \R^n$ occurs: take the curve $\bm{r}$ with
+$\bm{r}(t) = \pt{a} + t\bm{h}$, which is in $U$ for $t$ close to $0$, and $t_1 = 0$. Hence
+$T_{G_0}\Gamma$ is the set of all the vectors $\bigl(\bm{h}, Df(\pt{a})\,\bm{h}\bigr)$. By $(*)$ this set is
+$\operatorname{Span}(\bm{u}_1, \dots, \bm{u}_n)$, a vector space of dimension $n$. It is the tangent space.
+
+\pagebreak
+\emph{If there is a tangent space, $f$ is differentiable at $\pt{a}$.} We prove the two hypotheses of
+Proposition~\ref{prop:hadamard}: the partial derivatives exist at $\pt{a}$, and the chain rule holds along every $C^1$ curve through $\pt{a}$.
+
+\medskip
+\emph{The partial derivatives.} The curve $\bm{r}$ with $\bm{r}(t) = \pt{a} + t\bm{e}_j$ has the velocity $\bm{e}_j$ at the time $0$.
+The curve above it has a velocity at $G_0$, and the last entry of this velocity is
+\[
+(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(\pt{a} + t\bm{e}_j) - f(\pt{a})}{t} = \pd{f}{x_j}(\pt{a}).
+\]
+So all the partial derivatives exist at $\pt{a}$, and the velocities of these $n$ curves are $\bm{u}_1, \dots, \bm{u}_n$. They are
+$n$ linearly independent vectors of $T_{G_0}\Gamma$, which has dimension $n$. Therefore
+$T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \dots, \bm{u}_n)$.
+
+\medskip
+\emph{The chain rule.} Let $\bm{r}$ be a $C^1$ curve in $U$ with $\bm{r}(0) = \pt{a}$. The curve above $\bm{r}$ has at the time $0$ the
+velocity $\bigl(\bm{r}'(0),\ (f \circ \bm{r})'(0)\bigr)$. This velocity is in $\operatorname{Span}(\bm{u}_1, \dots, \bm{u}_n)$, so by $(*)$ it is equal to
+$\bigl(\bm{h},\ \sum_j \pd{f}{x_j}(\pt{a})\,h_j\bigr)$ for some $\bm{h} \in \R^n$. We compare the entries: the first $n$ entries give
+$\bm{h} = \bm{r}'(0)$, and the last entry gives
+\[
+(f \circ \bm{r})'(0) = \sum_{j=1}^n \pd{f}{x_j}(\pt{a})\,r_j'(0) = \grad f(\pt{a}) \cdot \bm{r}'(0).
+\]
+By Proposition~\ref{prop:hadamard}, $f$ is differentiable at $\pt{a}$.
 \end{proof}
 
-\paragraph{Three descriptions of one property.} For a function $f$ of two variables, the
+\paragraph{An example with three variables.} Let $f(x,y,z) = xyz$ and $\pt{a} = (1,2,3)$. The partial derivatives are
+$yz$, $xz$ and $xy$; they are continuous, so $f$ is of class $C^1$, hence differentiable (Theorem~\ref{thm:c1_implies_diff}, below). At
+$\pt{a}$ they are $6$, $3$ and $2$, and $f(\pt{a}) = 6$. The graph is in $\R^4$, and $G_0 = (1,2,3,6)$. The tangent space has dimension $3$:
+\[
+T_{G_0}\Gamma = \operatorname{Span}\bigl((1,0,0,6),\ (0,1,0,3),\ (0,0,1,2)\bigr)
+= \bigl\{(h_1,\ h_2,\ h_3,\ 6h_1 + 3h_2 + 2h_3)\bigr\}.
+\]
+The tangent hyperplane is the set of the points $(x,y,z,w)$ of $\R^4$ with $w = 6 + 6(x-1) + 3(y-2) + 2(z-3)$, that is,
+$w = 6x + 3y + 2z - 12$.
+
+\begin{warningbox}[All the Velocities Must Exist]
+Let $n = 1$ and $f(x) = \sqrt[3]{x}$. Its graph has the vertical line $x = 0$ as a ``tangent line'' at $(0,0)$ in the drawing, but
+$f$ is not differentiable at $0$: the quotient $\frac{1}{t}\sqrt[3]{t} = \frac{1}{\sqrt[3]{t^2}}$ tends to $+\infty$ as $t \to 0$. This does
+not contradict the corollary. The curve above $r(t) = t$ has no velocity at $(0,0)$, so the graph has no tangent space there in the sense of our
+definition. It is not enough that \emph{some} curves have a velocity: the curve above $r(t) = t^3$ has the points $(t^3, t)$, and at the time $0$
+its velocity is the vertical vector $(0,1)$.
+\end{warningbox}
+
+\pagebreak
+\paragraph{Three descriptions of one property.} For a function $f\colon U \subseteq \R^n \to \R$ and a point $\pt{a} \in U$, the
 following statements are thus equivalent:
 \begin{itemize}
-\item \emph{with the remainder:} $f$ is differentiable at $P$
+\item \emph{with the remainder:} $f$ is differentiable at $\pt{a}$
 (Definition~\ref{def:diff_scalar});
-\item \emph{with curves:} the partial derivatives of $f$ exist at $P$, and the chain rule holds
-at $P$ along every curve in $U$, at every time at which the curve is at $P$ and is
+\item \emph{with curves:} the partial derivatives of $f$ exist at $\pt{a}$, and the chain rule holds
+at $\pt{a}$ along every curve in $U$, at every time at which the curve is at $\pt{a}$ and is
 differentiable;
-\item \emph{with the graph:} the graph of $f$ has a tangent plane at $G_0$
-(Definition~\ref{def:tangent_plane}).
+\item \emph{with the graph:} the graph of $f$ has a tangent space at the point $G_0$ above $\pt{a}$.
 \end{itemize}
 
 \paragraph{The same function seen in the three ways.} Take
@@ -3704,7 +3916,7 @@ $\bm{h} = (t,t^2)$ with $t > 0$,
 \frac{\abs{\fD(t,t^2)}}{\norm{\bm{h}}} = \frac{t/2}{\sqrt{t^2 + t^4}}
 = \frac{1}{2\sqrt{1+t^2}} \to \frac12 \neq 0 \qquad (t \to 0^+);
 \]
-\item \emph{with curves:} along $\bm{r}(t) = (t,t^2)$ we have
+\item \emph{with curves:} along the curve $\bm{r}$ with $\bm{r}(t) = (t,t^2)$ we have
 $(\fD \circ \bm{r})'(0) = \frac12$, but the chain rule formula gives
 $0 \cdot 1 + 0 \cdot 0 = 0$;
 \item \emph{with the graph:} the velocity $\bigl(1,0,\frac12\bigr)$ is not parallel to the
@@ -3767,7 +3979,7 @@ $\tau \mapsto \tau\,\bm{r}'(t_0)$.\footnote{This linear map from $\R$ to $\R^n$ 
 the derivative of $\bm{r}$ at $t_0$. The vector $\bm{r}'(t_0)$ is its value at
 $\tau = 1$ (Section~\ref{sec:genchain}).}
 
-The graph of $\mathcal{A}_{\pt{a}}f$ is the tangent plane (for $n = 2$). If
+The graph of $\mathcal{A}_{\pt{a}}f$ is the tangent hyperplane. If
 $\bm{r}'(t_0) \neq \bm{0}$, then $\mathcal{A}_{t_0}\bm{r}$ runs along the
 tangent line of the curve; if $\bm{r}'(t_0) = \bm{0}$, it stays at the point
 $\bm{r}(t_0)$. In this
@@ -3805,7 +4017,7 @@ $\pt{a} = \bm{r}(t_0)$: it is the point where the first approximation arrives,
 and where the second one must be attached.
 
 \begin{example}[The affine approximations with numbers]\label{ex:affine}
-Take again $f(x,y) = x^2y^2$ and $\bm{r}(t) = (t^2,\ 3t-1)$ from
+Take again the function $f$ with $f(x,y) = x^2y^2$ and the curve $\bm{r}$ with $\bm{r}(t) = (t^2,\ 3t-1)$ from
 Example~\ref{ex:chain_numbers}, at $t_0 = 1$. There $\pt{a} = \bm{r}(1) =
 (1,2)$, $f(\pt{a}) = 4$, $\bm{r}'(1) = (2,3)$ and
 $Df(\pt{a}) = \begin{bmatrix} 8 & 4 \end{bmatrix}$. With $\tau = t - 1$,
@@ -3813,8 +4025,8 @@ $Df(\pt{a}) = \begin{bmatrix} 8 & 4 \end{bmatrix}$. With $\tau = t - 1$,
 \mathcal{A}_1\bm{r}(t) &= (1,2) + (t-1)(2,3) = (2t-1,\ 3t-1), \\
 \mathcal{A}_{\pt{a}}f(x,y) &= 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12.
 \end{align*}
-Their composite is $8(2t-1) + 4(3t-1) - 12 = 28t - 24 = 4 + 28(t-1)$. This is the
-tangent line of $z(t) = 9t^6 - 6t^5 + t^4$ at $t = 1$, since $z(1) = 4$ and
+Their composite is $8(2t-1) + 4(3t-1) - 12 = 28t - 24 = 4 + 28(t-1)$. This is the equation of the
+tangent line at $t = 1$ of the graph of $z$, where $z(t) = 9t^6 - 6t^5 + t^4$, since $z(1) = 4$ and
 $z'(1) = 28$ (Figure~\ref{fig:affine}).
 
 Affine maps have a matrix form too, if we add an entry $1$ below the
@@ -6031,7 +6243,7 @@ $\grad F(x,y) = (-3x^2, 2y)$ gives $\grad F(0,0) = (0,0)$. No
 $\lambda \in \R$ satisfies $(1,0) = \lambda(0,0)$.
 
 The figure shows what goes wrong. On the circle, the level line of an extremum
-is tangent to the constraint curve. The cusp is the curve $(\tau^2, \tau^3)$;
+is tangent to the constraint curve. The cusp is the set of the points $(\tau^2, \tau^3)$;
 the chord from the tip to this point has the direction $(1, \tau)$, which tends
 to $(1,0)$ as $\tau \to 0$. Hence the cusp leaves the tip along the $x$-axis,
 perpendicular to the level line $x = 0$. Both branches leave in the \emph{same}
@@ -6982,7 +7194,7 @@ every curve $\bm{r}$ in $U$ that is differentiable at $0$ with
 $\bm{r}(0) = \pt{a}$. This property is also called \emph{Hadamard
 differentiability} (\cite[Lemma~2.3]{zajicek}, with curves that start at
 $\pt{a}$; such a curve can be extended to $t < 0$ by its tangent line). The
-curves $\bm{r}(t) = \pt{a} + t\bm{h}$ show that it implies Gateaux
+curves $\bm{r}$ with $\bm{r}(t) = \pt{a} + t\bm{h}$ show that it implies Gateaux
 differentiability. Between the two derivatives of Definition~\ref{def:frechet}
 there is thus a third property (Figure~\ref{fig:banach}).
 
@@ -7453,7 +7665,7 @@ $\bm{r}_2(t) = \bm{f}(\bm{r}_1(t))$. Put $\bm{h} := \bm{r}_1'(0)$. By
 Theorem~\ref{thm:chain_vector}, $\bm{r}_2'(0) = D\bm{f}(\pt{a})\,\bm{h}$;
 therefore $\bm{r}'(0) = (\bm{h}, D\bm{f}(\pt{a})\,\bm{h})$. Conversely, let
 $\bm{h} \in \R^n$. Since $U$ is open, $\pt{a} + t\bm{h} \in U$ for small
-$\abs{t}$, and the curve
+$\abs{t}$, and the curve $\bm{r}$ with
 $\bm{r}(t) := (\pt{a} + t\bm{h}, \bm{f}(\pt{a} + t\bm{h}))$ lies in $\Gamma$. It
 satisfies $\bm{r}(0) = \pt{p}$ and, by Theorem~\ref{thm:chain_vector},
 $\bm{r}'(0) = (\bm{h}, D\bm{f}(\pt{a})\,\bm{h})$.
@@ -7628,7 +7840,7 @@ The function $f(x) = \abs{x}$ is continuous, so its graph is a curve by
 Proposition~\ref{prop:graph_copy} (Figure~\ref{fig:three_graphs}, middle). But
 $f$
 is not differentiable at $0$, and at the corner $(0,0)$ the
-only tangent vector is $\bm{0}$. Indeed, let $\bm{r}(t) = (x(t), \abs{x(t)})$ be
+only tangent vector is $\bm{0}$. Indeed, let $\bm{r}$, with $\bm{r}(t) = (x(t), \abs{x(t)})$, be a curve in this graph,
 differentiable at $0$ with $x(0) = 0$, and let $c := x'(0)$. For $t \neq 0$ the
 second entry of $\frac{\bm{r}(t) - \bm{r}(0)}{t}$ is
 $\frac{\abs{x(t)}}{t} = \frac{\abs{t}}{t}\,\abs{\frac{x(t)}{t}}$. As $t \to 0$
