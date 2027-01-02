@@ -719,17 +719,16 @@ Result & For $C^1$ functions & In general \\
 The chain rule & formula~\eqref{eq:chain2d}, proved with a staircase
 (Section~\ref{sec:staircase}) &
 Theorem~\ref{thm:chain_scalar}, for a function that is differentiable at the point \\
-The tangent plane & the plane with the directions $\bm{u}_1$ and $\bm{u}_2$
+The tangent plane & there is always one: its directions are the velocities of the curves on the graph
 (Section~\ref{sec:tangent}) &
-Definition~\ref{def:tangent_plane}; this plane exists if and only if $f$ is differentiable at
-$P$ (Corollary~\ref{cor:tangent_diff}) \\
+there is one if and only if $f$ is differentiable at $P$
+(Proposition~\ref{prop:tangent_chain} and Corollary~\ref{cor:tangent_diff}) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \medskip
-The second version is not a repetition: the hypothesis is weaker, so a new definition or a new
-proof is needed. The general version contains the first one, because every $C^1$ function is
+The second version is not a repetition: the hypothesis is weaker, so a new proof is needed. The general version contains the first one, because every $C^1$ function is
 differentiable (Theorem~\ref{thm:c1_implies_diff}). A band like the one at the top of the next
 page announces each change of the hypothesis.
 
@@ -1604,58 +1603,304 @@ kind.
 \end{remark}
 
 \pagebreak
-\subsection{The Tangent Plane of a \texorpdfstring{$C^1$}{C1} Function}\label{sec:tangent}
+\subsection{The Tangent Space, and the Case of \texorpdfstring{$C^1$}{C1} Functions}\label{sec:tangent}
 
-Let $P$ be a point of $U$, in the $xy$-plane. We write $P = (x_0, y_0)$, because $x$
-and $y$ will be the variables in the equation of the plane. Let
-$G_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ be the point of the graph of $f$ above $P$,
-in $\R^3$. We look for the plane that is tangent to the graph at $G_0$.
+Let $P = (x_0, y_0)$ be a point of $U$, and let
+$G_0 = \bigl(x_0, y_0, f(x_0,y_0)\bigr)$ be the point of the graph $\Gamma$ of $f$ above $P$. Many
+curves on $\Gamma$ pass through $G_0$, each with its own velocity. We put all these velocities in one
+set and ask: is this set a vector space?
 
-\paragraph{Two tangent vectors.} If only $x$ varies, the point
-$\bigl(x, y_0, f(x, y_0)\bigr)$ runs along a curve on the graph. If only $y$
-varies, the point $\bigl(x_0, y, f(x_0, y)\bigr)$ runs along another one. Both
-curves pass through $G_0$. We differentiate the first one with respect to $x$ at
-$x_0$ and the second one with respect to $y$ at $y_0$, entry by entry. This gives
-their velocities at $G_0$:
+\paragraph{The velocities at $G_0$.} Let $\bm{r} = (x,y)$ be a curve in $U$ that is at $P$ at the time $t_1$,
+that is, $\bm{r}(t_1) = P$, and let $\bm{r}$ be differentiable at $t_1$. The curve $\bm{\gamma}$
+above $\bm{r}$ is then at $G_0$ at the time $t_1$. If $\bm{\gamma}$ has a velocity there, this
+velocity is
 \[
-\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr), \qquad
+\bm{\gamma}'(t_1) = \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr).
+\]
+If $f$ is of class $C^1$, the curve $\bm{\gamma}$ always has a velocity there: by the chain rule,
+proved in Section~\ref{sec:staircase}, the derivative $(f \circ \bm{r})'(t_1)$ exists and
+\[
+(f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
+\]
+The hypothesis $C^1$ is sufficient for this, but not necessary. If $f$ is not of class $C^1$, both
+cases are possible: $\bm{\gamma}$ can have a velocity there or not, as the examples of
+Sections~\ref{sec:general_tangent} and~\ref{sec:counterexamples} will show.
+
+\begin{definition}[Tangent Space and Tangent Plane]\label{def:tangent_plane}
+Let $f\colon U \to \R$ be a function on an open set $U \subseteq \R^2$, and let $\Gamma$ be its graph. Let
+$P$ be a point of $U$, and let $G_0$ be the point of $\Gamma$ above $P$. Consider all the curves $\bm{r}$ in
+$U$ and all the times $t_1$ with $\bm{r}(t_1) = P$ at which $\bm{r}$ is differentiable. We write
+$T_{G_0}\Gamma$ for the set of the velocities $\bm{\gamma}'(t_1)$, when they exist, of the curves $\bm{\gamma}$ above
+these curves $\bm{r}$.
+
+\medskip
+If all these curves $\bm{\gamma}$ have a velocity at the time $t_1$, and if $T_{G_0}\Gamma$ is a vector space
+of dimension $2$, then $T_{G_0}\Gamma$ is called the \textbf{tangent space} of $\Gamma$ at $G_0$. The set of
+points
+\[
+G_0 + T_{G_0}\Gamma := \{G_0 + \bm{v} : \bm{v} \in T_{G_0}\Gamma\}
+\]
+is then called the \textbf{tangent plane} of $\Gamma$ at $G_0$.
+\end{definition}
+
+The tangent space is a set of vectors and contains $\bm{0}$; the tangent plane is a set of points and contains
+$G_0$. The graph has a tangent plane at $G_0$ exactly when it has a tangent space there. Since there is only one set
+$T_{G_0}\Gamma$, there is at most one tangent plane.
+
+\medskip
+The definition is for any function $f$. For a $C^1$ function we shall prove that there is always a
+tangent space. In general this can fail, even if all the curves have a velocity:
+Section~\ref{sec:general_tangent} gives an example.
+
+\paragraph{How to find the tangent space.} We proceed in two steps.
+\begin{enumerate}
+\item \emph{For any function $f$}, we look at two simple curves only. Their velocities $\bm{u}_1$ and
+$\bm{u}_2$ leave only one candidate for the tangent space.
+\item \emph{For a $C^1$ function}, we then look at all the curves, and prove that this candidate is the
+tangent space.
+\end{enumerate}
+The first step does not need the hypothesis $C^1$, so we can use it again in
+Section~\ref{sec:general_tangent}.
+
+\pagebreak
+\paragraph{Two velocities.} On this page $f$ is any function. We look at two curves.
+
+\medskip
+Take first $\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$: only $x$ varies. This curve is in $U$ for
+$t$ near $0$, because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$. The third entry of the
+velocity is, if the limit exists,
+\[
+(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0 + t,\ y_0) - f(x_0, y_0)}{t}
+= \pd{f}{x}(P),
+\]
+by the definition of the partial derivative. Then take $\bm{r}(t) = (x_0,\ y_0 + t)$, again with
+$t_1 = 0$: only $y$ varies. Now $x'(0) = 0$ and $y'(0) = 1$, and the third entry is, if the limit
+exists,
+\[
+(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0,\ y_0 + t) - f(x_0, y_0)}{t}
+= \pd{f}{y}(P).
+\]
+So these two curves have a velocity at $G_0$ if and only if the two partial derivatives exist at $P$. The
+velocities are then
+\begin{equation}\label{eq:u1u2}
+\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
 \bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
-\]
-These vectors are attached to $G_0$, but the partial derivatives are taken at $P$,
-because $f$ is defined on $U \subseteq \R^2$. In Figure~\ref{fig:slopes},
-$\bm{v}_1 = \Delta x\,\bm{u}_1$ and $\bm{w} = \Delta y\,\bm{u}_2$.
+\end{equation}
+Figure~\ref{fig:two_velocities} shows them for $f(x,y) = x^2y^2$ at $P = (1,2)$, where
+$\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$.
 
-\paragraph{The equation of the plane.} The \textbf{tangent plane} at $G_0$ is the
-plane through $G_0$ with the directions $\bm{u}_1$ and $\bm{u}_2$
-(Figure~\ref{fig:tangent_vectors}; Appendix~\ref{sec:plane} recalls what the plane through a
-point with two directions is). Its points are
+\begin{figure}[H]
+\begin{minipage}[c]{0.5\textwidth}
+% f = x^2 y^2 above P = (1,2); X = 2(x-1), Y = 2(y-2) run from 0 to 1, Z = 0.45 (f - 4);
+% u_1, u_2 at 0.4 of their length end at (0.8,0,1.44) and (0,0.8,0.72); the xy-plane is drawn at Z = -3.5
+\begin{tikzpicture}[x={(2.9cm,-0.46cm)}, y={(2.15cm,1.15cm)}, z={(0cm,0.5cm)}]
+    \filldraw[fill=gray!10, draw=gray!50] (-0.15,-0.15,-3.5)
+        -- (1.15,-0.15,-3.5) -- (1.15,1.15,-3.5) -- (-0.15,1.15,-3.5) -- cycle;
+    \draw[dashed, very thick, red!75!black] (0,0,-3.5) -- (1,0,-3.5);
+    \draw[dashed, very thick, leafgreen!75!black] (0,0,-3.5) -- (0,1,-3.5);
+    \node[slab, red!75!black, anchor=north] at (0.55,-0.15,-3.5) {$y = y_0$};
+    \node[slab, leafgreen!75!black, anchor=north west, inner sep=1pt] at (0.07,0.62,-3.5) {$x = x_0$};
+    \draw[dotted, thick, gray] (0,0,-3.5) -- (0,0,0);
+    \fill[purple!12, fill opacity=0.8]
+        plot[domain=0:1, samples=20] (\x,0,{((1+0.5*\x)^2*4-4)*0.45})
+        -- plot[domain=0:1, samples=20] (1,\x,{(2.25*(2+0.5*\x)^2-4)*0.45})
+        -- plot[domain=1:0, samples=20] (\x,1,{((1+0.5*\x)^2*6.25-4)*0.45})
+        -- plot[domain=1:0, samples=20] (0,\x,{((2+0.5*\x)^2-4)*0.45}) -- cycle;
+    \node[slab, purple!75!black, anchor=south east] at (0.55,1,3.1) {graph $\Gamma$ of $f$};
+    \foreach \q in {0.25,0.5,0.75,1}{
+        \draw[thin, purple!24] plot[domain=0:1, samples=20]
+            (\q,\x,{((1+0.5*\q)^2*(2+0.5*\x)^2-4)*0.45});
+        \draw[thin, purple!24] plot[domain=0:1, samples=20]
+            (\x,\q,{((1+0.5*\x)^2*(2+0.5*\q)^2-4)*0.45});
+    }
+    \draw[very thick, purple!75!black] plot[domain=0:1, samples=30]
+        (\x,0,{((1+0.5*\x)^2*4-4)*0.45})
+        plot[domain=0:1, samples=30] (0,\x,{((2+0.5*\x)^2-4)*0.45});
+    \draw[dashed, gray] (0,0,0) -- (0.8,0,0) (0,0,0) -- (0,0.8,0);
+    \node[slab, gray!80!black, anchor=north, inner sep=2pt] at (0.45,0,0) {$1$};
+    \node[slab, gray!80!black, anchor=north west, inner sep=1pt] at (0,0.48,0) {$1$};
+    \draw[dim, red!75!black] (0.8,0,0) -- (0.8,0,1.44);
+    \draw[dim, leafgreen!75!black] (0,0.8,0) -- (0,0.8,0.72);
+    \node[slab, red!75!black, anchor=west] at (0.82,0,0.6) {$\pd{f}{x}(P)$};
+    \node[slab, leafgreen!75!black, anchor=west, fill=purple!10, inner sep=1pt, xshift=3pt] at (0.02,0.8,0.32) {$\pd{f}{y}(P)$};
+    \draw[vect, red!75!black] (0,0,0) -- (0.8,0,1.44);
+    \draw[vect, leafgreen!75!black] (0,0,0) -- (0,0.8,0.72);
+    \node[slab, red!75!black, anchor=north, inner sep=2pt] at (0.58,0,0.95) {$\bm{u}_1$};
+    \node[slab, leafgreen!75!black, anchor=south east, inner sep=2pt] at (0,0.48,0.45) {$\bm{u}_2$};
+    \fill (0,0,0) circle (1.6pt) (0,0,-3.5) circle (1.6pt);
+    \node[slab, anchor=east, outer sep=2pt] at (0,0,0) {$G_0$};
+    \node[slab, anchor=north, outer sep=2pt] at (0,0,-3.5) {$P$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.45\textwidth}
+\caption{The graph $\Gamma$ of $f$ (pink), as in Figure~\ref{fig:slopes}, and the two curves on $\Gamma$ (purple) above the lines $y = y_0$ and
+$x = x_0$ of the $xy$-plane (gray; not at its true distance). Their velocities at $G_0$ are $\bm{u}_1$ and
+$\bm{u}_2$, drawn at $0.4$ of their length. The third entry of each vector is its rise.}
+\label{fig:two_velocities}
+\end{minipage}
+\end{figure}
+
+\paragraph{The only candidate.} Suppose that the two partial derivatives exist at $P$. We write
+$\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ for the set of the linear combinations of $\bm{u}_1$ and $\bm{u}_2$, that is, of the vectors
 \[
-G_0 + \alpha\,\bm{u}_1 + \beta\,\bm{u}_2
-= \Bigl(x_0 + \alpha,\ y_0 + \beta,\
-f(P) + \alpha\,\pd{f}{x}(P) + \beta\,\pd{f}{y}(P)\Bigr),
-\qquad \alpha, \beta \in \R.
+a\,\bm{u}_1 + b\,\bm{u}_2
+= \Bigl(a,\ b,\ \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b\Bigr), \qquad a, b \in \R.
 \]
-A point $(x,y,z)$ is of this form if and only if $\alpha = x - x_0$,
-$\beta = y - y_0$ and
+This vector is $\bm{0}$ only if $a = b = 0$; therefore $\bm{u}_1$ and $\bm{u}_2$ are linearly independent,
+hence $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ is a vector space of dimension $2$.
+
+\medskip
+Now suppose that $\Gamma$ has a tangent space at $G_0$. By Definition~\ref{def:tangent_plane} this means two
+things: all the velocities exist, and $T_{G_0}\Gamma$ is a vector space of dimension $2$. The velocities
+$\bm{u}_1$ and $\bm{u}_2$ are in this vector space, and so are their linear combinations:
+$\operatorname{Span}(\bm{u}_1, \bm{u}_2) \subseteq T_{G_0}\Gamma$. Both spaces have dimension $2$; therefore they are equal. Thus, if the
+tangent space at $G_0$ exists, it is
 \[
-z = f(x_0, y_0) + \pd{f}{x}(x_0, y_0)(x - x_0)
-  + \pd{f}{y}(x_0, y_0)(y - y_0).
+T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2).
 \]
-This is the equation of the tangent plane. The plane has the same slopes as $f$ at
+This is the only candidate. The form of the vectors $a\,\bm{u}_1 + b\,\bm{u}_2$ above also shows when a vector is in
+this space:
+\begin{equation}\label{eq:parallel_candidate}
+(a,b,c) \in \operatorname{Span}(\bm{u}_1, \bm{u}_2) \quad\Longleftrightarrow\quad
+c = \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b.
+\end{equation}
+
+\pagebreak
+\paragraph{For a $C^1$ function, the candidate is the tangent space.} Now let $f$ be of class
+$C^1$ again. The partial derivatives exist, and by the chain rule all the curves
+$\bm{\gamma}$ have a velocity at $G_0$. We prove that
+$T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. For the moment $T_{G_0}\Gamma$ is only a \emph{set}: we do not know
+yet that it is a vector space, so we cannot compare dimensions as on page~\pageref{eq:u1u2}. We prove the equality of the two
+sets by two inclusions.
+
+\medskip
+\emph{Every velocity is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.} Let $\bm{r} = (x,y)$ be a curve in $U$ and $t_1$ a time with
+$\bm{r}(t_1) = P$ at which $\bm{r}$ is differentiable. By the chain rule,
+\begin{align*}
+\bm{\gamma}'(t_1)
+&= \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)\\
+&= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
+\end{align*}
+Therefore $T_{G_0}\Gamma \subseteq \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. For example, in Figure~\ref{fig:velocity}(b) the velocity
+is $(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$.
+
+\medskip
+\emph{Every vector of $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ is a velocity.} Let $a, b \in \R$. We must prove that $a\,\bm{u}_1 + b\,\bm{u}_2$ is
+the velocity at $G_0$ of a curve on $\Gamma$. Take the line
+\[
+\bm{r}(t) = P + t\,(a, b) = (x_0 + ta,\ y_0 + tb).
+\]
+For $t$ close to $0$ the point $\bm{r}(t)$ is in $U$, because $U$ is open. At the time $t = 0$ we have
+$\bm{r}(0) = P$, $x'(0) = a$ and $y'(0) = b$. Let $\bm{\gamma}$ be the curve on $\Gamma$ above this line. By the
+chain rule at the time $0$,
+\begin{align*}
+\bm{\gamma}'(0)
+&= \Bigl(x'(0),\ y'(0),\ \pd{f}{x}(P)\,x'(0) + \pd{f}{y}(P)\,y'(0)\Bigr)\\
+&= \Bigl(a,\ b,\ \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b\Bigr)
+= a\,\bm{u}_1 + b\,\bm{u}_2.
+\end{align*}
+So $a\,\bm{u}_1 + b\,\bm{u}_2$ is the velocity of $\bm{\gamma}$ at $G_0$ (Figure~\ref{fig:the_plane}, right). Therefore
+$\operatorname{Span}(\bm{u}_1, \bm{u}_2) \subseteq T_{G_0}\Gamma$.
+
+\medskip
+Hence the two sets are equal: $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. Since
+$\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ is a vector space of dimension $2$, so is $T_{G_0}\Gamma$.
+
+\begin{keyidea}[Proved: The Tangent Space of a $C^1$ Function]
+Let $f\colon U \to \R$ be of class $C^1$ on an open set $U \subseteq \R^2$, and let $P \in U$.
+The graph $\Gamma$ of $f$ has a tangent space at the point $G_0$ above $P$:
+\[
+T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2).
+\]
+\end{keyidea}
+
+\begin{figure}[H]
+\noindent
+% f = x^2 y^2 at (1,2), plane z = 8x + 4y - 12
+\begin{tikzpicture}[x={(3.8cm,-0.5cm)}, y={(2.1cm,1.05cm)}, z={(0cm,0.19cm)},
+    baseline=(current bounding box.south)]
+    \filldraw[fill=blue!12, draw=blue!50]
+        (-0.5,-0.6,-6.4) -- (0.65,-0.6,2.8) -- (0.65,0.65,7.8)
+        -- (-0.5,0.65,-1.4) -- cycle;
+    \draw[vect, red!75!black] (0,0,0) -- (0.4,0,3.2);
+    \draw[vect, leafgreen!75!black] (0,0,0) -- (0,0.4,1.6);
+    \draw[vect, orange!90!black] (0,0,0) -- (0.4,0.4,4.8);
+    \draw[vect, orange!90!black] (0,0,0) -- (-0.4,0.4,-1.6);
+    \fill (0,0,0) circle (1.8pt);
+    \node[slab, anchor=north, inner sep=4pt] at (0,0,0) {$\bm{0}$};
+    \node[slab, red!75!black, anchor=north, inner sep=3pt] at (0.42,0,3.3) {$\bm{u}_1$};
+    \node[slab, leafgreen!75!black, anchor=south east, inner sep=2pt] at (0,0.27,1.1) {$\bm{u}_2$};
+    \node[slab, blue!65!black, anchor=north west, inner sep=1pt] at (0.3,-0.64,-0.6)
+        {tangent space $T_{G_0}\Gamma$};
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}[x={(3.8cm,-0.5cm)}, y={(2.1cm,1.05cm)}, z={(0cm,0.19cm)},
+    baseline=(current bounding box.south)]
+    \filldraw[fill=blue!12, draw=blue!50]
+        (0.5,1.4,-2.4) -- (1.65,1.4,6.8) -- (1.65,2.65,11.8)
+        -- (0.5,2.65,2.6) -- cycle;
+    \draw[thick, purple!75!black] plot[domain=0.5:1.6, samples=40]
+        (\x,2,{4*\x*\x});
+    \draw[thick, purple!75!black] plot[domain=1.4:2.6, samples=40]
+        (1,\x,{\x*\x});
+    \draw[thick, purple!75!black] plot[domain=-0.42:0.45, samples=40]
+        ({1+\x},{2+\x},{(1+\x)^2*(2+\x)^2});
+    \draw[thick, dashed, purple!75!black] plot[domain=-0.5:0.47, samples=40]
+        ({1-\x},{2+\x},{(1-\x)^2*(2+\x)^2});
+    \draw[vect, red!75!black] (1,2,4) -- (1.4,2,7.2);
+    \draw[vect, leafgreen!75!black] (1,2,4) -- (1,2.4,5.6);
+    \draw[vect, orange!90!black] (1,2,4) -- (1.4,2.4,8.8);
+    \draw[vect, orange!90!black] (1,2,4) -- (0.6,2.4,2.4);
+    \fill (1,2,4) circle (1.8pt);
+    \node[slab, anchor=north, inner sep=4pt] at (1,2,4) {$G_0$};
+    \node[slab, red!75!black, anchor=north, inner sep=3pt] at (1.42,2,7.3)
+        {$\bm{u}_1$};
+    \node[slab, leafgreen!75!black, anchor=south east, inner sep=2pt] at (1,2.27,5.1)
+        {$\bm{u}_2$};
+    \node[slab, blue!65!black, anchor=north west, inner sep=1pt] at (1.35,1.36,3.4)
+        {tangent plane $G_0 + T_{G_0}\Gamma$};
+\end{tikzpicture}
+\caption{Left: the tangent space for $f(x,y) = x^2y^2$ and $P = (1,2)$, with $\bm{u}_1$, $\bm{u}_2$,
+$\bm{u}_1 + \bm{u}_2$ and $\bm{u}_2 - \bm{u}_1$ (orange) drawn from $\bm{0}$. Right: the same vectors drawn from
+$G_0 = (1,2,4)$. They are in the tangent plane, and are the velocities of curves on $\Gamma$ (purple, dashed where
+they are below the plane). The vectors are drawn at $0.4$ of their length.}
+\label{fig:the_plane}
+\end{figure}
+
+\pagebreak
+\paragraph{The tangent space is the graph of $Df(P)$.} For $\bm{h} = (h_1, h_2)$ we have
+\[
+h_1\,\bm{u}_1 + h_2\,\bm{u}_2
+= \Bigl(h_1,\ h_2,\ \pd{f}{x}(P)\,h_1 + \pd{f}{y}(P)\,h_2\Bigr)
+= \bigl(h_1,\ h_2,\ Df(P)\,\bm{h}\bigr).
+\]
+The tangent space is thus the set of the vectors $(h_1, h_2, Df(P)\,\bm{h})$ with $\bm{h} \in \R^2$. This is the graph
+of the linear map $Df(P)$, which we have drawn in Figure~\ref{fig:velocity}(c) and in
+Figure~\ref{fig:the_plane} (left).
+
+\paragraph{The tangent plane.} We get the tangent plane by adding $G_0$ to the vectors of the tangent
+space. Its points are
+\[
+G_0 + a\,\bm{u}_1 + b\,\bm{u}_2
+= \Bigl(x_0 + a,\ y_0 + b,\
+f(P) + a\,\pd{f}{x}(P) + b\,\pd{f}{y}(P)\Bigr),
+\qquad a, b \in \R.
+\]
+A point $(x,y,z)$ is of this form if and only if $a = x - x_0$, $b = y - y_0$ and
+\begin{equation}\label{eq:candidate}
+z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0).
+\end{equation}
+This is the equation of the tangent plane. This plane has the same slopes as $f$ at
 $P$: $\pd{f}{x}(P)$ in the direction of $x$ and $\pd{f}{y}(P)$ in the direction of
 $y$. In Example~\ref{ex:chain_numbers}, at $P = (1,2)$, we have $G_0 = (1,2,4)$,
 $\bm{u}_1 = (1,0,8)$ and $\bm{u}_2 = (0,1,4)$, and the equation is
-$z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$.
-
-This definition is for the $C^1$ functions of Step 1. For another function,
-$\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. In Section~\ref{sec:general_tangent} we give an example and say what we require of a tangent plane in general
-(Definition~\ref{def:tangent_plane}).
+$z = 4 + 8(x-1) + 4(y-2) = 8x + 4y - 12$ (Figure~\ref{fig:tangent_vectors}).
 
 \begin{figure}[H]
 \centering
 % f = x^2 y^2 at P = (1,2); plane z = 8x + 4y - 12; u_1, u_2 at half length;
 % the xy-plane is drawn at the height -11
-\begin{tikzpicture}[x={(4.7cm,-0.5cm)}, y={(2.1cm,0.95cm)}, z={(0cm,0.13cm)}]
+\begin{tikzpicture}[x={(4.4cm,-0.45cm)}, y={(2.0cm,0.85cm)}, z={(0cm,0.115cm)}]
     \filldraw[fill=gray!10, draw=gray!50] (0.5,1.4,-11) -- (1.65,1.4,-11)
         -- (1.65,2.65,-11) -- (0.5,2.65,-11) -- cycle;
     \draw[dashed, thick, red!75!black] (0.5,2,-11) -- (1.65,2,-11);
@@ -1686,118 +1931,61 @@ $\bm{u}_1$ and $\bm{u}_2$ may exist although the graph has no tangent plane. In 
     \node[slab, purple!75!black, anchor=south, inner sep=2pt] at (1,2.65,7.2)
         {$\bigl(x_0, y, f(x_0,y)\bigr)$};
 \end{tikzpicture}
-\caption{The tangent plane (blue) of $f(x,y) = x^2y^2$ at $G_0 = (1,2,4)$. The two
-curves on the graph (purple) lie above the lines $y = y_0$ and $x = x_0$ of the
-$xy$-plane (gray; its distance from the graph is not drawn to scale). Their
-velocities $\bm{u}_1$ (red) and $\bm{u}_2$ (green), drawn at half of their length,
-are the directions of the plane.}
+\caption{The tangent plane (blue) of the graph of $f(x,y) = x^2y^2$ at $G_0 = (1,2,4)$. The two
+curves (purple) lie above the lines $y = y_0$ and $x = x_0$ of the
+$xy$-plane (gray; not at its true distance). Their velocities
+$\bm{u}_1$ (red) and $\bm{u}_2$ (green), at half length, are a basis of the tangent space.}
 \label{fig:tangent_vectors}
 \end{figure}
 
-\paragraph{The other curves on the graph.} We used only two curves. What about the
-others? Take any curve
-$\bm{\gamma}(t) = \bigl(x(t), y(t), z(t)\bigr)$ on the graph that passes through $G_0$ at $t = t_1$ and is
-differentiable at $t_1$. Then $\bm{r}(t) = \bigl(x(t), y(t)\bigr)$ is a curve in $U$,
-differentiable at $t_1$, with $\bm{r}(t_1) = P$, and $z(t) = f\bigl(\bm{r}(t)\bigr)$, because $\bm{\gamma}$ is on the graph. Since $f$ is $C^1$ in this section, the chain rule~\eqref{eq:chain2d} gives
-$z'(t_1)$, and the velocity at $G_0$ is
-\[
-\bm{\gamma}'(t_1) = \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)
-= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
-\]
-The velocity is thus a linear combination of $\bm{u}_1$ and $\bm{u}_2$. In
-Figure~\ref{fig:velocity}(b) it is $(2,3,28) = 2\,\bm{u}_1 + 3\,\bm{u}_2$. If the
-velocity is not $\bm{0}$, the tangent line of $\bm{\gamma}$ at $G_0$ lies in the tangent
-plane.
+\paragraph{Vectors parallel to a plane.} A vector is \textbf{parallel} to a plane if it is the
+difference of two points of this plane. The vectors parallel to the tangent plane are exactly the vectors of the
+tangent space. Indeed, for $\bm{v}, \bm{w} \in T_{G_0}\Gamma$ the difference of the points $G_0 + \bm{v}$ and
+$G_0 + \bm{w}$ is $\bm{v} - \bm{w}$, which is in the vector space $T_{G_0}\Gamma$; and every $\bm{v} \in T_{G_0}\Gamma$ is
+the difference of $G_0 + \bm{v}$ and $G_0$.
 
-\medskip
-Conversely, every linear combination $\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ is the
-velocity at $G_0$ of such a curve. Take the line
-$\bm{r}(t) = P + t\,(\alpha, \beta) = (x_0 + t\alpha,\ y_0 + t\beta)$; for $t$ close to
-$0$ the point $\bm{r}(t)$ is in $U$, because $U$ is open. Here $x'(0) = \alpha$ and $y'(0) = \beta$. The
-curve above this line is $\bigl(x_0 + t\alpha,\ y_0 + t\beta,\ f(x_0 + t\alpha,\, y_0 +
-t\beta)\bigr)$, and by the formula above, with $t_1 = 0$, its velocity at $G_0$ is
-\[
-\Bigl(\alpha,\ \beta,\ \pd{f}{x}(P)\,\alpha + \pd{f}{y}(P)\,\beta\Bigr)
-= \alpha\,\Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) + \beta\,\Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr)
-= \alpha\,\bm{u}_1 + \beta\,\bm{u}_2.
-\]
+\begin{remark}[A tangent plane is never vertical]\label{rem:not_vertical}
+A plane is \textbf{vertical} if the vector $(0,0,1)$ is parallel to this plane. The vectors parallel to
+the tangent plane are $a\,\bm{u}_1 + b\,\bm{u}_2$, and their first two entries are $a$ and $b$. For
+$(0,0,1)$ we would need $a = b = 0$, but then the vector is $\bm{0}$, not $(0,0,1)$.
+\end{remark}
 
-\paragraph{Why we say \emph{the} tangent plane.} We built the plane from two special
-curves. We now show that any two curves on the graph that have velocities at $G_0$ give
-the same plane, if these two velocities are linearly independent.
-
-\medskip
-First, $\bm{u}_1$ and $\bm{u}_2$ are linearly independent: the first two entries of
-$\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ are $\alpha$ and $\beta$, so this vector is
-$\bm{0}$ only if $\alpha = \beta = 0$. The space spanned by $\bm{u}_1$ and $\bm{u}_2$
-therefore has dimension $2$. Now take the velocities of the two other curves. By
-the paragraph ``The other curves on the graph'', they belong to this space, and by hypothesis they are linearly
-independent. Two linearly independent vectors of a
-space of dimension $2$ form a basis of this space; therefore the two velocities span
-the same space as $\bm{u}_1$ and $\bm{u}_2$, and the plane through $G_0$ with these two
-directions is the same plane (Figure~\ref{fig:the_plane}).
-
-\medskip
-The tangent plane thus depends only on the graph and on $G_0$, not on the chosen
-curves. Its points are the points $G_0 + \bm{v}$, where $\bm{v}$ is the velocity at
-$G_0$ of a curve on the graph.
-
-\begin{figure}[H]
-\centering
-% f = x^2 y^2 at (1,2), plane z = 8x + 4y - 12
-\begin{tikzpicture}[x={(3.8cm,-0.5cm)}, y={(2.1cm,1.05cm)}, z={(0cm,0.19cm)},
-    baseline=(current bounding box.south)]
-    \filldraw[fill=blue!12, draw=blue!50]
-        (0.5,1.4,-2.4) -- (1.65,1.4,6.8) -- (1.65,2.65,11.8)
-        -- (0.5,2.65,2.6) -- cycle;
-    \draw[thick, purple!75!black] plot[domain=0.5:1.6, samples=40]
-        (\x,2,{4*\x*\x});
-    \draw[thick, purple!75!black] plot[domain=1.4:2.6, samples=40]
-        (1,\x,{\x*\x});
-    \draw[thick, purple!75!black] plot[domain=-0.42:0.45, samples=40]
-        ({1+\x},{2+\x},{(1+\x)^2*(2+\x)^2});
-    \draw[thick, dashed, purple!75!black] plot[domain=-0.5:0.47, samples=40]
-        ({1-\x},{2+\x},{(1-\x)^2*(2+\x)^2});
-    \draw[vect, red!75!black] (1,2,4) -- (1.4,2,7.2);
-    \draw[vect, leafgreen!75!black] (1,2,4) -- (1,2.4,5.6);
-    \draw[vect, orange!90!black] (1,2,4) -- (1.4,2.4,8.8);
-    \draw[vect, orange!90!black] (1,2,4) -- (0.6,2.4,2.4);
-    \fill (1,2,4) circle (1.8pt);
-    \node[slab, anchor=north, inner sep=4pt] at (1,2,4) {$G_0$};
-    \node[slab, red!75!black, anchor=north, inner sep=3pt] at (1.42,2,7.3)
-        {$\bm{u}_1$};
-    \node[slab, leafgreen!75!black, anchor=south east, inner sep=2pt] at (1,2.27,5.1)
-        {$\bm{u}_2$};
-    \node[slab, blue!65!black, anchor=north west, inner sep=1pt] at (1.35,1.36,3.4)
-        {tangent plane};
-\end{tikzpicture}
-\caption{Curves on the graph of $f(x,y) = x^2y^2$ through $G_0 = (1,2,4)$ (purple,
-dashed where they are below the plane) and their velocities, drawn at $0.4$ of their length.
-The velocities $\bm{u}_1$ and $\bm{u}_2$, and those of the curves above two other lines
-through $P$ (orange), are all in one plane.}
-\label{fig:the_plane}
-\end{figure}
+\paragraph{Other dimensions.} The same idea works in every dimension (Appendix~\ref{sec:graph}). For a real function of one variable,
+$f\colon U \subseteq \R \to \R$, the tangent space has dimension $1$, and we get the tangent line in $\R^2$; for a real
+function of $n$ variables, $f\colon U \subseteq \R^n \to \R$, it has dimension $n$, and we get an \emph{affine hyperplane} of $\R^{n+1}$.
 
 \pagebreak
-\paragraph{The staircase on the tangent plane.} We lift the staircase of
-Section~\ref{sec:staircase} from the $xy$-plane to the tangent plane. Let $Q$ and $R$ be the corner and the end of the staircase for the displacement
-$\bm{h} = (\Delta x, \Delta y)$. The plane then rises by
+\paragraph{From the velocities to the heights.} So far we have looked at the tangent plane at the
+point $G_0$ only: its directions are the velocities at $G_0$. We now move away from $G_0$ and ask a new
+question: \emph{how close to the graph is the tangent plane?} Take a displacement
+$\bm{h} = (\Delta x, \Delta y)$ and the point $R = P + \bm{h}$. We compare two heights above $R$, both
+measured from the height $f(P)$ of $G_0$:
+\begin{itemize}
+\item the graph has risen by $\Delta f = f(P + \bm{h}) - f(P)$;
+\item the point of the tangent plane above $R$ has the height
+$z = f(P) + \pd{f}{x}(P)\,\Delta x + \pd{f}{y}(P)\,\Delta y$, by the equation~\eqref{eq:candidate} of the
+plane with $x = x_0 + \Delta x$ and $y = y_0 + \Delta y$. The tangent plane has thus risen by
+\[
+z - f(P) = \pd{f}{x}(P)\,\Delta x + \pd{f}{y}(P)\,\Delta y = Df(P)\,\bm{h}.
+\]
+\end{itemize}
+The difference $\Delta f - Df(P)\,\bm{h}$ is called the \textbf{remainder}. It is the error that we make
+when we replace the graph by the tangent plane. Section~\ref{sec:total} uses this remainder to define
+differentiability.
+
+\paragraph{The staircase on the tangent plane.} To see the rise of the plane, we lift the staircase
+$P \to Q \to R$ of Section~\ref{sec:staircase} from the $xy$-plane to the tangent plane. The rise is the
+sum of two climbs, one for each leg:
 \[
 Df(P)\,\bm{h} = \Delta z_1 + \Delta z_2, \qquad
-\Delta z_1 = \pd{f}{x}(x_0,y_0)\,\Delta x, \qquad
-\Delta z_2 = \pd{f}{y}(x_0,y_0)\,\Delta y,
+\Delta z_1 = \pd{f}{x}(P)\,\Delta x, \qquad
+\Delta z_2 = \pd{f}{y}(P)\,\Delta y.
 \]
-that is, by two climbs, one for each leg of the staircase. This rise is exactly
-the difference of height between $G_0$ and the point of the tangent plane above
-$R$. In a given direction, a plane has the same slope at all its points.
-Therefore the slope of the second climb, which starts above $Q$, is still the
-slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$.
-
-Figure~\ref{fig:tangent3d} (left) shows the two climbs. The graph is in general
-not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$. The
-graph rises by $\Delta f = f(x_0 + \Delta x, y_0 + \Delta y) - f(x_0, y_0)$. The
-vertical plane through $P$, $R$ and $G_0$ shows both rises
-(Figure~\ref{fig:tangent3d}, right).
+In a given direction, a plane has the same slope at all its points. Therefore the slope of the second climb,
+which starts above $Q$, is still the slope of $f$ at $P$ in the direction of $y$, that is, $\pd{f}{y}(P)$. The
+graph is in general not a plane: its slope above $Q$ in the direction of $y$ is $\pd{f}{y}(Q)$.
+Figure~\ref{fig:tangent3d} (left) shows the two climbs. The vertical plane through $P$, $R$ and $G_0$ shows the rises
+of the graph and of the plane, and the remainder (Figure~\ref{fig:tangent3d}, right).
 
 \begin{figure}[H]
 \noindent
@@ -1960,23 +2148,43 @@ orange segment is the remainder $\Delta f - Df(P)\,\bm{h}$.}
 \label{fig:tangent3d}
 \end{figure}
 
-\enlargethispage{1.6\baselineskip} % the table on the same page
-Let $\bm{h} = (\Delta x, \Delta y)$ be again the displacement along the curve
-$\bm{r}$ between $t$ and $t + \Delta t$, with
-$(x_0, y_0) = \bigl(x(t), y(t)\bigr)$. Then
+\pagebreak
+\paragraph{The remainder is small.} We follow again the curve $\bm{r}$ of Section~\ref{sec:staircase}. It is at
+$P = \bm{r}(t)$ at the time $t$ and at $R = \bm{r}(t + \Delta t)$ at the time $t + \Delta t$. The displacement is
+$\bm{h} = (\Delta x, \Delta y)$ with $\Delta x = x(t + \Delta t) - x(t)$ and $\Delta y = y(t + \Delta t) - y(t)$.
+We divide the two rises by $\Delta t$ and let $\Delta t \to 0$.
+\begin{itemize}
+\item \emph{The tangent plane.} Since $\frac{\Delta x}{\Delta t} \to x'(t)$ and
+$\frac{\Delta y}{\Delta t} \to y'(t)$,
 \[
-\frac{Df(P)\,\bm{h}}{\Delta t} = \pd{f}{x}(P)\frac{\Delta x}{\Delta t}
-+ \pd{f}{y}(P)\frac{\Delta y}{\Delta t}
+\frac{Df(P)\,\bm{h}}{\Delta t} = \pd{f}{x}(P)\,\frac{\Delta x}{\Delta t}
++ \pd{f}{y}(P)\,\frac{\Delta y}{\Delta t}
 \xrightarrow[\Delta t \to 0]{} \pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t).
 \]
-By~\eqref{eq:chain2d}, $\frac{\Delta f}{\Delta t}$ tends to the same limit;
-hence $\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t} \to 0$. This is written
-$\Delta f - Df(P)\,\bm{h} = o(\Delta t)$: the remainder shrinks \emph{faster}
-than $\Delta t$. Table~\ref{tab:remainder} shows it for
-Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y^2$, $(x_0, y_0) = (1,2)$ at
-$t = 1$, and $Df(P)\,\bm{h} = 8\,\Delta x + 4\,\Delta y$ with
-$\Delta x = (1+\Delta t)^2 - 1$ and $\Delta y = 3\,\Delta t$. The first row is the case
-$\Delta t = 0.1$ of Figure~\ref{fig:slopes}.
+\item \emph{The graph.} Here $\Delta f = f\bigl(\bm{r}(t + \Delta t)\bigr) - f\bigl(\bm{r}(t)\bigr)$, so the limit of
+$\frac{\Delta f}{\Delta t}$ is the derivative $(f \circ \bm{r})'(t)$. By the chain rule~\eqref{eq:chain2d},
+\[
+\frac{\Delta f}{\Delta t} \xrightarrow[\Delta t \to 0]{} \pd{f}{x}(P)\,x'(t) + \pd{f}{y}(P)\,y'(t).
+\]
+\item \emph{The remainder.} The two limits are equal. Therefore
+\[
+\frac{\Delta f - Df(P)\,\bm{h}}{\Delta t}
+= \frac{\Delta f}{\Delta t} - \frac{Df(P)\,\bm{h}}{\Delta t} \xrightarrow[\Delta t \to 0]{} 0.
+\]
+\end{itemize}
+The remainder thus tends to $0$ \emph{faster} than $\Delta t$: even after the division by $\Delta t$, it still tends
+to $0$. This is written $\Delta f - Df(P)\,\bm{h} = o(\Delta t)$.
+
+\paragraph{With numbers.} Take Example~\ref{ex:chain_numbers}: $f(x,y) = x^2y^2$, $x(t) = t^2$, $y(t) = 3t - 1$, at $t = 1$.
+Then $P = (1,2)$, $\Delta x = (1 + \Delta t)^2 - 1 = 2\,\Delta t + (\Delta t)^2$ and $\Delta y = 3\,\Delta t$. The two rises are
+\begin{align*}
+Df(P)\,\bm{h} &= 8\,\Delta x + 4\,\Delta y = 28\,\Delta t + 8\,(\Delta t)^2, \\
+\Delta f &= (1 + \Delta t)^4\,(2 + 3\,\Delta t)^2 - 4 = 28\,\Delta t + 81\,(\Delta t)^2 + \cdots,
+\end{align*}
+where the dots are terms in $(\Delta t)^3$ and higher powers. Both rises begin with $28\,\Delta t$, and
+$28 = (f \circ \bm{r})'(1)$. In the difference this term disappears: the remainder is
+$73\,(\Delta t)^2 + \cdots$, and after the division by $\Delta t$ there remains $73\,\Delta t + \cdots$, which tends to
+$0$ (Table~\ref{tab:remainder}; its first row is the case $\Delta t = 0.1$ of Figure~\ref{fig:slopes}).
 
 \begin{table}[H]
 \centering
@@ -1996,29 +2204,38 @@ column is divided by about $10$: it tends to $0$. (Rounded values.)}
 \label{tab:remainder}
 \end{table}
 
+\paragraph{What comes next.} For a $C^1$ function we now have three facts at the point $P$: the chain rule holds along
+every curve, the graph has a tangent space, and the remainder is small compared with $\Delta t$ along every curve. What is
+left of them when $f$ is not of class $C^1$?
+\begin{itemize}
+\item Section~\ref{sec:general_tangent} compares the first two facts. We shall see that the graph has a tangent
+space exactly when the chain rule holds along every curve.
+\item Section~\ref{sec:total} starts from the third fact, but asks for more: the remainder must be small compared with
+$\norm{\bm{h}}$ for \emph{all} small displacements $\bm{h}$, and not only for those along one curve. This is the
+definition of differentiability (Definition~\ref{def:diff_scalar}).
+\end{itemize}
+
 \clearpage
-\subsection{The Tangent Plane in the General Case}\label{sec:general_tangent}
+\subsection{The Tangent Space in the General Case}\label{sec:general_tangent}
 
 \begin{stepband}
 \textbf{Step 2: any function.} From here to the end of Section~\ref{sec:counterexamples} we no
 longer assume that $f$ is of class $C^1$: $f\colon U \to \R$ is any function.
 \end{stepband}
 
-We ask the same question again: is there a tangent plane? We first see a graph that has none.
-Then we define ``tangent plane'' for any function, and we prove that the tangent plane exists
-exactly when the chain rule holds.
+As for the chain rule, we ask whether the hypothesis $C^1$ is necessary. We know that it is
+sufficient: the graph of a $C^1$ function has a tangent space at each of its points. What
+can happen if $f$ is not of class $C^1$?
+\begin{itemize}
+\item There may be no tangent space. We show this now, with the function $\fB$.
+\item There may also be one: the function of Counterexample~\ref{ex:oscillating} is not of
+class $C^1$, but its graph has a tangent space above $(0,0)$.
+\end{itemize}
+The hypothesis $C^1$ is thus sufficient but not necessary, and we look for the exact condition.
+Proposition~\ref{prop:tangent_chain} gives it: there is a tangent space exactly when the chain rule
+holds.
 
-\paragraph{A graph without a tangent plane.} In Section~\ref{sec:tangent} $f$ was of class
-$C^1$. This
-hypothesis was sufficient for the existence of the tangent plane: the chain
-rule~\eqref{eq:chain2d} holds for $C^1$ functions, and we used the chain rule to show
-that the velocities at $G_0$ of all the curves on the graph lie in one plane. If $f$ is
-not $C^1$, the tangent plane may not exist. (The hypothesis is sufficient but not
-necessary: Counterexample~\ref{ex:oscillating} gives a function that is not $C^1$, but
-whose graph has a tangent plane above $(0,0)$.)
-
-\medskip
-Take the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
+\paragraph{A graph without a tangent space.} Take the function $\fB(x,y) = \frac{x^2y}{x^2+y^2}$, $\fB(0,0) = 0$, of
 Section~\ref{sec:counterexamples}. Its partial derivatives exist everywhere, but they are
 not continuous at $(0,0)$ (Counterexample~\ref{ex:continuous_pinched}); thus $\fB$ is not
 $C^1$. Let us first look at the graph of $\fB$. Take a point
@@ -2087,41 +2304,40 @@ $xy$-plane.}
 \end{figure}
 
 \pagebreak
-\paragraph{Two planes for this graph.} At $P = (0,0)$ we
-have $x_0 = y_0 = 0$, and the two special curves $\bigl(x, y_0, f(x,y_0)\bigr)$ and $\bigl(x_0, y, f(x_0,y)\bigr)$ are
+\paragraph{The set of the velocities.} At $P = (0,0)$ the point of the graph is $G_0 = (0,0,0)$. Let
+$\bm{r}$ be a curve with $\bm{r}(t_1) = P$, differentiable at $t_1$. For $t \neq t_1$ let
+$\bm{w}(t) = \frac{1}{t - t_1}\,\bm{r}(t)$, so that
+$\bm{r}(t) = (t - t_1)\,\bm{w}(t)$; then
+$\bm{w}(t) \to \bm{r}'(t_1)$ as $t \to t_1$. Since $\fB(ta,tb) = t\,\fB(a,b)$, we have
+$\fB\bigl(\bm{r}(t)\bigr) = (t - t_1)\,\fB\bigl(\bm{w}(t)\bigr)$. The function $\fB$ is continuous
+(Counterexample~\ref{ex:continuous_pinched}); therefore
 \[
-\bigl(x,\ 0,\ \fB(x,0)\bigr) = (x, 0, 0) \qquad\text{and}\qquad
-\bigl(0,\ y,\ \fB(0,y)\bigr) = (0, y, 0),
+\frac{\fB\bigl(\bm{r}(t)\bigr) - \fB\bigl(\bm{r}(t_1)\bigr)}{t - t_1} = \fB\bigl(\bm{w}(t)\bigr)
+\xrightarrow[t \to t_1]{} \fB\bigl(\bm{r}'(t_1)\bigr).
 \]
-that is, the $x$-axis and the $y$-axis. Their velocities are $\bm{u}_1 = (1,0,0)$ and
-$\bm{u}_2 = (0,1,0)$, and they give the plane $z = 0$.
-
-\medskip
-But other curves give another plane. The line $\bigl(t, t, \frac{t}{2}\bigr)$ also lies
-on the graph. Its velocity $\bigl(1,1,\frac12\bigr)$ is not a linear combination of
-$\bm{u}_1$ and $\bm{u}_2$: the third entry of $\alpha\,\bm{u}_1 + \beta\,\bm{u}_2 =
-(\alpha, \beta, 0)$ is always $0$. This velocity and $\bm{u}_1 = (1,0,0)$ are linearly
-independent, so there is exactly one plane through $G_0 = (0,0,0)$ with these two directions.
-As for the tangent plane, the points of this plane are $G_0$ plus a linear
-combination of the two velocities:
+Thus all the curves $\bm{\gamma}$ have a velocity at $G_0$: if $\bm{r}'(t_1) = (a,b)$, it is
+$\bigl(a, b, \fB(a,b)\bigr)$. Every $(a,b)$ occurs, with the line $\bm{r}(t) = (ta,tb)$. Hence
 \[
-G_0 + \alpha\,(1,0,0) + \beta\,\bigl(1,1,\tfrac12\bigr)
-= \bigl(\alpha + \beta,\ \beta,\ \tfrac{\beta}{2}\bigr),
-\qquad \alpha, \beta \in \R.
+T_{G_0}\Gamma = \bigl\{\bigl(a,\ b,\ \fB(a,b)\bigr) : (a,b) \in \R^2\bigr\}:
 \]
-So a point $(x,y,z)$ of this plane has $x = \alpha + \beta$, $y = \beta$ and
-$z = \frac{\beta}{2}$. The third coordinate is
-always half of the second, that is, $z = \frac{y}{2}$. There is no condition on $x$,
-because $\alpha$ is free: whatever $y$ is, we can choose $\alpha$ to get any $x$.
+the set of the velocities is the graph of $\fB$ itself.
+
+\paragraph{This set is not a vector space.} It contains $\bm{u}_1 = (1,0,0)$ and $\bm{u}_2 = (0,1,0)$,
+because $\fB$ is $0$ on the two axes. It does not contain their sum $(1,1,0)$: since
+$\fB(1,1) = \frac12$, the only vector of $T_{G_0}\Gamma$ that begins with $(1,1,\dots)$ is
+$\bigl(1,1,\frac12\bigr)$. Therefore the graph of $\fB$ has no tangent space at $G_0$, and no tangent plane.
 
 \medskip
-Conversely, every point $\bigl(x, y, \frac{y}{2}\bigr)$ is obtained, with $\beta = y$ and
-$\alpha = x - y$. So we get the whole plane $z = \frac{y}{2}$: this is the plane given by
-the $x$-axis and the curve $\bigl(t, t, \frac{t}{2}\bigr)$ (Figure~\ref{fig:fB_planes}).
-
-\medskip
-Here the plane depends on the chosen
-curves, and there is no tangent plane.
+Figure~\ref{fig:fB_planes} shows this with two planes through $G_0$. The plane $z = 0$ has the directions
+$\bm{u}_1$ and $\bm{u}_2$, and misses the velocity $\bigl(1,1,\frac12\bigr)$. The plane with the directions
+$\bm{u}_1$ and $\bigl(1,1,\frac12\bigr)$ consists of the points
+\[
+G_0 + a\,(1,0,0) + b\,\bigl(1,1,\tfrac12\bigr)
+= \bigl(a + b,\ b,\ \tfrac{b}{2}\bigr),
+\qquad a, b \in \R.
+\]
+The third coordinate is always half of the second, so this is the plane $z = \frac{y}{2}$. It misses the velocity
+$\bm{u}_2 = (0,1,0)$.
 
 \begin{figure}[H]
 \noindent
@@ -2211,79 +2427,17 @@ $\bigl(t,t,\frac{t}{2}\bigr)$ leaves this plane. Right, seen
 from another side: the $x$-axis and the curve $\bigl(t,t,\frac{t}{2}\bigr)$ (purple) give
 the plane $z = \frac{y}{2}$ (blue), with $\bm{u}_1$ and $\bigl(1,1,\frac12\bigr)$
 (orange). The graph crosses this plane along these two lines and along
-$\bigl(-t,t,\frac{t}{2}\bigr)$ (purple). In both cases other half-lines of the graph leave the plane at an angle:
-neither plane is tangent to the graph. Lines and the
+$\bigl(-t,t,\frac{t}{2}\bigr)$ (purple). Neither plane is tangent to the graph. Lines and the
 border of the graph are dashed below the plane. The vectors are drawn at a reduced scale.}
 \label{fig:fB_planes}
 \end{figure}
 
-\paragraph{Vectors parallel to a plane.} To say in general what a tangent plane is, we first
-need to define what it means for a vector to be parallel to a plane. A vector is \textbf{parallel} to a plane if it is the difference of two points
-of this plane. The vector $\bm{0}$ is thus parallel to every plane. For example, the
-vector $\bigl(1,1,\frac12\bigr)$ is parallel to the plane $z = \frac{y}{2}$: this vector is the difference of the points
-$\bigl(1,1,\frac12\bigr)$ and $(0,0,0)$ of this plane. But this vector is not parallel to the
-plane $z = 0$: two points of this plane both have the third coordinate $0$, so the third entry of
-their difference is $0$.
-
-\medskip
-We shall use the following fact several times. The vectors parallel to a plane with the
-directions $\bm{v}$ and $\bm{w}$ are exactly the linear combinations of $\bm{v}$ and $\bm{w}$
-(the proof is in Appendix~\ref{sec:plane}, after Definition~\ref{def:plane}).
-
 \pagebreak
-\paragraph{The general definition.} We can now define a tangent plane for any function $f$,
-of class $C^1$ or not.
+\paragraph{The tangent space and the chain rule.} We can now say exactly when there is a tangent space.
 
-\begin{definition}[Tangent Plane]\label{def:tangent_plane}
-Let $P = (x_0, y_0)$ be a point of $U$, and let
-$G_0 = \bigl(x_0, y_0, f(x_0, y_0)\bigr)$ be the point of the graph of $f$ above $P$.
-
-\medskip
-A plane is \textbf{vertical} if the vector $(0,0,1)$ is parallel to this plane.
-
-\medskip
-A non-vertical plane through $G_0$ is \textbf{tangent} to the graph of $f$ at $G_0$ if, for
-every curve $\bm{r} = (x, y)$ in $U$ and every time $t_1$ with $\bm{r}(t_1) = P$ at which
-$\bm{r}$ is differentiable, the curve $\bm{\gamma}$ above $\bm{r}$ on the graph has a velocity at $G_0$,
-and this velocity
-\[
-\bm{\gamma}'(t_1) = \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
-\]
-is parallel to the plane.
-\end{definition}
-
-\medskip
-If $f$ is of class $C^1$, the plane through $G_0$ with the directions
-\[
-\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
-\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr)
-\]
-is tangent in this sense. Indeed, let $\bm{r} = (x,y)$ be such a curve in $U$. It is
-differentiable at $t_1$; therefore the chain rule~\eqref{eq:chain2d} holds at the time $t_1$
-and gives $(f \circ \bm{r})'(t_1)$. The velocity $\bm{\gamma}'(t_1)$ of the curve
-$\bm{\gamma}$ above $\bm{r}$ is
-\begin{align*}
-\bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
-&= \Bigl(x'(t_1),\ y'(t_1),\ \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1)\Bigr)\\
-&= x'(t_1)\,\bm{u}_1 + y'(t_1)\,\bm{u}_2.
-\end{align*}
-This is a linear combination of $\bm{u}_1$ and $\bm{u}_2$, so the velocity is parallel to the
-plane. The plane is not vertical: the first two entries of
-$\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$ are $\alpha$ and $\beta$. For $(0,0,1)$ we would need
-$\alpha = \beta = 0$, but then the vector is $\bm{0}$, not $(0,0,1)$.
-
-\medskip
-The graph of $\fB$ has no tangent plane at $(0,0,0)$. Indeed, the vectors parallel to a plane
-are the linear combinations of two directions: they form a space of dimension $2$, which does
-not contain three linearly independent vectors. But the velocities $(1,0,0)$, $(0,1,0)$ and $\bigl(1,1,\frac12\bigr)$
-of three curves on this graph are linearly independent.
-
-\paragraph{The tangent plane and the chain rule.} Some graphs have a tangent plane at $G_0$,
-and others do not. The chain rule makes the difference.
-
-\begin{proposition}[The Tangent Plane and the Chain Rule]\label{prop:tangent_chain}
-Let $f\colon U \to \R$ be a function, and let $P$ and $G_0$ be as in
-Definition~\ref{def:tangent_plane}. The graph of $f$ has a tangent plane at $G_0$ if and only
+\begin{proposition}[The Tangent Space and the Chain Rule]\label{prop:tangent_chain}
+Let $f\colon U \to \R$ be a function, and let $\Gamma$, $P$ and $G_0$ be as in
+Definition~\ref{def:tangent_plane}. The graph $\Gamma$ has a tangent space at $G_0$ if and only
 if the following two conditions hold:
 \begin{enumerate}[label=(\roman*)]
 \item the partial derivatives of $f$ exist at $P$;
@@ -2293,148 +2447,49 @@ which $\bm{r}$ is differentiable, the derivative $(f \circ \bm{r})'(t_1)$ exists
 (f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
 \]
 \end{enumerate}
-If there is a tangent plane at $G_0$, it is unique, and its equation is
-\[
-z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0).
-\]
+In this case $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$, and the equation of the tangent plane is~\eqref{eq:candidate}.
 \end{proposition}
 
-\pagebreak
-We prepare the proof in three steps.
-
-\paragraph{The equation of a non-vertical plane.} Every plane through $G_0 = \bigl(x_0, y_0, f(P)\bigr)$
-has an equation (Proposition~\ref{prop:plane_equation} in Appendix~\ref{sec:plane})
+\begin{proof}
+\emph{If there is a tangent space, (i) and (ii) hold.} Suppose that $\Gamma$ has a tangent space at
+$G_0$. Then all the velocities exist, in particular those of the two curves above the lines $y = y_0$ and
+$x = x_0$. We saw in Section~\ref{sec:tangent} that the
+partial derivatives of $f$ then exist at $P$, which is (i), and that
+$T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. Let $\bm{r}$ and $t_1$ be as in (ii). The curve
+$\bm{\gamma}$ above $\bm{r}$ has a velocity at the time $t_1$; thus $(f \circ \bm{r})'(t_1)$
+exists. The velocity
 \[
-p\,(x - x_0) + q\,(y - y_0) + s\,\bigl(z - f(P)\bigr) = 0,
+\bm{\gamma}'(t_1) = \bigl(x'(t_1),\ y'(t_1),\ (f \circ \bm{r})'(t_1)\bigr)
 \]
-where the numbers $p$, $q$, $s$ are not all $0$. If $s = 0$, the coordinate $z$ is not in the
-equation; the points $G_0$ and $G_0 + (0,0,1)$ are then both in the plane, and the plane is
-vertical. Hence, if the plane is not vertical, then $s \neq 0$. We divide by $s$ and obtain,
-with $A = -\frac{p}{s}$ and $B = -\frac{q}{s}$,
+is in $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. Therefore~\eqref{eq:parallel_candidate}, with $a = x'(t_1)$,
+$b = y'(t_1)$ and $c = (f \circ \bm{r})'(t_1)$, gives
 \[
-z = f(P) + A(x - x_0) + B(y - y_0).
+(f \circ \bm{r})'(t_1) = \pd{f}{x}(P)\,x'(t_1) + \pd{f}{y}(P)\,y'(t_1).
 \]
-Thus every non-vertical plane through $G_0$ has an equation of this form.
-
-\paragraph{Vectors parallel to such a plane.} Conversely, let $A$ and $B$ be any two
-numbers. The points $(x,y,z)$ with \mbox{$z = f(P) + A(x - x_0) + B(y - y_0)$} form a plane
-through $G_0$. Indeed, we can write this equation in the form
-\[
--A\,(x - x_0) - B\,(y - y_0) + 1\cdot\bigl(z - f(P)\bigr) = 0,
-\]
-the coefficients $-A$, $-B$, $1$ are not all $0$, and every such equation is the equation of
-a plane through $G_0$ (Proposition~\ref{prop:equation_plane} in Appendix~\ref{sec:plane}).
+This is (ii).
 
 \medskip
-We now look for the vectors parallel to this plane. Take two points $(x_1, y_1, z_1)$ and
-$(x_2, y_2, z_2)$ of this plane. We subtract their equations; $f(P)$, $x_0$ and $y_0$
-cancel, and
-\[
-z_2 - z_1 = A(x_2 - x_1) + B(y_2 - y_1).
-\]
-With $a = x_2 - x_1$ and $b = y_2 - y_1$, the difference of the two points is thus the
-vector $(a, b, Aa + Bb)$.
+\emph{If (i) and (ii) hold, there is a tangent space.} By (i) the vectors $\bm{u}_1$ and $\bm{u}_2$ exist. We
+prove again two inclusions.
 
-\medskip
-Conversely, let $a, b \in \R$, and let $M$ be the point
-\[
-M = G_0 + (a, b, Aa + Bb) = \bigl(x_0 + a,\ y_0 + b,\ f(P) + Aa + Bb\bigr).
-\]
-The point $M$ is in the plane. Indeed, for $x = x_0 + a$ and $y = y_0 + b$, the
-equation of the plane gives the height
-\[
-z = f(P) + A\bigl((x_0 + a) - x_0\bigr) + B\bigl((y_0 + b) - y_0\bigr)
-= f(P) + Aa + Bb,
-\]
-which is the third coordinate of $M$. The point $G_0$ is also in the plane, and
-$M - G_0 = (a, b, Aa + Bb)$. The vector $(a, b, Aa + Bb)$ is thus the difference of the two
-points $M$ and $G_0$ of the plane.
+Let $\bm{r}$ be a curve in $U$ and $t_1$ a time with $\bm{r}(t_1) = P$ at which $\bm{r}$ is
+differentiable. By (ii) the derivative $(f \circ \bm{r})'(t_1)$ exists; hence the curve
+$\bm{\gamma}$ above $\bm{r}$ has a velocity at the time $t_1$. The formula in (ii) is
+the condition in~\eqref{eq:parallel_candidate} for this velocity; therefore
+$\bm{\gamma}'(t_1) \in \operatorname{Span}(\bm{u}_1, \bm{u}_2)$. This shows that all the velocities exist and that
+$T_{G_0}\Gamma \subseteq \operatorname{Span}(\bm{u}_1, \bm{u}_2)$.
 
-\medskip
-Therefore a
-vector $(a, b, c)$ is parallel to the plane if and only if $c = Aa + Bb$.
-
-\paragraph{The velocities.} Let $\bm{r}$ be a curve in $U$ with $\bm{r}(t_1) = P$, differentiable
-at $t_1$. If the curve $\bm{\gamma}$ above $\bm{r}$ has a velocity at $G_0$, then \mbox{$\bm{\gamma}'(t_1) = \bigl(x'(t_1), y'(t_1), (f \circ \bm{r})'(t_1)\bigr)$}. We apply the
-condition $c = Aa + Bb$ with $a = x'(t_1)$, $b = y'(t_1)$ and
-$c = (f \circ \bm{r})'(t_1)$: the velocity is parallel to the plane if and only if
+Conversely, let $a, b \in \R$. We must prove that $a\,\bm{u}_1 + b\,\bm{u}_2$ is a velocity.
+For $t$ close to $0$ the line $\bm{r}(t) = P + t\,(a,b)$ is in $U$, and
+$\bm{r}'(0) = (a,b)$. By (ii), the curve above this line has at $G_0$ the velocity
 \[
-(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1).
+\Bigl(a,\ b,\ \pd{f}{x}(P)\,a + \pd{f}{y}(P)\,b\Bigr) = a\,\bm{u}_1 + b\,\bm{u}_2.
 \]
+This shows that $\operatorname{Span}(\bm{u}_1, \bm{u}_2) \subseteq T_{G_0}\Gamma$.
 
-\pagebreak
-\begin{proof}[Proof of Proposition~\ref{prop:tangent_chain}]
-\emph{If there is a tangent plane, (i) and (ii) hold.} Suppose that the plane
-\[
-z = f(P) + A(x - x_0) + B(y - y_0)
-\]
-is tangent to the graph at $G_0$. By the third step above,
-\mbox{$(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$} for every curve $\bm{r}$ and every
-time $t_1$ as in (ii).
-Two particular curves give $A$ and $B$.
-
-\medskip
-Take first
-$\bm{r}(t) = (x_0 + t,\ y_0)$, with $t_1 = 0$. This curve is in $U$ for $t$ near $0$,
-because $U$ is open. We have $x'(0) = 1$ and $y'(0) = 0$, so the right-hand side is
-$A \cdot 1 + B \cdot 0 = A$. The left-hand side is
-\[
-(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0 + t,\ y_0) - f(x_0, y_0)}{t}
-= \pd{f}{x}(P),
-\]
-by the definition of the partial derivative. Hence $A = \pd{f}{x}(P)$.
-
-\medskip
-Then take $\bm{r}(t) = (x_0,\ y_0 + t)$, again with $t_1 = 0$. Now $x'(0) = 0$ and
-$y'(0) = 1$, so the right-hand side is $A \cdot 0 + B \cdot 1 = B$, and
-\[
-(f \circ \bm{r})'(0) = \lim_{t \to 0} \frac{f(x_0,\ y_0 + t) - f(x_0, y_0)}{t}
-= \pd{f}{y}(P).
-\]
-Hence $B = \pd{f}{y}(P)$. Thus the partial derivatives of $f$ exist at $P$, which is (i), and
-the formula $(f \circ \bm{r})'(t_1) = A\,x'(t_1) + B\,y'(t_1)$ is (ii). This also proves
-the last sentence of the proposition: the numbers $A$ and $B$ of a tangent plane can only be
-$\pd{f}{x}(P)$ and $\pd{f}{y}(P)$, so there cannot be two different tangent planes at $G_0$.
-
-\medskip
-\emph{If (i) and (ii) hold, there is a tangent plane.} By (i) we can take the plane
-\[
-z = f(P) + \pd{f}{x}(P)\,(x - x_0) + \pd{f}{y}(P)\,(y - y_0),
-\]
-that is, $A = \pd{f}{x}(P)$ and $B = \pd{f}{y}(P)$. By the second step above, this is the
-equation of a plane through $G_0$. This plane is not vertical: for $(a,b,c) = (0,0,1)$ we have $Aa + Bb = 0 \neq c$, so the vector
-$(0,0,1)$ is not parallel to the plane.
-
-\medskip
-Let $\bm{r}$ and $t_1$ be as in (ii). Since $x'(t_1)$, $y'(t_1)$ and
-$(f \circ \bm{r})'(t_1)$ exist, the curve $\bm{\gamma}$ above $\bm{r}$ has a velocity at $G_0$. By (ii) the
-third entry of $\bm{\gamma}'(t_1)$ is $A\,x'(t_1) + B\,y'(t_1)$; therefore, by the third step above,
-the velocity is parallel to the plane. Hence this plane is tangent to the graph at $G_0$.
+Hence $T_{G_0}\Gamma = \operatorname{Span}(\bm{u}_1, \bm{u}_2)$, which is a vector space of dimension $2$. By
+Definition~\ref{def:tangent_plane}, it is the tangent space of $\Gamma$ at $G_0$.
 \end{proof}
-
-\paragraph{``The'' tangent plane, for every function.} For a $C^1$ function we already knew that
-the plane does not depend on the chosen curves (paragraph ``Why we say \emph{the} tangent
-plane''). Definition~\ref{def:tangent_plane} is for any function, so the question had to be
-asked again. The answer is the same: the graph of a function has either no tangent plane at
-$G_0$, or exactly one, and we can say \emph{the} tangent plane.
-
-\medskip
-\begin{remark}[Why a tangent plane is never vertical]\label{rem:not_vertical}
-In Definition~\ref{def:tangent_plane} we required that a tangent plane is not vertical. This
-excludes nothing. Indeed, suppose that a plane through $G_0$ is parallel to the velocity at
-$G_0$ of the curve above every curve $\bm{r}$ of the definition. For the two curves
-$\bm{r}(t) = (x_0 + t,\ y_0)$ and $\bm{r}(t) = (x_0,\ y_0 + t)$ these velocities are
-\[
-\bm{u}_1 = \Bigl(1,\ 0,\ \pd{f}{x}(P)\Bigr) \qquad\text{and}\qquad
-\bm{u}_2 = \Bigl(0,\ 1,\ \pd{f}{y}(P)\Bigr).
-\]
-They are linearly independent and parallel to the plane; therefore they are two directions of
-the plane, and the vectors parallel to the plane are the linear combinations
-$\alpha\,\bm{u}_1 + \beta\,\bm{u}_2$. Their first two entries are $\alpha$ and $\beta$. For
-$(0,0,1)$ we would need $\alpha = \beta = 0$, but then the vector is $\bm{0}$. Hence
-$(0,0,1)$ is not parallel to the plane: the plane is not vertical.
-\end{remark}
-
 
 \begin{keyidea}[Towards Differentiability]\label{box:diff_graph}
 The existence of a tangent plane is the geometric meaning of the main notion of these notes:
@@ -2448,9 +2503,8 @@ and only if the graph of $f$ has a tangent plane at $G_0$.
 \paragraph{The word ``every'' is essential.} Take the function
 $\fD(x,y) = \frac{x^3y}{x^4+y^2}$, $\fD(0,0) = 0$, of
 Counterexample~\ref{ex:parabolic_ridge}, at $P = (0,0)$. Here $G_0 = (0,0,0)$. On the two
-axes $\fD$ is $0$, so $A = \pd{\fD}{x}(0,0) = 0$ and $B = \pd{\fD}{y}(0,0) = 0$: the plane
-$z = 0$ is the only plane that can be tangent to the graph at $G_0$. A vector $(a,b,c)$ is
-parallel to this plane if and only if $c = 0$.
+axes $\fD$ is $0$, so both partial derivatives are $0$ at $P$, and $\bm{u}_1 = (1,0,0)$, $\bm{u}_2 = (0,1,0)$. The only
+candidate for the tangent space is $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$, the space of the vectors $(a,b,0)$.
 
 \medskip
 Along every straight line $\bm{r}(t) = P + t\,(\alpha,\beta)$ the derivative of
@@ -2459,7 +2513,7 @@ derivative is $0$ when the direction is a unit vector $\bm{u} = (u_1,u_2)$. If
 $(\alpha,\beta) \neq (0,0)$, we write $(\alpha,\beta) = c\,\bm{u}$ with
 $c = \sqrt{\alpha^2 + \beta^2}$; the derivative is then $c \cdot 0 = 0$. If
 $(\alpha,\beta) = (0,0)$, the curve is constant. The curves above these lines therefore have the velocities $(\alpha, \beta, 0)$ at
-$G_0$: all these velocities are parallel to the plane $z = 0$.
+$G_0$: all these velocities are in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$.
 
 \medskip
 But take the parabola $y = x^2$, that is, the curve $\bm{r}(t) = (t, t^2)$. For $t \neq 0$,
@@ -2470,14 +2524,14 @@ and this is also true for $t = 0$. The curve above the parabola is thus
 $\bigl(t, t^2, \frac{t}{2}\bigr)$. Its velocity at time $t$ is
 $\bigl(1, 2t, \frac12\bigr)$, and at $G_0$, for $t = 0$, the velocity is
 $\bigl(1, 0, \frac12\bigr)$. The third entry is not $0$, so this
-velocity is not parallel to the plane $z = 0$ (Figure~\ref{fig:every_curve}). Hence the
+velocity is not in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$ (Figure~\ref{fig:every_curve}). Hence the
 graph of $\fD$ has no tangent plane at $G_0$: the chain rule holds along every straight line, but
 not along the parabola.
 
 \medskip
 Note that the third entry of the velocity is the derivative of $\fD \circ \bm{r}$, not the
 value of the chain rule formula. Here the formula gives $0 \cdot 1 + 0 \cdot 0 = 0$, and the
-vector $(1,0,0)$ is parallel to the plane; but this vector is not the velocity of the curve above $\bm{r}$.
+vector $(1,0,0)$ is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$; but this vector is not the velocity of the curve above $\bm{r}$.
 
 \begin{figure}[H]
 \centering
@@ -7373,8 +7427,8 @@ Let $\pt{p} \in \Gamma$. A vector $\bm{v} \in \R^{n+m}$ is \textbf{tangent} to
 $\Gamma$ at $\pt{p}$ if $\bm{v} = \bm{r}'(0)$ for a curve $\bm{r}$, defined on
 an open interval containing $0$ and differentiable at $0$, with all its values
 in $\Gamma$ and $\bm{r}(0) = \pt{p}$. The set of these vectors is written
-$T_{\pt{p}}\Gamma$. If it is a vector space, its dimension is called the
-\textbf{dimension} of $\Gamma$ at $\pt{p}$.
+$T_{\pt{p}}\Gamma$. If it is a vector space, it is called the \textbf{tangent space} of $\Gamma$ at
+$\pt{p}$, and its dimension is called the \textbf{dimension} of $\Gamma$ at $\pt{p}$.
 \end{definition}
 
 \begin{proposition}[The Dimension of the Graph Is $n$]\label{prop:graph_dim}
@@ -7433,8 +7487,9 @@ $D\bm{F}(\pt{p})\,\bm{v} = \bm{0}$.
 
 The points $\pt{p} + \bm{v}$ with $\bm{v} \in T_{\pt{p}}\Gamma$ are the points
 $(\pt{a} + \bm{h},\ \bm{f}(\pt{a}) + D\bm{f}(\pt{a})\,\bm{h})$. They form the
-graph of the affine approximation $\mathcal{A}_{\pt{a}}\bm{f}$; for $n = 2$ and
-$m = 1$ this is the tangent plane.
+graph of the affine approximation $\mathcal{A}_{\pt{a}}\bm{f}$. This set is an \emph{affine
+subspace} of $\R^{n+m}$, of dimension $n$. The table after Figure~\ref{fig:graph} gives its name in
+the different cases.
 
 \begin{example}[A surface in $\R^3$]\label{ex:graph_surface}
 Let $f(x,y) = 2 - \frac14(x^2 + y^2)$ on the open disk $U$ with center $(0,0)$
@@ -7464,7 +7519,7 @@ $\bm{u}_2 = D\bm{G}(1,2)\,\bm{e}_2 = (0,1,4)$.
 \centering
 % orthographic view of R^3 (azimuth -60, elevation 25 degrees)
 % f = 2 - (x^2+y^2)/4 on the disk of radius 1.6; p = (1,0,1.75)
-\begin{tikzpicture}[scale=1.6, x={(0.8660cm,-0.2113cm)},
+\begin{tikzpicture}[scale=1.4, x={(0.8660cm,-0.2113cm)},
     y={(0.5cm,0.3660cm)}, z={(0cm,0.9063cm)},
     mesh/.style={thin, purple!40}]
     \filldraw[fill=gray!10, draw=gray] plot[domain=0:360, samples=90,
@@ -7533,6 +7588,20 @@ perpendicular to this plane. All five
 vectors are drawn at scale $0.6$.}
 \label{fig:graph}
 \end{figure}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Graph of & Dimension of the tangent space & The points $\pt{p} + \bm{v}$ form \\
+\midrule
+$f\colon U \subseteq \R \to \R$ & $1$ & a tangent line in $\R^2$ \\
+$f\colon U \subseteq \R^2 \to \R$ & $2$ & a tangent plane in $\R^3$ \\
+$f\colon U \subseteq \R^n \to \R$ & $n$ & an affine hyperplane of $\R^{n+1}$ \\
+$\bm{f}\colon U \subseteq \R^n \to \R^m$ & $n$ & an affine subspace of $\R^{n+m}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Many books say ``tangent plane'' in all these cases; in these notes a plane has dimension $2$.
 
 \Needspace{4cm} % the title with the first item
 \begin{example}[Curves]\label{ex:graph_curves}
@@ -7621,6 +7690,9 @@ and by an equation. This appendix proves that the two descriptions are equivalen
 linear independence and determinants and, in the last paragraph, the rank of a matrix.
 
 \subsection{From Two Directions to an Equation}
+
+A vector is \textbf{parallel} to a plane if it is the difference of two points of this plane
+(Section~\ref{sec:tangent}).
 
 \begin{definition}[Plane]\label{def:plane}
 Let $\pt{a}$ be a point of $\R^3$, and let $\bm{v}$ and $\bm{w}$ be two linearly
@@ -7712,7 +7784,7 @@ $\bm{v}$ and $\bm{w}$. By the criterion and~\eqref{eq:plane_det}, this is the
 equation~\eqref{eq:plane}.
 
 \medskip
-(c) By Definition~\ref{def:tangent_plane}, the plane is vertical if and only if $(0,0,1)$ is parallel to $\Pi$, that is, if and
+(c) By definition (Remark~\ref{rem:not_vertical}), the plane is vertical if and only if $(0,0,1)$ is parallel to $\Pi$, that is, if and
 only if $(0,0,1)$ is a linear combination of $\bm{v}$ and $\bm{w}$. By the criterion
 and~\eqref{eq:plane_det} with $\bm{h} = (0,0,1)$, this means
 $p \cdot 0 + q \cdot 0 + s \cdot 1 = s = 0$.
@@ -7737,7 +7809,7 @@ q = \pd{f}{x}(P)\cdot 0 - 1\cdot\pd{f}{y}(P) = -\pd{f}{y}(P),
 and $s = 1\cdot 1 - 0\cdot 0 = 1$. For $f(x,y) = x^2y^2$ and $G_0 = (1,2,4)$ the equation is
 $-8(x-1) - 4(y-2) + (z-4) = 0$, that is, $z = 8x + 4y - 12$, as in
 Section~\ref{sec:tangent}. Since $s = 1 \neq 0$, this plane is never vertical, as we
-found in Section~\ref{sec:general_tangent} without the equation.
+found in Remark~\ref{rem:not_vertical} without the equation.
 \item \emph{A vertical plane.} Let $\pt{a} = (1,0,0)$, $\bm{v} = (0,1,0)$ and
 $\bm{w} = (0,0,1)$. Then $p = 1\cdot 1 - 0\cdot 0 = 1$, $q = 0\cdot 0 - 0\cdot 1 = 0$ and
 $s = 0\cdot 0 - 1\cdot 0 = 0$. The equation is $x - 1 = 0$. The
