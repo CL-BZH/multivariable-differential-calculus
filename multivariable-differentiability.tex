@@ -2660,9 +2660,8 @@ Proposition~\ref{prop:tangent_chain}: the chain rule holds along every straight 
 parabola, where it would give $0$ and the derivative is $\frac12$; so (ii) fails.
 
 \medskip
-Note that the third entry of the velocity is the derivative of $\fD \circ \bm{r}$, not the
-value of the chain rule formula. Here the formula gives $0 \cdot 1 + 0 \cdot 0 = 0$, and the
-vector $(1,0,0)$ is in $\operatorname{Span}(\bm{u}_1, \bm{u}_2)$; but this vector is not the velocity of the curve above $\bm{r}$.
+Note that the formula of the chain rule gives $0 \cdot 1 + 0 \cdot 0 = 0$. The vector $(1,0,0)$ is in
+$\operatorname{Span}(\bm{u}_1, \bm{u}_2)$, but it is not the velocity of the curve above $\bm{r}$.
 
 \begin{figure}[H]
 \centering
@@ -2704,14 +2703,11 @@ dashed where they are below the plane.}
 \label{fig:every_curve}
 \end{figure}
 
-\paragraph{What comes next.} We now know what to look for when $f$ is not of class $C^1$: the partial derivatives
-at $P$, and the chain rule along \emph{every} curve through $P$.
+\paragraph{What comes next.} When $f$ is not of class $C^1$, we look at (i) and (ii).
 \begin{itemize}
-\item Section~\ref{sec:counterexamples} studies the functions $\fA$, $\fB$, $\fC$ and $\fD$ at $(0,0)$ in detail. Their
-partial derivatives exist there, so (i) holds; but for each of them (ii) fails: the chain rule does not hold along some
-curve. Two of them, $\fA$ and $\fC$, are not even continuous at $(0,0)$.
-\item Section~\ref{sec:total} gives the definition of differentiability. It needs no curves, and it
-holds exactly when the graph has a tangent space (Corollary~\ref{cor:tangent_diff}).
+\item Section~\ref{sec:counterexamples} studies the functions $\fA$, $\fB$, $\fC$ and $\fD$ at $(0,0)$. For each of them
+(i) holds, but (ii) fails. Two of them, $\fA$ and $\fC$, are not even continuous at $(0,0)$.
+\item Section~\ref{sec:total} defines differentiability without curves (see the box on page~\pageref{box:diff_graph}).
 \end{itemize}
 
 % ============================================================================
@@ -2725,14 +2721,27 @@ holds exactly when the graph has a tangent space (Corollary~\ref{cor:tangent_dif
 \textbf{Step 2, continued.} The partial derivatives of $f$ exist at $(0,0)$, but they are not
 continuous there.
 \end{stepband}
-What can happen? The three counterexamples of this section show, in
-progressively subtler ways, how differentiability and the chain rule can break
-down at $(0,0)$. They need not break down: the function $\fE$ of
-Section~\ref{sec:sufficient} is differentiable at $(0,0)$ although its partial
-derivatives are not continuous there. The five counterexample functions $\fA$,
-$\fB$, $\fC$, $\fD$, $\fE$ of these notes are compared in
-Section~\ref{sec:hierarchy}.
+By Proposition~\ref{prop:tangent_chain}, the graph of $f$ has a tangent space at $G_0$ exactly when two conditions hold:
+\begin{itemize}
+\item[(i)] the partial derivatives of $f$ exist at $P$;
+\item[(ii)] the chain rule holds at $P$ along every curve.
+\end{itemize}
+In this section $P = (0,0)$, and (i) always holds. Condition (ii) is difficult to check, because there are infinitely many curves. Can
+we replace it by a simpler condition? We try three times, and each time a counterexample says no.
+\begin{enumerate}
+\item \emph{Is (i) alone enough?} No: for $\fA$ the chain rule fails (Counterexample~\ref{ex:discontinuous}).
+\item \emph{Is it enough that $f$ is also continuous?} No: $\fB$ (Counterexample~\ref{ex:continuous_pinched}).
+\item \emph{Is it enough that $f$ has a slope at $P$ in every direction, and not only along the two axes?} No: $\fC$, and $\fD$, which is even
+continuous (Counterexample~\ref{ex:parabolic_ridge}).
+\end{enumerate}
+For each function we also look for the place where the staircase proof of Section~\ref{sec:staircase} breaks.
 
+\medskip
+The chain rule need not fail when the partial derivatives are not continuous: in Section~\ref{sec:sufficient} we shall see a
+function $\fE$ for which (i) and (ii) hold at $(0,0)$, although its partial derivatives are not continuous there.
+Section~\ref{sec:hierarchy} compares the five functions.
+
+\bigskip
 \begin{counterexample}[Partial Derivatives Exist, Function Discontinuous,
 Chain Rule Fails]\label{ex:discontinuous}
 Define $\fA\colon \R^2 \to \R$ by
@@ -2746,29 +2755,34 @@ Define $\fA\colon \R^2 \to \R$ by
 \item \textbf{The partial derivatives exist at $(0,0)$.} On the coordinate
 axes, $\fA(s,0) = 0$ and $\fA(0,s) = 0$ for all $s \in \R$, so
 \[
-\pd{\fA}{x}(0,0) = \lim_{s \to 0} \frac{\fA(s,0) - \fA(0,0)}{s} = 0,
-\qquad
-\pd{\fA}{y}(0,0) = \lim_{s \to 0} \frac{\fA(0,s) - \fA(0,0)}{s} = 0.
+\pd{\fA}{x}(0,0) = \lim_{s \to 0} \frac{\fA(s,0) - \fA(0,0)}{s} = \lim_{s \to 0} \frac{0 - 0}{s} = 0.
+\]
+In the same way,
+\[
+\pd{\fA}{y}(0,0) = \lim_{s \to 0} \frac{\fA(0,s) - \fA(0,0)}{s} = \lim_{s \to 0} \frac{0 - 0}{s} = 0.
 \]
 \item \textbf{The function is not continuous at $(0,0)$.} On the diagonal
 $y = x$ with $x \neq 0$,
 \[
 \fA(x,x) = \frac{x^2}{x^2 + x^2} = \frac{1}{2} \neq 0 = \fA(0,0).
 \]
-The values on the diagonal do not tend to $\fA(0,0)$; therefore $\fA$ is
-discontinuous at $(0,0)$. In polar coordinates,
-$\fA(r\cos\theta, r\sin\theta) = \cos\theta\sin\theta
-= \frac{1}{2}\sin 2\theta$ for $r > 0$: the value depends on the direction
-$\theta$ only, and every value of $\bigl[-\frac{1}{2}, \frac{1}{2}\bigr]$ is
-taken arbitrarily close to the origin (Figure~\ref{fig:fA}, left).
+As $x \to 0$ the point $(x,x)$ tends to $(0,0)$, but the value stays $\frac12$ and does not tend to $\fA(0,0) = 0$. Therefore
+$\fA$ is not continuous at $(0,0)$.
 \item \textbf{The chain rule fails.} Along the $C^1$ curve $\bm{r}$ with
 $\bm{r}(t) = (t,t)$, that is, $x(t) = t$ and $y(t) = t$, the formula~\eqref{eq:chain2d} would give at $t = 0$
 \[
 \pd{\fA}{x}(0,0)\,x'(0) + \pd{\fA}{y}(0,0)\,y'(0) = 0\cdot 1 + 0\cdot 1 = 0,
 \]
 whereas the composite function $z(t) = \fA(t,t)$ satisfies $z(0) = 0$ and
-$z(t) = \frac{1}{2}$ for $t \neq 0$ (Figure~\ref{fig:fA}, right). It is not
-continuous at $0$; hence $z'(0)$ does not exist.
+$z(t) = \frac{1}{2}$ for $t \neq 0$ (Figure~\ref{fig:fA}, right). The function $z$ is not
+continuous at $0$; hence $z'(0)$ does not exist. So (ii) fails along $\bm{r}$.
+
+Polar coordinates show all the values of $\fA$. For $r > 0$,
+\[
+\fA(r\cos\theta, r\sin\theta) = \frac{r^2\cos\theta\sin\theta}{r^2} = \cos\theta\sin\theta = \tfrac{1}{2}\sin 2\theta.
+\]
+The value depends only on the direction $\theta$, not on $r$: $\fA$ is constant on each half-line from the origin
+(Figure~\ref{fig:fA}, left). So every value between $-\frac12$ and $\frac12$ is taken as close to the origin as we like.
 \begin{figure}[H]
 \noindent
 \begin{tikzpicture}[scale=0.8]
@@ -2810,32 +2824,34 @@ Right: along the diagonal, $\fA(t,t) = \frac12$ except at $t = 0$, where the
 value is $0$.}
 \label{fig:fA}
 \end{figure}
-\item \textbf{Where the staircase proof breaks.} Away from $(0,0)$,
+\item \textbf{Where the staircase proof breaks.} Take again the curve $\bm{r}$ with $\bm{r}(t) = (t,t)$, and let $t \neq 0$. The
+staircase goes from $P = (0,0)$ to $Q = (t,0)$, and then to $R = (t,t)$.
+
+\emph{First leg.} The function $\fA$ is $0$ on the $x$-axis, so it does not change from $P$ to $Q$. This agrees with the slope
+$\pd{\fA}{x}(P) = 0$.
+
+\emph{Second leg.} From $Q$ to $R$ the function rises from $\fA(t,0) = 0$ to $\fA(t,t) = \frac12$. By the Mean Value Theorem there is a
+number $c_2$ between $0$ and $t$ with
+\[
+\pd{\fA}{y}(t, c_2) = \frac{\fA(t,t) - \fA(t,0)}{t} = \frac{1/2}{t} = \frac{1}{2t}.
+\]
+As $t \to 0$, the point $(t, c_2)$ tends to $P$. The staircase proof needs that the slope at $(t,c_2)$ then tends to the slope
+at $P$, which is $\pd{\fA}{y}(P) = 0$. This would be true if $\pd{\fA}{y}$ were continuous at $P$. But here the slope
+$\frac{1}{2t}$ is not even bounded. The proof breaks at this step.
+
+\emph{The slope at the corner} already shows the problem. For $(x,y) \neq (0,0)$ the quotient rule gives
 \[
 \pd{\fA}{y}(x,y) = \frac{x(x^2+y^2) - xy\cdot 2y}{(x^2+y^2)^2}
-= \frac{x(x^2-y^2)}{(x^2+y^2)^2}, \qquad\text{so}\qquad
-\pd{\fA}{y}(x,0) = \frac{1}{x}.
+= \frac{x(x^2-y^2)}{(x^2+y^2)^2}.
 \]
-For the curve $\bm{r}$ with $\bm{r}(t) = (t,t)$ and $P = (0,0)$, the corner of the staircase is
-$Q = (t,0)$. The slope at $Q$ in the direction of $y$ is $\frac{1}{t}$, which is
-unbounded as $t \to 0$, whereas the slope at $P$ is $0$: the first cannot be
-replaced by the second. The Mean Value Theorem sees this too. On the second
-leg from $Q = (t,0)$ to $R = (t,t)$, the function rises from $0$ to
-$\frac{1}{2}$ over the length $\abs{t}$. The partial derivative at the
-intermediate point $(t, c_2)$ of the Mean Value
-Theorem is therefore
-\[
-\pd{\fA}{y}(t, c_2) = \frac{\fA(t,t) - \fA(t,0)}{t} = \frac{1}{2t},
-\]
-which does not converge to $\pd{\fA}{y}(0,0) = 0$: the continuity of
-$\pd{\fA}{y}$ at $P$, needed for the second leg, is missing.
+At the corner $Q = (t,0)$ this is $\frac{t \cdot t^2}{t^4} = \frac{1}{t}$, which is not bounded as $t \to 0$.
 \end{enumerate}
 \end{counterexample}
 
-Can continuity rescue the chain rule? The next example shows that
-\textbf{continuity together with partial derivatives that exist everywhere is
-still not enough}.
+The function $\fA$ is not continuous at $(0,0)$. Is this the reason why the chain rule fails? The next function is
+\emph{continuous}, and its partial derivatives exist everywhere; but the chain rule still fails.
 
+\bigskip
 \begin{counterexample}[Continuous Everywhere, Partials Exist Everywhere, Chain
 Rule Fails]\label{ex:continuous_pinched}
 Define $\fB\colon \R^2 \to \R$ by
@@ -2880,6 +2896,9 @@ z'(0) = \lim_{t \to 0} \frac{z(t) - z(0)}{t}
 = \lim_{t \to 0} \frac{\frac{1}{2}\,t}{t} = \lim_{t \to 0} \frac{1}{2}
 = \frac{1}{2} \neq 0.
 \]
+Here the derivative exists, but it is not the number that the formula gives: (ii) fails. This agrees with Section~\ref{sec:general_tangent}: the curve
+above $\bm{r}$ has the velocity $\bigl(1, 1, \frac12\bigr)$, and not $(1,1,0)$.
+\Needspace{12cm}
 \item \textbf{Where the staircase proof breaks.} The corner between $P = (0,0)$
 and $R = (t,t)$ is $Q = (t,0)$. On the first leg $\fB$ stays equal to $0$, so
 this leg contributes $0$, as the formula says. On the second leg $\fB$ takes the
@@ -2891,7 +2910,7 @@ $Q$ with the slope
 \]
 \emph{however small $t \neq 0$ is}, whereas the slope at $P$ is $0$
 (Figure~\ref{fig:corner}). The slope at $Q$ never gets close to the slope at
-$P$. The mean slope of the second leg is $\frac{\fB(t,t) - \fB(t,0)}{t}
+$P$. The mean slope of the second leg, from $Q$ to $R$, is $\frac{\fB(t,t) - \fB(t,0)}{t}
 = \frac{t/2}{t} = \frac12$. This is the contribution to $z'(0)$ that the formula
 misses.
 \begin{figure}[H]
@@ -2943,19 +2962,35 @@ on the line of slope $\frac12$ (dotted): the mean slope is $\frac12$ for every
 $t$.}
 \label{fig:corner}
 \end{figure}
-\item \textbf{Geometric picture.} In Section~\ref{sec:general_tangent} we saw that the graph
-is made of straight lines through the origin of $\R^3$ (Figure~\ref{fig:fB_graph}).
-In polar coordinates $\fB(r\cos\theta, r\sin\theta) = r\cos^2\theta\sin\theta$: the
-half-line in direction $\theta$ has slope
-$m(\theta) = \cos^2\theta\sin\theta$ per unit of length. A non-vertical plane
-through the origin, $z = \alpha x + \beta y$, has slope
-$\alpha\cos\theta + \beta\sin\theta$ in direction $\theta$: this is $\alpha$ for
-$\theta = 0$ and $\beta$ for $\theta = \frac{\pi}{2}$. The slopes $m(0) = 0$ and
-$m\bigl(\frac{\pi}{2}\bigr) = 0$ would therefore force $\alpha = \beta = 0$, and
-all slopes would be $0$, but
-$m\bigl(\frac{\pi}{4}\bigr) = \frac{1}{2}\cdot\frac{\sqrt2}{2}
-= \frac{\sqrt2}{4} \neq 0$ (Figure~\ref{fig:fB}). The lines of the graph
-therefore do not lie in one plane, and there is no tangent plane at the origin.
+\pagebreak
+\item \textbf{Geometric picture: the slopes do not fit into one plane.} In Section~\ref{sec:general_tangent} we proved with the
+velocities that the graph has no tangent plane at the origin. We now see the same with slopes.
+
+\emph{The slopes of the graph.} The graph is made of straight lines through the origin of $\R^3$
+(Figure~\ref{fig:fB_graph}). Take the half-line of the $xy$-plane in the direction $\theta$: its points are $(r\cos\theta, r\sin\theta)$
+with $r > 0$, and $r$ is the distance to the origin. The height of the graph above such a point is
+\[
+\fB(r\cos\theta, r\sin\theta) = \frac{r^2\cos^2\theta \cdot r\sin\theta}{r^2} = r\cos^2\theta\sin\theta.
+\]
+The height is proportional to the distance $r$. The slope in the direction $\theta$ is therefore
+\[
+m(\theta) = \frac{r\cos^2\theta\sin\theta}{r} = \cos^2\theta\sin\theta.
+\]
+
+\emph{The slopes of a plane.} Suppose that the graph has a tangent plane at the origin. This plane is not vertical
+(Remark~\ref{rem:not_vertical}), so its equation is $z = \alpha x + \beta y$ with two numbers $\alpha$ and $\beta$. Its height above
+$(r\cos\theta, r\sin\theta)$ is $r\,(\alpha\cos\theta + \beta\sin\theta)$; so its slope in the direction $\theta$ is
+$\alpha\cos\theta + \beta\sin\theta$.
+
+\emph{Comparison.} The lines of the graph have their velocities at the origin parallel to this plane, so they lie in it. The two
+slopes must then be equal for every $\theta$:
+\begin{itemize}
+\item for $\theta = 0$: $\alpha = m(0) = 0$;
+\item for $\theta = \frac{\pi}{2}$: $\beta = m\bigl(\frac{\pi}{2}\bigr) = 0$;
+\item for $\theta = \frac{\pi}{4}$: the slope of the plane is now $0$, but
+$m\bigl(\frac{\pi}{4}\bigr) = \bigl(\frac{\sqrt2}{2}\bigr)^2 \cdot \frac{\sqrt2}{2} = \frac{\sqrt2}{4} \neq 0$.
+\end{itemize}
+This is a contradiction. There is no tangent plane at the origin (Figure~\ref{fig:fB}).
 \end{enumerate}
 \end{counterexample}
 
@@ -2993,17 +3028,21 @@ $\frac{\sqrt2}{4} \approx 0.354$ (orange dot), not $0$.}
 \end{figure}
 
 \begin{remark}[Slope and speed]
-The derivative $z'(0) = \frac12$ and the slope $\frac{\sqrt2}{4}$ do not
-contradict each other: the curve $\bm{r}$ with $\bm{r}(t) = (t,t)$ has speed $\norm{(1,1)} = \sqrt2$,
-and $\sqrt2 \cdot \frac{\sqrt2}{4} = \frac12$.
+On the diagonal we found two different numbers: the derivative $z'(0) = \frac12$ and the slope $\frac{\sqrt2}{4}$. They do not
+contradict each other. The slope is the rise per unit of \emph{length} in the $xy$-plane; $z'(0)$ is the rise per unit of \emph{time}.
+The curve $\bm{r}$ with $\bm{r}(t) = (t,t)$ has the velocity $(1,1)$, so it runs the length $\norm{(1,1)} = \sqrt2$ per unit of time. Hence
+$z'(0) = \sqrt2 \cdot \frac{\sqrt2}{4} = \frac{2}{4} = \frac12$.
 \end{remark}
 
-The slice of the graph of $\fB$ above each straight line through the origin is
-itself a straight line. All these slices have a tangent at the origin; it is
-their slopes that do not fit into one plane. Is a function at least continuous
-if the slices above \emph{all} straight lines through a point have a tangent
-there? Does the chain rule hold if, in addition, the slopes fit into one plane?
-The next definition gives a name to these slopes.
+\pagebreak
+\paragraph{The slopes in all directions.} Cut the graph with the vertical plane above a straight line through $P$: we get a
+curve, the \emph{slice} of the graph above this line. For $\fB$ every slice is a straight line, and it has a slope at the origin. But these
+slopes are not the slopes of one plane. This leads to two questions about a function $f$:
+\begin{enumerate}
+\item Suppose that the slices above \emph{all} the straight lines through $P$ have a slope at $P$. Is $f$ then continuous at $P$?
+\item Suppose, in addition, that $f$ is continuous and that these slopes are the slopes of one plane. Does the chain rule then hold?
+\end{enumerate}
+We first give a name to these slopes.
 
 \begin{definition}[Directional Derivative]\label{def:directional}
 Let $U \subseteq \R^n$ be open, $f\colon U \to \R$, $\pt{a} \in U$, and let
@@ -3017,20 +3056,31 @@ whenever this limit exists in $\R$. For $\bm{u} = \bm{e}_j$ it is the partial
 derivative $\pd{f}{x_j}(\pt{a})$.
 \end{definition}
 
-For example, $\fB(t\cos\theta, t\sin\theta) = t\cos^2\theta\sin\theta$. With
-$\bm{u} = (\cos\theta, \sin\theta)$ this gives
-$D_{\bm{u}}\fB(0,0) = \cos^2\theta\sin\theta$, which is the slope $m(\theta)$ of
-Figure~\ref{fig:fB}. A directional derivative need not exist: for
-$\bm{u} = \frac{1}{\sqrt2}(1,1)$ and $t \neq 0$ we have
-$\fA(\ptzero + t\bm{u}) = \frac12$, so the quotient is $\frac{1}{2t}$ and has no
-limit as $t \to 0$.
+The directional derivative is the derivative at $t = 0$ of $f \circ \bm{r}$ for the curve $\bm{r}$ with
+$\bm{r}(t) = \pt{a} + t\bm{u}$, which runs along a straight line. Since $\bm{u}$ has the length $1$, the number $\abs{t}$ is the distance
+from $\pt{a}$ to $\bm{r}(t)$. Therefore $D_{\bm{u}}f(\pt{a})$ is the slope of the graph in the direction $\bm{u}$.
 
-The answer is no to both questions, because straight lines do not detect curved
-ridges. The function $\fC$ below has all directional derivatives at the origin
-but is not continuous there. The function $\fD$ is continuous and all its
-directional derivatives at the origin are $0$, the slopes of the plane $z = 0$;
-yet the chain rule fails.
+\paragraph{Examples.}
+\begin{itemize}
+\item \emph{For $\fB$ all directional derivatives exist at the origin.} Let $\bm{u} = (\cos\theta, \sin\theta)$. For $t \neq 0$ we have
+$\fB(t\cos\theta, t\sin\theta) = t\cos^2\theta\sin\theta$. We divide by $t$:
+$D_{\bm{u}}\fB(0,0) = \cos^2\theta\sin\theta$. This is the slope $m(\theta)$ of Figure~\ref{fig:fB}.
+\item \emph{For $\fA$ some directional derivatives do not exist.} Let $\bm{u} = \frac{1}{\sqrt2}(1,1)$. For $t \neq 0$ the point
+$t\bm{u}$ is on the diagonal, so $\fA(\ptzero + t\bm{u}) = \frac12$. The quotient is
+\[
+\frac{\fA(\ptzero + t\bm{u}) - \fA(\ptzero)}{t} = \frac{1/2 - 0}{t} = \frac{1}{2t},
+\]
+which has no limit as $t \to 0$.
+\end{itemize}
 
+\paragraph{The two answers.} The answer to both questions is no, because straight lines do not detect curved ridges:
+\begin{enumerate}
+\item the function $\fC$ below has all directional derivatives at the origin, but it is not continuous there;
+\item the function $\fD$ below is continuous, and all its directional derivatives at the origin are $0$, the slopes of the plane
+$z = 0$; but the chain rule fails.
+\end{enumerate}
+
+\pagebreak
 \begin{counterexample}[All Directional Derivatives Exist at $(0,0)$, Yet
 Discontinuous]\label{ex:parabolic_ridge}
 Define $\fC\colon \R^2 \to \R$ by
@@ -3068,14 +3118,14 @@ $y = x^2$ with $x \neq 0$,
 \fC(x,x^2) = \frac{x^2 \cdot x^2}{x^4 + (x^2)^2} = \frac{x^4}{2x^4}
 = \frac{1}{2} \neq 0 = \fC(0,0).
 \]
-The graph has a ridge of constant height $\frac{1}{2}$ above this parabola,
-all the way to the origin. A line $y = mx$ with $m \neq 0$ crosses the parabola
-at $x = m$, where it meets the ridge, and then leaves it: as
-$x \to 0$, $\fC(x, mx) = mx/(x^2 + m^2) \to 0$
-(Figure~\ref{fig:fC}). The smaller $\abs{m}$ is, the closer to the origin this
-descent takes place. The chain rule fails too: along the $C^1$ curve $\bm{r}$ with
-$\bm{r}(t) = (t,t^2)$, the function $z(t) = \fC(t,t^2)$ is $\frac12$ for
-$t \neq 0$ and $z(0) = 0$, so $z'(0)$ does not exist.
+So the graph has a ridge of constant height $\frac{1}{2}$ above this parabola, all the way to the origin.
+
+\emph{Why do the straight lines not see this ridge?} On the line $y = mx$ with $m \neq 0$ we have, for $x \neq 0$,
+\[
+\fC(x, mx) = \frac{x^2 \cdot mx}{x^4 + m^2x^2} = \frac{mx}{x^2 + m^2} \xrightarrow[x \to 0]{} 0.
+\]
+The line crosses the parabola at $x = m$. There it meets the ridge, with the value $\frac{m^2}{2m^2} = \frac12$; then, for $x \to 0$, it leaves the ridge
+and the values go down to $0$. The smaller $\abs{m}$ is, the closer to the origin this happens (Figure~\ref{fig:fC}).
 \begin{figure}[H]
 \noindent
 \begin{tikzpicture}[x=5cm, y=2.9cm]
@@ -3127,7 +3177,10 @@ curves. On the parabola the value is constantly $\frac12$; on each line it
 reaches $\frac12$ at $x = m$ and falls to $0$ as $x \to 0$.}
 \label{fig:fC}
 \end{figure}
-\item \textbf{A continuous variant.} Replacing $x^2y$ by $x^3y$ gives
+\item \textbf{The chain rule fails.} Along the $C^1$ curve $\bm{r}$ with $\bm{r}(t) = (t,t^2)$, the function $z(t) = \fC(t,t^2)$ is
+$\frac12$ for $t \neq 0$, and $z(0) = 0$. It is not continuous at $0$, so $z'(0)$ does not exist.
+\Needspace{9cm}
+\item \textbf{A continuous variant.} In the numerator we replace $x^2y$ by $x^3y$. This gives the function of Section~\ref{sec:general_tangent},
 \[
 \fD(x,y) = \begin{cases}
 \dfrac{x^3 y}{x^4 + y^2} & \text{if } (x,y) \neq (0,0), \\[1.5ex]
@@ -3141,9 +3194,11 @@ $x \neq 0$ and $y \neq 0$,
 \le \frac{\abs{x}\, x^2\abs{y}}{2x^2\abs{y}} = \frac{\abs{x}}{2},
 \]
 and $\abs{\fD(x,y)} = 0 \le \frac{\abs{x}}{2}$ if $x = 0$ or $y = 0$. Thus
-$\fD$ is \textbf{continuous} at $(0,0)$, and also elsewhere as a quotient of
-polynomials with a nonzero denominator. Every directional derivative at the
-origin is $0$: if $u_2 = 0$, then $\fD(tu_1, 0) = 0$ for all $t$; otherwise, for
+$\fD$ is \textbf{continuous} at $(0,0)$, by the Squeeze Theorem; it is also continuous elsewhere, as a quotient of
+polynomials with a nonzero denominator.
+
+\emph{Every directional derivative at the
+origin is $0$}: if $u_2 = 0$, then $\fD(tu_1, 0) = 0$ for all $t$; otherwise, for
 $t \neq 0$,
 \[
 \frac{\fD(tu_1,tu_2)}{t}
@@ -3164,6 +3219,7 @@ though $\fD$ is continuous and all its slopes at the origin are equal to $0$.
 \end{enumerate}
 \end{counterexample}
 
+\bigskip
 \paragraph{The four failures at the corner.} In each case $P = (0,0)$, both
 partial derivatives at $P$ are $0$, and the function is $0$ on the first leg,
 from $P$ to the corner $Q = (t,0)$. The failure comes from the second leg, from
@@ -3218,14 +3274,41 @@ $\pd{f}{y}$ to be close to $\pd{f}{y}(P)$ on the whole leg, not only at $Q$;
 the continuity of $\pd{f}{y}$ at $P$ gives this.
 \end{warningbox}
 
+\bigskip
+\paragraph{Recap.} For the four functions of this section the partial derivatives exist at $P = (0,0)$: condition (i) holds.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+At $P = (0,0)$ & $\fA$ & $\fB$ & $\fC$ & $\fD$ \\
+\midrule
+Is the function continuous? & no & yes & no & yes \\
+Do all the directional derivatives exist? & no & yes & yes & yes \\
+Are they the slopes of one plane? & -- & no & no & yes, $z = 0$ \\
+Does the chain rule hold along every curve? & no & no & no & no \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\fC$ the third answer is no, because its slopes $u_1^2/u_2$ are not bounded, while the slopes $\alpha u_1 + \beta u_2$ of a plane are
+at most $\abs{\alpha} + \abs{\beta}$ in absolute value.
+
+\medskip
+The function $\fD$ has all the good properties of the first three lines, and the chain rule still fails. What is missing? These properties look
+at the straight lines through $P$ one after the other. The parabola $y = x^2$ is close to the $x$-axis, but it is not one of these lines.
+
+\paragraph{What comes next.} We need a condition on \emph{all} the points near $P$ at once. We have met the right quantity in
+Section~\ref{sec:tangent}: the remainder $\Delta f - Df(P)\,\bm{h}$. Section~\ref{sec:total} requires that the remainder be small compared with
+$\norm{\bm{h}}$ for all small displacements $\bm{h}$. This single condition, in which there is no curve, is equivalent to (i) and (ii) together.
+
+\clearpage
+
 % ============================================================================
 % SECTION 3: TOTAL DIFFERENTIABILITY AND THE LITTLE-O CHAIN RULE
 % ============================================================================
 \section{Total Differentiability and the Little-\texorpdfstring{$o$}{o} Chain
 Rule}\label{sec:total}
 
-\enlargethispage{2\baselineskip} % the following pages keep their breaks
-\begin{stepband}[before skip=0pt, after skip=3pt, top=1pt, bottom=1pt]
+\begin{stepband}
 \textbf{Step 3: differentiable functions.} $f$ has $n$ variables and is differentiable at one point.
 \end{stepband}
 \noindent
